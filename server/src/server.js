@@ -1,0 +1,26 @@
+const express = require('express');
+const cors = require('cors');
+const materialityRoutes = require('./api/materialityRoutes');
+const authRoutes = require('./api/authRoutes');
+
+// THIS IS THE MOST IMPORTANT LINE THAT WAS MISSING
+// It creates your application object.
+const app = express();
+
+const PORT = process.env.PORT || 3001;
+
+// --- Middlewares ---
+// You must configure middlewares before defining routes
+app.use(cors());
+app.use(express.json());
+
+// --- Routes ---
+// Now you can use the 'app' variable because it has been created
+app.use('/api/materiality', materialityRoutes);
+app.use('/api/auth', authRoutes);
+
+
+// --- Start Server ---
+app.listen(PORT, () => {
+  console.log(`Server running on http://localhost:${PORT}`);
+});

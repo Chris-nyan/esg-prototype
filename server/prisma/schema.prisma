@@ -1,0 +1,86 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// Stores admin user credentials
+model User {
+  id           String    @id @default(cuid())
+  email        String    @unique
+  passwordHash String
+  surveys      Survey[] // Relation: A user can create many surveys
+  createdAt    DateTime  @default(now())
+}
+
+// A list of all possible industries
+model Industry {
+  id      String   @id @default(cuid())
+  name    String   @unique
+  topics  Topic[]  // Relation: An industry has many topics
+  surveys Survey[] // Relation: An industry can have many surveys
+}
+
+// All possible ESG topics, linked to an industry
+model Topic {
+  id                 String               @id @default(cuid())
+  title              String
+  description        String?
+  framework          String?
+  category           String?              // <-- ADD THIS LINE
+  industry           Industry             @relation(fields: [industryId], references: [id])
+  industryId         String
+  surveyTopics       SurveyTopic[]
+  recipientResponses RecipientResponse[]
+}
+
+// Represents a survey created by an admin
+model Survey {
+  id          String             @id @default(cuid())
+  admin       User               @relation(fields: [adminId], references: [id])
+  adminId     String
+  industry    Industry           @relation(fields: [industryId], references: [id])
+  industryId  String
+  status      String             @default("draft") // e.g., "draft", "sent", "completed"
+  createdAt   DateTime           @default(now())
+  topics      SurveyTopic[]      // Relation: A survey has a list of topics
+  recipients  SurveyRecipient[]  // Relation: A survey has many recipients
+}
+
+// The specific topics included in a survey, with the admin's priority
+model SurveyTopic {
+  id            String @id @default(cuid())
+  survey        Survey @relation(fields: [surveyId], references: [id])
+  surveyId      String
+  topic         Topic  @relation(fields: [topicId], references: [id])
+  topicId       String
+  adminPriority Int    // The order set by the admin
+}
+
+// The people who will receive the survey link
+model SurveyRecipient {
+  id               String              @id @default(cuid())
+  survey           Survey              @relation(fields: [surveyId], references: [id])
+  surveyId         String
+  email            String
+  accessToken      String              @unique @default(cuid()) // Secure token for the survey link
+  isSubmitted      Boolean             @default(false)
+  submittedAt      DateTime?
+  responses        RecipientResponse[] // Relation: A recipient provides many responses
+}
+
+// Stores the priority ranking from each recipient
+model RecipientResponse {
+  id                 String          @id @default(cuid())
+  recipient          SurveyRecipient @relation(fields: [recipientId], references: [id])
+  recipientId        String
+  topic              Topic           @relation(fields: [topicId], references: [id])
+  topicId            String
+  recipientPriority  Int             // The order set by the recipient
+}
