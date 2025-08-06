@@ -47,7 +47,11 @@ model Survey {
   adminId     String
   industry    Industry           @relation(fields: [industryId], references: [id])
   industryId  String
-  status      String             @default("draft") // e.g., "draft", "sent", "completed"
+  title         String?            // For the survey's internal name
+  emailSubject  String?
+  emailHeadline String?
+  emailContent  String?
+  status      String             @default("awaiting") // e.g., "draft", "sent", "completed"
   createdAt   DateTime           @default(now())
   topics      SurveyTopic[]      // Relation: A survey has a list of topics
   recipients  SurveyRecipient[]  // Relation: A survey has many recipients

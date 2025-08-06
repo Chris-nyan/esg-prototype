@@ -1,17 +1,11 @@
 import React from 'react';
-import { Outlet, Link, useNavigate } from 'react-router-dom';
-import { LayoutDashboard, LogOut, Frame } from 'lucide-react';
-
-const navItems = [
-  {
-    title: "Materiality",
-    url: "/app/materiality-assessment",
-    icon: LayoutDashboard,
-  },
-  // You can add more navigation links here in the future
-];
+import { Outlet, Link, useLocation, useNavigate } from 'react-router-dom';
+import { Clock, FileText, Users } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { cn } from '@/lib/utils';
 
 const AppLayout = () => {
+  const location = useLocation();
   const navigate = useNavigate();
 
   const handleLogout = () => {
@@ -19,58 +13,67 @@ const AppLayout = () => {
     navigate('/login');
   };
 
-  const user = {
-    email: 'chris@recyglo.com',
-    role: 'Recyglo'
-  };
+  const navLinks = [
+    { title: 'Topics', href: '/app/materiality-assessment', icon: FileText },
+    { title: 'Surveys', href: '/app/surveys', icon: Users },
+  ];
 
   return (
-    <div className="grid min-h-screen w-full md:grid-cols-[220px_1fr] lg:grid-cols-[280px_1fr]">
+    <div className="grid min-h-screen w-full md:grid-cols-[240px_1fr]">
       {/* --- Sidebar --- */}
-      <div className="hidden border-r bg-gray-100/40 md:block">
-        <div className="flex h-full max-h-screen flex-col gap-2">
-          <div className="flex h-14 items-center border-b px-4 lg:h-[60px] lg:px-6">
-            <Link to="/app" className="flex items-center gap-2 font-semibold">
-              <Frame className="h-6 w-6" />
-              <span>ESG Portal</span>
-            </Link>
+      <div className="hidden border-r bg-white md:block">
+        <div className="flex h-full max-h-screen flex-col">
+          <div className="flex h-20 items-center justify-center border-b px-6">
+            {/* Replace with your actual logo component or img tag */}
+            <div className="w-20 h-10 bg-gray-200 rounded-md flex items-center justify-center text-sm text-gray-500">
+              Logo
+            </div>
           </div>
-          <div className="flex-1">
-            <nav className="grid items-start px-2 text-sm font-medium lg:px-4">
-              {navItems.map((item) => (
-                <Link
-                  key={item.title}
-                  to={item.url}
-                  className="flex items-center gap-3 rounded-lg bg-gray-100 px-3 py-2 text-gray-900 transition-all hover:text-gray-900"
-                >
-                  <item.icon className="h-4 w-4" />
-                  {item.title}
-                </Link>
-              ))}
+          <div className="flex-1 py-4">
+            <nav className="grid items-start px-4 text-sm font-medium">
+              <div className="p-4 rounded-lg bg-green-50">
+                <div className="flex items-center gap-3 mb-4">
+                  <Clock className="h-5 w-5 text-green-700" />
+                  <span className="font-semibold text-green-800">Materiality dashboard</span>
+                </div>
+                <div className="space-y-1 pl-2">
+                  {navLinks.map((link) => (
+                    <Link
+                      key={link.title}
+                      to={link.href}
+                      className={cn(
+                        "flex items-center gap-3 rounded-md px-3 py-2 text-gray-600 transition-all hover:bg-green-100/50 hover:text-green-800 relative",
+                        location.pathname.startsWith(link.href) && "bg-white text-green-800 shadow-sm border"
+                      )}
+                    >
+                      {location.pathname.startsWith(link.href) && (
+                        <div className="absolute left-0 top-0 h-full w-1 bg-gray-800 rounded-r-full"></div>
+                      )}
+                      <link.icon className="h-4 w-4" />
+                      {link.title}
+                    </Link>
+                  ))}
+                </div>
+              </div>
             </nav>
           </div>
-          <div className="mt-auto p-4 border-t">
-            <div className="flex justify-between items-center">
-              <div>
-                <p className="font-semibold text-sm">{user.email}</p>
-                <p className="text-xs text-gray-500">{user.role}</p>
-              </div>
-              <button onClick={handleLogout} className="p-2 rounded-lg hover:bg-gray-200">
-                <LogOut className="h-5 w-5 text-gray-600" />
-              </button>
-            </div>
+          <div className="mt-auto p-4">
+            <Button variant="outline" className="w-full bg-green-50 text-green-800 hover:bg-green-100" onClick={handleLogout}>
+              Exit
+            </Button>
           </div>
         </div>
       </div>
       
       {/* --- Main Content Area --- */}
-      <div className="flex flex-col">
-        <header className="flex h-14 items-center gap-4 border-b bg-gray-100/40 px-6 lg:h-[60px]">
+      <div className="flex flex-col bg-gray-50/50 max-h-screen">
+        <header className="flex h-14 items-center gap-4 border-b bg-white px-6 lg:h-[60px]">
            <div className="w-full flex-1">
-             <h1 className="text-lg font-semibold">Dashboard</h1>
+             {/* Header content can be dynamic based on the page */}
            </div>
+           {/* You can add user profile/settings button here */}
         </header>
-        <main className="flex flex-1 flex-col gap-4 p-4 md:gap-8 md:p-10">
+        <main className="flex flex-1 flex-col gap-4 p-4 md:gap-8 md:p-8 overflow-y-auto">
           <Outlet />
         </main>
       </div>

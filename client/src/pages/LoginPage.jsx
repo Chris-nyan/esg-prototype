@@ -33,7 +33,7 @@ const LoginPage = () => {
 
   return (
     <div 
-      className="min-h-screen w-full bg-white" // Removed background image for a solid white background
+      className="min-h-screen w-full bg-white"
     >
       {/* Top Header */}
       <header className="absolute top-0 left-0 p-6">

@@ -2,6 +2,7 @@ const express = require('express');
 const cors = require('cors');
 const materialityRoutes = require('./api/materialityRoutes');
 const authRoutes = require('./api/authRoutes');
+const surveyRoutes = require('./api/surveyRoutes'); // Survey line
 
 // THIS IS THE MOST IMPORTANT LINE THAT WAS MISSING
 // It creates your application object.
@@ -18,6 +19,8 @@ app.use(express.json());
 // Now you can use the 'app' variable because it has been created
 app.use('/api/materiality', materialityRoutes);
 app.use('/api/auth', authRoutes);
+app.use('/api/surveys', surveyRoutes);
+
 
 
 // --- Start Server ---

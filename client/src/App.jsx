@@ -7,6 +7,12 @@ import AppLayout from './components/layout/AppLayout';
 // Pages
 import LoginPage from './pages/LoginPage';
 import MaterialityAssessmentPage from './pages/MaterialityAssessmentPage';
+import SurveyDashboardPage from './pages/SurveyDashboardPage';
+import AllSurveysPage from './pages/AllSurveysPage'; // Import the new page
+import SurveyRepositoryPage from './pages/SurveyRepositoryPage'; // Import the new page
+import CreateSurveyPage from './pages/CreateSurveyPage';
+import ScheduleSurveyPage from './pages/ScheduleSurveyPage';
+import PublicSurveyPage from './pages/PublicSurveyPage'; // Import the new public page
 
 // This is a simple protected route component
 const ProtectedRoute = ({ children }) => {
@@ -21,20 +27,27 @@ function App() {
   return (
     <BrowserRouter>
       <Routes>
+        {/* --- Public Routes --- */}
         <Route path="/" element={<Navigate to="/login" replace />} />
         <Route path="/login" element={<LoginPage />} />
+        <Route path="/survey/:accessToken" element={<PublicSurveyPage />} /> {/* This is the new public route */}
 
-        {/* Protected Routes now use the new AppLayout */}
-        <Route 
-          path="/app" 
+        {/* --- Protected Routes (for admins) --- */}
+        <Route
+          path="/app"
           element={
             <ProtectedRoute>
               <AppLayout />
             </ProtectedRoute>
           }
         >
-          <Route index element={<MaterialityAssessmentPage />} />
+          <Route index element={<Navigate to="/app/materiality-assessment" replace />} />
           <Route path="materiality-assessment" element={<MaterialityAssessmentPage />} />
+          <Route path="surveys" element={<SurveyDashboardPage />} />
+          <Route path="surveys/all" element={<AllSurveysPage />} /> {/* Added route for all surveys */}
+          <Route path="surveys/:surveyId" element={<SurveyRepositoryPage />} /> {/* Added route for survey details */}
+          <Route path="create-survey/:surveyId" element={<CreateSurveyPage />} />
+          <Route path="schedule-survey/:surveyId" element={<ScheduleSurveyPage />} />
         </Route>
 
         <Route path="*" element={<Navigate to="/login" />} />

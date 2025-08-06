@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import axios from 'axios';
+import { useNavigate } from 'react-router-dom';
 import { DndContext, closestCenter } from '@dnd-kit/core';
 import { arrayMove, SortableContext, verticalListSortingStrategy } from '@dnd-kit/sortable';
 import { useSortable } from '@dnd-kit/sortable';
@@ -39,14 +40,16 @@ function SelectedTopicItem({ id, title, index, onRemove }) {
 
 
 const MaterialityAssessmentPage = () => {
+  const navigate = useNavigate();
   const [industries, setIndustries] = useState([]);
   const [selectedIndustries, setSelectedIndustries] = useState([]);
   const [selectedFramework, setSelectedFramework] = useState('all');
   const [availableTopics, setAvailableTopics] = useState([]);
   const [selectedTopics, setSelectedTopics] = useState([]);
   const [isPopoverOpen, setIsPopoverOpen] = useState(false);
+  const [isCreatingSurvey, setIsCreatingSurvey] = useState(false);
 
-  // --- Logic to calculate category counts ---
+  // ... (categoryCounts, getBadgeStyle, getBulletStyle helpers remain the same) ...
   const categoryCounts = useMemo(() => {
     return selectedTopics.reduce((acc, topic) => {
       if (topic.category) {
@@ -56,7 +59,6 @@ const MaterialityAssessmentPage = () => {
     }, {});
   }, [selectedTopics]);
 
-  // --- Helper to style badges based on category ---
   const getBadgeStyle = (category) => {
     switch (category?.toLowerCase()) {
       case 'environmental': return "bg-green-100 text-green-800";
@@ -68,7 +70,6 @@ const MaterialityAssessmentPage = () => {
     }
   };
 
-  // --- New helper to style bullet points based on category ---
   const getBulletStyle = (category) => {
     switch (category?.toLowerCase()) {
       case 'environmental': return "bg-green-500";
@@ -80,7 +81,7 @@ const MaterialityAssessmentPage = () => {
     }
   };
 
-  // ... (All useEffect and handler functions remain the same) ...
+
   useEffect(() => {
     const fetchIndustries = async () => {
       try {
@@ -91,19 +92,29 @@ const MaterialityAssessmentPage = () => {
     fetchIndustries();
   }, []);
 
+  // --- THIS IS THE UPDATED LOGIC ---
   useEffect(() => {
-    if (selectedIndustries.length === 0) {
-      setAvailableTopics([]);
-      return;
-    }
     const fetchTopics = async () => {
       try {
-        const industryIds = selectedIndustries.map(i => i.id).join(',');
-        const response = await axios.get(`http://localhost:3001/api/materiality/topics?industryIds=${industryIds}&framework=${selectedFramework}`);
+        let response;
+        if (selectedIndustries.length === 0) {
+          // If no industries are selected, fetch all topics
+          response = await axios.get('http://localhost:3001/api/materiality/all-topics');
+        } else {
+          // If industries are selected, fetch topics for them
+          const industryIds = selectedIndustries.map(i => i.id).join(',');
+          response = await axios.get(`http://localhost:3001/api/materiality/topics?industryIds=${industryIds}&framework=${selectedFramework}`);
+        }
+        
         const newAvailable = response.data.filter(topic => !selectedTopics.some(st => st.id === topic.id));
         setAvailableTopics(newAvailable);
-      } catch (error) { console.error("Error fetching topics:", error); }
+
+      } catch (error) { 
+        console.error("Error fetching topics:", error); 
+        setAvailableTopics([]); // Clear topics on error
+      }
     };
+
     fetchTopics();
   }, [selectedIndustries, selectedFramework, selectedTopics]);
 
@@ -137,6 +148,27 @@ const MaterialityAssessmentPage = () => {
         ? currentSelected.filter((i) => i.id !== industry.id)
         : [...currentSelected, industry]
     );
+  };
+
+  const handleCreateSurvey = async () => {
+    if (selectedTopics.length === 0 || selectedIndustries.length === 0) {
+      alert("Please select at least one industry and one topic.");
+      return;
+    }
+    setIsCreatingSurvey(true);
+    try {
+      const response = await axios.post('http://localhost:3001/api/surveys', {
+        selectedTopics: selectedTopics,
+        industryId: selectedIndustries[0].id,
+      });
+      const newSurvey = response.data;
+      navigate(`/app/create-survey/${newSurvey.id}`);
+    } catch (error) {
+      console.error("Failed to create survey:", error);
+      alert("Error: Could not create survey.");
+    } finally {
+      setIsCreatingSurvey(false);
+    }
   };
 
   return (
@@ -210,10 +242,10 @@ const MaterialityAssessmentPage = () => {
 
         {/* Right Column: Selected Topics */}
         <div className="border rounded-lg p-4 bg-gray-50/50 lg:col-span-3">
+          {/* ... (Header and Topic List remain the same) ... */}
           <div className="flex justify-between items-start mb-4">
             <div>
               <h2 className="font-bold">RECYGLO COMPANY PTE LTD's 2025 Mate...</h2>
-              {/* --- This section now renders badges dynamically --- */}
               <div className="flex flex-wrap gap-2 mt-2 text-xs">
                 {Object.entries(categoryCounts).map(([category, count]) => (
                   <span key={category} className={cn("px-2 py-1 rounded-full", getBadgeStyle(category))}>
@@ -240,8 +272,10 @@ const MaterialityAssessmentPage = () => {
           </DndContext>
           
           <div className="flex justify-end gap-4 mt-6">
-            <Button variant="outline">Start report</Button>
-            <Button>View active survey</Button>
+            <Button onClick={() => navigate(`/app/surveys`)} variant="outline">Survey Dashboard</Button>
+            <Button onClick={handleCreateSurvey} disabled={isCreatingSurvey}>
+              {isCreatingSurvey ? 'Creating...' : 'Create Survey'}
+            </Button>
           </div>
         </div>
 

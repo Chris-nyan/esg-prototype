@@ -15,28 +15,21 @@ const getIndustries = async (req, res) => {
 
 // Controller to get topics based on multiple industries and a framework
 const getTopics = async (req, res) => {
-  // We expect 'industryIds' to be a comma-separated string, e.g., "id1,id2,id3"
   const { industryIds, framework } = req.query;
 
   if (!industryIds) {
     return res.status(400).json({ error: 'At least one Industry ID is required' });
   }
 
-  // Convert the comma-separated string into an array
   const ids = industryIds.split(',');
-
-  // Build the 'where' clause for the Prisma query
   const whereClause = {
     industryId: {
-      in: ids, // Use the 'in' filter to match multiple IDs
+      in: ids,
     },
   };
 
-  // If a framework is provided (and it's not 'all'), add it to the query
-  // NOTE: This assumes you have a 'framework' field on your Topic model.
-  // If not, you'll need to add it to your `schema.prisma` and migrate.
   if (framework && framework !== 'all') {
-    whereClause.framework = framework; // e.g., 'gri' or 'sasb'
+    whereClause.framework = framework;
   }
 
   try {
@@ -50,7 +43,21 @@ const getTopics = async (req, res) => {
   }
 };
 
+// --- THIS FUNCTION WAS MISSING ---
+// Controller to get ALL topics for the initial view
+const getAllMaterialityTopics = async (req, res) => {
+    try {
+        const topics = await prisma.topic.findMany({
+            orderBy: { title: 'asc' }
+        });
+        res.status(200).json(topics);
+    } catch (error) {
+        res.status(500).json({ error: 'Failed to fetch all topics' });
+    }
+};
+
 module.exports = {
   getIndustries,
-  getTopics, // Export the new function
+  getTopics,
+  getAllMaterialityTopics, // Ensure this is exported
 };
