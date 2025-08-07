@@ -77,6 +77,11 @@ model SurveyRecipient {
   isSubmitted      Boolean             @default(false)
   submittedAt      DateTime?
   responses        RecipientResponse[] // Relation: A recipient provides many responses
+  name        String?
+  role        String?
+  category    String?
+  organization String?
+  external    String?
 }
 
 // Stores the priority ranking from each recipient

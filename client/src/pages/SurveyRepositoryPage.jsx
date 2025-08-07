@@ -68,11 +68,11 @@ const SurveyRepositoryPage = () => {
                 <AccordionTrigger className="hover:no-underline">
                   <div className="flex items-center gap-4 w-full text-sm">
                     <div className="w-10 h-10 bg-orange-100 text-orange-800 rounded-full flex items-center justify-center font-bold">
-                      {stakeholder.email.substring(0, 2).toUpperCase()}
+                      {(stakeholder.name || stakeholder.email).substring(0, 2).toUpperCase()}
                     </div>
-                    <span className="font-semibold w-1/5 text-left">Aung</span> {/* Mock Name */}
-                    <span className="w-1/5 text-left text-gray-600">Customers</span> {/* Mock Category */}
-                    <span className="w-1/5 text-left text-orange-600">External</span> {/* Mock Type */}
+                    <span className="font-semibold w-1/5 text-left">{stakeholder.name || 'N/A'}</span>
+                    <span className="w-1/5 text-left text-gray-600">{stakeholder.category || 'N/A'}</span>
+                    <span className="w-1/5 text-left text-orange-600">{stakeholder.external || 'N/A'}</span>
                     <span className={cn("px-2 py-1 rounded-full text-xs", stakeholder.isSubmitted ? "bg-green-100 text-green-800" : "bg-yellow-100 text-yellow-800")}>
                       {stakeholder.isSubmitted ? 'Responded' : 'Awaiting'}
                     </span>

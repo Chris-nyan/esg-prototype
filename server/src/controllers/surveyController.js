@@ -4,45 +4,53 @@ const prisma = new PrismaClient();
 
 // --- Setup Nodemailer ---
 const transporter = nodemailer.createTransport({
-  host: process.env.EMAIL_HOST,
-  port: process.env.EMAIL_PORT,
-  auth: {
-    user: process.env.EMAIL_USER,
-    pass: process.env.EMAIL_PASS,
-  },
+    host: process.env.EMAIL_HOST,
+    port: process.env.EMAIL_PORT,
+    auth: {
+        user: process.env.EMAIL_USER,
+        pass: process.env.EMAIL_PASS,
+    },
 });
 
-// ... (createSurveyFromTopics, addStakeholders, launchSurvey, etc. remain the same) ...
+// ... (All other functions like createSurveyFromTopics, launchSurvey, etc., remain the same) ...
 exports.createSurveyFromTopics = async (req, res) => {
-  const { selectedTopics, industryId } = req.body;
-  const adminId = "cmdy64pkx0000x1huwjgpyym2"; // Your user ID
-  try {
-    const newSurvey = await prisma.survey.create({
-      data: {
-        title: `Survey ${new Date().toISOString()}`,
-        adminId: adminId,
-        industryId: industryId,
-        status: 'draft',
-        topics: {
-          create: selectedTopics.map((topic, index) => ({
-            topicId: topic.id,
-            adminPriority: index + 1,
-          })),
-        },
-      },
-    });
-    res.status(201).json(newSurvey);
-  } catch (error) {
-    res.status(500).json({ error: 'Failed to create survey', details: error.message });
-  }
+    const { selectedTopics, industryId } = req.body;
+    const adminId = "cmdy64pkx0000x1huwjgpyym2"; // Your user ID
+    try {
+        const newSurvey = await prisma.survey.create({
+            data: {
+                title: `Survey ${new Date().toISOString()}`,
+                adminId: adminId,
+                industryId: industryId,
+                status: 'draft',
+                topics: {
+                    create: selectedTopics.map((topic, index) => ({
+                        topicId: topic.id,
+                        adminPriority: index + 1,
+                    })),
+                },
+            },
+        });
+        res.status(201).json(newSurvey);
+    } catch (error) {
+        res.status(500).json({ error: 'Failed to create survey', details: error.message });
+    }
 };
 exports.addStakeholders = async (req, res) => {
     const { surveyId } = req.params;
     const { stakeholders } = req.body;
     try {
-        const createStakeholders = stakeholders.map(st => 
+        const createStakeholders = stakeholders.map(st =>
             prisma.surveyRecipient.create({
-                data: { surveyId: surveyId, email: st.email }
+                data: {
+                    surveyId: surveyId,
+                    email: st.email,
+                    name: st.name, 
+                    role: st.role, 
+                    category: st.category, 
+                    organization: st.organization,
+                    external: st.external
+                }
             })
         );
         await prisma.$transaction(createStakeholders);
@@ -75,115 +83,113 @@ exports.launchSurvey = async (req, res) => {
     }
 };
 exports.getPublicSurveyByToken = async (req, res) => {
-  const { accessToken } = req.params;
-  try {
-    const recipient = await prisma.surveyRecipient.findUnique({
-      where: { accessToken },
-      include: { survey: { include: { topics: { orderBy: { adminPriority: 'asc' }, include: { topic: true } } } } },
-    });
-    if (!recipient || recipient.isSubmitted) {
-      return res.status(404).json({ error: 'Survey not found or already submitted.' });
+    const { accessToken } = req.params;
+    try {
+        const recipient = await prisma.surveyRecipient.findUnique({
+            where: { accessToken },
+            include: { survey: { include: { topics: { orderBy: { adminPriority: 'asc' }, include: { topic: true } } } } },
+        });
+        if (!recipient || recipient.isSubmitted) {
+            return res.status(404).json({ error: 'Survey not found or already submitted.' });
+        }
+        res.status(200).json(recipient.survey);
+    } catch (error) {
+        res.status(500).json({ error: 'Failed to fetch survey', details: error.message });
     }
-    res.status(200).json(recipient.survey);
-  } catch (error) {
-    res.status(500).json({ error: 'Failed to fetch survey', details: error.message });
-  }
 };
 exports.getAllTopics = async (req, res) => {
-  try {
-    const topics = await prisma.topic.findMany({ orderBy: { title: 'asc' } });
-    res.status(200).json(topics);
-  } catch (error) {
-    res.status(500).json({ error: 'Failed to fetch topics' });
-  }
+    try {
+        const topics = await prisma.topic.findMany({ orderBy: { title: 'asc' } });
+        res.status(200).json(topics);
+    } catch (error) {
+        res.status(500).json({ error: 'Failed to fetch topics' });
+    }
 };
 exports.getIndustryTopicsForSurvey = async (req, res) => {
-  const { accessToken } = req.params;
-  try {
-    const recipient = await prisma.surveyRecipient.findUnique({ where: { accessToken }, include: { survey: true } });
-    if (!recipient) {
-      return res.status(404).json({ error: 'Survey not found.' });
+    const { accessToken } = req.params;
+    try {
+        const recipient = await prisma.surveyRecipient.findUnique({ where: { accessToken }, include: { survey: true } });
+        if (!recipient) {
+            return res.status(404).json({ error: 'Survey not found.' });
+        }
+        const industryTopics = await prisma.topic.findMany({ where: { industryId: recipient.survey.industryId }, orderBy: { title: 'asc' } });
+        res.status(200).json(industryTopics);
+    } catch (error) {
+        res.status(500).json({ error: 'Failed to fetch industry topics' });
     }
-    const industryTopics = await prisma.topic.findMany({ where: { industryId: recipient.survey.industryId }, orderBy: { title: 'asc' } });
-    res.status(200).json(industryTopics);
-  } catch (error) {
-    res.status(500).json({ error: 'Failed to fetch industry topics' });
-  }
 };
 exports.submitSurveyResponse = async (req, res) => {
-  const { accessToken } = req.params;
-  const { rankedTopics, comment } = req.body;
-  try {
-    const recipient = await prisma.surveyRecipient.findUnique({ where: { accessToken } });
-    if (!recipient || recipient.isSubmitted) {
-      return res.status(404).json({ error: 'Recipient not found or survey already submitted.' });
+    const { accessToken } = req.params;
+    const { rankedTopics, comment } = req.body;
+    try {
+        const recipient = await prisma.surveyRecipient.findUnique({ where: { accessToken } });
+        if (!recipient || recipient.isSubmitted) {
+            return res.status(404).json({ error: 'Recipient not found or survey already submitted.' });
+        }
+        const createResponses = rankedTopics.map((topic, index) =>
+            prisma.recipientResponse.create({ data: { recipientId: recipient.id, topicId: topic.id, recipientPriority: index + 1 } })
+        );
+        const updateRecipient = prisma.surveyRecipient.update({ where: { id: recipient.id }, data: { isSubmitted: true, submittedAt: new Date() } });
+        await prisma.$transaction([...createResponses, updateRecipient]);
+        res.status(200).json({ message: 'Survey submitted successfully!' });
+    } catch (error) {
+        res.status(500).json({ error: 'Failed to submit survey', details: error.message });
     }
-    const createResponses = rankedTopics.map((topic, index) => 
-      prisma.recipientResponse.create({ data: { recipientId: recipient.id, topicId: topic.id, recipientPriority: index + 1 } })
-    );
-    const updateRecipient = prisma.surveyRecipient.update({ where: { id: recipient.id }, data: { isSubmitted: true, submittedAt: new Date() } });
-    await prisma.$transaction([...createResponses, updateRecipient]);
-    res.status(200).json({ message: 'Survey submitted successfully!' });
-  } catch (error) {
-    res.status(500).json({ error: 'Failed to submit survey', details: error.message });
-  }
 };
 exports.getLatestSurveyResults = async (req, res) => {
-  try {
-    const latestSurvey = await prisma.survey.findFirst({
-      where: { status: 'sent' },
-      orderBy: { createdAt: 'desc' },
-      include: { recipients: true },
-    });
-    if (!latestSurvey) {
-      return res.status(200).json({ surveyDetails: null, chartData: [] });
+    try {
+        const latestSurvey = await prisma.survey.findFirst({
+            where: { status: 'sent' },
+            orderBy: { createdAt: 'desc' },
+            include: { recipients: true },
+        });
+        if (!latestSurvey) {
+            return res.status(200).json({ surveyDetails: null, chartData: [] });
+        }
+        const allRespondedTopics = await prisma.recipientResponse.findMany({
+            where: { recipient: { surveyId: latestSurvey.id } },
+            distinct: ['topicId'],
+            include: { topic: true }
+        });
+        const topicResults = await prisma.recipientResponse.groupBy({
+            by: ['topicId'],
+            where: { recipient: { surveyId: latestSurvey.id } },
+            _avg: { recipientPriority: true },
+        });
+        const chartData = allRespondedTopics.map(response => {
+            const result = topicResults.find(r => r.topicId === response.topicId);
+            return {
+                name: response.topic.title,
+                value: result ? result._avg.recipientPriority : 0,
+            };
+        }).sort((a, b) => b.value - a.value);
+        const surveyDetails = {
+            id: latestSurvey.id,
+            title: latestSurvey.title,
+            participantCount: latestSurvey.recipients.length,
+            respondedCount: latestSurvey.recipients.filter(r => r.isSubmitted).length,
+            recipients: latestSurvey.recipients,
+        };
+        res.status(200).json({ surveyDetails, chartData });
+    } catch (error) {
+        res.status(500).json({ error: 'Failed to fetch survey results', details: error.message });
     }
-    const allRespondedTopics = await prisma.recipientResponse.findMany({
-        where: { recipient: { surveyId: latestSurvey.id } },
-        distinct: ['topicId'],
-        include: { topic: true }
-    });
-    const topicResults = await prisma.recipientResponse.groupBy({
-      by: ['topicId'],
-      where: { recipient: { surveyId: latestSurvey.id } },
-      _avg: { recipientPriority: true },
-    });
-    const chartData = allRespondedTopics.map(response => {
-      const result = topicResults.find(r => r.topicId === response.topicId);
-      return {
-        name: response.topic.title,
-        value: result ? result._avg.recipientPriority : 0,
-      };
-    }).sort((a, b) => b.value - a.value);
-    const surveyDetails = {
-      id: latestSurvey.id,
-      title: latestSurvey.title,
-      participantCount: latestSurvey.recipients.length,
-      respondedCount: latestSurvey.recipients.filter(r => r.isSubmitted).length,
-      recipients: latestSurvey.recipients,
-    };
-    res.status(200).json({ surveyDetails, chartData });
-  } catch (error) {
-    res.status(500).json({ error: 'Failed to fetch survey results', details: error.message });
-  }
 };
-
-// --- THIS FUNCTION WAS MISSING ---
 exports.getAllSurveys = async (req, res) => {
-  try {
-    const surveys = await prisma.survey.findMany({
-      orderBy: { createdAt: 'desc' },
-      include: {
-        recipients: true,
-      },
-    });
-    res.status(200).json(surveys);
-  } catch (error) {
-    res.status(500).json({ error: 'Failed to fetch surveys' });
-  }
+    try {
+        const surveys = await prisma.survey.findMany({
+            orderBy: { createdAt: 'desc' },
+            include: {
+                recipients: true,
+            },
+        });
+        res.status(200).json(surveys);
+    } catch (error) {
+        res.status(500).json({ error: 'Failed to fetch surveys' });
+    }
 };
 
-// --- THIS FUNCTION WAS MISSING ---
+// --- THIS IS THE NEW FUNCTION ---
 exports.getSurveyDetails = async (req, res) => {
     const { surveyId } = req.params;
     try {
