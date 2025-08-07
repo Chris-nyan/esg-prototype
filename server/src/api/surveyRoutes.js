@@ -8,6 +8,8 @@ router.post('/:surveyId/stakeholders', surveyController.addStakeholders);
 router.post('/:surveyId/launch', surveyController.launchSurvey);
 router.get('/results/latest', surveyController.getLatestSurveyResults);
 router.get('/', surveyController.getAllSurveys);
+router.get('/:surveyId', surveyController.getSurveyDetails); // --- THIS IS THE NEW ROUTE ---
+
 
 // --- Public (Recipient) Routes ---
 router.get('/public/topics', surveyController.getAllTopics);
