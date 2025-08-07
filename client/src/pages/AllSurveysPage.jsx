@@ -15,7 +15,8 @@ const AllSurveysPage = () => {
   useEffect(() => {
     const fetchSurveys = async () => {
       try {
-        const response = await axios.get('http://localhost:3001/api/surveys');
+        // const response = await axios.get('http://localhost:3001/api/surveys');
+        const response = await axios.get(`${import.meta.env.VITE_API_URL}/api/surveys`);
         setSurveys(response.data);
       } catch (error) {
         console.error("Failed to fetch surveys:", error);

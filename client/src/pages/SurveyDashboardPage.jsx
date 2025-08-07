@@ -54,7 +54,8 @@ const SurveyDashboardPage = () => {
     const fetchSurveyResults = async () => {
       setIsLoading(true);
       try {
-        const response = await axios.get('http://localhost:3001/api/surveys/results/latest');
+        // const response = await axios.get('http://localhost:3001/api/surveys/results/latest');
+        const response = await axios.post(`${import.meta.env.VITE_API_URL}/api/surveys/results/latest`);
         setChartData(response.data.chartData);
         setSurveyDetails(response.data.surveyDetails);
         setStakeholders(response.data.surveyDetails?.recipients || []);

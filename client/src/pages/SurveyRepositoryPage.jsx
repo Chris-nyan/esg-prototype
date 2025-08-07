@@ -17,20 +17,21 @@ const SurveyRepositoryPage = () => {
   useEffect(() => {
     const fetchSurveyDetails = async () => {
       try {
-        // This is a placeholder for the new API endpoint we'll create
+        // This is a placeholder for the survey response API endpoint
         // const response = await axios.get(`http://localhost:3001/api/surveys/${surveyId}`);
-        // setSurvey(response.data);
+        const response = await axios.get(`${import.meta.env.VITE_API_URL}/api/surveys/${surveyId}`);
+        setSurvey(response.data);
         
-        // Using mock data for now
-        setSurvey({
-          title: "Survey 08-04-2025 09:32:16",
-          startDate: "04-Aug-2025",
-          endDate: "29-Aug-2025",
-          recipients: [
-            { id: 1, name: "Aung", category: "Customers", external: "External", status: "Responded", email: "chrisrecyglo@gmail.com" },
-            { id: 2, name: "Chris", category: "Customers", external: "External", status: "Awaiting", email: "it@recyglo.com" },
-          ]
-        });
+        // Using mock data for testing
+        // setSurvey({
+        //   title: "Survey 08-04-2025 09:32:16",
+        //   startDate: "04-Aug-2025",
+        //   endDate: "29-Aug-2025",
+        //   recipients: [
+        //     { id: 1, name: "Aung", category: "Customers", external: "External", status: "Responded", email: "chrisrecyglo@gmail.com" },
+        //     { id: 2, name: "Chris", category: "Customers", external: "External", status: "Awaiting", email: "it@recyglo.com" },
+        //   ]
+        // });
       } catch (error) {
         console.error("Failed to fetch survey details:", error);
       } finally {

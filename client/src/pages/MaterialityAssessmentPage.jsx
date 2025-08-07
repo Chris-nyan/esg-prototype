@@ -85,7 +85,8 @@ const MaterialityAssessmentPage = () => {
   useEffect(() => {
     const fetchIndustries = async () => {
       try {
-        const response = await axios.get('http://localhost:3001/api/materiality/industries');
+        // const response = await axios.get('http://localhost:3001/api/materiality/industries');
+        const response = await axios.get(`${import.meta.env.VITE_API_URL}/api/materiality/industries`);
         setIndustries(response.data);
       } catch (error) { console.error("Error fetching industries:", error); }
     };
@@ -103,14 +104,15 @@ const MaterialityAssessmentPage = () => {
         } else {
           // If industries are selected, fetch topics for them
           const industryIds = selectedIndustries.map(i => i.id).join(',');
-          response = await axios.get(`http://localhost:3001/api/materiality/topics?industryIds=${industryIds}&framework=${selectedFramework}`);
+          // response = await axios.get(`http://localhost:3001/api/materiality/topics?industryIds=${industryIds}&framework=${selectedFramework}`);
+          response = await axios.get(`${import.meta.env.VITE_API_URL}/api/materiality/topics?industryIds=${industryIds}&framework=${selectedFramework}`);
         }
-        
+
         const newAvailable = response.data.filter(topic => !selectedTopics.some(st => st.id === topic.id));
         setAvailableTopics(newAvailable);
 
-      } catch (error) { 
-        console.error("Error fetching topics:", error); 
+      } catch (error) {
+        console.error("Error fetching topics:", error);
         setAvailableTopics([]); // Clear topics on error
       }
     };
@@ -157,7 +159,10 @@ const MaterialityAssessmentPage = () => {
     }
     setIsCreatingSurvey(true);
     try {
-      const response = await axios.post('http://localhost:3001/api/surveys', {
+      // const response = await axios.post('http://localhost:3001/api/surveys', {
+      //   selectedTopics: selectedTopics,
+      //   industryId: selectedIndustries[0].id,
+      const response = await axios.post(`${import.meta.env.VITE_API_URL}/api/surveys`, {
         selectedTopics: selectedTopics,
         industryId: selectedIndustries[0].id,
       });
@@ -175,7 +180,7 @@ const MaterialityAssessmentPage = () => {
     <div className="bg-white p-6 rounded-lg">
       <h1 className="text-2xl font-bold text-gray-800 mb-6">Add topics</h1>
       <div className="grid grid-cols-1 lg:grid-cols-5 gap-8">
-        
+
         {/* Left Column: Available Topics */}
         <div className="border rounded-lg p-4 space-y-4 lg:col-span-2">
           {/* ... (This section remains the same) ... */}
@@ -245,7 +250,7 @@ const MaterialityAssessmentPage = () => {
           {/* ... (Header and Topic List remain the same) ... */}
           <div className="flex justify-between items-start mb-4">
             <div>
-              <h2 className="font-bold">RECYGLO COMPANY PTE LTD's 2025 Mate...</h2>
+              <h2 className="font-bold">RECYGLO COMPANY PTE LTD's 2025 Materiality Assessment</h2>
               <div className="flex flex-wrap gap-2 mt-2 text-xs">
                 {Object.entries(categoryCounts).map(([category, count]) => (
                   <span key={category} className={cn("px-2 py-1 rounded-full", getBadgeStyle(category))}>
@@ -260,7 +265,7 @@ const MaterialityAssessmentPage = () => {
             <h3 className="font-semibold">Selected topics</h3>
             <Info className="h-4 w-4 text-gray-400 ml-2" />
           </div>
-          
+
           <DndContext collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
             <SortableContext items={selectedTopics} strategy={verticalListSortingStrategy}>
               <div className="h-96 overflow-y-auto">
@@ -270,7 +275,7 @@ const MaterialityAssessmentPage = () => {
               </div>
             </SortableContext>
           </DndContext>
-          
+
           <div className="flex justify-end gap-4 mt-6">
             <Button onClick={() => navigate(`/app/surveys`)} variant="outline">Survey Dashboard</Button>
             <Button onClick={handleCreateSurvey} disabled={isCreatingSurvey}>

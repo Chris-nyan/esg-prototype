@@ -25,8 +25,8 @@ const AppLayout = () => {
         <div className="flex h-full max-h-screen flex-col">
           <div className="flex h-20 items-center justify-center border-b px-6">
             {/* Replace with your actual logo component or img tag */}
-            <div className="w-20 h-10 bg-gray-200 rounded-md flex items-center justify-center text-sm text-gray-500">
-              Logo
+            <div className="w-40 h-20 rounded-md flex items-center justify-center text-sm text-gray-500">
+              <img src="https://www.recyglo.com/_next/image?url=%2Flogo%2Frecyglo.png&w=384&q=75" alt="" />
             </div>
           </div>
           <div className="flex-1 py-4">

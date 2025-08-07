@@ -52,11 +52,13 @@ const PublicSurveyPage = () => {
     const fetchInitialData = async () => {
       if (!accessToken) return;
       try {
-        const surveyResponse = await axios.get(`http://localhost:3001/api/surveys/public/${accessToken}`);
+        // const surveyResponse = await axios.get(`http://localhost:3001/api/surveys/public/${accessToken}`);
+        const surveyResponse = await axios.post(`${import.meta.env.VITE_API_URL}/api/surveys/public/${accessToken}`);
         setSurvey(surveyResponse.data);
         setUserTopics(surveyResponse.data.topics.map(t => t.topic));
 
-        const industryTopicsResponse = await axios.get(`http://localhost:3001/api/surveys/public/${accessToken}/industry-topics`);
+        // const industryTopicsResponse = await axios.get(`http://localhost:3001/api/surveys/public/${accessToken}/industry-topics`);
+        const industryTopicsResponse = await axios.post(`${import.meta.env.VITE_API_URL}/api/surveys/public/${accessToken}/industry-topics`);
         setIndustryTopics(industryTopicsResponse.data);
 
       } catch (err) {
