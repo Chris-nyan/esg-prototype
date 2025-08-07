@@ -82,6 +82,7 @@ model SurveyRecipient {
   category    String?
   organization String?
   external    String?
+  comment     String?
 }
 
 // Stores the priority ranking from each recipient

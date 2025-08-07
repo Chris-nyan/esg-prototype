@@ -79,16 +79,24 @@ const SurveyRepositoryPage = () => {
                     <span className="w-1/5 text-left text-gray-600">{stakeholder.email}</span>
                   </div>
                 </AccordionTrigger>
-                <AccordionContent className="p-4 bg-gray-50 rounded-b-md">
+                <AccordionContent className="p-4 bg-gray-50 rounded-b-md space-y-4">
                   {stakeholder.isSubmitted ? (
-                    <div>
-                      <h4 className="font-semibold mb-2">Topic ranking</h4>
-                      <ol className="list-decimal list-inside text-sm space-y-1">
-                        {stakeholder.responses.map(response => (
-                          <li key={response.id}>{response.topic.title}</li>
-                        ))}
-                      </ol>
-                    </div>
+                    <>
+                      <div>
+                        <h4 className="font-semibold mb-2">Topic ranking</h4>
+                        <ol className="list-decimal list-inside text-sm space-y-1">
+                          {stakeholder.responses.map(response => (
+                            <li key={response.id}>{response.topic.title}</li>
+                          ))}
+                        </ol>
+                      </div>
+                      {stakeholder.comment && (
+                        <div>
+                          <h4 className="font-semibold mb-2">Comment</h4>
+                          <p className="text-sm text-gray-700 italic">"{stakeholder.comment}"</p>
+                        </div>
+                      )}
+                    </>
                   ) : (
                     <p className="text-sm text-gray-500">This stakeholder has not responded yet.</p>
                   )}

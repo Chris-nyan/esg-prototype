@@ -126,7 +126,7 @@ const CreateSurveyPage = () => {
                   <Label htmlFor="category">Category *</Label>
                   <Select onValueChange={setCategory} value={category}>
                     <SelectTrigger><SelectValue placeholder="Select a category..." /></SelectTrigger>
-                    <SelectContent>
+                    <SelectContent className="bg-white shadow-xl border">
                       {stakeholderCategories.map(cat => (
                         <SelectItem key={cat.value} value={cat.value}>{cat.label}</SelectItem>
                       ))}

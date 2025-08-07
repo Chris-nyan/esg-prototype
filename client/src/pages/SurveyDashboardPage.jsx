@@ -50,12 +50,9 @@ const SurveyDashboardPage = () => {
   const [stakeholders, setStakeholders] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
 
-  useEffect(() => {
-    const fetchSurveyResults = async () => {
+  const fetchSurveyResults = async () => {
       setIsLoading(true);
       try {
-        // --- THIS IS THE FIX ---
-        // Changed axios.post back to axios.get to match the backend route
         const response = await axios.get(`${import.meta.env.VITE_API_URL}/api/surveys/results/latest`);
         setChartData(response.data.chartData);
         setSurveyDetails(response.data.surveyDetails);
@@ -66,8 +63,24 @@ const SurveyDashboardPage = () => {
         setIsLoading(false);
       }
     };
+
+  useEffect(() => {
     fetchSurveyResults();
   }, []);
+
+  const handleDeleteStakeholder = async (recipientId) => {
+    // Optional: Add a confirmation dialog
+    if (window.confirm('Are you sure you want to delete this stakeholder?')) {
+        try {
+            await axios.delete(`${import.meta.env.VITE_API_URL}/api/surveys/recipients/${recipientId}`);
+            // Refresh the data after deletion
+            fetchSurveyResults();
+        } catch (error) {
+            console.error("Failed to delete stakeholder:", error);
+            alert("Could not delete stakeholder.");
+        }
+    }
+  };
 
   if (isLoading) {
     return <div>Loading survey data...</div>;
@@ -75,12 +88,12 @@ const SurveyDashboardPage = () => {
 
   if (!surveyDetails) {
     return (
-      <div className="text-center">
-        <h1 className="text-2xl font-bold">No active surveys found.</h1>
-        <Button className="mt-4" onClick={() => navigate('/app/materiality-assessment')}>
-          Create a New Survey
-        </Button>
-      </div>
+        <div className="text-center">
+            <h1 className="text-2xl font-bold">No active surveys found.</h1>
+            <Button className="mt-4" onClick={() => navigate('/app/materiality-assessment')}>
+                Create a New Survey
+            </Button>
+        </div>
     )
   }
 
@@ -98,7 +111,11 @@ const SurveyDashboardPage = () => {
             <Info className="h-4 w-4 text-gray-400" />
           </div>
           <div className="flex gap-2">
-            <Button variant="outline" className="bg-green-50 text-green-800 border-green-200 hover:bg-green-100" onClick={() => navigate(`/app/surveys/${surveyDetails.id}`)}>
+            <Button 
+              variant="outline" 
+              className="bg-green-50 text-green-800 border-green-200 hover:bg-green-100"
+              onClick={() => navigate(`/app/surveys/${surveyDetails.id}`)}
+            >
               <Eye className="h-4 w-4 mr-2" /> Current survey details
             </Button>
             <Button variant="outline" className="bg-green-50 text-green-800 border-green-200 hover:bg-green-100">
@@ -141,12 +158,11 @@ const SurveyDashboardPage = () => {
                     Create survey
                   </Button>
                   <Button variant="ghost" size="sm" onClick={() => navigate('/app/surveys/all')}>See all</Button>
-
                 </div>
               </div>
             </div>
           </div>
-
+          
           <div className="flex items-center gap-4 text-sm">
             <div className="flex items-center gap-2">
               <Checkbox id="show-graph" defaultChecked />
@@ -162,22 +178,31 @@ const SurveyDashboardPage = () => {
             </div>
           </div>
 
-          {/* Chart */}
-          <div className="flex justify-between text-sm text-gray-500 pl-[170px] pr-[30px]">
-            <span>Less important</span>
-            <span>More important</span>
-          </div>
-          <div className="w-full h-[350px] mt-4">
-            <ResponsiveContainer>
-              <BarChart data={chartData} layout="vertical" margin={{ top: 20, right: 50, left: 170, bottom: 20 }}>
-                <CartesianGrid strokeDasharray="3 3" horizontal={false} />
-                <YAxis type="category" dataKey="name" hide={true} />
-                <Tooltip content={<CustomTooltip />} cursor={{ fill: 'transparent' }} />
-                <Bar dataKey="value" barSize={25} fill="#3b82f6" radius={[0, 10, 10, 0]}>
-                  <LabelList dataKey="name" content={<CustomBarLabel data={chartData} />} />
-                </Bar>
-              </BarChart>
-            </ResponsiveContainer>
+          {/* Chart Section */}
+          <div>
+            <div className="flex justify-between text-sm text-gray-500 pl-[170px] pr-[30px]">
+              <span>Less important</span>
+              <span>More important</span>
+            </div>
+            <div className="w-full h-[350px]">
+              <ResponsiveContainer>
+                <BarChart data={chartData} layout="vertical" margin={{ top: 5, right: 30, left: 10, bottom: 5 }}>
+                  <CartesianGrid strokeDasharray="3 3" horizontal={false} />
+                  <XAxis type="number" domain={[0, 14]} ticks={[0, 2, 4, 6, 8, 10, 12, 14]} axisLine={false} tickLine={false} />
+                  <YAxis 
+                    type="category" 
+                    dataKey="name" 
+                    width={160} 
+                    tickLine={false} 
+                    axisLine={false} 
+                    tick={<CustomYAxisTick />}
+                    interval={0}
+                  />
+                  <Tooltip content={<CustomTooltip />} cursor={{fill: 'transparent'}} />
+                  <Bar dataKey="value" barSize={25} fill="#3b82f6" radius={[0, 10, 10, 0]} />
+                </BarChart>
+              </ResponsiveContainer>
+            </div>
           </div>
         </CardContent>
       </Card>
@@ -212,8 +237,8 @@ const SurveyDashboardPage = () => {
               {stakeholders.map((stakeholder, index) => (
                 <TableRow key={stakeholder.id}>
                   <TableCell>{index + 1}</TableCell>
-                  <TableCell>Chris</TableCell> {/* Mock Name */}
-                  <TableCell>Customers</TableCell> {/* Mock Category */}
+                  <TableCell>{stakeholder.name || 'N/A'}</TableCell>
+                  <TableCell>{stakeholder.category || 'N/A'}</TableCell>
                   <TableCell>{stakeholder.email}</TableCell>
                   <TableCell>
                     <span className={cn("px-2 py-1 rounded-full text-xs", stakeholder.isSubmitted ? "bg-green-100 text-green-800" : "bg-yellow-100 text-yellow-800")}>
@@ -223,7 +248,9 @@ const SurveyDashboardPage = () => {
                   <TableCell className="flex gap-2">
                     <Button variant="outline" size="sm">Resend survey</Button>
                     <Button variant="ghost" size="icon"><MessageSquare className="h-4 w-4" /></Button>
-                    <Button variant="ghost" size="icon" className="text-red-500"><Trash2 className="h-4 w-4" /></Button>
+                    <Button variant="ghost" size="icon" className="text-red-500" onClick={() => handleDeleteStakeholder(stakeholder.id)}>
+                      <Trash2 className="h-4 w-4" />
+                    </Button>
                   </TableCell>
                 </TableRow>
               ))}
