@@ -2,10 +2,10 @@ import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { Download, Search, ChevronDown } from 'lucide-react';
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { Download, Search } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 const SurveyRepositoryPage = () => {
@@ -17,21 +17,8 @@ const SurveyRepositoryPage = () => {
   useEffect(() => {
     const fetchSurveyDetails = async () => {
       try {
-        // This is a placeholder for the survey response API endpoint
-        // const response = await axios.get(`http://localhost:3001/api/surveys/${surveyId}`);
         const response = await axios.get(`${import.meta.env.VITE_API_URL}/api/surveys/${surveyId}`);
         setSurvey(response.data);
-        
-        // Using mock data for testing
-        // setSurvey({
-        //   title: "Survey 08-04-2025 09:32:16",
-        //   startDate: "04-Aug-2025",
-        //   endDate: "29-Aug-2025",
-        //   recipients: [
-        //     { id: 1, name: "Aung", category: "Customers", external: "External", status: "Responded", email: "chrisrecyglo@gmail.com" },
-        //     { id: 2, name: "Chris", category: "Customers", external: "External", status: "Awaiting", email: "it@recyglo.com" },
-        //   ]
-        // });
       } catch (error) {
         console.error("Failed to fetch survey details:", error);
       } finally {
@@ -41,13 +28,10 @@ const SurveyRepositoryPage = () => {
     fetchSurveyDetails();
   }, [surveyId]);
 
-  if (isLoading) {
-    return <div>Loading survey details...</div>;
-  }
+  const formatDate = (dateString) => new Date(dateString).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
 
-  if (!survey) {
-    return <div>Survey not found.</div>;
-  }
+  if (isLoading) return <div>Loading survey details...</div>;
+  if (!survey) return <div>Survey not found.</div>;
 
   return (
     <div className="space-y-6">
@@ -61,7 +45,7 @@ const SurveyRepositoryPage = () => {
             <div>
               <h2 className="text-xl font-semibold">{survey.title}</h2>
               <p className="text-sm text-gray-500">
-                <span className="text-blue-500">Active</span> • Start date {survey.startDate} • End date {survey.endDate}
+                <span className="text-blue-500">Active</span> • Start date {formatDate(survey.createdAt)} • End date {formatDate(survey.createdAt)}
               </p>
             </div>
             <Button variant="outline" className="bg-green-50 text-green-800 border-green-200 hover:bg-green-100">
@@ -78,36 +62,40 @@ const SurveyRepositoryPage = () => {
             </div>
           </div>
 
-          <Table>
-            <TableHeader>
-              {/* The header is part of the rows in this design */}
-            </TableHeader>
-            <TableBody>
-              {survey.recipients.map((stakeholder) => (
-                <TableRow key={stakeholder.id} className="border-b">
-                  <TableCell className="w-16">
+          <Accordion type="single" collapsible className="w-full">
+            {survey.recipients.map((stakeholder) => (
+              <AccordionItem value={`item-${stakeholder.id}`} key={stakeholder.id}>
+                <AccordionTrigger className="hover:no-underline">
+                  <div className="flex items-center gap-4 w-full text-sm">
                     <div className="w-10 h-10 bg-orange-100 text-orange-800 rounded-full flex items-center justify-center font-bold">
-                      {stakeholder.name.substring(0, 2).toUpperCase()}
+                      {stakeholder.email.substring(0, 2).toUpperCase()}
                     </div>
-                  </TableCell>
-                  <TableCell className="font-semibold">{stakeholder.name}</TableCell>
-                  <TableCell>{stakeholder.category}</TableCell>
-                  <TableCell className="text-orange-600">{stakeholder.external}</TableCell>
-                  <TableCell>
-                    <span className={cn("px-2 py-1 rounded-full text-xs", stakeholder.status === 'Responded' ? "bg-green-100 text-green-800" : "bg-yellow-100 text-yellow-800")}>
-                      {stakeholder.status}
+                    <span className="font-semibold w-1/5 text-left">Aung</span> {/* Mock Name */}
+                    <span className="w-1/5 text-left text-gray-600">Customers</span> {/* Mock Category */}
+                    <span className="w-1/5 text-left text-orange-600">External</span> {/* Mock Type */}
+                    <span className={cn("px-2 py-1 rounded-full text-xs", stakeholder.isSubmitted ? "bg-green-100 text-green-800" : "bg-yellow-100 text-yellow-800")}>
+                      {stakeholder.isSubmitted ? 'Responded' : 'Awaiting'}
                     </span>
-                  </TableCell>
-                  <TableCell>{stakeholder.email}</TableCell>
-                  <TableCell className="text-right">
-                    <Button variant="ghost" size="icon">
-                      <ChevronDown className="h-4 w-4" />
-                    </Button>
-                  </TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
+                    <span className="w-1/5 text-left text-gray-600">{stakeholder.email}</span>
+                  </div>
+                </AccordionTrigger>
+                <AccordionContent className="p-4 bg-gray-50 rounded-b-md">
+                  {stakeholder.isSubmitted ? (
+                    <div>
+                      <h4 className="font-semibold mb-2">Topic ranking</h4>
+                      <ol className="list-decimal list-inside text-sm space-y-1">
+                        {stakeholder.responses.map(response => (
+                          <li key={response.id}>{response.topic.title}</li>
+                        ))}
+                      </ol>
+                    </div>
+                  ) : (
+                    <p className="text-sm text-gray-500">This stakeholder has not responded yet.</p>
+                  )}
+                </AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
         </CardContent>
       </Card>
       
