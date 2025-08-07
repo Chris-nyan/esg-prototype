@@ -1,7 +1,9 @@
 import React from 'react';
 import { Outlet, Link, useLocation, useNavigate } from 'react-router-dom';
-import { Clock, FileText, Users } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import { Clock, FileText, Users, LogOut } from 'lucide-react';
+import { Button } from "@/components/ui/button";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { cn } from '@/lib/utils';
 
 const AppLayout = () => {
@@ -18,15 +20,20 @@ const AppLayout = () => {
     { title: 'Surveys', href: '/app/surveys', icon: Users },
   ];
 
+  // Mock user data
+  const user = {
+    email: 'chris@recyglo.com',
+    initials: 'C' // From the screenshot
+  };
+
   return (
     <div className="grid min-h-screen w-full md:grid-cols-[240px_1fr]">
       {/* --- Sidebar --- */}
       <div className="hidden border-r bg-white md:block">
         <div className="flex h-full max-h-screen flex-col">
           <div className="flex h-20 items-center justify-center border-b px-6">
-            {/* Replace with your actual logo component or img tag */}
-            <div className="w-40 h-20 rounded-md flex items-center justify-center text-sm text-gray-500">
-              <img src="https://www.recyglo.com/_next/image?url=%2Flogo%2Frecyglo.png&w=384&q=75" alt="" />
+            <div className="w-20 h-10 bg-gray-200 rounded-md flex items-center justify-center text-sm text-gray-500">
+              Logo
             </div>
           </div>
           <div className="flex-1 py-4">
@@ -67,11 +74,27 @@ const AppLayout = () => {
       
       {/* --- Main Content Area --- */}
       <div className="flex flex-col bg-gray-50/50 max-h-screen">
-        <header className="flex h-14 items-center gap-4 border-b bg-white px-6 lg:h-[60px]">
-           <div className="w-full flex-1">
-             {/* Header content can be dynamic based on the page */}
-           </div>
-           {/* You can add user profile/settings button here */}
+        <header className="flex h-14 items-center justify-end gap-4 border-b bg-white px-6 lg:h-[60px]">
+           {/* --- THIS IS THE NEW PROFILE BUTTON --- */}
+           <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="secondary" size="icon" className="rounded-full">
+                  <Avatar>
+                    <AvatarImage src="https://github.com/shadcn.png" alt="@shadcn" />
+                    <AvatarFallback>{user.initials}</AvatarFallback>
+                  </Avatar>
+                  <span className="sr-only">Toggle user menu</span>
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end">
+                <DropdownMenuLabel>My Account</DropdownMenuLabel>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem>Settings</DropdownMenuItem>
+                <DropdownMenuItem>Support</DropdownMenuItem>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem onClick={handleLogout}>Logout</DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
         </header>
         <main className="flex flex-1 flex-col gap-4 p-4 md:gap-8 md:p-8 overflow-y-auto">
           <Outlet />
