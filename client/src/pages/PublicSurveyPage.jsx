@@ -43,7 +43,7 @@ const PublicSurveyPage = () => {
   const [isEditing, setIsEditing] = useState(false);
   
   const [userTopics, setUserTopics] = useState([]);
-  const [industryTopics, setIndustryTopics] = useState([]);
+  const [industryTopics, setIndustryTopics] = useState([]); // Changed from allTopics
   const [topicToAdd, setTopicToAdd] = useState('');
   const [comment, setComment] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -52,13 +52,15 @@ const PublicSurveyPage = () => {
     const fetchInitialData = async () => {
       if (!accessToken) return;
       try {
-        // const surveyResponse = await axios.get(`http://localhost:3001/api/surveys/public/${accessToken}`);
-        const surveyResponse = await axios.post(`${import.meta.env.VITE_API_URL}/api/surveys/public/${accessToken}`);
+        const apiUrl = import.meta.env.VITE_API_URL;
+
+        const surveyResponse = await axios.get(`${apiUrl}/api/surveys/public/${accessToken}`);
         setSurvey(surveyResponse.data);
         setUserTopics(surveyResponse.data.topics.map(t => t.topic));
 
-        // const industryTopicsResponse = await axios.get(`http://localhost:3001/api/surveys/public/${accessToken}/industry-topics`);
-        const industryTopicsResponse = await axios.post(`${import.meta.env.VITE_API_URL}/api/surveys/public/${accessToken}/industry-topics`);
+        // --- THIS IS THE FIX ---
+        // Fetch topics only for the survey's industry
+        const industryTopicsResponse = await axios.get(`${apiUrl}/api/surveys/public/${accessToken}/industry-topics`);
         setIndustryTopics(industryTopicsResponse.data);
 
       } catch (err) {
@@ -83,6 +85,7 @@ const PublicSurveyPage = () => {
 
   const handleAddTopic = () => {
     if (topicToAdd && !userTopics.some(t => t.id === topicToAdd)) {
+      // Use the correct state variable: industryTopics
       const topic = industryTopics.find(t => t.id === topicToAdd);
       if (topic) {
         setUserTopics([...userTopics, topic]);
@@ -98,7 +101,8 @@ const PublicSurveyPage = () => {
   const handleSubmit = async () => {
     setIsSubmitting(true);
     try {
-        await axios.post(`http://localhost:3001/api/surveys/public/${accessToken}/submit`, {
+        const apiUrl = import.meta.env.VITE_API_URL;
+        await axios.post(`${apiUrl}/api/surveys/public/${accessToken}/submit`, {
             rankedTopics: userTopics,
             comment: comment
         });
@@ -153,7 +157,9 @@ const PublicSurveyPage = () => {
               <div className="flex gap-2">
                 <Select onValueChange={setTopicToAdd} value={topicToAdd}>
                     <SelectTrigger><SelectValue placeholder="Add another topic..." /></SelectTrigger>
+                    {/* --- THIS IS THE STYLING FIX --- */}
                     <SelectContent className="bg-white shadow-xl border">
+                        {/* Use the correct state variable: industryTopics */}
                         {industryTopics.filter(t => !userTopics.some(ut => ut.id === t.id)).map(topic => (
                             <SelectItem key={topic.id} value={topic.id}>{topic.title} </SelectItem>
                         ))}
