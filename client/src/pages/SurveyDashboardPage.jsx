@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
-import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid, LabelList } from 'recharts';
+import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid } from 'recharts';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -10,26 +10,28 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { Download, PlusCircle, Eye, Search, MessageSquare, Trash2, Info } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
-// ... (CustomBarLabel and CustomTooltip components remain the same) ...
-const CustomBarLabel = (props) => {
-  const { x, y, index, data } = props;
-  const topic = data[index];
-  const topicNameParts = topic.name.split(' ');
+// --- THIS COMPONENT WAS MISSING ---
+const CustomYAxisTick = ({ x, y, payload }) => {
+  const topicNameParts = payload.value.split(' ');
   const firstLine = topicNameParts.slice(0, 3).join(' ');
   const secondLine = topicNameParts.slice(3).join(' ');
+
   return (
-    <foreignObject x={x - 170} y={y - 12} width="160" height="50">
-      <div className="w-full h-full p-2 border bg-green-50 rounded-md flex items-center gap-2 text-left">
-        <div className="font-bold text-sm text-gray-700">{index + 1}</div>
-        <div className="text-xs leading-tight text-gray-800">
-          {firstLine}
-          {secondLine && <br />}
-          {secondLine}
+    <g transform={`translate(${x},${y})`}>
+      <foreignObject x={-165} y={-25} width="160" height="50">
+        <div className="w-full h-full p-2 border bg-green-50 rounded-md flex items-center gap-2 text-left">
+          <div className="font-bold text-sm text-gray-700">{payload.index + 1}</div>
+          <div className="text-xs leading-tight text-gray-800">
+            {firstLine}
+            {secondLine && <br />}
+            {secondLine}
+          </div>
         </div>
-      </div>
-    </foreignObject>
+      </foreignObject>
+    </g>
   );
 };
+
 const CustomTooltip = ({ active, payload, label }) => {
   if (active && payload && payload.length) {
     return (
@@ -50,7 +52,8 @@ const SurveyDashboardPage = () => {
   const [stakeholders, setStakeholders] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
 
-  const fetchSurveyResults = async () => {
+  useEffect(() => {
+    const fetchSurveyResults = async () => {
       setIsLoading(true);
       try {
         const response = await axios.get(`${import.meta.env.VITE_API_URL}/api/surveys/results/latest`);
@@ -63,24 +66,8 @@ const SurveyDashboardPage = () => {
         setIsLoading(false);
       }
     };
-
-  useEffect(() => {
     fetchSurveyResults();
   }, []);
-
-  const handleDeleteStakeholder = async (recipientId) => {
-    // Optional: Add a confirmation dialog
-    if (window.confirm('Are you sure you want to delete this stakeholder?')) {
-        try {
-            await axios.delete(`${import.meta.env.VITE_API_URL}/api/surveys/recipients/${recipientId}`);
-            // Refresh the data after deletion
-            fetchSurveyResults();
-        } catch (error) {
-            console.error("Failed to delete stakeholder:", error);
-            alert("Could not delete stakeholder.");
-        }
-    }
-  };
 
   if (isLoading) {
     return <div>Loading survey data...</div>;
