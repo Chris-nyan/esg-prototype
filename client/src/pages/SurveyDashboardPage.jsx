@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
-import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid, LabelList } from 'recharts';
+import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid } from 'recharts';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -10,31 +10,30 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { Download, PlusCircle, Eye, Search, MessageSquare, Trash2, Info } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
-// --- THIS IS THE UPDATED COMPONENT ---
-const CustomBarLabel = (props) => {
-  // The 'value' prop is passed by Recharts and contains the topic name
-  const { x, y, index, value, data } = props;
+// --- THIS IS THE NEW, MORE RELIABLE COMPONENT FOR THE LABELS ---
+const CustomYAxisTick = ({ x, y, payload }) => {
+  // payload.value holds the topic name from the data
+  const topicName = payload.value;
+  if (!topicName || typeof topicName !== 'string') return null;
 
-  // Guard clause to prevent crash if value is not a string
-  if (!value || typeof value !== 'string') {
-    return null;
-  }
-
-  const topicNameParts = value.split(' ');
+  const topicNameParts = topicName.split(' ');
   const firstLine = topicNameParts.slice(0, 3).join(' ');
   const secondLine = topicNameParts.slice(3).join(' ');
 
   return (
-    <foreignObject x={x - 170} y={y - 12} width="160" height="50">
-      <div className="w-full h-full p-2 border bg-green-50 rounded-md flex items-center gap-2 text-left">
-        <div className="font-bold text-sm text-gray-700">{index + 1}</div>
-        <div className="text-xs leading-tight text-gray-800">
-          {firstLine}
-          {secondLine && <br />}
-          {secondLine}
+    // Use a <g> element to position the foreignObject correctly
+    <g transform={`translate(${x},${y})`}>
+      <foreignObject x={-165} y={-25} width="160" height="50">
+        <div className="w-full h-full p-2 border bg-green-50 rounded-md flex items-center gap-2 text-left">
+          <div className="font-bold text-sm text-gray-700">{payload.index + 1}</div>
+          <div className="text-xs leading-tight text-gray-800">
+            {firstLine}
+            {secondLine && <br />}
+            {secondLine}
+          </div>
         </div>
-      </div>
-    </foreignObject>
+      </foreignObject>
+    </g>
   );
 };
 
@@ -196,11 +195,17 @@ const SurveyDashboardPage = () => {
                   <BarChart data={chartData} layout="vertical" margin={{ top: 5, right: 30, left: 10, bottom: 5 }}>
                     <CartesianGrid strokeDasharray="3 3" horizontal={false} />
                     <XAxis type="number" domain={[0, 14]} ticks={[0, 2, 4, 6, 8, 10, 12, 14]} axisLine={false} tickLine={false} />
-                    <YAxis type="category" dataKey="name" hide={true} />
+                    <YAxis 
+                      type="category" 
+                      dataKey="name" 
+                      width={160} 
+                      tickLine={false} 
+                      axisLine={false} 
+                      tick={<CustomYAxisTick />}
+                      interval={0}
+                    />
                     <Tooltip content={<CustomTooltip />} cursor={{fill: 'transparent'}} />
-                    <Bar dataKey="value" barSize={25} fill="#3b82f6" radius={[0, 10, 10, 0]}>
-                      <LabelList dataKey="name" content={<CustomBarLabel />} />
-                    </Bar>
+                    <Bar dataKey="value" barSize={25} fill="#3b82f6" radius={[0, 10, 10, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               ) : (
