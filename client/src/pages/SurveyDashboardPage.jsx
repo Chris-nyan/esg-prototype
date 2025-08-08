@@ -13,7 +13,7 @@ import { cn } from '@/lib/utils';
 // --- THIS IS THE UPDATED COMPONENT ---
 const CustomBarLabel = (props) => {
   // The 'value' prop is passed by Recharts and contains the topic name
-  const { x, y, index, value } = props;
+  const { x, y, index, value, data } = props;
 
   // Guard clause to prevent crash if value is not a string
   if (!value || typeof value !== 'string') {
@@ -191,17 +191,23 @@ const SurveyDashboardPage = () => {
               <span>More important</span>
             </div>
             <div className="w-full h-[350px]">
-              <ResponsiveContainer>
-                <BarChart data={chartData} layout="vertical" margin={{ top: 5, right: 30, left: 10, bottom: 5 }}>
-                  <CartesianGrid strokeDasharray="3 3" horizontal={false} />
-                  <XAxis type="number" domain={[0, 14]} ticks={[0, 2, 4, 6, 8, 10, 12, 14]} axisLine={false} tickLine={false} />
-                  <YAxis type="category" dataKey="name" hide={true} />
-                  <Tooltip content={<CustomTooltip />} cursor={{fill: 'transparent'}} />
-                  <Bar dataKey="value" barSize={25} fill="#3b82f6" radius={[0, 10, 10, 0]}>
-                    <LabelList dataKey="name" content={<CustomBarLabel />} />
-                  </Bar>
-                </BarChart>
-              </ResponsiveContainer>
+              {chartData.length > 0 ? (
+                <ResponsiveContainer>
+                  <BarChart data={chartData} layout="vertical" margin={{ top: 5, right: 30, left: 10, bottom: 5 }}>
+                    <CartesianGrid strokeDasharray="3 3" horizontal={false} />
+                    <XAxis type="number" domain={[0, 14]} ticks={[0, 2, 4, 6, 8, 10, 12, 14]} axisLine={false} tickLine={false} />
+                    <YAxis type="category" dataKey="name" hide={true} />
+                    <Tooltip content={<CustomTooltip />} cursor={{fill: 'transparent'}} />
+                    <Bar dataKey="value" barSize={25} fill="#3b82f6" radius={[0, 10, 10, 0]}>
+                      <LabelList dataKey="name" content={<CustomBarLabel />} />
+                    </Bar>
+                  </BarChart>
+                </ResponsiveContainer>
+              ) : (
+                <div className="flex items-center justify-center h-full text-gray-500">
+                  No responses yet.
+                </div>
+              )}
             </div>
           </div>
         </CardContent>
