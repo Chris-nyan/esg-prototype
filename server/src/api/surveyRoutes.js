@@ -9,8 +9,9 @@ router.post('/:surveyId/launch', surveyController.launchSurvey);
 router.get('/results/latest', surveyController.getLatestSurveyResults);
 router.get('/', surveyController.getAllSurveys);
 router.get('/:surveyId', surveyController.getSurveyDetails); // Route to get details for one survey
-// Delete a specific survey recipient
-router.delete('/recipients/:recipientId', surveyController.deleteRecipient);
+router.patch('/:surveyId/rename', surveyController.renameSurvey); // New rename route
+router.post('/recipients/:recipientId/resend', surveyController.resendSurvey); // New resend route
+router.delete('/recipients/:recipientId', surveyController.deleteRecipient);// Delete a specific survey recipient
 
 // --- Public (Recipient) Routes ---
 router.get('/public/topics', surveyController.getAllTopics);

@@ -215,7 +215,7 @@ exports.getSurveyDetails = async (req, res) => {
     }
 };
 
-// --- THIS IS THE NEW FUNCTION ---
+// Delete recipient and their responses
 exports.deleteRecipient = async (req, res) => {
   const { recipientId } = req.params;
   try {
@@ -235,4 +235,52 @@ exports.deleteRecipient = async (req, res) => {
     console.error("Failed to delete recipient:", error);
     res.status(500).json({ error: 'Failed to delete recipient' });
   }
+};
+// Rename a survey feature
+exports.renameSurvey = async (req, res) => {
+    const { surveyId } = req.params;
+    const { newTitle } = req.body;
+    try {
+        await prisma.survey.update({
+            where: { id: surveyId },
+            data: { title: newTitle }
+        });
+        res.status(200).json({ message: 'Survey renamed successfully' });
+    } catch (error) {
+        res.status(500).json({ error: 'Failed to rename survey' });
+    }
+};
+// resend a survey to a recipient
+
+exports.resendSurvey = async (req, res) => {
+    const { recipientId } = req.params;
+    try {
+        const recipient = await prisma.surveyRecipient.findUnique({
+            where: { id: recipientId },
+            include: { survey: true }
+        });
+
+        if (!recipient) {
+            return res.status(404).json({ error: 'Recipient not found' });
+        }
+        
+        // Don't resend if they've already submitted
+        if (recipient.isSubmitted) {
+            return res.status(400).json({ message: 'This stakeholder has already responded.' });
+        }
+
+        const surveyLink = `${process.env.CLIENT_URL}/survey/${recipient.accessToken}`;
+        
+        // Use the original survey content but with a "Reminder" subject
+        await transporter.sendMail({
+            from: 'it@recyglo.com',
+            to: recipient.email,
+            subject: `Reminder: ${recipient.survey.emailSubject}`,
+            html: `<h1>Reminder: ${recipient.survey.emailHeadline}</h1><p>This is a friendly reminder to please complete our sustainability survey. Your feedback is very important to us.</p><p>${recipient.survey.emailContent}</p><a href="${surveyLink}">Click here to take the survey</a>`,
+        });
+
+        res.status(200).json({ message: 'Survey reminder sent successfully' });
+    } catch (error) {
+        res.status(500).json({ error: 'Failed to resend survey' });
+    }
 };

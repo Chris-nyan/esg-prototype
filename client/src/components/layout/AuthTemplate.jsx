@@ -10,7 +10,7 @@ const AuthTemplate = ({ title, children }) => {
       <Card className="w-[22rem] sm:w-[30rem] md:w-[36rem] shadow-lg">
         <CardHeader>
           <CardTitle className="flex flex-col items-center justify-center">
-            {/* You can replace this with your actual logo if you have one */}
+            {/* You can replace this with actual logo */}
             <div 
               onClick={() => navigate("/")} 
               className="font-bold text-2xl text-gray-800 mb-2 cursor-pointer"
@@ -25,7 +25,6 @@ const AuthTemplate = ({ title, children }) => {
         <CardContent className="w-full flex items-center justify-center px-6">
           {children}
         </CardContent>
-        {/* We'll remove the dynamic footer for now since there is no sign-up page */}
         <CardFooter/>
       </Card>
     </div>

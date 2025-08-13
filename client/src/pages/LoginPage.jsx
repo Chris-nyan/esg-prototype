@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Phone } from 'lucide-react'; // Import an icon for the contact button
+import { Phone } from 'lucide-react';
 
 const LoginPage = () => {
   const [email, setEmail] = useState('');
@@ -21,7 +21,6 @@ const LoginPage = () => {
     setIsLoading(true);
     setError('');
     try {
-      // const response = await axios.post('http://localhost:3001/api/auth/login', { email, password });
       const response = await axios.post(`${import.meta.env.VITE_API_URL}/api/auth/login`, { email, password });
       localStorage.setItem('token', response.data.token);
       navigate('/app');
@@ -38,7 +37,6 @@ const LoginPage = () => {
     >
       {/* Top Header */}
       <header className="absolute top-0 left-0 p-6">
-        {/* Replace with your actual logo */}
         <h1 className="text-2xl font-bold text-gray-800">RecyGlo</h1>
       </header>
 
@@ -51,7 +49,7 @@ const LoginPage = () => {
               <img 
                 src="https://accounts.esg.recyglo.com/assets/assets.DPN6YpUl.png" 
                 alt="Sustainability Illustration"
-                className="h-auto w-full max-w-lg mx-auto" // Slightly larger illustration
+                className="h-auto w-full max-w-lg mx-auto"
               />
             </div>
             <h1 className="text-3xl font-bold text-gray-800 mb-4">
@@ -64,7 +62,6 @@ const LoginPage = () => {
 
           {/* Right Side: Login Form */}
           <div className="w-full flex flex-col items-center">
-            {/* Made the card larger with max-w-lg and increased padding with p-10 */}
             <Card className="w-full max-w-lg mx-auto shadow-2xl rounded-2xl p-4 sm:p-6 md:p-8">
               <CardHeader className="text-left">
                 <CardTitle className="text-3xl">Login</CardTitle>
@@ -86,7 +83,6 @@ const LoginPage = () => {
                       onChange={(e) => setEmail(e.target.value)}
                       className={`h-12 text-base ${error ? "border-red-500" : ""}`}
                     />
-                    {error && <p className="text-red-500 text-sm mt-1">Please enter your email address</p>}
                   </div>
                   <div className="grid gap-2">
                     <div className="flex items-center">
@@ -105,6 +101,11 @@ const LoginPage = () => {
                       className="h-12 text-base"
                     />
                   </div>
+                  
+                  {/* --- THIS IS THE FIX --- */}
+                  {/* This now displays the correct error message from the state */}
+                  {error && <p className="text-red-500 text-sm text-center">{error}</p>}
+                  
                   <Button type="submit" className="w-full h-12 text-base bg-gray-300 text-gray-600 hover:bg-gray-400" disabled={isLoading}>
                     {isLoading ? 'Logging in...' : 'Login'}
                   </Button>
