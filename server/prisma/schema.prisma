@@ -94,3 +94,15 @@ model RecipientResponse {
   topicId            String
   recipientPriority  Int             // The order set by the recipient
 }
+
+// A data hub for storing extracted ESG metrics
+model EsgMetric {
+  id        String   @id @default(cuid())
+  userId    String   // In the future, this would link to a specific user
+  metricKey String   // e.g., "Scope 1 Emissions"
+  value     String   // The extracted value, stored as a string for flexibility
+  unit      String?  // e.g., "tonnes", "kWh"
+  year      Int?
+  source    String?  // e.g., "Utility Bill Q3"
+  createdAt DateTime @default(now())
+}

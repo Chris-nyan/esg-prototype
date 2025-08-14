@@ -13,6 +13,8 @@ import SurveyRepositoryPage from './pages/SurveyRepositoryPage'; // Import the n
 import CreateSurveyPage from './pages/CreateSurveyPage';
 import ScheduleSurveyPage from './pages/ScheduleSurveyPage';
 import PublicSurveyPage from './pages/PublicSurveyPage'; // Import the new public page
+import DataExtractionPage from './pages/DataExtractionPage'; // Import the new data extraction page
+import DataHubPage from './pages/DataHubPage'; // Import the new data hub page
 
 // This is a simple protected route component
 const ProtectedRoute = ({ children }) => {
@@ -48,6 +50,8 @@ function App() {
           <Route path="surveys/:surveyId" element={<SurveyRepositoryPage />} /> {/* Added route for survey details */}
           <Route path="create-survey/:surveyId" element={<CreateSurveyPage />} />
           <Route path="schedule-survey/:surveyId" element={<ScheduleSurveyPage />} />
+          <Route path="data-extraction" element={<DataExtractionPage />} /> {/* Added data extraction page */}
+          <Route path="data-hub" element={<DataHubPage />} />{/* Added data hub page */}
         </Route>
 
         <Route path="*" element={<Navigate to="/login" />} />

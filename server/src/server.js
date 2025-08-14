@@ -3,6 +3,8 @@ const cors = require('cors');
 const materialityRoutes = require('./api/materialityRoutes');
 const authRoutes = require('./api/authRoutes');
 const surveyRoutes = require('./api/surveyRoutes'); // Survey line
+const extractionRoutes = require('./api/extractionRoutes'); // Extraction line
+const dataHubRoutes = require('./api/datahubRoutes');
 
 // THIS IS THE MOST IMPORTANT LINE THAT WAS MISSING
 // It creates your application object.
@@ -20,6 +22,8 @@ app.use(express.json());
 app.use('/api/materiality', materialityRoutes);
 app.use('/api/auth', authRoutes);
 app.use('/api/surveys', surveyRoutes);
+app.use('/api/extract', extractionRoutes);
+app.use('/api/data-hub', dataHubRoutes);
 
 
 

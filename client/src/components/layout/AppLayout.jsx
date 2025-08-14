@@ -1,6 +1,6 @@
 import React from 'react';
 import { Outlet, Link, useLocation, useNavigate } from 'react-router-dom';
-import { Clock, FileText, Users, LogOut } from 'lucide-react';
+import { Clock, FileText, Users, Database, ClipboardList, LogOut } from 'lucide-react'; // Added Database icon
 import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -15,15 +15,19 @@ const AppLayout = () => {
     navigate('/login');
   };
 
+  // --- THIS IS THE CHANGE ---
   const navLinks = [
     { title: 'Topics', href: '/app/materiality-assessment', icon: FileText },
     { title: 'Surveys', href: '/app/surveys', icon: Users },
+    { title: 'Data Extraction', href: '/app/data-extraction', icon: Database }, 
+    { title: 'Data Hub', href: '/app/data-hub', icon: ClipboardList },
+
   ];
 
   // Mock user data
   const user = {
     email: 'chris@recyglo.com',
-    initials: 'C' // From the screenshot
+    initials: 'C'
   };
 
   return (
@@ -33,7 +37,7 @@ const AppLayout = () => {
         <div className="flex h-full max-h-screen flex-col">
           <div className="flex h-20 items-center justify-center border-b px-6">
             <div className="w-40 h-20 rounded-md flex items-center justify-center text-sm text-gray-500">
-              <img src="https://www.recyglo.com/_next/image?url=%2Flogo%2Frecyglo.png&w=384&q=75" alt="" />
+              <img src="https://www.recyglo.com/_next/image?url=%2Flogo%2Frecyglo.png&w=384&q=75" alt="RecyGlo Logo" />
             </div>
           </div>
           <div className="flex-1 py-4">
@@ -61,6 +65,7 @@ const AppLayout = () => {
                     </Link>
                   ))}
                 </div>
+                
               </div>
             </nav>
           </div>
@@ -75,7 +80,6 @@ const AppLayout = () => {
       {/* --- Main Content Area --- */}
       <div className="flex flex-col bg-gray-50/50 max-h-screen">
         <header className="flex h-14 items-center justify-end gap-4 border-b bg-white px-6 lg:h-[60px]">
-           {/* --- THIS IS THE NEW PROFILE BUTTON --- */}
            <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button variant="secondary" size="icon" className="rounded-full">
