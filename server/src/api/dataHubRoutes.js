@@ -1,6 +1,6 @@
 const express = require('express');
 const router = express.Router();
-const dataHubController = require('../controllers/datahubController');
+const dataHubController = require('../controllers/dataHubController');
 
 // Route to get all saved metrics
 router.get('/metrics', dataHubController.getMetrics);

@@ -4,7 +4,7 @@ const materialityRoutes = require('./api/materialityRoutes');
 const authRoutes = require('./api/authRoutes');
 const surveyRoutes = require('./api/surveyRoutes'); // Survey line
 const extractionRoutes = require('./api/extractionRoutes'); // Extraction line
-const dataHubRoutes = require('./api/datahubRoutes');
+const dataHubRoutes = require('./api/dataHubRoutes'); // Data Hub line
 
 // THIS IS THE MOST IMPORTANT LINE THAT WAS MISSING
 // It creates your application object.
