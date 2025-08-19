@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
 import axios from 'axios';
+import api from '@/services/api'; // Make sure this path is correct
+
 import { useNavigate, Link } from 'react-router-dom';
 
 // Import the UI components from shadcn/ui
@@ -21,10 +23,23 @@ const LoginPage = () => {
     setIsLoading(true);
     setError('');
     try {
+<<<<<<< Updated upstream
       const response = await axios.post('http://localhost:3001/api/auth/login', { email, password });
       localStorage.setItem('token', response.data.token);
       navigate('/app');
+=======
+      // const response = await axios.post(`${import.meta.env.VITE_API_URL}/api/auth/login`, { email, password });
+      const response = await api.post('/api/auth/login', { email, password });
+
+      if (response.data?.token) {
+        localStorage.setItem('token', response.data.token);
+        navigate('/app');
+      } else {
+        throw new Error("No token in response");
+      }
+>>>>>>> Stashed changes
     } catch (err) {
+      console.error("Login failed:", err);
       setError('Failed to log in. Please check your credentials.');
     } finally {
       setIsLoading(false);
@@ -32,8 +47,13 @@ const LoginPage = () => {
   };
 
   return (
+<<<<<<< Updated upstream
     <div 
       className="min-h-screen w-full bg-white" // Removed background image for a solid white background
+=======
+    <div
+      className="min-h-screen w-full bg-white"
+>>>>>>> Stashed changes
     >
       {/* Top Header */}
       <header className="absolute top-0 left-0 p-6">
@@ -43,12 +63,12 @@ const LoginPage = () => {
 
       <div className="min-h-screen w-full flex items-center justify-center p-4">
         <div className="w-full max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 items-center gap-16">
-          
+
           {/* Left Side: Illustration and Text */}
           <div className="text-center md:text-left">
             <div className="mb-8">
-              <img 
-                src="https://accounts.esg.recyglo.com/assets/assets.DPN6YpUl.png" 
+              <img
+                src="https://accounts.esg.recyglo.com/assets/assets.DPN6YpUl.png"
                 alt="Sustainability Illustration"
                 className="h-auto w-full max-w-lg mx-auto" // Slightly larger illustration
               />
@@ -104,6 +124,14 @@ const LoginPage = () => {
                       className="h-12 text-base"
                     />
                   </div>
+<<<<<<< Updated upstream
+=======
+
+                  {/* --- THIS IS THE FIX --- */}
+                  {/* This now displays the correct error message from the state */}
+                  {error && <p className="text-red-500 text-sm text-center">{error}</p>}
+
+>>>>>>> Stashed changes
                   <Button type="submit" className="w-full h-12 text-base bg-gray-300 text-gray-600 hover:bg-gray-400" disabled={isLoading}>
                     {isLoading ? 'Logging in...' : 'Login'}
                   </Button>
@@ -114,7 +142,7 @@ const LoginPage = () => {
               <Phone className="mr-2 h-4 w-4" /> Contact us
             </Button>
           </div>
-          
+
         </div>
       </div>
     </div>

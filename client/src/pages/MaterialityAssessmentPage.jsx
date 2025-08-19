@@ -1,18 +1,24 @@
 import React, { useState, useEffect, useMemo } from 'react';
+<<<<<<< Updated upstream
 import axios from 'axios';
+=======
+import api from '@/services/api.js'; // Make sure the path is correct
+import { useNavigate } from 'react-router-dom';
+>>>>>>> Stashed changes
 import { DndContext, closestCenter } from '@dnd-kit/core';
 import { arrayMove, SortableContext, verticalListSortingStrategy } from '@dnd-kit/sortable';
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
+
 
 // Import UI components
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/ui/command";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { Badge } from "@/components/ui/badge";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Search, Plus, GripVertical, X, Info, Pencil, ChevronsUpDown, Check } from 'lucide-react';
+import { Search, Plus, GripVertical, X, Info, Pencil, ChevronsUpDown, Check, ThumbsUp } from 'lucide-react';
 import { cn } from "@/lib/utils";
 
 // ... (SelectedTopicItem component remains the same) ...
@@ -41,12 +47,21 @@ function SelectedTopicItem({ id, title, index, onRemove }) {
 const MaterialityAssessmentPage = () => {
   const [industries, setIndustries] = useState([]);
   const [selectedIndustries, setSelectedIndustries] = useState([]);
-  const [selectedFramework, setSelectedFramework] = useState('all');
+  const [selectedFramework, setSelectedFramework] = useState('gri'); // Default to GRI
+  const [allTopicsData, setAllTopicsData] = useState([]);
   const [availableTopics, setAvailableTopics] = useState([]);
   const [selectedTopics, setSelectedTopics] = useState([]);
   const [isPopoverOpen, setIsPopoverOpen] = useState(false);
 
+<<<<<<< Updated upstream
   // --- Logic to calculate category counts ---
+=======
+  const [stakeholderRankedTopics, setStakeholderRankedTopics] = useState([]);
+  const [showRankingSuggestion, setShowRankingSuggestion] = useState(false);
+
+
+  // ... (categoryCounts, getBadgeStyle, getBulletStyle helpers remain the same) ...
+>>>>>>> Stashed changes
   const categoryCounts = useMemo(() => {
     return selectedTopics.reduce((acc, topic) => {
       if (topic.category) {
@@ -82,8 +97,9 @@ const MaterialityAssessmentPage = () => {
 
   // ... (All useEffect and handler functions remain the same) ...
   useEffect(() => {
-    const fetchIndustries = async () => {
+    const fetchInitialData = async () => {
       try {
+<<<<<<< Updated upstream
         const response = await axios.get('http://localhost:3001/api/materiality/industries');
         setIndustries(response.data);
       } catch (error) { console.error("Error fetching industries:", error); }
@@ -104,20 +120,88 @@ const MaterialityAssessmentPage = () => {
         setAvailableTopics(newAvailable);
       } catch (error) { console.error("Error fetching topics:", error); }
     };
+=======
+        // --- Get token from localStorage ---
+        const token = localStorage.getItem("token");
+
+        // const [industryResponse, allTopicsResponse, resultsResponse] = await Promise.all([
+        //   axios.get(`${import.meta.env.VITE_API_URL}/api/materiality/industries`, {
+        //     headers: { Authorization: `Bearer ${token}` }
+        //   }),
+        //   axios.get(`${import.meta.env.VITE_API_URL}/api/materiality/all-topics`, {
+        //     headers: { Authorization: `Bearer ${token}` }
+        //   }),
+        //   axios.get(`${import.meta.env.VITE_API_URL}/api/surveys/results/latest`, {
+        //     headers: { Authorization: `Bearer ${token}` }
+        //   })
+        // ]);
+        const [industryResponse, allTopicsResponse, resultsResponse] = await Promise.all([
+          api.get('/api/materiality/industries'),
+          api.get('/api/materiality/all-topics'),
+          api.get('/api/surveys/results/latest')
+        ]);
+
+        const industriesData = industryResponse.data;
+        setIndustries(industriesData);
+        setAllTopicsData(allTopicsResponse.data);
+
+        // --- Set first industry as default ---
+        if (industriesData.length > 0) {
+          setSelectedIndustries([industriesData[0]]);
+        }
+
+        if (resultsResponse.data.chartData && resultsResponse.data.chartData.length > 0) {
+          const rankedTopicsFromSurvey = resultsResponse.data.chartData
+            .map(item => allTopicsResponse.data.find(t => t.title === item.name))
+            .filter(Boolean);
+
+          setStakeholderRankedTopics(rankedTopicsFromSurvey);
+          setShowRankingSuggestion(true);
+        }
+      } catch (error) {
+        console.error("Error fetching initial data:", error);
+      }
+    };
+
+    fetchInitialData();
+  }, []);
+
+  useEffect(() => {
+    const fetchTopics = async () => {
+      // --- Only fetch topics if industry is selected ---
+      if (selectedIndustries.length === 0) {
+        setAvailableTopics([]);
+        return;
+      }
+      try {
+        const token = localStorage.getItem("token");
+        const industryIds = selectedIndustries.map(i => i.id).join(',');
+        // const response = await axios.get(
+        //   `${import.meta.env.VITE_API_URL}/api/materiality/topics?industryIds=${industryIds}&framework=${selectedFramework}`,
+        //   {
+        //     headers: { Authorization: `Bearer ${token}` }
+        //   }
+        // );
+        const response = await api.get(`/api/materiality/topics?industryIds=${industryIds}&framework=${selectedFramework}`);
+        const newAvailable = response.data.filter(
+          topic => !selectedTopics.some(st => st.id === topic.id)
+        );
+        setAvailableTopics(newAvailable);
+      } catch (error) {
+        console.error("Error fetching topics:", error);
+        setAvailableTopics([]);
+      }
+    };
+>>>>>>> Stashed changes
     fetchTopics();
   }, [selectedIndustries, selectedFramework, selectedTopics]);
 
   const handleAddTopic = (topicToAdd) => {
     setSelectedTopics((prev) => [...prev, topicToAdd]);
-    setAvailableTopics((prev) => prev.filter(topic => topic.id !== topicToAdd.id));
   };
 
   const handleRemoveTopic = (topicId) => {
-    const topicToRemove = selectedTopics.find(topic => topic.id === topicId);
     setSelectedTopics((prev) => prev.filter(topic => topic.id !== topicId));
-    if (topicToRemove) {
-      setAvailableTopics((prev) => [...prev, topicToRemove]);
-    }
   };
 
   const handleDragEnd = (event) => {
@@ -139,6 +223,52 @@ const MaterialityAssessmentPage = () => {
     );
   };
 
+<<<<<<< Updated upstream
+=======
+  const handleCreateSurvey = async () => {
+    if (selectedTopics.length === 0 || selectedIndustries.length === 0) {
+      alert("Please select at least one industry and one topic.");
+      return;
+    }
+    setIsCreatingSurvey(true);
+
+    try {
+      // Get token from localStorage (or however you stored it after login)
+      const token = localStorage.getItem("token");
+
+      // const response = await axios.post(
+      //   `${import.meta.env.VITE_API_URL}/api/surveys`,
+      //   {
+      //     selectedTopics: selectedTopics,
+      //     industryId: selectedIndustries[0].id,
+      //   },
+      //   {
+      //     headers: {
+      //       Authorization: `Bearer ${token}`,
+      //     },
+      //   }
+      // );
+      const response = await api.post('/api/surveys', {
+        selectedTopics: selectedTopics,
+        industryId: selectedIndustries[0].id,
+      });
+
+      const newSurvey = response.data;
+      navigate(`/app/create-survey/${newSurvey.id}`);
+    } catch (error) {
+      console.error("Failed to create survey:", error);
+      alert("Error: Could not create survey.");
+    } finally {
+      setIsCreatingSurvey(false);
+    }
+  };
+
+  const handleAcceptRanking = () => {
+    setSelectedTopics(stakeholderRankedTopics);
+    setShowRankingSuggestion(false);
+  };
+
+>>>>>>> Stashed changes
   return (
     <div className="bg-white p-6 rounded-lg">
       <h1 className="text-2xl font-bold text-gray-800 mb-6">Add topics</h1>
@@ -146,7 +276,6 @@ const MaterialityAssessmentPage = () => {
         
         {/* Left Column: Available Topics */}
         <div className="border rounded-lg p-4 space-y-4 lg:col-span-2">
-          {/* ... (This section remains the same) ... */}
           <div className="flex items-center justify-between">
             <h2 className="font-semibold">Topic recommendations</h2>
             <Info className="h-4 w-4 text-gray-400" />
@@ -182,7 +311,7 @@ const MaterialityAssessmentPage = () => {
                 </Command>
               </PopoverContent>
             </Popover>
-            <Select onValueChange={setSelectedFramework} defaultValue="all">
+            <Select onValueChange={setSelectedFramework} value={selectedFramework}>
               <SelectTrigger>
                 <SelectValue placeholder="Frameworks" />
               </SelectTrigger>
@@ -210,6 +339,30 @@ const MaterialityAssessmentPage = () => {
 
         {/* Right Column: Selected Topics */}
         <div className="border rounded-lg p-4 bg-gray-50/50 lg:col-span-3">
+<<<<<<< Updated upstream
+=======
+          {showRankingSuggestion && (
+            <Card className="mb-6 bg-blue-50 border-blue-200">
+              <CardHeader>
+                <CardTitle className="text-blue-800 flex items-center gap-2">
+                  <ThumbsUp className="h-5 w-5" />
+                  Stakeholder Ranking Suggestion
+                </CardTitle>
+                <CardDescription>Based on the latest survey, here is the final topic ranking from your stakeholders.</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <ol className="list-decimal list-inside text-sm space-y-1 mb-4">
+                  {stakeholderRankedTopics.map(topic => <li key={topic.id}>{topic.title}</li>)}
+                </ol>
+                <div className="flex gap-2">
+                  <Button onClick={handleAcceptRanking}>Accept Final Ranking</Button>
+                  <Button variant="ghost" onClick={() => setShowRankingSuggestion(false)}>Keep My Ranking</Button>
+                </div>
+              </CardContent>
+            </Card>
+          )}
+
+>>>>>>> Stashed changes
           <div className="flex justify-between items-start mb-4">
             <div>
               <h2 className="font-bold">RECYGLO COMPANY PTE LTD's 2025 Mate...</h2>
@@ -240,8 +393,15 @@ const MaterialityAssessmentPage = () => {
           </DndContext>
           
           <div className="flex justify-end gap-4 mt-6">
+<<<<<<< Updated upstream
             <Button variant="outline">Start report</Button>
             <Button>View active survey</Button>
+=======
+            <Button onClick={() => navigate('/app/report/start')} variant="outline">Start Report</Button>
+            <Button onClick={handleCreateSurvey} disabled={isCreatingSurvey}>
+              {isCreatingSurvey ? 'Creating...' : 'Create Survey'}
+            </Button>
+>>>>>>> Stashed changes
           </div>
         </div>
 

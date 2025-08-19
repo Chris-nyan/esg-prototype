@@ -1,5 +1,5 @@
 // This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
+// learn more about it in the docs: https://pris.lyd/prisma-schema
 
 generator client {
   provider = "prisma-client-js"
@@ -10,12 +10,54 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
+// --- MODELS for Reporting ---
+model Report {
+  id              String   @id @default(cuid())
+  userId          String
+  reportName      String
+  reportPeriodStart DateTime
+  reportPeriodEnd   DateTime
+  standard        String   // e.g., "GRI"
+  complianceLevel String   // e.g., "in-accordance", "in-reference"
+  createdAt       DateTime @default(now())
+  answers         Answer[]
+}
+
+model Standard {
+  id        String      @id @default(cuid())
+  name      String      @unique // e.g., "GRI", "SASB"
+  questions Question[]
+}
+
+model Question {
+  id          String   @id @default(cuid())
+  text        String   // The question text
+  guidance    String?
+  standard    Standard? @relation(fields: [standardId], references: [id])
+  standardId  String?  // A question can be linked to a standard or be universal
+  topics      Topic[]
+  answers     Answer[]
+}
+
+model Answer {
+  id          String   @id @default(cuid())
+  report      Report   @relation(fields: [reportId], references: [id])
+  reportId    String
+  question    Question @relation(fields: [questionId], references: [id])
+  questionId  String
+  responseText String
+  isOmitted   Boolean  @default(false)
+  createdAt   DateTime @default(now())
+}
+// ------------------------------
+
+
 // Stores admin user credentials
 model User {
   id           String    @id @default(cuid())
   email        String    @unique
   passwordHash String
-  surveys      Survey[] // Relation: A user can create many surveys
+  surveys      Survey[]
   createdAt    DateTime  @default(now())
 }
 
@@ -23,8 +65,8 @@ model User {
 model Industry {
   id      String   @id @default(cuid())
   name    String   @unique
-  topics  Topic[]  // Relation: An industry has many topics
-  surveys Survey[] // Relation: An industry can have many surveys
+  topics  Topic[]
+  surveys Survey[]
 }
 
 // All possible ESG topics, linked to an industry
@@ -33,15 +75,17 @@ model Topic {
   title              String
   description        String?
   framework          String?
-  category           String?              // <-- ADD THIS LINE
+  category           String?
   industry           Industry             @relation(fields: [industryId], references: [id])
   industryId         String
+  questions          Question[]
   surveyTopics       SurveyTopic[]
   recipientResponses RecipientResponse[]
 }
 
 // Represents a survey created by an admin
 model Survey {
+<<<<<<< Updated upstream
   id          String             @id @default(cuid())
   admin       User               @relation(fields: [adminId], references: [id])
   adminId     String
@@ -51,6 +95,21 @@ model Survey {
   createdAt   DateTime           @default(now())
   topics      SurveyTopic[]      // Relation: A survey has a list of topics
   recipients  SurveyRecipient[]  // Relation: A survey has many recipients
+=======
+  id            String             @id @default(cuid())
+  admin         User               @relation(fields: [adminId], references: [id])
+  adminId       String
+  industry      Industry           @relation(fields: [industryId], references: [id])
+  industryId    String
+  title         String?
+  emailSubject  String?
+  emailHeadline String?
+  emailContent  String?
+  status        String             @default("draft")
+  createdAt     DateTime           @default(now())
+  topics        SurveyTopic[]
+  recipients    SurveyRecipient[]
+>>>>>>> Stashed changes
 }
 
 // The specific topics included in a survey, with the admin's priority
@@ -60,11 +119,12 @@ model SurveyTopic {
   surveyId      String
   topic         Topic  @relation(fields: [topicId], references: [id])
   topicId       String
-  adminPriority Int    // The order set by the admin
+  adminPriority Int
 }
 
 // The people who will receive the survey link
 model SurveyRecipient {
+<<<<<<< Updated upstream
   id               String              @id @default(cuid())
   survey           Survey              @relation(fields: [surveyId], references: [id])
   surveyId         String
@@ -73,10 +133,27 @@ model SurveyRecipient {
   isSubmitted      Boolean             @default(false)
   submittedAt      DateTime?
   responses        RecipientResponse[] // Relation: A recipient provides many responses
+=======
+  id           String              @id @default(cuid())
+  survey       Survey              @relation(fields: [surveyId], references: [id])
+  surveyId     String
+  email        String
+  accessToken  String              @unique @default(cuid())
+  isSubmitted  Boolean             @default(false)
+  submittedAt  DateTime?
+  name         String?
+  role         String?
+  category     String?
+  organization String?
+  external     String?
+  comment      String?
+  responses    RecipientResponse[]
+>>>>>>> Stashed changes
 }
 
 // Stores the priority ranking from each recipient
 model RecipientResponse {
+<<<<<<< Updated upstream
   id                 String          @id @default(cuid())
   recipient          SurveyRecipient @relation(fields: [recipientId], references: [id])
   recipientId        String
@@ -84,3 +161,24 @@ model RecipientResponse {
   topicId            String
   recipientPriority  Int             // The order set by the recipient
 }
+=======
+  id                String          @id @default(cuid())
+  recipient         SurveyRecipient @relation(fields: [recipientId], references: [id])
+  recipientId       String
+  topic             Topic           @relation(fields: [topicId], references: [id])
+  topicId           String
+  recipientPriority Int
+}
+
+// A data hub for storing extracted ESG metrics
+model EsgMetric {
+  id        String   @id @default(cuid())
+  userId    String
+  metricKey String
+  value     String
+  unit      String?
+  year      Int?
+  source    String?
+  createdAt DateTime @default(now())
+}
+>>>>>>> Stashed changes
