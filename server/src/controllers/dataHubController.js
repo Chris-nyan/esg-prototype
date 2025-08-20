@@ -3,8 +3,7 @@ const prisma = new PrismaClient();
 
 exports.saveMetric = async (req, res) => {
   const { metricKey, value, unit, year, source } = req.body;
-  // --- THIS IS THE FIX ---
-  const userId = req.userData.userId;
+  const userId = "cmdy64pkx0000x1huwjgpyym2";
 
   if (!metricKey || !value) {
     return res.status(400).json({ error: 'Metric key and value are required.' });

@@ -1,10 +1,6 @@
 import React, { useState, useEffect, useMemo } from 'react';
-<<<<<<< Updated upstream
-import axios from 'axios';
-=======
 import api from '@/services/api.js'; // Make sure the path is correct
 import { useNavigate } from 'react-router-dom';
->>>>>>> Stashed changes
 import { DndContext, closestCenter } from '@dnd-kit/core';
 import { arrayMove, SortableContext, verticalListSortingStrategy } from '@dnd-kit/sortable';
 import { useSortable } from '@dnd-kit/sortable';
@@ -53,15 +49,11 @@ const MaterialityAssessmentPage = () => {
   const [selectedTopics, setSelectedTopics] = useState([]);
   const [isPopoverOpen, setIsPopoverOpen] = useState(false);
 
-<<<<<<< Updated upstream
-  // --- Logic to calculate category counts ---
-=======
   const [stakeholderRankedTopics, setStakeholderRankedTopics] = useState([]);
   const [showRankingSuggestion, setShowRankingSuggestion] = useState(false);
 
 
   // ... (categoryCounts, getBadgeStyle, getBulletStyle helpers remain the same) ...
->>>>>>> Stashed changes
   const categoryCounts = useMemo(() => {
     return selectedTopics.reduce((acc, topic) => {
       if (topic.category) {
@@ -99,28 +91,6 @@ const MaterialityAssessmentPage = () => {
   useEffect(() => {
     const fetchInitialData = async () => {
       try {
-<<<<<<< Updated upstream
-        const response = await axios.get('http://localhost:3001/api/materiality/industries');
-        setIndustries(response.data);
-      } catch (error) { console.error("Error fetching industries:", error); }
-    };
-    fetchIndustries();
-  }, []);
-
-  useEffect(() => {
-    if (selectedIndustries.length === 0) {
-      setAvailableTopics([]);
-      return;
-    }
-    const fetchTopics = async () => {
-      try {
-        const industryIds = selectedIndustries.map(i => i.id).join(',');
-        const response = await axios.get(`http://localhost:3001/api/materiality/topics?industryIds=${industryIds}&framework=${selectedFramework}`);
-        const newAvailable = response.data.filter(topic => !selectedTopics.some(st => st.id === topic.id));
-        setAvailableTopics(newAvailable);
-      } catch (error) { console.error("Error fetching topics:", error); }
-    };
-=======
         // --- Get token from localStorage ---
         const token = localStorage.getItem("token");
 
@@ -192,7 +162,6 @@ const MaterialityAssessmentPage = () => {
         setAvailableTopics([]);
       }
     };
->>>>>>> Stashed changes
     fetchTopics();
   }, [selectedIndustries, selectedFramework, selectedTopics]);
 
@@ -223,8 +192,6 @@ const MaterialityAssessmentPage = () => {
     );
   };
 
-<<<<<<< Updated upstream
-=======
   const handleCreateSurvey = async () => {
     if (selectedTopics.length === 0 || selectedIndustries.length === 0) {
       alert("Please select at least one industry and one topic.");
@@ -268,7 +235,6 @@ const MaterialityAssessmentPage = () => {
     setShowRankingSuggestion(false);
   };
 
->>>>>>> Stashed changes
   return (
     <div className="bg-white p-6 rounded-lg">
       <h1 className="text-2xl font-bold text-gray-800 mb-6">Add topics</h1>
@@ -339,8 +305,6 @@ const MaterialityAssessmentPage = () => {
 
         {/* Right Column: Selected Topics */}
         <div className="border rounded-lg p-4 bg-gray-50/50 lg:col-span-3">
-<<<<<<< Updated upstream
-=======
           {showRankingSuggestion && (
             <Card className="mb-6 bg-blue-50 border-blue-200">
               <CardHeader>
@@ -362,7 +326,6 @@ const MaterialityAssessmentPage = () => {
             </Card>
           )}
 
->>>>>>> Stashed changes
           <div className="flex justify-between items-start mb-4">
             <div>
               <h2 className="font-bold">RECYGLO COMPANY PTE LTD's 2025 Mate...</h2>
@@ -393,15 +356,10 @@ const MaterialityAssessmentPage = () => {
           </DndContext>
           
           <div className="flex justify-end gap-4 mt-6">
-<<<<<<< Updated upstream
-            <Button variant="outline">Start report</Button>
-            <Button>View active survey</Button>
-=======
             <Button onClick={() => navigate('/app/report/start')} variant="outline">Start Report</Button>
             <Button onClick={handleCreateSurvey} disabled={isCreatingSurvey}>
               {isCreatingSurvey ? 'Creating...' : 'Create Survey'}
             </Button>
->>>>>>> Stashed changes
           </div>
         </div>
 

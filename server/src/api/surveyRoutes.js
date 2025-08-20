@@ -1,38 +1,22 @@
 const express = require('express');
+const router = express.Router();
 const surveyController = require('../controllers/surveyController');
-const authMiddleware = require('../middleware/authMiddleware');
 
-// --- 1. Create a router for PROTECTED admin routes ---
-const protectedRouter = express.Router();
+// --- Admin Routes ---
+router.post('/', surveyController.createSurveyFromTopics);
+router.post('/:surveyId/stakeholders', surveyController.addStakeholders);
+router.post('/:surveyId/launch', surveyController.launchSurvey);
+router.get('/results/latest', surveyController.getLatestSurveyResults);
+router.get('/', surveyController.getAllSurveys);
+router.get('/:surveyId', surveyController.getSurveyDetails); // Route to get details for one survey
+router.patch('/:surveyId/rename', surveyController.renameSurvey); // New rename route
+router.post('/recipients/:recipientId/resend', surveyController.resendSurvey); // New resend route
+router.delete('/recipients/:recipientId', surveyController.deleteRecipient);// Delete a specific survey recipient
 
-// Apply the authentication middleware to all routes in this router
-protectedRouter.use(authMiddleware);
+// --- Public (Recipient) Routes ---
+router.get('/public/topics', surveyController.getAllTopics);
+router.get('/public/:accessToken', surveyController.getPublicSurveyByToken);
+router.post('/public/:accessToken/submit', surveyController.submitSurveyResponse);
+router.get('/public/:accessToken/industry-topics', surveyController.getIndustryTopicsForSurvey);
 
-// All these routes will now require a valid token
-protectedRouter.post('/', surveyController.createSurveyFromTopics);
-protectedRouter.post('/:surveyId/stakeholders', surveyController.addStakeholders);
-protectedRouter.post('/:surveyId/launch', surveyController.launchSurvey);
-protectedRouter.get('/results/latest', surveyController.getLatestSurveyResults);
-protectedRouter.get('/results/:surveyId', surveyController.getSurveyResultsById);
-protectedRouter.get('/', surveyController.getAllSurveys);
-protectedRouter.get('/:surveyId', surveyController.getSurveyDetails);
-protectedRouter.patch('/:surveyId/rename', surveyController.renameSurvey);
-protectedRouter.post('/recipients/:recipientId/resend', surveyController.resendSurvey);
-protectedRouter.delete('/recipients/:recipientId', surveyController.deleteRecipient);
-
-
-// --- 2. Create a separate router for PUBLIC routes ---
-const publicRouter = express.Router();
-
-// These routes do NOT have the authentication middleware and are open to anyone
-publicRouter.get('/public/topics', surveyController.getAllTopics);
-publicRouter.get('/public/:accessToken', surveyController.getPublicSurveyByToken);
-publicRouter.post('/public/:accessToken/submit', surveyController.submitSurveyResponse);
-publicRouter.get('/public/:accessToken/industry-topics', surveyController.getIndustryTopicsForSurvey);
-
-
-// --- 3. Export both routers ---
-module.exports = {
-    protectedRouter,
-    publicRouter
-};
+module.exports = router;

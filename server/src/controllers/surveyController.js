@@ -15,8 +15,7 @@ const transporter = nodemailer.createTransport({
 // ... (All other functions like createSurveyFromTopics, launchSurvey, etc., remain the same) ...
 exports.createSurveyFromTopics = async (req, res) => {
   const { selectedTopics, industryId } = req.body;
-  // Get the adminId from the authenticated user's token
-  const adminId = req.userData.userId; 
+  const adminId = "cmdy64pkx0000x1huwjgpyym2"; // Your user ID
   try {
     const newSurvey = await prisma.survey.create({
       data: {
@@ -137,105 +136,6 @@ exports.submitSurveyResponse = async (req, res) => {
     res.status(500).json({ error: 'Failed to submit survey', details: error.message });
   }
 };
-exports.getAllSurveys = async (req, res) => {
-  try {
-    const surveys = await prisma.survey.findMany({
-      orderBy: { createdAt: 'desc' },
-      include: {
-        recipients: true,
-      },
-    });
-    res.status(200).json(surveys);
-  } catch (error) {
-    res.status(500).json({ error: 'Failed to fetch surveys' });
-  }
-};
-
-// --- THIS IS THE UPDATED FUNCTION ---
-exports.getSurveyDetails = async (req, res) => {
-    const { surveyId } = req.params;
-    try {
-        const survey = await prisma.survey.findUnique({
-            where: { id: surveyId },
-            include: {
-                topics: { // This was the missing part
-                    orderBy: { adminPriority: 'asc' },
-                    include: {
-                        topic: true
-                    }
-                },
-                recipients: {
-                    include: {
-                        responses: {
-                            orderBy: { recipientPriority: 'asc' },
-                            include: {
-                                topic: true
-                            }
-                        }
-                    }
-                }
-            }
-        });
-        if (!survey) {
-            return res.status(404).json({ error: 'Survey not found' });
-        }
-        res.status(200).json(survey);
-    } catch (error) {
-        res.status(500).json({ error: 'Failed to fetch survey details', details: error.message });
-    }
-};
-
-exports.deleteRecipient = async (req, res) => {
-  const { recipientId } = req.params;
-  try {
-    await prisma.$transaction([
-      prisma.recipientResponse.deleteMany({ where: { recipientId: recipientId } }),
-      prisma.surveyRecipient.delete({ where: { id: recipientId } }),
-    ]);
-    res.status(200).json({ message: 'Recipient and their responses deleted successfully' });
-  } catch (error) {
-    console.error("Failed to delete recipient:", error);
-    res.status(500).json({ error: 'Failed to delete recipient' });
-  }
-};
-exports.resendSurvey = async (req, res) => {
-    const { recipientId } = req.params;
-    try {
-        const recipient = await prisma.surveyRecipient.findUnique({
-            where: { id: recipientId },
-            include: { survey: true }
-        });
-        if (!recipient) {
-            return res.status(404).json({ error: 'Recipient not found' });
-        }
-        if (recipient.isSubmitted) {
-            return res.status(400).json({ message: 'This stakeholder has already responded.' });
-        }
-        const surveyLink = `${process.env.CLIENT_URL}/survey/${recipient.accessToken}`;
-        await transporter.sendMail({
-            from: 'it@recyglo.com',
-            to: recipient.email,
-            subject: `Reminder: ${recipient.survey.emailSubject}`,
-            html: `<h1>Reminder: ${recipient.survey.emailHeadline}</h1><p>This is a friendly reminder to please complete our sustainability survey. Your feedback is very important to us.</p><p>${recipient.survey.emailContent}</p><a href="${surveyLink}">Click here to take the survey</a>`,
-        });
-        res.status(200).json({ message: 'Survey reminder sent successfully' });
-    } catch (error) {
-        res.status(500).json({ error: 'Failed to resend survey' });
-    }
-};
-exports.renameSurvey = async (req, res) => {
-    const { surveyId } = req.params;
-    const { newTitle } = req.body;
-    try {
-        await prisma.survey.update({
-            where: { id: surveyId },
-            data: { title: newTitle }
-        });
-        res.status(200).json({ message: 'Survey renamed successfully' });
-    } catch (error) {
-        res.status(500).json({ error: 'Failed to rename survey' });
-    }
-};
 exports.getLatestSurveyResults = async (req, res) => {
   try {
     const latestSurvey = await prisma.survey.findFirst({
@@ -275,41 +175,112 @@ exports.getLatestSurveyResults = async (req, res) => {
     res.status(500).json({ error: 'Failed to fetch survey results', details: error.message });
   }
 };
-
-// --- THIS IS THE NEW FUNCTION ---
-exports.getSurveyResultsById = async (req, res) => {
-  const { surveyId } = req.params;
+exports.getAllSurveys = async (req, res) => {
   try {
-    const survey = await prisma.survey.findUnique({
-      where: { id: surveyId },
+    const surveys = await prisma.survey.findMany({
+      orderBy: { createdAt: 'desc' },
+      include: {
+        recipients: true,
+      },
     });
-
-    if (!survey) {
-      return res.status(404).json({ error: 'Survey not found' });
-    }
-
-    const allRespondedTopics = await prisma.recipientResponse.findMany({
-        where: { recipient: { surveyId: survey.id } },
-        distinct: ['topicId'],
-        include: { topic: true }
-    });
-
-    const topicResults = await prisma.recipientResponse.groupBy({
-      by: ['topicId'],
-      where: { recipient: { surveyId: survey.id } },
-      _avg: { recipientPriority: true },
-    });
-
-    const chartData = allRespondedTopics.map(response => {
-      const result = topicResults.find(r => r.topicId === response.topicId);
-      return {
-        name: response.topic.title,
-        value: result ? result._avg.recipientPriority : 0,
-      };
-    }).sort((a, b) => b.value - a.value);
-
-    res.status(200).json({ chartData });
+    res.status(200).json(surveys);
   } catch (error) {
-    res.status(500).json({ error: 'Failed to fetch survey results', details: error.message });
+    res.status(500).json({ error: 'Failed to fetch surveys' });
   }
+};
+exports.getSurveyDetails = async (req, res) => {
+    const { surveyId } = req.params;
+    try {
+        const survey = await prisma.survey.findUnique({
+            where: { id: surveyId },
+            include: {
+                recipients: {
+                    include: {
+                        responses: {
+                            orderBy: { recipientPriority: 'asc' },
+                            include: {
+                                topic: true
+                            }
+                        }
+                    }
+                }
+            }
+        });
+        if (!survey) {
+            return res.status(404).json({ error: 'Survey not found' });
+        }
+        res.status(200).json(survey);
+    } catch (error) {
+        res.status(500).json({ error: 'Failed to fetch survey details', details: error.message });
+    }
+};
+
+// Delete recipient and their responses
+exports.deleteRecipient = async (req, res) => {
+  const { recipientId } = req.params;
+  try {
+    // Use a transaction to ensure both operations succeed or fail together
+    await prisma.$transaction([
+      // First, delete all responses associated with this recipient
+      prisma.recipientResponse.deleteMany({
+        where: { recipientId: recipientId },
+      }),
+      // Then, delete the recipient themselves
+      prisma.surveyRecipient.delete({
+        where: { id: recipientId },
+      }),
+    ]);
+    res.status(200).json({ message: 'Recipient and their responses deleted successfully' });
+  } catch (error) {
+    console.error("Failed to delete recipient:", error);
+    res.status(500).json({ error: 'Failed to delete recipient' });
+  }
+};
+// Rename a survey feature
+exports.renameSurvey = async (req, res) => {
+    const { surveyId } = req.params;
+    const { newTitle } = req.body;
+    try {
+        await prisma.survey.update({
+            where: { id: surveyId },
+            data: { title: newTitle }
+        });
+        res.status(200).json({ message: 'Survey renamed successfully' });
+    } catch (error) {
+        res.status(500).json({ error: 'Failed to rename survey' });
+    }
+};
+// resend a survey to a recipient
+
+exports.resendSurvey = async (req, res) => {
+    const { recipientId } = req.params;
+    try {
+        const recipient = await prisma.surveyRecipient.findUnique({
+            where: { id: recipientId },
+            include: { survey: true }
+        });
+
+        if (!recipient) {
+            return res.status(404).json({ error: 'Recipient not found' });
+        }
+        
+        // Don't resend if they've already submitted
+        if (recipient.isSubmitted) {
+            return res.status(400).json({ message: 'This stakeholder has already responded.' });
+        }
+
+        const surveyLink = `${process.env.CLIENT_URL}/survey/${recipient.accessToken}`;
+        
+        // Use the original survey content but with a "Reminder" subject
+        await transporter.sendMail({
+            from: 'it@recyglo.com',
+            to: recipient.email,
+            subject: `Reminder: ${recipient.survey.emailSubject}`,
+            html: `<h1>Reminder: ${recipient.survey.emailHeadline}</h1><p>This is a friendly reminder to please complete our sustainability survey. Your feedback is very important to us.</p><p>${recipient.survey.emailContent}</p><a href="${surveyLink}">Click here to take the survey</a>`,
+        });
+
+        res.status(200).json({ message: 'Survey reminder sent successfully' });
+    } catch (error) {
+        res.status(500).json({ error: 'Failed to resend survey' });
+    }
 };
