@@ -11,4 +11,17 @@ export default defineConfig({
       "@": fileURLToPath(new URL("./src", import.meta.url)),
     },
   },
+  // --- Add this whole 'server' block ---
+  server: {
+    host: true, // Allow access from network
+    hmr: {
+      host: 'localhost',
+    },
+    watch: {
+      usePolling: true,
+    },
+    // This allows any ngrok-free.app address to connect
+    allowedHosts: ['.ngrok-free.app']
+  }
+  // ------------------------------------
 })

@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import axios from 'axios';
+import api from '@/services/api';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -13,12 +14,14 @@ const SurveyRepositoryPage = () => {
   const navigate = useNavigate();
   const [survey, setSurvey] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
+  const [searchTerm, setSearchTerm] = useState("");
+
 
   useEffect(() => {
     const fetchSurveyDetails = async () => {
       try {
         // const response = await axios.get(`${import.meta.env.VITE_API_URL}/api/surveys/${surveyId}`);
-        const response = await api.get(`/api/surveys/${surveyId}`);
+        const response = await api.get(`/surveys/${surveyId}`);
         setSurvey(response.data);
       } catch (error) {
         console.error("Failed to fetch survey details:", error);
@@ -33,6 +36,12 @@ const SurveyRepositoryPage = () => {
 
   if (isLoading) return <div>Loading survey details...</div>;
   if (!survey) return <div>Survey not found.</div>;
+
+
+  const filteredRecipients = survey.recipients.filter((stakeholder) => {
+    const target = (stakeholder.name || stakeholder.email || "").toLowerCase();
+    return target.includes(searchTerm.toLowerCase());
+  });
 
   return (
     <div className="space-y-6">
@@ -59,12 +68,18 @@ const SurveyRepositoryPage = () => {
             <h3 className="font-semibold">Stakeholder response</h3>
             <div className="relative w-full max-w-xs">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
-              <Input placeholder="Search stakeholder" className="pl-10" />
+              {/* <Input placeholder="Search stakeholder" className="pl-10" /> */}
+              <Input
+                placeholder="Search stakeholder"
+                className="pl-10"
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+              />
             </div>
           </div>
 
           <Accordion type="single" collapsible className="w-full">
-            {survey.recipients.map((stakeholder) => (
+            {filteredRecipients.map((stakeholder) => (
               <AccordionItem value={`item-${stakeholder.id}`} key={stakeholder.id}>
                 <AccordionTrigger className="hover:no-underline">
                   <div className="flex items-center gap-4 w-full text-sm">
@@ -107,7 +122,7 @@ const SurveyRepositoryPage = () => {
           </Accordion>
         </CardContent>
       </Card>
-      
+
       <Button variant="outline" onClick={() => navigate(-1)}>Back</Button>
     </div>
   );

@@ -81,8 +81,8 @@ const SurveyDashboardPage = () => {
       //   axios.get(`${import.meta.env.VITE_API_URL}/api/surveys`)
       // ]);
       const [resultsResponse, allSurveysResponse] = await Promise.all([
-        api.get('/api/surveys/results/latest'),
-        api.get('/api/surveys')
+        api.get('/surveys/results/latest'),
+        api.get('/surveys')
       ]);
 
       // Process latest survey results
@@ -112,7 +112,7 @@ const SurveyDashboardPage = () => {
     if (window.confirm('Are you sure you want to delete this stakeholder?')) {
       try {
         // await axios.delete(`${import.meta.env.VITE_API_URL}/api/surveys/recipients/${recipientId}`);
-        await api.delete(`/api/surveys/recipients/${recipientId}`);
+        await api.delete(`/surveys/recipients/${recipientId}`);
         fetchDashboardData(); // Refetch all data
       } catch (error) {
         console.error("Failed to delete stakeholder:", error);
@@ -140,7 +140,7 @@ const SurveyDashboardPage = () => {
   const handleResendSurvey = async (recipientId) => {
     try {
       // await axios.post(`${import.meta.env.VITE_API_URL}/api/surveys/recipients/${recipientId}/resend`);
-      await api.post(`/api/surveys/recipients/${recipientId}/resend`);
+      await api.post(`/surveys/recipients/${recipientId}/resend`);
       alert('Survey reminder sent successfully!');
     } catch (error) {
       console.error('Failed to resend survey:', error);
@@ -152,7 +152,7 @@ const SurveyDashboardPage = () => {
     if (!newSurveyName) return;
     try {
       // await axios.patch(`${import.meta.env.VITE_API_URL}/api/surveys/${surveyDetails.id}/rename`, { newTitle: newSurveyName });
-      await api.patch(`/api/surveys/${surveyDetails.id}/rename`, { newTitle: newSurveyName });
+      await api.patch(`/surveys/${surveyDetails.id}/rename`, { newTitle: newSurveyName });
       setIsRenameDialogOpen(false);
       fetchDashboardData(); // Refetch all data
     } catch (error) {

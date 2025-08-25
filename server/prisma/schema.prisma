@@ -85,17 +85,6 @@ model Topic {
 
 // Represents a survey created by an admin
 model Survey {
-<<<<<<< Updated upstream
-  id          String             @id @default(cuid())
-  admin       User               @relation(fields: [adminId], references: [id])
-  adminId     String
-  industry    Industry           @relation(fields: [industryId], references: [id])
-  industryId  String
-  status      String             @default("draft") // e.g., "draft", "sent", "completed"
-  createdAt   DateTime           @default(now())
-  topics      SurveyTopic[]      // Relation: A survey has a list of topics
-  recipients  SurveyRecipient[]  // Relation: A survey has many recipients
-=======
   id            String             @id @default(cuid())
   admin         User               @relation(fields: [adminId], references: [id])
   adminId       String
@@ -109,7 +98,6 @@ model Survey {
   createdAt     DateTime           @default(now())
   topics        SurveyTopic[]
   recipients    SurveyRecipient[]
->>>>>>> Stashed changes
 }
 
 // The specific topics included in a survey, with the admin's priority
@@ -124,16 +112,6 @@ model SurveyTopic {
 
 // The people who will receive the survey link
 model SurveyRecipient {
-<<<<<<< Updated upstream
-  id               String              @id @default(cuid())
-  survey           Survey              @relation(fields: [surveyId], references: [id])
-  surveyId         String
-  email            String
-  accessToken      String              @unique @default(cuid()) // Secure token for the survey link
-  isSubmitted      Boolean             @default(false)
-  submittedAt      DateTime?
-  responses        RecipientResponse[] // Relation: A recipient provides many responses
-=======
   id           String              @id @default(cuid())
   survey       Survey              @relation(fields: [surveyId], references: [id])
   surveyId     String
@@ -148,20 +126,10 @@ model SurveyRecipient {
   external     String?
   comment      String?
   responses    RecipientResponse[]
->>>>>>> Stashed changes
 }
 
 // Stores the priority ranking from each recipient
 model RecipientResponse {
-<<<<<<< Updated upstream
-  id                 String          @id @default(cuid())
-  recipient          SurveyRecipient @relation(fields: [recipientId], references: [id])
-  recipientId        String
-  topic              Topic           @relation(fields: [topicId], references: [id])
-  topicId            String
-  recipientPriority  Int             // The order set by the recipient
-}
-=======
   id                String          @id @default(cuid())
   recipient         SurveyRecipient @relation(fields: [recipientId], references: [id])
   recipientId       String
@@ -181,4 +149,3 @@ model EsgMetric {
   source    String?
   createdAt DateTime @default(now())
 }
->>>>>>> Stashed changes

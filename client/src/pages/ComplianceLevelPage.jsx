@@ -38,7 +38,7 @@ const ComplianceLevelPage = () => {
     const handleSave = async () => {
         setIsSaving(true);
         try {
-            const response = await api.post('/api/reports', {
+            const response = await api.post('/reports', {
                 reportName,
                 reportPeriodStart: startDate,
                 reportPeriodEnd: endDate,

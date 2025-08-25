@@ -1,8 +1,6 @@
 import React, { useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import axios from 'axios';
-import api from '@/services/api'; // Make sure this path is correct
-
+import api from '@/services/api';
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -13,8 +11,6 @@ const ScheduleSurveyPage = () => {
     const { surveyId } = useParams();
     const navigate = useNavigate();
 
-    // --- THIS IS THE CHANGE ---
-    // The form fields are now pre-populated with professional placeholder text.
     const [emailSubject, setEmailSubject] = useState('Invitation to Participate: RecyGlo ESG Materiality Survey');
     const [emailHeadline, setEmailHeadline] = useState('Your Voice Matters: Help Shape Our Sustainability Priorities');
     const [emailContent, setEmailContent] = useState(
@@ -34,23 +30,15 @@ Please let us know what you think by participating in this short survey.`
         }
         setIsLaunching(true);
         try {
-            //   await axios.post(`http://localhost:3001/api/surveys/${surveyId}/launch`, {
-            //     emailSubject,
-            //     emailHeadline,
-            //     emailContent,
-            //   });
-            // await axios.post(`${import.meta.env.VITE_API_URL}/api/surveys/${surveyId}/launch`, {
-            //     emailSubject,
-            //     emailHeadline,
-            //     emailContent,
-            // });
-            await api.post(`/api/surveys/${surveyId}/launch`, {
+            // --- THIS IS THE FIX ---
+            // Removed the extra '/api' from the URL
+            await api.post(`/surveys/${surveyId}/launch`, {
                 emailSubject,
                 emailHeadline,
                 emailContent,
             });
             alert("Survey launched successfully!");
-            navigate('/app/surveys'); // Redirect to the survey dashboard
+            navigate('/app/surveys');
         } catch (error) {
             console.error("Failed to launch survey:", error);
             alert("Error: Could not launch survey.");
@@ -112,7 +100,7 @@ Please let us know what you think by participating in this short survey.`
                         <Button variant="outline" onClick={() => navigate(`/app/create-survey/${surveyId}`)}>
                             Back to edit stakeholders
                         </Button>
-                        <Button onClick={handleLaunchSurvey} disabled={isLaunching}>
+                        <Button variant="outline" onClick={handleLaunchSurvey} disabled={isLaunching}>
                             {isLaunching ? 'Launching...' : 'Launch survey'}
                         </Button>
                     </div>

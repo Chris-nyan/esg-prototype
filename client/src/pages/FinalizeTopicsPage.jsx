@@ -48,9 +48,9 @@ const FinalizeTopicsPage = () => {
                 //     axios.get(`${import.meta.env.VITE_API_URL}/api/materiality/all-topics`)
                 // ]);
                 const [detailsResponse, resultsResponse, allTopicsResponse] = await Promise.all([
-                    api.get(`/api/surveys/${surveyId}`),
-                    api.get(`/api/surveys/results/${surveyId}`),
-                    api.get('/api/materiality/all-topics')
+                    api.get(`/surveys/${surveyId}`),
+                    api.get(`/surveys/results/${surveyId}`),
+                    api.get('/materiality/all-topics')
                 ]);
 
                 const adminTopics = detailsResponse.data.topics.map(t => t.topic);

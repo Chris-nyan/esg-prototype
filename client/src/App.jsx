@@ -7,8 +7,6 @@ import AppLayout from './components/layout/AppLayout';
 // Pages
 import LoginPage from './pages/LoginPage';
 import MaterialityAssessmentPage from './pages/MaterialityAssessmentPage';
-<<<<<<< Updated upstream
-=======
 import SurveyDashboardPage from './pages/SurveyDashboardPage';
 import AllSurveysPage from './pages/AllSurveysPage'; // Import the new page
 import SurveyRepositoryPage from './pages/SurveyRepositoryPage'; // Import the new page
@@ -21,7 +19,6 @@ import FrameworkSelectionPage from './pages/FrameworkSelectionPage'; // Import t
 import ConfigureReportPage from './pages/ConfigureReportPage'; // Import the new report configuration page
 import ComplianceLevelPage from './pages/ComplianceLevelPage'; // Import the new compliance level page
 import FinalizeTopicsPage from './pages/FinalizeTopicsPage'; // Import the new finalize topics page
->>>>>>> Stashed changes
 
 // This is a simple protected route component
 const ProtectedRoute = ({ children }) => {
@@ -50,8 +47,6 @@ function App() {
         >
           <Route index element={<MaterialityAssessmentPage />} />
           <Route path="materiality-assessment" element={<MaterialityAssessmentPage />} />
-<<<<<<< Updated upstream
-=======
           <Route path="surveys" element={<SurveyDashboardPage />} />
           <Route path="surveys/all" element={<AllSurveysPage />} /> {/* Added route for all surveys */}
           <Route path="surveys/:surveyId" element={<SurveyRepositoryPage />} /> {/* Added route for survey details */}
@@ -63,7 +58,6 @@ function App() {
           <Route path="report/start" element={<FrameworkSelectionPage />} /> {/* Added framework selection page */}
           <Route path="report/configure/:framework" element={<ConfigureReportPage />} />  {/* Added report configuration page */}
           <Route path="report/compliance" element={<ComplianceLevelPage />} /> {/* Added compliance level page */}
->>>>>>> Stashed changes
         </Route>
 
         <Route path="*" element={<Navigate to="/login" />} />

@@ -1,14 +1,12 @@
 import React, { useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import axios from 'axios';
-
+import api from '@/services/api';
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Card, CardContent } from "@/components/ui/card";
 import { Upload, Info, X } from 'lucide-react';
-import api from '@/services/api';
 
 // --- This is the new data structure for categories ---
 const stakeholderCategories = [
@@ -66,10 +64,9 @@ const CreateSurveyPage = () => {
     }
     setIsSaving(true);
     try {
-      // await axios.post(`${import.meta.env.VITE_API_URL}/api/surveys/${surveyId}/stakeholders`, {
-      //   stakeholders: stakeholders,
-      // });
-      await api.post(`/api/surveys/${surveyId}/stakeholders`, {
+      // --- THIS IS THE FIX ---
+      // Removed the extra '/api' from the URL
+      await api.post(`/surveys/${surveyId}/stakeholders`, {
         stakeholders: stakeholders,
       });
       navigate(`/app/schedule-survey/${surveyId}`);

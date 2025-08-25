@@ -1,10 +1,11 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import api from '@/services/api.js'; // Make sure the path is correct
+import api from '@/services/api'; // Make sure this path is correct
 import { useNavigate } from 'react-router-dom';
 import { DndContext, closestCenter } from '@dnd-kit/core';
 import { arrayMove, SortableContext, verticalListSortingStrategy } from '@dnd-kit/sortable';
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
+import ProgressStepper from '@/components/common/ProgressStepper';
 
 
 // Import UI components
@@ -41,13 +42,15 @@ function SelectedTopicItem({ id, title, index, onRemove }) {
 
 
 const MaterialityAssessmentPage = () => {
+  const navigate = useNavigate();
   const [industries, setIndustries] = useState([]);
   const [selectedIndustries, setSelectedIndustries] = useState([]);
-  const [selectedFramework, setSelectedFramework] = useState('gri'); // Default to GRI
+  const [selectedFramework, setSelectedFramework] = useState('gri');
   const [allTopicsData, setAllTopicsData] = useState([]);
   const [availableTopics, setAvailableTopics] = useState([]);
   const [selectedTopics, setSelectedTopics] = useState([]);
   const [isPopoverOpen, setIsPopoverOpen] = useState(false);
+  const [isCreatingSurvey, setIsCreatingSurvey] = useState(false);
 
   const [stakeholderRankedTopics, setStakeholderRankedTopics] = useState([]);
   const [showRankingSuggestion, setShowRankingSuggestion] = useState(false);
@@ -63,7 +66,6 @@ const MaterialityAssessmentPage = () => {
     }, {});
   }, [selectedTopics]);
 
-  // --- Helper to style badges based on category ---
   const getBadgeStyle = (category) => {
     switch (category?.toLowerCase()) {
       case 'environmental': return "bg-green-100 text-green-800";
@@ -75,7 +77,6 @@ const MaterialityAssessmentPage = () => {
     }
   };
 
-  // --- New helper to style bullet points based on category ---
   const getBulletStyle = (category) => {
     switch (category?.toLowerCase()) {
       case 'environmental': return "bg-green-500";
@@ -87,75 +88,47 @@ const MaterialityAssessmentPage = () => {
     }
   };
 
-  // ... (All useEffect and handler functions remain the same) ...
+
   useEffect(() => {
     const fetchInitialData = async () => {
       try {
-        // --- Get token from localStorage ---
-        const token = localStorage.getItem("token");
-
-        // const [industryResponse, allTopicsResponse, resultsResponse] = await Promise.all([
-        //   axios.get(`${import.meta.env.VITE_API_URL}/api/materiality/industries`, {
-        //     headers: { Authorization: `Bearer ${token}` }
-        //   }),
-        //   axios.get(`${import.meta.env.VITE_API_URL}/api/materiality/all-topics`, {
-        //     headers: { Authorization: `Bearer ${token}` }
-        //   }),
-        //   axios.get(`${import.meta.env.VITE_API_URL}/api/surveys/results/latest`, {
-        //     headers: { Authorization: `Bearer ${token}` }
-        //   })
-        // ]);
         const [industryResponse, allTopicsResponse, resultsResponse] = await Promise.all([
-          api.get('/api/materiality/industries'),
-          api.get('/api/materiality/all-topics'),
-          api.get('/api/surveys/results/latest')
+          api.get('/materiality/industries'),
+          api.get('/materiality/all-topics'),
+          api.get('/surveys/results/latest')
         ]);
 
         const industriesData = industryResponse.data;
         setIndustries(industriesData);
         setAllTopicsData(allTopicsResponse.data);
 
-        // --- Set first industry as default ---
         if (industriesData.length > 0) {
           setSelectedIndustries([industriesData[0]]);
         }
 
         if (resultsResponse.data.chartData && resultsResponse.data.chartData.length > 0) {
-          const rankedTopicsFromSurvey = resultsResponse.data.chartData
-            .map(item => allTopicsResponse.data.find(t => t.title === item.name))
-            .filter(Boolean);
-
+          const rankedTopicsFromSurvey = resultsResponse.data.chartData.map(item =>
+            allTopicsResponse.data.find(t => t.title === item.name)
+          ).filter(Boolean);
           setStakeholderRankedTopics(rankedTopicsFromSurvey);
           setShowRankingSuggestion(true);
         }
-      } catch (error) {
-        console.error("Error fetching initial data:", error);
-      }
-    };
 
+      } catch (error) { console.error("Error fetching initial data:", error); }
+    };
     fetchInitialData();
   }, []);
 
   useEffect(() => {
     const fetchTopics = async () => {
-      // --- Only fetch topics if industry is selected ---
       if (selectedIndustries.length === 0) {
         setAvailableTopics([]);
         return;
       }
       try {
-        const token = localStorage.getItem("token");
         const industryIds = selectedIndustries.map(i => i.id).join(',');
-        // const response = await axios.get(
-        //   `${import.meta.env.VITE_API_URL}/api/materiality/topics?industryIds=${industryIds}&framework=${selectedFramework}`,
-        //   {
-        //     headers: { Authorization: `Bearer ${token}` }
-        //   }
-        // );
-        const response = await api.get(`/api/materiality/topics?industryIds=${industryIds}&framework=${selectedFramework}`);
-        const newAvailable = response.data.filter(
-          topic => !selectedTopics.some(st => st.id === topic.id)
-        );
+        const response = await api.get(`/materiality/topics?industryIds=${industryIds}&framework=${selectedFramework}`);
+        const newAvailable = response.data.filter(topic => !selectedTopics.some(st => st.id === topic.id));
         setAvailableTopics(newAvailable);
       } catch (error) {
         console.error("Error fetching topics:", error);
@@ -198,28 +171,11 @@ const MaterialityAssessmentPage = () => {
       return;
     }
     setIsCreatingSurvey(true);
-
     try {
-      // Get token from localStorage (or however you stored it after login)
-      const token = localStorage.getItem("token");
-
-      // const response = await axios.post(
-      //   `${import.meta.env.VITE_API_URL}/api/surveys`,
-      //   {
-      //     selectedTopics: selectedTopics,
-      //     industryId: selectedIndustries[0].id,
-      //   },
-      //   {
-      //     headers: {
-      //       Authorization: `Bearer ${token}`,
-      //     },
-      //   }
-      // );
-      const response = await api.post('/api/surveys', {
+      const response = await api.post('/surveys', {
         selectedTopics: selectedTopics,
         industryId: selectedIndustries[0].id,
       });
-
       const newSurvey = response.data;
       navigate(`/app/create-survey/${newSurvey.id}`);
     } catch (error) {
@@ -237,9 +193,11 @@ const MaterialityAssessmentPage = () => {
 
   return (
     <div className="bg-white p-6 rounded-lg">
+      <ProgressStepper currentStep={1} currentSubStep={1.1} />
+
       <h1 className="text-2xl font-bold text-gray-800 mb-6">Add topics</h1>
       <div className="grid grid-cols-1 lg:grid-cols-5 gap-8">
-        
+
         {/* Left Column: Available Topics */}
         <div className="border rounded-lg p-4 space-y-4 lg:col-span-2">
           <div className="flex items-center justify-between">
@@ -305,31 +263,30 @@ const MaterialityAssessmentPage = () => {
 
         {/* Right Column: Selected Topics */}
         <div className="border rounded-lg p-4 bg-gray-50/50 lg:col-span-3">
-          {showRankingSuggestion && (
+          {/* {showRankingSuggestion && (
             <Card className="mb-6 bg-blue-50 border-blue-200">
-              <CardHeader>
-                <CardTitle className="text-blue-800 flex items-center gap-2">
-                  <ThumbsUp className="h-5 w-5" />
-                  Stakeholder Ranking Suggestion
-                </CardTitle>
-                <CardDescription>Based on the latest survey, here is the final topic ranking from your stakeholders.</CardDescription>
-              </CardHeader>
-              <CardContent>
-                <ol className="list-decimal list-inside text-sm space-y-1 mb-4">
-                  {stakeholderRankedTopics.map(topic => <li key={topic.id}>{topic.title}</li>)}
-                </ol>
-                <div className="flex gap-2">
-                  <Button onClick={handleAcceptRanking}>Accept Final Ranking</Button>
-                  <Button variant="ghost" onClick={() => setShowRankingSuggestion(false)}>Keep My Ranking</Button>
-                </div>
-              </CardContent>
+                <CardHeader>
+                    <CardTitle className="text-blue-800 flex items-center gap-2">
+                        <ThumbsUp className="h-5 w-5" />
+                        Stakeholder Ranking Suggestion
+                    </CardTitle>
+                    <CardDescription>Based on the latest survey, here is the final topic ranking from your stakeholders.</CardDescription>
+                </CardHeader>
+                <CardContent>
+                    <ol className="list-decimal list-inside text-sm space-y-1 mb-4">
+                        {stakeholderRankedTopics.map(topic => <li key={topic.id}>{topic.title}</li>)}
+                    </ol>
+                    <div className="flex gap-2">
+                        <Button onClick={handleAcceptRanking}>Accept Final Ranking</Button>
+                        <Button variant="ghost" onClick={() => setShowRankingSuggestion(false)}>Keep My Ranking</Button>
+                    </div>
+                </CardContent>
             </Card>
-          )}
+          )} */}
 
           <div className="flex justify-between items-start mb-4">
             <div>
-              <h2 className="font-bold">RECYGLO COMPANY PTE LTD's 2025 Mate...</h2>
-              {/* --- This section now renders badges dynamically --- */}
+              <h2 className="font-bold">RECYGLO COMPANY PTE LTD's 2025 Materiality Assessment</h2>
               <div className="flex flex-wrap gap-2 mt-2 text-xs">
                 {Object.entries(categoryCounts).map(([category, count]) => (
                   <span key={category} className={cn("px-2 py-1 rounded-full", getBadgeStyle(category))}>
@@ -344,7 +301,7 @@ const MaterialityAssessmentPage = () => {
             <h3 className="font-semibold">Selected topics</h3>
             <Info className="h-4 w-4 text-gray-400 ml-2" />
           </div>
-          
+
           <DndContext collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
             <SortableContext items={selectedTopics} strategy={verticalListSortingStrategy}>
               <div className="h-96 overflow-y-auto">
@@ -354,7 +311,7 @@ const MaterialityAssessmentPage = () => {
               </div>
             </SortableContext>
           </DndContext>
-          
+
           <div className="flex justify-end gap-4 mt-6">
             <Button onClick={() => navigate('/app/report/start')} variant="outline">Start Report</Button>
             <Button onClick={handleCreateSurvey} disabled={isCreatingSurvey}>
