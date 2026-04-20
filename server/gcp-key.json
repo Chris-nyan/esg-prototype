@@ -1,0 +1,13 @@
+{
+    "type": "service_account",
+    "project_id": "esg-p1",
+    "private_key_id": "f8fcaa924030de2e97f2bbe384bf8d7e72e05d6e",
+    "private_key": "-----BEGIN PRIVATE KEY-----\nMIIEvwIBADANBgkqhkiG9w0BAQEFAASCBKkwggSlAgEAAoIBAQDNU3HXTRPVTgql\nZ5n2F/mr3KBOkMK8YqIyCSU4kj4PXBSUWQdKQ24uJFLGJHeXZ/IKjTp+YK3ZOBfX\nRtmYG+KOhz9pMXFH8LWBl70QaQuQmxOMgfZ+EECqXQ/UsaZMfHdKjzsu4cWMsZbG\naA6/GJSvglm4RYcJHNfdHVN+uWRopkkwZNBWWmwVT8vLIjK0NtUu+D8gduOpeoYj\nhQLw1ZE2OfwI30O/P0X0GDl4Jr9r7IpZidImDRvdwPa0/c+MkyvRPtZNxqQkTE8r\nq555UaBzdnwRUeJGCMsApFOx5iPNXTmeoLdvHCX1oo0F4Ohfi7h9vKfD7lifZ7PZ\nFHh9M3ajAgMBAAECggEAY5zvJwgS7jJdgd+gVz9Mdq+j6lna0DB+Bg5fy3FPwH3o\n0gvbOJE8PBCNQ+nfR0o7qBjaXwOidDb9ggiyelRU9tbw0aUWE1PZixTFuddsr+w8\ncLeAkapq5PwfOQ4y4vqjmT2h9d28zMQ/pORI+zb+s6NmybqZh7dBltmqb1mcOBRN\n7we2jWpqXLFXnzFDglcyblJJ+aUctI5hokFMPYbggoWQmhiLtabUosJ1JqHxvnHN\nCQ9WYB8rL6KiDBpHKLWEqnU9EB+PkINqzfxDpVDVBRNhaflxs7N2YIYFCUX4gzPO\n4aM+yHN8u/ejO+3tJWwNeiUq0875YaAGhugx+BpSWQKBgQDsclZjl9C7JDTr0nGM\naECms80jpbaKs/LXehRYVyZqDjiZ3imgjU5JrksWK2jd3W6SCmet7wS1CG0uK0oN\nMvzDnh92Trgxdt0WW4hjhBfyTMLHjg44fwO2M+ozTuz9cOzCCNJhSGYbeZIdgvOK\nqhAsWTUm0ivm1lDiP7DDDxtXfwKBgQDeTkVjYycV08aEFR7/uIPylMx/ttLQo/Vw\nnHxUQ7+srCOodbmThm4nKq7O7TFesv5ZOiPQDFCW9Y0Y2LOg1NHO/pIW9y9dhn9G\nMxdK86Sy/a0K4yK3/s7UPgSEw2gu0FjoU+9cWGc9F9v6WSug2SZGIfKXBaHoEQK4\nhOBVAo4S3QKBgQC7Hs1hae8Fe2TqUBQOkx6/DsJE+Msav8hqYLGjK+05t2Fx29DD\nv7B6PRYtSFNoaeosZ1Gf4+2suyt0g0vKYFSLFyM9BJVeh/v1yqCIaSxuU/M97B0y\n9sngMvugeVCyTeEAueyMkrhD/BT3h//m+Cluf3bB70hRGcDPHKpt5BG2TwKBgQCe\nZVa7giKPQt3nrsTvoCEj7zHmrfV4A9sV6eoMgFlKRz0BAyC/JMHH1nnHpunOd+sS\n2II78wpZBY0LbxxONFVqD6k4A9gT44k8E5s9JGztvCJX548NWtk0ERxXHIRXFszC\nfUvHmJW2yhFLR832RcMnpXiccr7yA2zU3Jia+b8RYQKBgQCR+RHrgWjh9ZbrKrd3\n5codyuQ6G3pVikL5SWhUQ+8I+8qGAyPDiZngytjND/qBpe3VMoJiNGlY6x4fw3W6\nbrC6H7nsGX2ruT/u6NMa2G/tMsK8fz7tGLYeVko5y23J/VtpK1UArnyA7LzUnhkV\npWF9VHuyhXsT9Kww2yiE6eShTg==\n-----END PRIVATE KEY-----\n",
+    "client_email": "vision-api@esg-p1.iam.gserviceaccount.com",
+    "client_id": "103549598591477736206",
+    "auth_uri": "https://accounts.google.com/o/oauth2/auth",
+    "token_uri": "https://oauth2.googleapis.com/token",
+    "auth_provider_x509_cert_url": "https://www.googleapis.com/oauth2/v1/certs",
+    "client_x509_cert_url": "https://www.googleapis.com/robot/v1/metadata/x509/vision-api%40esg-p1.iam.gserviceaccount.com",
+    "universe_domain": "googleapis.com"
+}

@@ -1,0 +1,1634 @@
+[
+  {
+    "industry": "Environment",
+    "topic": "CG-BF-130a (Energy Management in Manufacturing)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "CG-EC-130a (Hardware Infrastructure Energy & Water Management)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "CG-HP-140a (Water Management)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "CG-MR-130a (Energy Management in Retail & Distribution)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "EM-CO-110a (Greenhouse Gas Emissions)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "EM-CO-140a (Water Management)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "EM-CO-150a (Waste Management)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "EM-CO-160a (Biodiversity Impacts)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "EM-CO-540a (Tailings Storage Facilities Management)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "EM-CM-110a (Greenhouse Gas Emissions)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "EM-CM-120a (Air Quality)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "EM-CM-130a (Energy Management)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "EM-CM-140a (Water Management)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "EM-CM-150a (Waste Management)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "EM-CM-160a (Biodiversity Impacts)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "EM-EP-110a (Greenhouse Gas Emissions)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "EM-EP-120a (Air Quality)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "EM-EP-140a (Water Management)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "EM-EP-160a (Biodiversity Impacts)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "EM-IS-110a (Greenhouse Gas Emissions)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "EM-IS-120a (Air Emissions)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "EM-IS-130a (Energy Management)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "EM-IS-140a (Water Management)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "EM-IS-150a (Waste Management)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "EM-MD-110a (Greenhouse Gas Emissions)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "EM-MD-120a (Air Quality)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "EM-MD-160a (Ecological Impacts)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "EM-MM-110a (Greenhouse Gas Emissions)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "EM-MM-120a (Air Quality)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "EM-MM-130a (Energy Management)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "EM-MM-140a (Water Management)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "EM-MM-150a (Waste & Hazardous Materials Management)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "EM-MM-160a (Biodiversity Impacts)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "EM-MM-540a (Tailings Storage Facilities Management)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "EM-RM-110a (Greenhouse Gas Emissions)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "EM-RM-120a (Air Quality)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "EM-RM-140a (Water Management)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "EM-RM-150a (Hazardous Materials Management)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "EM-SV-110a (Emissions Reduction Services & Fuels Management)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "EM-SV-140a (Water Management Services)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "EM-SV-150a (Chemicals Management)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "EM-SV-160a (Ecological Impact Management)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "FB-AB-130a (Energy Management)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "FB-AB-140a (Water Management)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "FB-AG-110a (Greenhouse Gas Emissions)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "FB-AG-130a (Energy Management)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "FB-AG-140a (Water Management)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "FB-FR-110a (Fleet Fuel Management)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "FB-FR-110b (Air Emissions from Refrigeration)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "FB-FR-130a (Energy Management)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "FB-FR-150a (Food Waste Management)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "FB-MP-110a (Greenhouse Gas Emissions)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "FB-MP-130a (Energy Management)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "FB-MP-140a (Water Management)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "FB-MP-160a (Land Use & Ecological Impacts)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "FB-NB-110a (Fleet Fuel Management)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "FB-NB-130a (Energy Management)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "FB-NB-140a (Water Management)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "FB-PF-130a (Energy Management)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "FB-PF-140a (Water Management)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "FB-RN-130a (Energy Management)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "FB-RN-140a (Water Management)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "FB-RN-150a (Food & Packaging Waste Management)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "HC-DI-110a (Fleet Fuel Management)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "HC-DR-130a (Energy Management in Retail)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "HC-DY-130a (Energy Management)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "HC-DY-150a (Waste Management)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "IF-EN-160a (Environmental Impacts of Project Development)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "IF-EU-110a (Greenhouse Gas Emissions & Energy Resource Planning)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "IF-EU-120a (Air Quality)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "IF-EU-140a (Water Management)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "IF-EU-150a (Coal Ash Management)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "IF-HB-160a (Land Use & Ecological Impacts)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "IF-RE-130a (Energy Management)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "IF-RE-140a (Water Management)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "IF-WM-110a (Greenhouse Gas Emissions)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "IF-WM-110b (Fleet Fuel Management)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "IF-WM-120a (Air Quality)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "IF-WM-150a (Management of Leachate & Hazardous Waste)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "IF-WU-130a (Energy Management)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "IF-WU-140a (Distribution Network Efficiency)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "IF-WU-140b (Effluent Quality Management)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "RT-IG-130a (Energy Management)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "RR-BI-120a (Air Quality)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "RR-BI-140a (Water Management in Manufacturing)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "RR-FC-130a (Energy Management)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "RR-FM-160a (Ecosystem Services & Impacts)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "RR-PP-110a (Greenhouse Gas Emissions)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "RR-PP-120a (Air Quality)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "RR-PP-130a (Energy Management)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "RR-PP-140a (Water Management)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "RR-ST-130a (Energy Management in Manufacturing)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "RR-ST-140a (Water Management in Manufacturing)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "RR-ST-150a (Hazardous Waste Management)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "RR-ST-160a (Ecological Impacts of Project Development)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "RT-AE-130a (Energy Management)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "RT-AE-150a (Hazardous Waste Management)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "RT-CH-110a (Greenhouse Gas Emissions)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "RT-CH-120a (Air Quality)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "RT-CH-130a (Energy Management)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "RT-CH-140a (Water Management)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "RT-CH-150a (Hazardous Waste Management)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "RT-CP-110a (Greenhouse Gas Emissions)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "RT-CP-120a (Air Quality)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "RT-CP-130a.1 (Energy Management)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "RT-CP-140a (Water Management)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "RT-CP-150a (Waste Management)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "RT-EE-130a (Energy Management)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "RT-EE-150a (Hazardous Waste Management)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "SV-CA-130a (Energy Management)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "SV-HL-130a (Energy Management)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "SV-HL-140a (Water Management)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "SV-LF-130a (Energy Management)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "TC-ES-140a (Water Management)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "TC-ES-150a (Waste Management)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "TC-IM-130a (Environmental Footprint of Hardware Infrastructure)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "TC-SC-110a (Greenhouse Gas Emissions)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "TC-SC-130a (Energy Management in Manufacturing)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "TC-SC-140a (Water Management)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "TC-SC-150a (Waste Management)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "TC-SI-130a (Environmental Footprint of Hardware Infrastructure)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "TC-TL-130a (Environmental Footprint of Operations)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "TR-AF-110a (Greenhouse Gas Emissions)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "TR-AF-120a (Air Quality)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "TR-AP-130a (Energy Management)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "TR-AP-150a (Waste Management)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "TR-CL-110a (Greenhouse Gas Emissions)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "TR-CL-120a (Air Quality)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "TR-CL-160a (Discharge Management & Ecological Impacts)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "TR-MT-110a (Greenhouse Gas Emissions)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "TR-MT-120a (Air Quality)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "TR-MT-160a (Ecological Impacts)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "TR-RA-110a (Greenhouse Gas Emissions)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "TR-RA-120a (Air Quality)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "TR-RO-110a (Greenhouse Gas Emissions)"
+  },
+  {
+    "industry": "Environment",
+    "topic": "TR-RO-120a (Air Quality)"
+  },
+  {
+    "industry": "Social Capital",
+    "topic": "CG-AA-250a (Management of Chemicals in Products)"
+  },
+  {
+    "industry": "Social Capital",
+    "topic": "CG-AM-250a (Product Safety)"
+  },
+  {
+    "industry": "Social Capital",
+    "topic": "CG-BF-250a (Management of Chemicals in Products)"
+  },
+  {
+    "industry": "Social Capital",
+    "topic": "CG-EC-220a (Data Privacy & Advertising Standards)"
+  },
+  {
+    "industry": "Social Capital",
+    "topic": "CG-EC-230a (Data Security)"
+  },
+  {
+    "industry": "Social Capital",
+    "topic": "CG-HP-250a (Product Environmental, Health, and Safety Performance)"
+  },
+  {
+    "industry": "Social Capital",
+    "topic": "CG-MR-230a (Data Security)"
+  },
+  {
+    "industry": "Social Capital",
+    "topic": "CG-TS-250a (Chemical & Safety Hazards of Products)"
+  },
+  {
+    "industry": "Social Capital",
+    "topic": "EM-CO-210a (Rights of Indigenous Peoples)"
+  },
+  {
+    "industry": "Social Capital",
+    "topic": "EM-CO-210b (Community Relations)"
+  },
+  {
+    "industry": "Social Capital",
+    "topic": "EM-EP-210a (Security, Human Rights & Rights of Indigenous Peoples)"
+  },
+  {
+    "industry": "Social Capital",
+    "topic": "EM-EP-210b (Community Relations)"
+  },
+  {
+    "industry": "Social Capital",
+    "topic": "EM-MM-210a (Security, Human Rights & Rights of Indigenous Peoples)"
+  },
+  {
+    "industry": "Social Capital",
+    "topic": "EM-MM-210b (Community Relations)"
+  },
+  {
+    "industry": "Social Capital",
+    "topic": "FB-AB-270a (Responsible Drinking & Marketing)"
+  },
+  {
+    "industry": "Social Capital",
+    "topic": "FB-AG-250a (Food Security)"
+  },
+  {
+    "industry": "Social Capital",
+    "topic": "FB-FR-230a (Data Security)"
+  },
+  {
+    "industry": "Social Capital",
+    "topic": "FB-FR-250a (Food Safety)"
+  },
+  {
+    "industry": "Social Capital",
+    "topic": "FB-FR-260a (Product Health & Nutrition)"
+  },
+  {
+    "industry": "Social Capital",
+    "topic": "FB-FR-270a (Product Labeling & Marketing)"
+  },
+  {
+    "industry": "Social Capital",
+    "topic": "FB-MP-250a (Food Safety)"
+  },
+  {
+    "industry": "Social Capital",
+    "topic": "FB-MP-260a (Antibiotic Use in Animal Production)"
+  },
+  {
+    "industry": "Social Capital",
+    "topic": "FB-NB-260a (Health & Nutrition)"
+  },
+  {
+    "industry": "Social Capital",
+    "topic": "FB-NB-270a (Product Labeling & Marketing)"
+  },
+  {
+    "industry": "Social Capital",
+    "topic": "FB-PF-250a (Food Safety)"
+  },
+  {
+    "industry": "Social Capital",
+    "topic": "FB-PF-260a (Health & Nutrition)"
+  },
+  {
+    "industry": "Social Capital",
+    "topic": "FB-PF-270a (Product Labeling & Marketing)"
+  },
+  {
+    "industry": "Social Capital",
+    "topic": "FB-RN-250a (Food Safety)"
+  },
+  {
+    "industry": "Social Capital",
+    "topic": "FB-RN-260a (Nutritional Content)"
+  },
+  {
+    "industry": "Social Capital",
+    "topic": "FB-TB-260a (Public Health)"
+  },
+  {
+    "industry": "Social Capital",
+    "topic": "FB-TB-270a (Marketing Practices)"
+  },
+  {
+    "industry": "Social Capital",
+    "topic": "FN-AC-270a (Transparent Information & Fair Advice for Customers)"
+  },
+  {
+    "industry": "Social Capital",
+    "topic": "FN-CB-230a (Data Security)"
+  },
+  {
+    "industry": "Social Capital",
+    "topic": "FN-CB-240a (Financial Inclusion & Capacity Building)"
+  },
+  {
+    "industry": "Social Capital",
+    "topic": "FN-CF-220a ( Customer Privacy)"
+  },
+  {
+    "industry": "Social Capital",
+    "topic": "FN-CF-230a (Data Security)"
+  },
+  {
+    "industry": "Social Capital",
+    "topic": "FN-CF-270a (Selling Practices)"
+  },
+  {
+    "industry": "Social Capital",
+    "topic": "FN-IN-270a (Transparent Information & Fair Advice for Customers)"
+  },
+  {
+    "industry": "Social Capital",
+    "topic": "FN-MF-270a (Lending Practices)"
+  },
+  {
+    "industry": "Social Capital",
+    "topic": "FN-MF-270b (Discriminatory Lending)"
+  },
+  {
+    "industry": "Social Capital",
+    "topic": "HC-BP-210a (Safety of Clinical Trial Participants)"
+  },
+  {
+    "industry": "Social Capital",
+    "topic": "HC-BP-240a (Access to Medicines)"
+  },
+  {
+    "industry": "Social Capital",
+    "topic": "HC-BP-250a (Drug Safety)"
+  },
+  {
+    "industry": "Social Capital",
+    "topic": "HC-BP-260a (Counterfeit Drugs)"
+  },
+  {
+    "industry": "Social Capital",
+    "topic": "HC-BP-270a (Ethical Marketing)"
+  },
+  {
+    "industry": "Social Capital",
+    "topic": "HC-DI-250a (Product Safety)"
+  },
+  {
+    "industry": "Social Capital",
+    "topic": "HC-DI-260a (Counterfeit Drugs)"
+  },
+  {
+    "industry": "Social Capital",
+    "topic": "HC-DR-230a (Data Security & Privacy)"
+  },
+  {
+    "industry": "Social Capital",
+    "topic": "HC-DR-250a (Drug Supply Chain Integrity)"
+  },
+  {
+    "industry": "Social Capital",
+    "topic": "HC-DR-260a (Management of Controlled Substances)"
+  },
+  {
+    "industry": "Social Capital",
+    "topic": "HC-DR-260b (Patient Health Outcomes)"
+  },
+  {
+    "industry": "Social Capital",
+    "topic": "HC-DY-230a (Patient Privacy & Electronic Health Records)"
+  },
+  {
+    "industry": "Social Capital",
+    "topic": "HC-DY-240a (Access for Low-Income Patients)"
+  },
+  {
+    "industry": "Social Capital",
+    "topic": "HC-DY-250a (Quality of Care & Patient Satisfaction)"
+  },
+  {
+    "industry": "Social Capital",
+    "topic": "HC-DY-260a (Management of Controlled Substances)"
+  },
+  {
+    "industry": "Social Capital",
+    "topic": "HC-DY-270a (Pricing & Billing Transparency)"
+  },
+  {
+    "industry": "Social Capital",
+    "topic": "HC-MC-230a (Customer Privacy & Technology Standards)"
+  },
+  {
+    "industry": "Social Capital",
+    "topic": "HC-MC-240a (Access to Coverage)"
+  },
+  {
+    "industry": "Social Capital",
+    "topic": "HC-MC-250a (Plan Performance)"
+  },
+  {
+    "industry": "Social Capital",
+    "topic": "HC-MC-260a (Improved Outcomes)"
+  },
+  {
+    "industry": "Social Capital",
+    "topic": "HC-MS-240a (Affordability & Pricing)"
+  },
+  {
+    "industry": "Social Capital",
+    "topic": "HC-MS-250a (Product Safety)"
+  },
+  {
+    "industry": "Social Capital",
+    "topic": "HC-MS-270a (Ethical Marketing)"
+  },
+  {
+    "industry": "Social Capital",
+    "topic": "IF-EN-250a (Structural Integrity & Safety)"
+  },
+  {
+    "industry": "Social Capital",
+    "topic": "IF-EU-240a (Energy Affordability)"
+  },
+  {
+    "industry": "Business & Innovation",
+    "topic": "CG-AA-430a (Environmental Impacts in the Supply Chain)"
+  },
+  {
+    "industry": "Business & Innovation",
+    "topic": "CG-AA-430b (Labor Conditions in the Supply Chain)"
+  },
+  {
+    "industry": "Business & Innovation",
+    "topic": "CG-AA-440a (Raw Materials Sourcing)"
+  },
+  {
+    "industry": "Business & Innovation",
+    "topic": "CG-AM-410a (Product Lifecycle Environmental Impacts)"
+  },
+  {
+    "industry": "Business & Innovation",
+    "topic": "CG-BF-410a (Product Lifecycle Environmental Impacts)"
+  },
+  {
+    "industry": "Business & Innovation",
+    "topic": "CG-BF-430a (Wood Supply Chain Management)"
+  },
+  {
+    "industry": "Business & Innovation",
+    "topic": "CG-EC-410a (Product Packaging & Distribution)"
+  },
+  {
+    "industry": "Business & Innovation",
+    "topic": "CG-HP-410a \n(Packaging Lifecycle Management)"
+  },
+  {
+    "industry": "Business & Innovation",
+    "topic": "CG-HP-430a (Environmental & Social Impacts of Palm Oil Supply Chain)"
+  },
+  {
+    "industry": "Business & Innovation",
+    "topic": "CG-MR-410a (Product Sourcing, Packaging & Marketing)"
+  },
+  {
+    "industry": "Business & Innovation",
+    "topic": "CG-TS-430a (Labor Conditions in the Supply Chain)"
+  },
+  {
+    "industry": "Business & Innovation",
+    "topic": "EM-CO-420a (Reserves Valuation & Capital Expenditures)"
+  },
+  {
+    "industry": "Business & Innovation",
+    "topic": "EM-CM-410a (Product Innovation)"
+  },
+  {
+    "industry": "Business & Innovation",
+    "topic": "EM-EP-420a (Reserves Valuation & Capital Expenditures)"
+  },
+  {
+    "industry": "Business & Innovation",
+    "topic": "EM-IS-430a (Supply Chain Management)"
+  },
+  {
+    "industry": "Business & Innovation",
+    "topic": "EM-RM-410a (Product Specifications & Clean Fuel Blends)"
+  },
+  {
+    "industry": "Business & Innovation",
+    "topic": "FB-AB-410a\n(Packaging Lifecycle Management)"
+  },
+  {
+    "industry": "Business & Innovation",
+    "topic": "FB-AB-430a (Environmental & Social Impacts of Ingredient Supply Chain)"
+  },
+  {
+    "industry": "Business & Innovation",
+    "topic": "FB-AB-440a\n(Ingredient Sourcing)"
+  },
+  {
+    "industry": "Business & Innovation",
+    "topic": "FB-AG-430a (Environmental & Social Impacts of Ingredient Supply Chain)"
+  },
+  {
+    "industry": "Business & Innovation",
+    "topic": "FB-AG-430b (GMO Management)"
+  },
+  {
+    "industry": "Business & Innovation",
+    "topic": "FB-AG-440a (Ingredient Sourcing)"
+  },
+  {
+    "industry": "Business & Innovation",
+    "topic": "FB-FR-430a (Management of Environmental & Social Impacts in the Supply Chain)"
+  },
+  {
+    "industry": "Business & Innovation",
+    "topic": "FB-MP-410a (Animal Care & Welfare)"
+  },
+  {
+    "industry": "Business & Innovation",
+    "topic": "FB-MP-430a (Environmental & Social Impacts of Animal Supply Chain)"
+  },
+  {
+    "industry": "Business & Innovation",
+    "topic": "FB-MP-440a (Animal & Feed Sourcing)"
+  },
+  {
+    "industry": "Business & Innovation",
+    "topic": "FB-NB-410a\n(Packaging Lifecycle Management)"
+  },
+  {
+    "industry": "Business & Innovation",
+    "topic": "FB-NB-430a (Environmental & Social Impacts of Ingredient Supply Chain)"
+  },
+  {
+    "industry": "Business & Innovation",
+    "topic": "FB-NB-440a (Ingredient Sourcing)"
+  },
+  {
+    "industry": "Business & Innovation",
+    "topic": "FB-PF-410a\n(Packaging Lifecycle Management)"
+  },
+  {
+    "industry": "Business & Innovation",
+    "topic": "FB-PF-430a (Environmental & Social Impacts of Ingredient Supply Chain)"
+  },
+  {
+    "industry": "Business & Innovation",
+    "topic": "FB-PF-440a (Ingredient Sourcing)"
+  },
+  {
+    "industry": "Business & Innovation",
+    "topic": "FB-RN-430a (Supply Chain Management & Food Sourcing)"
+  },
+  {
+    "industry": "Business & Innovation",
+    "topic": "FN-AC-410a (Incorporation of Environmental, Social, and Governance Factors in Investment Management & Advisory"
+  },
+  {
+    "industry": "Business & Innovation",
+    "topic": "FN-CB-410a (Incorporation of Environmental, Social, and Governance Factors in Credit Analysis)"
+  },
+  {
+    "industry": "Business & Innovation",
+    "topic": "FN-EX-410a (Promoting Transparent & Efficient Capital Markets)"
+  },
+  {
+    "industry": "Business & Innovation",
+    "topic": "FN-IB-410a (Incorporation of Environmental, Social, and Governance Factors in Investment Banking & Brokerage Activities)"
+  },
+  {
+    "industry": "Business & Innovation",
+    "topic": "FN-IN-410a (Incorporation of Environmental, Social, and Governance Factors in Investment Management)"
+  },
+  {
+    "industry": "Business & Innovation",
+    "topic": "FN-IN-410b (Policies Designed to Incentivize Responsible Behavior)"
+  },
+  {
+    "industry": "Business & Innovation",
+    "topic": "FN-IN-410c.2 (Gross exposure for each industry by asset class"
+  },
+  {
+    "industry": "Business & Innovation",
+    "topic": "FN-IN-410c.3 (Percentage of gross exposure included in the financed emissions calculation)"
+  },
+  {
+    "industry": "Business & Innovation",
+    "topic": "FN-IN-450a (Environmental Risk Exposure)"
+  },
+  {
+    "industry": "Business & Innovation",
+    "topic": "FN-MF-450a (Environmental Risk to Mortgaged Properties)"
+  },
+  {
+    "industry": "Business & Innovation",
+    "topic": "HC-BP-430a (Supply Chain Management)"
+  },
+  {
+    "industry": "Business & Innovation",
+    "topic": "HC-DI-410a\n(Product Lifecycle Management)"
+  },
+  {
+    "industry": "Business & Innovation",
+    "topic": "HC-DY-450a (Climate Change Impacts on Human Health & Infrastructure)"
+  },
+  {
+    "industry": "Business & Innovation",
+    "topic": "HC-MC-450a (Climate Change Impacts on Human Health)"
+  },
+  {
+    "industry": "Business & Innovation",
+    "topic": "HC-MS-410a\n(Product Design & Lifecycle Management)"
+  },
+  {
+    "industry": "Business & Innovation",
+    "topic": "HC-MS-430a (Supply Chain Management)"
+  },
+  {
+    "industry": "Business & Innovation",
+    "topic": "IF-EN-410a (Lifecycle Impacts of Buildings & Infrastructure)"
+  },
+  {
+    "industry": "Business & Innovation",
+    "topic": "IF-EN-410b (Climate Impacts of Business Mix)"
+  },
+  {
+    "industry": "Business & Innovation",
+    "topic": "IF-EU-420a (End-Use Efficiency & Demand)"
+  },
+  {
+    "industry": "Business & Innovation",
+    "topic": "IF-GU-420a (End-Use Efficiency)"
+  },
+  {
+    "industry": "Business & Innovation",
+    "topic": "IF-HB-410a (Design for Resource Efficiency)"
+  },
+  {
+    "industry": "Business & Innovation",
+    "topic": "IF-HB-410b (Community Impacts of New Developments)"
+  },
+  {
+    "industry": "Business & Innovation",
+    "topic": "IF-HB-420a (Climate Change Adaptation)"
+  },
+  {
+    "industry": "Business & Innovation",
+    "topic": "IF-HB-410b\n(Community Impacts of New Developments)"
+  },
+  {
+    "industry": "Business & Innovation",
+    "topic": "IF-RE-410a (Management of Tenant Sustainability Impacts)"
+  },
+  {
+    "industry": "Business & Innovation",
+    "topic": "IF-RE-450a (Climate Change Adaptation)"
+  },
+  {
+    "industry": "Business & Innovation",
+    "topic": "IF-RS-410a (Sustainability Services)"
+  },
+  {
+    "industry": "Business & Innovation",
+    "topic": "IF-WM-420a (Recycling & Resource Recovery)"
+  },
+  {
+    "industry": "Business & Innovation",
+    "topic": "IF-WU-420a (End-Use Efficiency)"
+  },
+  {
+    "industry": "Business & Innovation",
+    "topic": "IF-WU-440a (Water Supply Resilience)"
+  },
+  {
+    "industry": "Business & Innovation",
+    "topic": "IF-WU-450a (Network Resiliency & Impacts of Climate Change)"
+  },
+  {
+    "industry": "Business & Innovation",
+    "topic": "RR-BI-410a (Lifecycle Emissions Balance)"
+  },
+  {
+    "industry": "Business & Innovation",
+    "topic": "RR-BI-430a (Sourcing & Environmental Impacts of Feedstock Production)"
+  },
+  {
+    "industry": "Business & Innovation",
+    "topic": "RR-FC-410a (Product Efficiency)"
+  },
+  {
+    "industry": "Business & Innovation",
+    "topic": "RR-FC-410b (Product End-of-life Management)"
+  },
+  {
+    "industry": "Business & Innovation",
+    "topic": "RR-FC-440a (Materials Sourcing)"
+  },
+  {
+    "industry": "Business & Innovation",
+    "topic": "RR-FM-450a\n(Climate Change Adaptation)"
+  },
+  {
+    "industry": "Business & Innovation",
+    "topic": "RR-PP-430a\n(Supply Chain Management)"
+  },
+  {
+    "industry": "Business & Innovation",
+    "topic": "RR-ST-410a (Management of Energy Infrastructure Integration & Related Regulations)"
+  },
+  {
+    "industry": "Business & Innovation",
+    "topic": "RR-ST-410b\n(Product End-of-life Management)"
+  },
+  {
+    "industry": "Business & Innovation",
+    "topic": "RR-ST-440a (Materials Sourcing)"
+  },
+  {
+    "industry": "Business & Innovation",
+    "topic": "RR-WT-410a\n(Ecological Impacts of Project Development)"
+  },
+  {
+    "industry": "Business & Innovation",
+    "topic": "RR-WT-440a (Materials Sourcing)"
+  },
+  {
+    "industry": "Business & Innovation",
+    "topic": "RR-WT-440b (Materials Efficiency)"
+  },
+  {
+    "industry": "Business & Innovation",
+    "topic": "RT-AE-410a (Fuel Economy & Emissions in Use-phase)"
+  },
+  {
+    "industry": "Business & Innovation",
+    "topic": "RT-AE-440a (Materials Sourcing)"
+  },
+  {
+    "industry": "Business & Innovation",
+    "topic": "RT-CH-410a (Product Design for Use-phase Efficiency)"
+  },
+  {
+    "industry": "Business & Innovation",
+    "topic": "RT-CH-410b (Safety & Environmental Stewardship of Chemicals)"
+  },
+  {
+    "industry": "Business & Innovation",
+    "topic": "RT-CH-410c (Genetically Modified Organisms)"
+  },
+  {
+    "industry": "Business & Innovation",
+    "topic": "RT-CP-410a (Product Lifecycle Management)"
+  },
+  {
+    "industry": "Business & Innovation",
+    "topic": "RT-CP-430a (Supply Chain Management)"
+  },
+  {
+    "industry": "Business & Innovation",
+    "topic": "RT-EE-410a (Product Lifecycle Management)"
+  },
+  {
+    "industry": "Business & Innovation",
+    "topic": "RT-EE-440a (Materials Sourcing)"
+  },
+  {
+    "industry": "Business & Innovation",
+    "topic": "RT-IG-410a (Fuel Economy & Emissions in Use-phase)"
+  },
+  {
+    "industry": "Business & Innovation",
+    "topic": "RT-IG-440a (Materials Sourcing)"
+  },
+  {
+    "industry": "Business & Innovation",
+    "topic": "RT-IG-440b (Remanufacturing Design & Services)"
+  },
+  {
+    "industry": "Business & Innovation",
+    "topic": "SV-HL-450a (Climate Change Adaptation)"
+  },
+  {
+    "industry": "Business & Innovation",
+    "topic": "RT-IG-440b\n(Remanufacturing Design & Services)"
+  },
+  {
+    "industry": "Business & Innovation",
+    "topic": "TC-ES-410a (Product Lifecycle Management)"
+  },
+  {
+    "industry": "Business & Innovation",
+    "topic": "TC-ES-440a (Materials Sourcing)"
+  },
+  {
+    "industry": "Business & Innovation",
+    "topic": "TC-HW-410a\nProduct Lifecycle Management"
+  },
+  {
+    "industry": "Business & Innovation",
+    "topic": "TC-HW-430a (Supply Chain Management)"
+  },
+  {
+    "industry": "Business & Innovation",
+    "topic": "TC-HW-440a (Materials Sourcing)"
+  },
+  {
+    "industry": "Business & Innovation",
+    "topic": "TC-SC-410a (Product Lifecycle Management)"
+  },
+  {
+    "industry": "Business & Innovation",
+    "topic": "TC-SC-440a (Materials Sourcing)"
+  },
+  {
+    "industry": "Business & Innovation",
+    "topic": "TC-TL-440a\n(Product End-of-life Management)"
+  },
+  {
+    "industry": "Business & Innovation",
+    "topic": "TR-AF-430a (Supply Chain Management)"
+  },
+  {
+    "industry": "Business & Innovation",
+    "topic": "TR-AP-410a (Design for Fuel Efficiency)"
+  },
+  {
+    "industry": "Business & Innovation",
+    "topic": "TR-AP-440a (Materials Sourcing)"
+  },
+  {
+    "industry": "Business & Innovation",
+    "topic": "TR-AP-440b (Materials Efficiency)"
+  },
+  {
+    "industry": "Business & Innovation",
+    "topic": "TR-AU-410a (Fuel Economy & Use-phase Emissions)"
+  },
+  {
+    "industry": "Business & Innovation",
+    "topic": "TR-AU-440a (Materials Sourcing)"
+  },
+  {
+    "industry": "Business & Innovation",
+    "topic": "TR-AU-440b (Materials Efficiency & Recycling)"
+  },
+  {
+    "industry": "Business & Innovation",
+    "topic": "TR-CR-410a (Fleet Fuel Economy & Utilization)"
+  },
+  {
+    "industry": "Human Capital",
+    "topic": "CG-EC-330a (Employee Recruitment, Inclusion & Performance)"
+  },
+  {
+    "industry": "Human Capital",
+    "topic": "CG-MR-310a\n(Labor Practices)"
+  },
+  {
+    "industry": "Human Capital",
+    "topic": "CG-MR-330a (Workforce Diversity & Inclusion)"
+  },
+  {
+    "industry": "Human Capital",
+    "topic": "EM-CO-310a (Labor Relations)"
+  },
+  {
+    "industry": "Human Capital",
+    "topic": "EM-CO-320a (Workforce Health & Safety)"
+  },
+  {
+    "industry": "Human Capital",
+    "topic": "EM-CM-320a (Workforce Health & Safety)"
+  },
+  {
+    "industry": "Human Capital",
+    "topic": "EM-EP-320a (Workforce Health & Safety)"
+  },
+  {
+    "industry": "Human Capital",
+    "topic": "EM-IS-320a (Workforce Health & Safety)"
+  },
+  {
+    "industry": "Human Capital",
+    "topic": "EM-MM-310a\n(Labor Relations)"
+  },
+  {
+    "industry": "Human Capital",
+    "topic": "EM-MM-320a (Workforce Health & Safety)"
+  },
+  {
+    "industry": "Human Capital",
+    "topic": "EM-RM-320a (Workforce Health & Safety)"
+  },
+  {
+    "industry": "Human Capital",
+    "topic": "EM-SV-320a (Workforce Health & Safety)"
+  },
+  {
+    "industry": "Human Capital",
+    "topic": "FB-AG-320a (Workforce Health & Safety)"
+  },
+  {
+    "industry": "Human Capital",
+    "topic": "FB-FR-310a\n(Labor Practices)"
+  },
+  {
+    "industry": "Human Capital",
+    "topic": "FB-MP-320a (Workforce Health & Safety)"
+  },
+  {
+    "industry": "Human Capital",
+    "topic": "FB-RN-310a\n(Labor Practices)"
+  },
+  {
+    "industry": "Human Capital",
+    "topic": "FN-AC-330a (Employee Diversity & Inclusion)"
+  },
+  {
+    "industry": "Human Capital",
+    "topic": "FN-IB-330a (Employee Diversity & Inclusion)"
+  },
+  {
+    "industry": "Human Capital",
+    "topic": "HC-BP-330a (Employee Recruitment, Development & Retention)"
+  },
+  {
+    "industry": "Human Capital",
+    "topic": "HC-DY-330a\n(Employee Recruitment, Development & Retention)"
+  },
+  {
+    "industry": "Human Capital",
+    "topic": "HC-DY-320a (Employee Health & Safety)"
+  },
+  {
+    "industry": "Human Capital",
+    "topic": "IF-EN-320a (Workforce Health & Safety)"
+  },
+  {
+    "industry": "Human Capital",
+    "topic": "IF-EU-320a (Workforce Health & Safety)"
+  },
+  {
+    "industry": "Human Capital",
+    "topic": "IF-HB-320a (Workforce Health & Safety)"
+  },
+  {
+    "industry": "Human Capital",
+    "topic": "IF-WM-310a (Labor Practices)"
+  },
+  {
+    "industry": "Human Capital",
+    "topic": "IF-WM-320a (Workforce Health & Safety)"
+  },
+  {
+    "industry": "Human Capital",
+    "topic": "RR-FC-320a (Workforce Health & Safety)"
+  },
+  {
+    "industry": "Human Capital",
+    "topic": "RR-WT-320a (Workforce Health & Safety)"
+  },
+  {
+    "industry": "Human Capital",
+    "topic": "RT-CH-320a (Workforce Health & Safety)"
+  },
+  {
+    "industry": "Human Capital",
+    "topic": "RT-IG-320a (Employee Health & Safety)"
+  },
+  {
+    "industry": "Human Capital",
+    "topic": "SV-AD-330a (Workforce Diversity & Inclusion)"
+  },
+  {
+    "industry": "Human Capital",
+    "topic": "SV-CA-320a (Smoke-free Casinos)"
+  },
+  {
+    "industry": "Human Capital",
+    "topic": "SV-HL-310a\n(Labor Practices)"
+  },
+  {
+    "industry": "Human Capital",
+    "topic": "SV-LF-320a (Workforce Safety)"
+  },
+  {
+    "industry": "Human Capital",
+    "topic": "SV-PS-330a\n(Workforce Diversity & Engagement)"
+  },
+  {
+    "industry": "Human Capital",
+    "topic": "TC-ES-310a (Labor Practices)"
+  },
+  {
+    "industry": "Human Capital",
+    "topic": "TC-ES-320a (Labor Conditions)"
+  },
+  {
+    "industry": "Human Capital",
+    "topic": "TC-HW-330a (Employee Diversity & Inclusion)"
+  },
+  {
+    "industry": "Human Capital",
+    "topic": "TC-IM-330a\n(Employee Recruitment, Inclusion & Performance)"
+  },
+  {
+    "industry": "Human Capital",
+    "topic": "TC-SC-320a (Employee Health & Safety)"
+  },
+  {
+    "industry": "Human Capital",
+    "topic": "TC-SC-330a (Recruiting & Managing a Global & Skilled Workforce)"
+  },
+  {
+    "industry": "Human Capital",
+    "topic": "TC-SI-330a (Recruiting & Managing a Global, Diverse & Skilled Workforce)"
+  },
+  {
+    "industry": "Human Capital",
+    "topic": "TR-AF-310a (Labor Practices)"
+  },
+  {
+    "industry": "Human Capital",
+    "topic": "TR-AF-320a (Employee Health & Safety)"
+  },
+  {
+    "industry": "Human Capital",
+    "topic": "TR-AL-310a\n(Labor Practices)"
+  },
+  {
+    "industry": "Human Capital",
+    "topic": "TR-AU-310a (Labor Practices)"
+  },
+  {
+    "industry": "Human Capital",
+    "topic": "TR-CL-310a (Labor Practices)"
+  },
+  {
+    "industry": "Human Capital",
+    "topic": "TR-CL-320a (Employee Health & Safety)"
+  },
+  {
+    "industry": "Human Capital",
+    "topic": "TR-MT-320a (Employee Health & Safety)"
+  },
+  {
+    "industry": "Human Capital",
+    "topic": "TR-RA-320a (Employee Health & Safety)"
+  },
+  {
+    "industry": "Human Capital",
+    "topic": "TR-RO-320a (Driver Working Conditions)"
+  },
+  {
+    "industry": "Leadership & Governance",
+    "topic": "EM-CM-520a (Pricing Integrity & Transparency)"
+  },
+  {
+    "industry": "Leadership & Governance",
+    "topic": "EM-EP-510a (Business Ethics & Transparency)"
+  },
+  {
+    "industry": "Leadership & Governance",
+    "topic": "EM-EP-530a (Management of the Legal & Regulatory Environment)"
+  },
+  {
+    "industry": "Leadership & Governance",
+    "topic": "EM-EP-540a (Critical Incident Risk Management)"
+  },
+  {
+    "industry": "Leadership & Governance",
+    "topic": "EM-MD-520a (Competitive Behavior)"
+  },
+  {
+    "industry": "Leadership & Governance",
+    "topic": "EM-MD-540a (Operational Safety, Emergency Preparedness & Response)"
+  },
+  {
+    "industry": "Leadership & Governance",
+    "topic": "EM-MM-510a (Business Ethics & Transparency)"
+  },
+  {
+    "industry": "Leadership & Governance",
+    "topic": "EM-SV-510a (Business Ethics & Payments Transparency)"
+  },
+  {
+    "industry": "Leadership & Governance",
+    "topic": "EM-SV-530a (Management of the Legal & Regulatory Environment)"
+  },
+  {
+    "industry": "Leadership & Governance",
+    "topic": "EM-SV-540a (Critical Incident Risk Management)"
+  },
+  {
+    "industry": "Leadership & Governance",
+    "topic": "EM-RM-520a (Pricing Integrity & Transparency)"
+  },
+  {
+    "industry": "Leadership & Governance",
+    "topic": "EM-RM-530a (Management of the Legal & Regulatory Environment)"
+  },
+  {
+    "industry": "Leadership & Governance",
+    "topic": "EM-RM-540a (Critical Incident Risk Management)"
+  },
+  {
+    "industry": "Leadership & Governance",
+    "topic": "FN-AC-510a (Business Ethics)"
+  },
+  {
+    "industry": "Leadership & Governance",
+    "topic": "FN-CB-510a (Business Ethics)"
+  },
+  {
+    "industry": "Leadership & Governance",
+    "topic": "FN-CB-550a (Systemic Risk Management)"
+  },
+  {
+    "industry": "Leadership & Governance",
+    "topic": "FN-EX-510a (Managing Conflicts of Interest)"
+  },
+  {
+    "industry": "Leadership & Governance",
+    "topic": "FN-EX-550a (Managing Business Continuity & Technology Risks)"
+  },
+  {
+    "industry": "Leadership & Governance",
+    "topic": "FN-IB-510a (Business Ethics)"
+  },
+  {
+    "industry": "Leadership & Governance",
+    "topic": "FN-IB-510b (Professional Integrity)"
+  },
+  {
+    "industry": "Leadership & Governance",
+    "topic": "FN-IB-550a (Systemic Risk Management)"
+  },
+  {
+    "industry": "Leadership & Governance",
+    "topic": "FN-IB-550b\n(Employee Incentives & Risk Taking)"
+  },
+  {
+    "industry": "Leadership & Governance",
+    "topic": "FN-IN-550a (Systemic Risk Management)"
+  },
+  {
+    "industry": "Leadership & Governance",
+    "topic": "HC-BP-510a (Business Ethics)"
+  },
+  {
+    "industry": "Leadership & Governance",
+    "topic": "HC-DI-510a (Business Ethics)"
+  },
+  {
+    "industry": "Leadership & Governance",
+    "topic": "HC-DY-510a (Fraud & Unnecessary Procedures)"
+  },
+  {
+    "industry": "Leadership & Governance",
+    "topic": "HC-MS-510a (Business Ethics)"
+  },
+  {
+    "industry": "Leadership & Governance",
+    "topic": "IF-EN-510a (Business Ethics)"
+  },
+  {
+    "industry": "Leadership & Governance",
+    "topic": "IF-EU-540a (Nuclear Safety & Emergency Management)"
+  },
+  {
+    "industry": "Leadership & Governance",
+    "topic": "IF-EU-550a (Grid Resiliency)"
+  },
+  {
+    "industry": "Leadership & Governance",
+    "topic": "IF-GU-540a\n(Integrity of Gas Delivery Infrastructure)"
+  },
+  {
+    "industry": "Leadership & Governance",
+    "topic": "IF-RS-510a (Transparent Information & Management of Conflict of Interest)"
+  },
+  {
+    "industry": "Leadership & Governance",
+    "topic": "RR-BI-530a (Management of the Legal & Regulatory Environment)"
+  },
+  {
+    "industry": "Leadership & Governance",
+    "topic": "RR-BI-540a (Operational Safety, Emergency Preparedness & Response)"
+  },
+  {
+    "industry": "Leadership & Governance",
+    "topic": "RT-AE-510a (Business Ethics)"
+  },
+  {
+    "industry": "Leadership & Governance",
+    "topic": "RT-CH-530a (Management of the Legal & Regulatory Environment)"
+  },
+  {
+    "industry": "Leadership & Governance",
+    "topic": "RT-CH-540a (Operational Safety, Emergency Preparedness & Response)"
+  },
+  {
+    "industry": "Leadership & Governance",
+    "topic": "RT-EE-510a (Business Ethics)"
+  },
+  {
+    "industry": "Leadership & Governance",
+    "topic": "SV-CA-510a (Internal Controls on Money Laundering)"
+  },
+  {
+    "industry": "Leadership & Governance",
+    "topic": "SV-ME-520a (Intellectual Property Protection & Media Piracy)"
+  },
+  {
+    "industry": "Leadership & Governance",
+    "topic": "SV-PS-510a (Professional Integrity)"
+  },
+  {
+    "industry": "Leadership & Governance",
+    "topic": "TC-IM-520a (Intellectual Property Protection & Competitive Behavior)"
+  },
+  {
+    "industry": "Leadership & Governance",
+    "topic": "TC-SC-520a (Intellectual Property Protection & Competitive Behavior)"
+  },
+  {
+    "industry": "Leadership & Governance",
+    "topic": "TC-SI-520a (Intellectual Property Protection & Competitive Behavior)"
+  },
+  {
+    "industry": "Leadership & Governance",
+    "topic": "TC-SI-550a (Managing Systemic Risks from Technology Disruptions)"
+  },
+  {
+    "industry": "Leadership & Governance",
+    "topic": "TC-TL-520a (Competitive Behavior & Open Internet)"
+  },
+  {
+    "industry": "Leadership & Governance",
+    "topic": "TC-TL-550a (Managing Systemic Risks from Technology Disruptions)"
+  },
+  {
+    "industry": "Leadership & Governance",
+    "topic": "TR-AF-540a (Accident & Safety Management)"
+  },
+  {
+    "industry": "Leadership & Governance",
+    "topic": "TR-AL-520a (Competitive Behavior)"
+  }
+]

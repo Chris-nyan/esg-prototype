@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom'; // Import useNavigate
+import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import * as XLSX from 'xlsx';
 import { Button } from "@/components/ui/button";
@@ -9,9 +9,9 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { Upload, Download, Loader2, Leaf, Wand2, Save, CheckCircle } from 'lucide-react';
+import { Upload, Download, Loader2, Sparkles, Wand2, Save, CheckCircle2, Database, FileText } from 'lucide-react';
+import { cn } from '@/lib/utils';
 
-// ... (esgQuotes array and other components remain the same) ...
 const esgQuotes = [
   "The future is green energy, sustainability, renewable energy.",
   "Good ESG performance is a sign of a well-managed company.",
@@ -19,7 +19,7 @@ const esgQuotes = [
 ];
 
 const DataExtractionPage = () => {
-  const navigate = useNavigate(); // Initialize useNavigate
+  const navigate = useNavigate();
   const [prompt, setPrompt] = useState('Extract the total Scope 1 and Scope 2 emissions in tonnes.');
   const [textContent, setTextContent] = useState('');
   const [file, setFile] = useState(null);
@@ -33,7 +33,6 @@ const DataExtractionPage = () => {
   const [tableHeaders, setTableHeaders] = useState([]);
   const [tableRows, setTableRows] = useState([]);
 
-  // ... (useEffect, handleFileChange, handleTextChange, processExtractedData, handleDownloadExcel, handleSubmit functions remain the same) ...
   useEffect(() => {
     if (isLoading) {
       const randomIndex = Math.floor(Math.random() * esgQuotes.length);
@@ -109,7 +108,6 @@ const DataExtractionPage = () => {
     }
   };
 
-
   const handleSaveToDataHub = async () => {
     if (!extractedData) return;
     setIsSaving(true);
@@ -125,7 +123,7 @@ const DataExtractionPage = () => {
           }
         }
       }
-      setIsSuccessOpen(true); // Show success dialog
+      setIsSuccessOpen(true);
     } catch (error) {
       console.error("Failed to save data to hub:", error);
       alert("Error: Could not save data.");
@@ -140,136 +138,233 @@ const DataExtractionPage = () => {
   };
 
   return (
-    <div className="space-y-6">
-      {/* ... (The rest of the component JSX remains the same, with the new dialogs added at the end) ... */}
-      <div className="flex items-center gap-2">
-        <h1 className="text-2xl font-bold">AI-Powered Data Extraction</h1>
+    <div className="space-y-8 pb-10">
+      
+      {/* Header Section */}
+      <div className="mb-8">
+        <h1 className="text-3xl font-bold text-slate-900 tracking-tight flex items-center gap-3">
+          AI Data Extraction
+        </h1>
+        <p className="text-slate-500 mt-2 max-w-3xl leading-relaxed">
+          Automatically pull key ESG metrics from your documents. Upload a file or paste text, give the AI a prompt, and let it seamlessly extract the data into structured tables.
+        </p>
       </div>
-      <p className="text-gray-500">
-        Automatically pull key ESG data from your documents. Simply upload a file or paste text, tell the AI what you're looking for, and let it do the work.
-      </p>
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
-        <Card>
-          <CardHeader>
-            <CardTitle>1. Provide Your Data</CardTitle> <br />
-            <CardDescription>Upload a PDF document or paste text content below.</CardDescription>
+
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+        
+        {/* Left Column: Input Form */}
+        <Card className="border-slate-200 shadow-sm rounded-2xl overflow-hidden">
+          <CardHeader className="bg-slate-50/50 border-b border-slate-100 pb-6">
+            <CardTitle className="text-xl flex items-center gap-2 text-slate-800">
+              <span className="flex items-center justify-center h-6 w-6 rounded-full bg-blue-100 text-blue-700 text-sm font-bold">1</span>
+              Provide Source Data
+            </CardTitle>
+            <CardDescription className="text-slate-500">
+              Upload a document or paste text, then define your extraction goal.
+            </CardDescription>
           </CardHeader>
-          <CardContent className="space-y-4">
-            <div className="space-y-2">
-              <Label htmlFor="prompt">What data do you want to extract?</Label>
-              <Input id="prompt" value={prompt} onChange={(e) => setPrompt(e.target.value)} placeholder="e.g., Extract total energy consumption in MWh" />
+          <CardContent className="space-y-6 pt-6">
+            
+            <div className="space-y-2.5">
+              <Label htmlFor="prompt" className="text-sm font-semibold text-slate-700">What data are you looking for?</Label>
+              <Input 
+                id="prompt" 
+                value={prompt} 
+                onChange={(e) => setPrompt(e.target.value)} 
+                placeholder="e.g., Extract total energy consumption in MWh" 
+                className="bg-slate-50 border-slate-200 focus-visible:ring-blue-600 h-11 rounded-xl"
+              />
             </div>
-            <div className="space-y-2">
-              <Label htmlFor="fileUpload">Upload a Document (PDF)</Label>
-              <div className="flex items-center justify-center w-full">
-                <label htmlFor="fileUpload" className="flex flex-col items-center justify-center w-full h-32 border-2 border-dashed rounded-lg cursor-pointer hover:bg-gray-50">
-                  <div className="flex flex-col items-center justify-center pt-5 pb-6">
-                    <Upload className="w-8 h-8 mb-2 text-gray-500" />
-                    <p className="text-sm text-gray-500"><span className="font-semibold">Click to upload</span> or drag & drop</p>
+
+            <div className="space-y-2.5">
+              <Label htmlFor="fileUpload" className="text-sm font-semibold text-slate-700">Upload Document (PDF)</Label>
+              <label 
+                htmlFor="fileUpload" 
+                className={cn(
+                  "flex flex-col items-center justify-center w-full h-36 border-2 border-dashed rounded-xl cursor-pointer transition-all duration-200",
+                  file ? "border-blue-400 bg-blue-50/50" : "border-slate-300 bg-slate-50 hover:bg-blue-50 hover:border-blue-300"
+                )}
+              >
+                <div className="flex flex-col items-center justify-center pt-5 pb-6">
+                  <div className={cn("p-3 rounded-full mb-3", file ? "bg-blue-100 text-blue-600" : "bg-white border border-slate-200 text-slate-400 shadow-sm")}>
+                    {file ? <FileText className="w-6 h-6" /> : <Upload className="w-6 h-6" />}
                   </div>
-                  <Input id="fileUpload" type="file" className="hidden" onChange={handleFileChange} accept=".pdf" />
-                </label>
-              </div>
-              {file && <p className="text-sm text-gray-600 mt-2">Selected file: {file.name}</p>}
+                  <p className="text-sm text-slate-600">
+                    {file ? <span className="font-semibold text-blue-700">{file.name}</span> : <span><span className="font-semibold text-blue-600">Click to upload</span> or drag & drop</span>}
+                  </p>
+                </div>
+                <Input id="fileUpload" type="file" className="hidden" onChange={handleFileChange} accept=".pdf" />
+              </label>
             </div>
-            <div className="relative">
-                <div className="absolute inset-0 flex items-center"><span className="w-full border-t" /></div>
-                <div className="relative flex justify-center text-xs uppercase"><span className="bg-white px-2 text-muted-foreground">Or</span></div>
+
+            <div className="relative py-2">
+                <div className="absolute inset-0 flex items-center"><span className="w-full border-t border-slate-200" /></div>
+                <div className="relative flex justify-center text-xs font-bold uppercase tracking-widest text-slate-400">
+                  <span className="bg-white px-3">Or Paste Text</span>
+                </div>
             </div>
-            <div className="space-y-2">
-              <Label htmlFor="textContent">Paste Email Content</Label>
-              <Textarea id="textContent" rows={6} value={textContent} onChange={handleTextChange} placeholder="Paste the body of an email or other text here..." />
+
+            <div className="space-y-2.5">
+              <Textarea 
+                id="textContent" 
+                rows={5} 
+                value={textContent} 
+                onChange={handleTextChange} 
+                placeholder="Paste the body of an email, report, or other raw text here..." 
+                className="bg-slate-50 border-slate-200 focus-visible:ring-blue-600 rounded-xl resize-none"
+              />
             </div>
-            <Button type="button" onClick={handleSubmit} disabled={isLoading} className="w-full bg-green-700 hover:bg-green-800 text-white">
-              <Wand2 className="h-4 w-4 mr-2" />
-              {isLoading ? 'Extracting...' : 'Extract Data'}
+
+            <Button 
+              type="button" 
+              onClick={handleSubmit} 
+              disabled={isLoading || (!prompt || (!file && !textContent))} 
+              className="w-full h-12 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-xl shadow-md shadow-blue-600/20 transition-all group"
+            >
+              {isLoading ? (
+                <>Processing Data...</>
+              ) : (
+                <>
+                  <Sparkles className="h-4 w-4 mr-2 group-hover:scale-110 transition-transform" /> Extract Data
+                </>
+              )}
             </Button>
+            
+            {error && (
+              <div className="p-3 mt-4 rounded-lg bg-red-50 border border-red-200 text-sm text-red-600 text-center font-medium">
+                {error}
+              </div>
+            )}
           </CardContent>
         </Card>
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between">
+
+        {/* Right Column: Output Data */}
+        <Card className="border-slate-200 shadow-sm rounded-2xl overflow-hidden flex flex-col h-full min-h-[500px]">
+          <CardHeader className="bg-slate-50/50 border-b border-slate-100 pb-6 flex flex-col sm:flex-row sm:items-start justify-between gap-4">
             <div>
-              <CardTitle>2. Review Extracted Data</CardTitle> <br />
-              <CardDescription>Verify the data extracted by the AI.</CardDescription>
+              <CardTitle className="text-xl flex items-center gap-2 text-slate-800">
+                <span className="flex items-center justify-center h-6 w-6 rounded-full bg-blue-100 text-blue-700 text-sm font-bold">2</span>
+                Review & Export
+              </CardTitle>
+              <CardDescription className="text-slate-500 mt-1">
+                Verify the structured data extracted by the AI.
+              </CardDescription>
             </div>
-            
+            <div className="flex gap-2">
+                <Button 
+                  variant="outline" 
+                  size="sm"
+                  onClick={handleDownloadExcel} 
+                  disabled={!extractedData || tableRows.length === 0}
+                  className="border-slate-200 text-slate-700 hover:bg-slate-50 hover:text-blue-600 transition-colors font-medium rounded-lg"
+                >
+                  <Download className="h-4 w-4 mr-2" /> Export
+                </Button>
+                <Button 
+                  size="sm"
+                  className="bg-slate-900 hover:bg-slate-800 text-white font-medium rounded-lg shadow-sm" 
+                  onClick={handleSaveToDataHub} 
+                  disabled={!extractedData || isSaving}
+                >
+                  {isSaving ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <Save className="h-4 w-4 mr-2" />}
+                  Save to Hub
+                </Button>
+            </div>
           </CardHeader>
-          <CardContent>
-            <div className="flex gap-3 justify-center">
-                <Button variant="outline" onClick={handleDownloadExcel} disabled={!extractedData || tableRows.length === 0}>
-                    <Download className="h-4 w-4 mr-2 text-green-800" />
-                    Download
-                </Button>
-                <Button variant="outline" className="bg-green-800 text-white" onClick={handleSaveToDataHub} disabled={!extractedData || isSaving}>
-                    <Save className="h-4 w-4 mr-2 text-white" />
-                    {isSaving ? 'Saving...' : 'Save to Data Hub'}
-                </Button>
-            </div>
+          
+          <CardContent className="p-0 flex-1 flex flex-col overflow-hidden">
             {extractedData ? (
               tableRows.length > 0 ? (
-                <Table>
-                  <TableHeader>
-                    <TableRow>
-                      {tableHeaders.map((header, index) => (
-                        <TableHead key={index}>{header}</TableHead>
-                      ))}
-                    </TableRow>
-                  </TableHeader>
-                  <TableBody>
-                    {tableRows.map((row, rowIndex) => (
-                      <TableRow key={rowIndex}>
-                        {row.map((cell, cellIndex) => (
-                          <TableCell key={cellIndex}>{String(cell)}</TableCell>
+                <div className="overflow-x-auto">
+                  <Table>
+                    <TableHeader className="bg-slate-50">
+                      <TableRow className="border-slate-200 hover:bg-slate-50">
+                        {tableHeaders.map((header, index) => (
+                          <TableHead key={index} className="font-semibold text-slate-700 whitespace-nowrap">
+                            {header}
+                          </TableHead>
                         ))}
                       </TableRow>
-                    ))}
-                  </TableBody>
-                </Table>
+                    </TableHeader>
+                    <TableBody>
+                      {tableRows.map((row, rowIndex) => (
+                        <TableRow key={rowIndex} className="border-slate-100 hover:bg-slate-50/50 transition-colors">
+                          {row.map((cell, cellIndex) => (
+                            <TableCell key={cellIndex} className="text-slate-600">
+                              {String(cell)}
+                            </TableCell>
+                          ))}
+                        </TableRow>
+                      ))}
+                    </TableBody>
+                  </Table>
+                </div>
               ) : (
-                <div className="text-center py-12 text-gray-500">
-                  <p>The AI could not find structured data matching your request.</p>
+                <div className="flex flex-col items-center justify-center flex-1 p-12 text-center">
+                  <div className="h-16 w-16 bg-amber-50 text-amber-500 rounded-full flex items-center justify-center mb-4">
+                    <Database className="h-8 w-8 opacity-50" />
+                  </div>
+                  <h3 className="text-lg font-semibold text-slate-800">No Structured Data Found</h3>
+                  <p className="text-slate-500 mt-2 max-w-sm">The AI analyzed the content but couldn't find data matching your prompt. Try refining your request.</p>
                 </div>
               )
             ) : (
-              <div className="text-center py-12 text-gray-500">
-                <p>Your extracted data will appear here.</p>
+              <div className="flex flex-col items-center justify-center flex-1 p-12 text-center bg-slate-50/30">
+                <div className="h-20 w-20 bg-slate-100 text-slate-300 rounded-full flex items-center justify-center mb-5 shadow-inner">
+                  <Wand2 className="h-10 w-10" />
+                </div>
+                <h3 className="text-lg font-semibold text-slate-800">Awaiting Data</h3>
+                <p className="text-slate-500 mt-2 max-w-sm">Upload your document and run the extraction to see the structured results appear here.</p>
               </div>
             )}
           </CardContent>
         </Card>
       </div>
-       {error && <p className="text-red-500 text-center mt-4">{error}</p>}
+
+      {/* --- Loading Dialog --- */}
       <Dialog open={isLoading}>
-        <DialogContent className="sm:max-w-md bg-white p-0" hideCloseButton>
-          <DialogHeader className="p-6 pb-4 bg-green-100 rounded-t-lg">
-            <div className="flex items-center gap-2">
-              <Leaf className="h-6 w-6 text-green-800" />
-              <DialogTitle className="text-xl font-bold text-green-900">Extracting Data</DialogTitle>
+        <DialogContent className="sm:max-w-md bg-white p-0 rounded-2xl border-slate-200 shadow-2xl overflow-hidden" hideCloseButton>
+          <div className="p-8 text-center bg-gradient-to-b from-blue-50 to-white">
+            <div className="flex items-center justify-center mb-6">
+              <div className="relative">
+                <div className="absolute inset-0 rounded-full blur-xl bg-blue-200 animate-pulse"></div>
+                <div className="relative bg-white p-4 rounded-full shadow-md border border-blue-100 text-blue-600">
+                  <Loader2 className="h-10 w-10 animate-spin" />
+                </div>
+              </div>
             </div>
-            <DialogDescription className="text-green-800/90 pt-2">
-              The AI is processing your document. This may take a moment.
-            </DialogDescription>
-          </DialogHeader>
-          <div className="p-6 text-center">
-            <div className="flex items-center justify-center p-8">
-              <Loader2 className="h-16 w-16 animate-spin text-green-700" />
+            <h3 className="text-xl font-bold text-slate-900 mb-2">Analyzing Document</h3>
+            <p className="text-slate-500 text-sm mb-6">Our AI is parsing the text and extracting the requested metrics...</p>
+            
+            <div className="bg-white p-4 rounded-xl border border-slate-100 shadow-sm relative">
+              <Sparkles className="h-4 w-4 text-amber-400 absolute top-3 left-3" />
+              <p className="text-sm text-slate-600 italic px-6 font-medium">"{quote}"</p>
             </div>
-            <p className="text-sm text-gray-500 italic">"{quote}"</p>
           </div>
         </DialogContent>
       </Dialog>
       
       {/* --- Success Dialog --- */}
       <Dialog open={isSuccessOpen} onOpenChange={setIsSuccessOpen}>
-        <DialogContent className="sm:max-w-md bg-white">
-            <div className="flex flex-col items-center text-center p-6">
-                <CheckCircle className="h-16 w-16 text-green-600 mb-4" />
-                <DialogTitle className="text-xl font-bold">Success!</DialogTitle>
-                <DialogDescription className="mt-2">
-                    Your data has been successfully saved to the Data Hub.
-                </DialogDescription>
-                <Button variant="outline" className="mt-6 w-full bg-green-800 text-white" onClick={handleGoToDataHub}>Go To Data Hub</Button>
+        <DialogContent className="sm:max-w-md bg-white rounded-2xl border-slate-200 shadow-2xl">
+          <div className="flex flex-col items-center text-center py-6 px-4">
+            <div className="h-20 w-20 bg-emerald-50 rounded-full flex items-center justify-center mb-5 relative">
+               <div className="absolute inset-0 rounded-full bg-emerald-100 animate-ping opacity-20"></div>
+               <CheckCircle2 className="h-10 w-10 text-emerald-600" />
             </div>
+            <DialogTitle className="text-2xl font-bold text-slate-900">Successfully Saved!</DialogTitle>
+            <DialogDescription className="mt-3 text-slate-500 text-base">
+              The extracted metrics have been logged securely into your central Data Hub.
+            </DialogDescription>
+            <div className="w-full mt-8 space-y-3">
+              <Button className="w-full h-12 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-xl text-md" onClick={handleGoToDataHub}>
+                View in Data Hub
+              </Button>
+              <Button variant="ghost" className="w-full h-12 text-slate-500 hover:text-slate-700 hover:bg-slate-50 rounded-xl" onClick={() => setIsSuccessOpen(false)}>
+                Extract More Data
+              </Button>
+            </div>
+          </div>
         </DialogContent>
       </Dialog>
     </div>

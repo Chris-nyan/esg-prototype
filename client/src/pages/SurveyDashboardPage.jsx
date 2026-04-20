@@ -10,11 +10,10 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
-import { Label } from "@/components/ui/label";
-import { Download, PlusCircle, Eye, Search, MessageSquare, Trash2, Info, Pencil } from 'lucide-react';
+import { Download, PlusCircle, Eye, Search, MessageSquare, Trash2, Info, Pencil, BarChart3, Users, CheckCircle2, FileText, ArrowRight } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
-// ... (CustomYAxisTick and CustomTooltip components remain the same) ...
+// --- Premium Chart Customizations ---
 const CustomYAxisTick = ({ x, y, payload }) => {
   const topicName = payload.value;
   if (!topicName || typeof topicName !== 'string') return null;
@@ -22,12 +21,15 @@ const CustomYAxisTick = ({ x, y, payload }) => {
   const topicNameParts = topicName.split(' ');
   const firstLine = topicNameParts.slice(0, 3).join(' ');
   const secondLine = topicNameParts.slice(3).join(' ');
+  
   return (
     <g transform={`translate(${x},${y})`}>
-      <foreignObject x={-165} y={-25} width="160" height="50">
-        <div className="w-full h-full p-2 border bg-green-50 rounded-md flex items-center gap-2 text-left">
-          <div className="font-bold text-sm text-gray-700">{payload.index + 1}</div>
-          <div className="text-xs leading-tight text-gray-800">
+      <foreignObject x={-175} y={-22} width="165" height="44">
+        <div className="w-full h-full px-3 py-1.5 border border-slate-200 bg-white shadow-sm rounded-lg flex items-center gap-3 text-left overflow-hidden">
+          <div className="flex items-center justify-center h-6 w-6 rounded-full bg-slate-100 text-xs font-bold text-slate-500 shrink-0">
+            {payload.index + 1}
+          </div>
+          <div className="text-[10px] sm:text-xs font-medium leading-tight text-slate-700 truncate whitespace-normal">
             {firstLine}
             {secondLine && <br />}
             {secondLine}
@@ -37,20 +39,23 @@ const CustomYAxisTick = ({ x, y, payload }) => {
     </g>
   );
 };
+
 const CustomTooltip = ({ active, payload, label }) => {
   if (active && payload && payload.length) {
     return (
-      <div className="bg-gray-800 text-white p-2 rounded-md text-sm shadow-lg">
-        <p className="font-bold">{`${label}`}</p>
+      <div className="bg-slate-900/95 backdrop-blur-sm border border-slate-800 text-white p-3 rounded-xl shadow-xl z-50">
+        <p className="font-bold text-sm mb-1">{`${label}`}</p>
         {payload.map(pld => (
-          <p key={pld.dataKey}>{`${pld.name}: ${pld.value.toFixed(1)}`}</p>
+          <div key={pld.dataKey} className="flex items-center gap-2 text-sm text-blue-200">
+            <div className="h-2 w-2 rounded-full bg-blue-500"></div>
+            <span>{pld.name}: <strong className="text-white ml-1">{pld.value.toFixed(1)}</strong></span>
+          </div>
         ))}
       </div>
     );
   }
   return null;
 };
-
 
 const SurveyDashboardPage = () => {
   const navigate = useNavigate();
@@ -61,6 +66,7 @@ const SurveyDashboardPage = () => {
   const [isLoading, setIsLoading] = useState(true);
   const [isRenameDialogOpen, setIsRenameDialogOpen] = useState(false);
   const [newSurveyName, setNewSurveyName] = useState('');
+  const [isProfileChangedDialogOpen, setIsProfileChangedDialogOpen] = useState(false);
   const [filters, setFilters] = useState({
     showGraph: true,
     internal: true,
@@ -69,32 +75,29 @@ const SurveyDashboardPage = () => {
   const [surveyCounts, setSurveyCounts] = useState({ drafts: 0, previous: 0 });
 
   const fetchDashboardData = async () => {
-      setIsLoading(true);
-      try {
-        // Use Promise.all to fetch both sets of data concurrently
-        const [resultsResponse, allSurveysResponse] = await Promise.all([
-          axios.get(`${import.meta.env.VITE_API_URL}/api/surveys/results/latest`),
-          axios.get(`${import.meta.env.VITE_API_URL}/api/surveys`)
-        ]);
+    setIsLoading(true);
+    try {
+      const [resultsResponse, allSurveysResponse] = await Promise.all([
+        axios.get(`${import.meta.env.VITE_API_URL}/api/surveys/results/latest`),
+        axios.get(`${import.meta.env.VITE_API_URL}/api/surveys`)
+      ]);
 
-        // Process latest survey results
-        setChartData(resultsResponse.data.chartData);
-        setSurveyDetails(resultsResponse.data.surveyDetails);
-        setStakeholders(resultsResponse.data.surveyDetails?.recipients || []);
-        setNewSurveyName(resultsResponse.data.surveyDetails?.title || '');
+      setChartData(resultsResponse.data.chartData);
+      setSurveyDetails(resultsResponse.data.surveyDetails);
+      setStakeholders(resultsResponse.data.surveyDetails?.recipients || []);
+      setNewSurveyName(resultsResponse.data.surveyDetails?.title || '');
 
-        // Process all survey counts
-        const allSurveys = allSurveysResponse.data;
-        const drafts = allSurveys.filter(s => s.status === 'draft').length;
-        const previous = allSurveys.filter(s => s.status === 'sent').length;
-        setSurveyCounts({ drafts, previous });
+      const allSurveys = allSurveysResponse.data;
+      const drafts = allSurveys.filter(s => s.status === 'draft').length;
+      const previous = allSurveys.filter(s => s.status === 'sent').length;
+      setSurveyCounts({ drafts, previous });
 
-      } catch (error) {
-        console.error("Failed to fetch survey data:", error);
-      } finally {
-        setIsLoading(false);
-      }
-    };
+    } catch (error) {
+      console.error("Failed to fetch survey data:", error);
+    } finally {
+      setIsLoading(false);
+    }
+  };
 
   useEffect(() => {
     fetchDashboardData();
@@ -104,7 +107,7 @@ const SurveyDashboardPage = () => {
     if (window.confirm('Are you sure you want to delete this stakeholder?')) {
         try {
             await axios.delete(`${import.meta.env.VITE_API_URL}/api/surveys/recipients/${recipientId}`);
-            fetchDashboardData(); // Refetch all data
+            fetchDashboardData();
         } catch (error) {
             console.error("Failed to delete stakeholder:", error);
             alert("Could not delete stakeholder.");
@@ -113,19 +116,15 @@ const SurveyDashboardPage = () => {
   };
 
   const handleDownloadChart = () => {
-    if (chartRef.current === null) {
-      return;
-    }
-    toPng(chartRef.current, { cacheBust: true })
+    if (chartRef.current === null) return;
+    toPng(chartRef.current, { cacheBust: true, backgroundColor: '#ffffff' })
       .then((dataUrl) => {
         const link = document.createElement('a');
         link.download = 'stakeholder-topic-ranking.png';
         link.href = dataUrl;
         link.click();
       })
-      .catch((err) => {
-        console.error(err);
-      });
+      .catch((err) => console.error(err));
   };
 
   const handleResendSurvey = async (recipientId) => {
@@ -143,7 +142,7 @@ const SurveyDashboardPage = () => {
     try {
         await axios.patch(`${import.meta.env.VITE_API_URL}/api/surveys/${surveyDetails.id}/rename`, { newTitle: newSurveyName });
         setIsRenameDialogOpen(false);
-        fetchDashboardData(); // Refetch all data
+        fetchDashboardData();
     } catch (error) {
         console.error('Failed to rename survey:', error);
         alert('Could not rename survey.');
@@ -170,126 +169,176 @@ const SurveyDashboardPage = () => {
     XLSX.writeFile(workbook, "survey_responses.xlsx");
   };
 
-  if (isLoading) return <div>Loading survey data...</div>;
+  if (isLoading) return (
+    <div className="flex h-[400px] items-center justify-center text-slate-500 font-medium">
+      <div className="animate-pulse flex items-center gap-2">
+        <div className="h-4 w-4 bg-blue-500 rounded-full animate-bounce"></div>
+        Loading dashboard data...
+      </div>
+    </div>
+  );
+
   if (!surveyDetails) {
     return (
-        <div className="text-center">
-            <h1 className="text-2xl font-bold">No active surveys found.</h1>
-            <Button className="mt-4" onClick={() => navigate('/app/materiality-assessment')}>
-                Create a New Survey
+        <div className="flex flex-col items-center justify-center h-[60vh] text-center bg-white border border-slate-200 rounded-2xl shadow-sm">
+            <FileText className="h-16 w-16 text-slate-300 mb-4" />
+            <h1 className="text-2xl font-bold text-slate-900">No active surveys found</h1>
+            <p className="text-slate-500 mt-2 mb-6 max-w-sm">You haven't created any stakeholder surveys yet. Start by building a materiality assessment.</p>
+            <Button size="lg" className="bg-blue-600 hover:bg-blue-700 text-white shadow-md" onClick={() => navigate('/app/materiality-assessment')}>
+                <PlusCircle className="mr-2 h-5 w-5" /> Create a New Survey
             </Button>
         </div>
     )
   }
 
   return (
-    <div className="space-y-6">
-      <div className="flex justify-between items-center">
-        <h1 className="text-2xl font-bold">Engage stakeholders</h1>
+    <div className="space-y-8 pb-10">
+      
+      {/* Page Header */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h1 className="text-3xl font-bold text-slate-900 tracking-tight">Survey Dashboard</h1>
+          <p className="text-slate-500 mt-1">Monitor stakeholder engagement and materiality rankings.</p>
+        </div>
+        <div className="flex gap-3">
+          <Button variant="outline" className="bg-white border-slate-200 text-slate-700 hover:bg-slate-50 font-semibold" onClick={() => navigate('/app/surveys/all')}>
+            View All Surveys
+          </Button>
+          <Button className="bg-blue-600 hover:bg-blue-700 text-white shadow-md shadow-blue-600/20 font-semibold" onClick={() => navigate('/app/materiality-assessment')}>
+            <PlusCircle className="mr-2 h-4 w-4" /> New Survey
+          </Button>
+        </div>
       </div>
 
-      <Card>
-        <CardHeader className="flex flex-row items-center justify-between">
-          <div className="flex items-center gap-2">
-            <span className="w-2 h-2 bg-green-500 rounded-full"></span>
-            <CardTitle>Stakeholder topic ranking</CardTitle>
-            <Info className="h-4 w-4 text-gray-400" />
+      {/* Metrics Row */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {/* Active Survey Card */}
+        <Card className="md:col-span-2 border-blue-200 bg-blue-50/50 shadow-sm rounded-2xl overflow-hidden relative">
+          <div className="absolute top-0 left-0 w-1 h-full bg-blue-600"></div>
+          <CardContent className="p-6">
+            <div className="flex justify-between items-start mb-6">
+              <div>
+                <div className="flex items-center gap-3 mb-1">
+                  <span className="flex h-2.5 w-2.5 rounded-full bg-blue-600 ring-4 ring-blue-100"></span>
+                  <span className="text-xs font-bold text-blue-700 uppercase tracking-wider">Active Survey</span>
+                </div>
+                <div className="flex items-center gap-2 mt-2">
+                  <h3 className="text-xl font-bold text-slate-900">{surveyDetails.title}</h3>
+                  <Button variant="ghost" size="icon" className="h-7 w-7 text-slate-400 hover:text-blue-600 hover:bg-blue-100 rounded-full transition-colors" onClick={() => setIsRenameDialogOpen(true)}>
+                    <Pencil className="h-3.5 w-3.5" />
+                  </Button>
+                </div>
+              </div>
+              <Button variant="outline" size="sm" className="bg-white border-blue-200 text-blue-700 hover:bg-blue-50 font-medium" onClick={() => navigate(`/app/surveys/${surveyDetails.id}`)}>
+                <Eye className="h-4 w-4 mr-2" /> View Survey Details
+              </Button>
+            </div>
+            
+            <div className="flex items-center gap-8 md:gap-16">
+              <div className="flex items-center gap-3">
+                <div className="h-12 w-12 rounded-full bg-white border border-blue-100 flex items-center justify-center text-blue-600 shadow-sm">
+                  <CheckCircle2 className="h-6 w-6" />
+                </div>
+                <div>
+                  <p className="text-3xl font-extrabold text-slate-900">{surveyDetails.respondedCount}</p>
+                  <p className="text-sm font-medium text-slate-500">Total Responses</p>
+                </div>
+              </div>
+              <div className="flex items-center gap-3">
+                <div className="h-12 w-12 rounded-full bg-white border border-blue-100 flex items-center justify-center text-slate-400 shadow-sm">
+                  <Users className="h-6 w-6" />
+                </div>
+                <div>
+                  <p className="text-3xl font-extrabold text-slate-900">{surveyDetails.participantCount}</p>
+                  <p className="text-sm font-medium text-slate-500">Invited Participants</p>
+                </div>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Global Stats Card */}
+        <Card className="border-slate-200 bg-white shadow-sm rounded-2xl flex flex-col justify-center">
+          <CardContent className="p-6 space-y-6">
+            <div>
+              <p className="text-sm font-semibold text-slate-500 mb-1">Draft Surveys</p>
+              <div className="flex items-end gap-2">
+                <p className="text-3xl font-bold text-slate-800">{surveyCounts.drafts}</p>
+                <p className="text-sm text-slate-400 mb-1">waiting to be sent</p>
+              </div>
+            </div>
+            <div className="h-px w-full bg-slate-100"></div>
+            <div>
+              <p className="text-sm font-semibold text-slate-500 mb-1">Previous Surveys</p>
+              <div className="flex items-end gap-2">
+                <p className="text-3xl font-bold text-slate-800">{surveyCounts.previous}</p>
+                <p className="text-sm text-slate-400 mb-1">completed</p>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+
+      {/* Main Chart Section */}
+      <Card className="border-slate-200 shadow-sm rounded-2xl overflow-hidden">
+        <CardHeader className="border-b border-slate-100 bg-white px-6 py-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div className="flex items-center gap-3">
+            <div className="p-2 bg-blue-50 rounded-lg text-blue-600">
+              <BarChart3 className="h-5 w-5" />
+            </div>
+            <div>
+              <CardTitle className="text-lg">Stakeholder Topic Ranking</CardTitle>
+              <p className="text-xs text-slate-500 mt-1">Aggregated scoring based on survey responses.</p>
+            </div>
           </div>
-          <div className="flex gap-2">
-            <Button 
-              variant="outline" 
-              className="bg-green-50 text-green-800 border-green-200 hover:bg-green-100"
-              onClick={() => navigate(`/app/surveys/${surveyDetails.id}`)}
-            >
-              <Eye className="h-4 w-4 mr-2" /> Current survey details
-            </Button>
-            <Button variant="outline" className="bg-green-50 text-green-800 border-green-200 hover:bg-green-100" onClick={handleDownloadChart}>
-              <Download className="h-4 w-4 mr-2" /> Download chart
+          <div className="flex flex-col sm:flex-row items-center gap-4">
+            
+            {/* Clean Filter Pills */}
+            <div className="flex items-center bg-slate-50 p-1 rounded-lg border border-slate-200">
+              <label className={cn("flex items-center gap-2 px-3 py-1.5 rounded-md text-sm font-medium cursor-pointer transition-colors", filters.internal ? "bg-white text-slate-800 shadow-sm" : "text-slate-500 hover:text-slate-700")}>
+                <Checkbox id="internal" checked={filters.internal} onCheckedChange={() => handleFilterChange('internal')} className="hidden" />
+                Internal
+              </label>
+              <label className={cn("flex items-center gap-2 px-3 py-1.5 rounded-md text-sm font-medium cursor-pointer transition-colors", filters.external ? "bg-white text-slate-800 shadow-sm" : "text-slate-500 hover:text-slate-700")}>
+                <Checkbox id="external" checked={filters.external} onCheckedChange={() => handleFilterChange('external')} className="hidden" />
+                External
+              </label>
+            </div>
+
+            <Button variant="outline" className="border-slate-200 text-slate-700 hover:bg-slate-50 transition-all font-semibold" onClick={handleDownloadChart}>
+              <Download className="h-4 w-4 mr-2" /> Export Chart
             </Button>
           </div>
         </CardHeader>
-        <CardContent className="space-y-6">
-          <div className="flex flex-wrap gap-4">
-            <div className="p-4 rounded-lg bg-green-50 flex-1 min-w-[280px]">
-              <div className="flex justify-between items-center mb-2">
-                <div className="flex items-center gap-2">
-                  <h3 className="font-semibold">{surveyDetails.title}</h3>
-                  <Button variant="ghost" size="icon" className="h-6 w-6" onClick={() => setIsRenameDialogOpen(true)}><Pencil className="h-3 w-3" /></Button>
-                </div>
-                <span className="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded-full">Active</span>
-              </div>
-              <p className="text-sm text-gray-500 mb-4">Displaying latest active survey</p>
-              <div className="flex gap-8 text-sm">
-                <div>
-                  <p className="font-bold">{surveyDetails.respondedCount}</p>
-                  <p className="text-gray-500">Responded</p>
-                </div>
-                <div>
-                  <p className="font-bold">{surveyDetails.participantCount}</p>
-                  <p className="text-gray-500">Participants</p>
-                </div>
-              </div>
+        <CardContent className="p-6 bg-white">
+          <div ref={chartRef} className="bg-white pt-2 pb-6 px-4">
+            <div className="flex justify-between text-xs font-bold uppercase tracking-wider text-slate-400 pl-[185px] pr-[30px] mb-4">
+              <span>Less Material</span>
+              <span>Highly Material</span>
             </div>
-            <div className="p-4 rounded-lg bg-green-50 flex-1 min-w-[280px]">
-              <h3 className="font-semibold mb-2">All surveys</h3>
-              <div className="flex justify-between items-end">
-                <div className="flex gap-4 text-sm">
-                  <div><span className="font-bold">{surveyCounts.drafts}</span> Drafts</div>
-                  <div><span className="font-bold">{surveyCounts.previous}</span> Previous surveys</div>
-                </div>
-                <div className="flex gap-2">
-                  <Button variant="outline" size="sm" className="bg-white" onClick={() => navigate('/app/materiality-assessment')}>
-                    <PlusCircle className="h-4 w-4 mr-2" />
-                    Create survey
-                  </Button>
-                  <Button variant="ghost" size="sm" onClick={() => navigate('/app/surveys/all')}>See all</Button>
-                </div>
-              </div>
-            </div>
-          </div>
-          
-          <div className="flex items-center gap-4 text-sm">
-            <div className="flex items-center gap-2">
-              <Checkbox id="show-graph" checked={filters.showGraph} onCheckedChange={() => handleFilterChange('showGraph')} />
-              <label htmlFor="show-graph">Show graph</label>
-            </div>
-            <div className="flex items-center gap-2">
-              <Checkbox id="internal-stakeholder" checked={filters.internal} onCheckedChange={() => handleFilterChange('internal')} />
-              <label htmlFor="internal-stakeholder">Internal stakeholder</label>
-            </div>
-            <div className="flex items-center gap-2">
-              <Checkbox id="external-stakeholder" checked={filters.external} onCheckedChange={() => handleFilterChange('external')} />
-              <label htmlFor="external-stakeholder">External stakeholder</label>
-            </div>
-          </div>
-
-          <div ref={chartRef}>
-            <div className="flex justify-between text-sm text-gray-500 pl-[170px] pr-[30px]">
-              <span>Less important</span>
-              <span>More important</span>
-            </div>
-            <div className="w-full h-[350px]">
+            <div className="w-full h-[450px]">
               {chartData.length > 0 ? (
                 <ResponsiveContainer>
                   <BarChart data={chartData} layout="vertical" margin={{ top: 5, right: 30, left: 15, bottom: 5 }}>
-                    <CartesianGrid strokeDasharray="3 3" horizontal={false} />
-                    <XAxis type="number" domain={[0, 14]} ticks={[0, 2, 4, 6, 8, 10, 12, 14]} axisLine={false} tickLine={false} />
+                    <CartesianGrid strokeDasharray="3 3" horizontal={false} stroke="#E2E8F0" />
+                    <XAxis type="number" domain={[0, 14]} ticks={[0, 2, 4, 6, 8, 10, 12, 14]} axisLine={false} tickLine={false} tick={{fill: '#64748B', fontSize: 12}} />
                     <YAxis
                       type="category"
                       dataKey="name"
-                      width={160}
+                      width={180}
                       tickLine={false}
                       axisLine={false}
                       tick={<CustomYAxisTick />}
                       interval={0}
                     />
-                    <Tooltip content={<CustomTooltip />} cursor={{ fill: 'transparent' }} />
-                    <Bar dataKey="value" barSize={25} fill="#3b82f6" radius={[0, 10, 10, 0]} />
+                    <Tooltip content={<CustomTooltip />} cursor={{ fill: '#F1F5F9', opacity: 0.5 }} />
+                    <Bar dataKey="value" barSize={32} fill="#2563EB" radius={[0, 6, 6, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               ) : (
-                <div className="flex items-center justify-center h-full text-gray-500">
-                  No responses yet.
+                <div className="flex flex-col items-center justify-center h-full text-slate-400 border-2 border-dashed border-slate-100 rounded-xl">
+                  <BarChart3 className="h-10 w-10 mb-2 opacity-20" />
+                  <p className="font-medium">Waiting for responses to generate chart.</p>
                 </div>
               )}
             </div>
@@ -297,74 +346,164 @@ const SurveyDashboardPage = () => {
         </CardContent>
       </Card>
 
-      <Card>
-        <CardHeader>
-          <div className="flex justify-between items-center">
-            <CardTitle>Stakeholders</CardTitle>
-            <div className="flex gap-2">
-              <div className="relative">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
-                <Input placeholder="Search stakeholder" className="pl-10" />
+      {/* Stakeholders Table Section */}
+      <Card className="border-slate-200 shadow-sm rounded-2xl overflow-hidden">
+        <CardHeader className="border-b border-slate-100 bg-white px-6 py-5">
+          <div className="flex flex-col md:flex-row justify-between md:items-center gap-4">
+            <div>
+              <CardTitle className="text-lg flex items-center gap-2">
+                Participant Roster <span className="bg-slate-100 text-slate-600 text-xs py-0.5 px-2 rounded-full">{stakeholders.length}</span>
+              </CardTitle>
+            </div>
+            <div className="flex flex-wrap gap-3">
+              <div className="relative w-full md:w-64">
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+                <Input placeholder="Search by name or email..." className="pl-9 bg-slate-50 border-slate-200 focus-visible:ring-blue-600 rounded-lg h-9" />
               </div>
-              <Button variant="outline" onClick={() => navigate(`/app/create-survey/${surveyDetails.id}`)}>Add Stakeholder</Button>
-              <Button variant="outline" onClick={handleDownloadExcel}>Download Info</Button>
+              <Button variant="outline" size="sm" className="border-slate-200 text-slate-700 hover:bg-slate-50 h-9" onClick={() => navigate(`/app/create-survey/${surveyDetails.id}`)}>
+                <PlusCircle className="mr-2 h-4 w-4" /> Add Participant
+              </Button>
+              <Button variant="outline" size="sm" className="border-slate-200 text-slate-700 hover:bg-slate-50 h-9" onClick={handleDownloadExcel}>
+                <Download className="mr-2 h-4 w-4" /> Export CSV
+              </Button>
             </div>
           </div>
         </CardHeader>
-        <CardContent>
+        <div className="overflow-x-auto">
           <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>No</TableHead>
-                <TableHead>Stakeholder Name</TableHead>
-                <TableHead>Category</TableHead>
-                <TableHead>Email</TableHead>
-                <TableHead>Response Status</TableHead>
-                <TableHead>Actions</TableHead>
+            <TableHeader className="bg-slate-50/80">
+              <TableRow className="border-slate-200 hover:bg-transparent">
+                <TableHead className="w-[60px] font-semibold text-slate-600">No.</TableHead>
+                <TableHead className="font-semibold text-slate-600">Stakeholder Name</TableHead>
+                <TableHead className="font-semibold text-slate-600">Category</TableHead>
+                <TableHead className="font-semibold text-slate-600">Email Address</TableHead>
+                <TableHead className="font-semibold text-slate-600">Status</TableHead>
+                <TableHead className="text-right font-semibold text-slate-600 pr-6">Actions</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {stakeholders.map((stakeholder, index) => (
-                <TableRow key={stakeholder.id}>
-                  <TableCell>{index + 1}</TableCell>
-                  <TableCell>{stakeholder.name || 'N/A'}</TableCell>
-                  <TableCell>{stakeholder.category || 'N/A'}</TableCell>
-                  <TableCell>{stakeholder.email}</TableCell>
+                <TableRow key={stakeholder.id} className="border-slate-100 hover:bg-slate-50/50 transition-colors">
+                  <TableCell className="font-medium text-slate-500">{index + 1}</TableCell>
+                  <TableCell className="font-medium text-slate-900">{stakeholder.name || 'N/A'}</TableCell>
+                  <TableCell className="text-slate-600">{stakeholder.category || 'N/A'}</TableCell>
+                  <TableCell className="text-slate-600">{stakeholder.email}</TableCell>
                   <TableCell>
-                    <span className={cn("px-2 py-1 rounded-full text-xs", stakeholder.isSubmitted ? "bg-green-100 text-green-800" : "bg-yellow-100 text-yellow-800")}>
+                    <span className={cn(
+                      "px-2.5 py-1 rounded-md text-xs font-bold uppercase tracking-wider border", 
+                      stakeholder.isSubmitted 
+                        ? "bg-emerald-50 text-emerald-700 border-emerald-200" 
+                        : "bg-amber-50 text-amber-700 border-amber-200"
+                    )}>
                       {stakeholder.isSubmitted ? 'Responded' : 'Awaiting'}
                     </span>
                   </TableCell>
-                  <TableCell className="flex gap-2">
-                    <Button variant="outline" size="sm" onClick={() => handleResendSurvey(stakeholder.id)}>Send reminder <MessageSquare className="h-4 w-4" /></Button>
-                    <Button variant="ghost" size="icon" className="text-red-500" onClick={() => handleDeleteStakeholder(stakeholder.id)}>
-                      <Trash2 className="h-4 w-4" />
-                    </Button>
+                  <TableCell className="text-right pr-4">
+                    <div className="flex justify-end gap-2">
+                      {!stakeholder.isSubmitted && (
+                        <Button variant="ghost" size="sm" className="text-blue-600 hover:text-blue-700 hover:bg-blue-50 font-medium" onClick={() => handleResendSurvey(stakeholder.id)}>
+                          Remind <MessageSquare className="ml-1.5 h-3.5 w-3.5" />
+                        </Button>
+                      )}
+                      <Button variant="ghost" size="icon" className="h-8 w-8 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg" onClick={() => handleDeleteStakeholder(stakeholder.id)}>
+                        <Trash2 className="h-4 w-4" />
+                      </Button>
+                    </div>
                   </TableCell>
                 </TableRow>
               ))}
+              {stakeholders.length === 0 && (
+                <TableRow>
+                  <TableCell colSpan={6} className="text-center py-8 text-slate-500">
+                    No participants added to this survey yet.
+                  </TableCell>
+                </TableRow>
+              )}
             </TableBody>
           </Table>
+        </div>
+      </Card>
+
+      {/* Premium CTA Banner for Report Generation */}
+      <Card className="border-0 bg-gradient-to-r from-blue-700 via-blue-600 to-indigo-800 text-white shadow-xl shadow-blue-900/10 rounded-2xl overflow-hidden relative">
+        {/* Decorative background elements */}
+        <div className="absolute top-0 right-0 w-64 h-64 bg-white opacity-5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3"></div>
+        <div className="absolute bottom-0 left-0 w-40 h-40 bg-indigo-400 opacity-20 rounded-full blur-2xl translate-y-1/2 -translate-x-1/2"></div>
+        
+        <CardContent className="flex flex-col md:flex-row justify-between items-center py-8 px-8 md:px-10 relative z-10 gap-6">
+          <div className="flex items-center gap-5">
+            <div className="h-14 w-14 rounded-full bg-white/20 backdrop-blur-sm border border-white/30 flex items-center justify-center shrink-0">
+              <FileText className="h-7 w-7 text-white" />
+            </div>
+            <div>
+              <h3 className="text-2xl font-bold mb-1">Ready to generate your ESG Report?</h3>
+              <p className="text-blue-100 font-medium max-w-lg">
+                Compile your stakeholder responses and materiality rankings into a structured, compliance-ready report.
+              </p>
+            </div>
+          </div>
+          <Button 
+            size="lg" 
+            className="bg-white text-blue-700 hover:bg-blue-50 hover:text-blue-800 shadow-lg font-bold rounded-xl px-8 h-12 w-full md:w-auto transition-transform hover:scale-105"
+            onClick={() => setIsProfileChangedDialogOpen(true)}
+          >
+            Start Report <ArrowRight className="ml-2 h-5 w-5" />
+          </Button>
         </CardContent>
       </Card>
 
-      {/* Rename Survey Dialog */}
+      {/* Modals - Refined Styling */}
       <Dialog open={isRenameDialogOpen} onOpenChange={setIsRenameDialogOpen}>
-        <DialogContent className="bg-white">
+        <DialogContent className="bg-white rounded-2xl border-slate-200 shadow-xl max-w-md">
           <DialogHeader>
-            <DialogTitle>Rename Survey</DialogTitle>
+            <DialogTitle className="text-xl font-bold text-slate-900">Rename Survey</DialogTitle>
           </DialogHeader>
-          <div className="grid gap-4 py-4">
-            <div className="grid grid-cols-4 items-center gap-4">
-              
-              <Input id="name" value={newSurveyName} onChange={(e) => setNewSurveyName(e.target.value)} className="col-span-5" />
-            </div>
+          <div className="py-4 space-y-2">
+            <label className="text-sm font-medium text-slate-700">Survey Title</label>
+            <Input 
+              value={newSurveyName} 
+              onChange={(e) => setNewSurveyName(e.target.value)} 
+              className="bg-slate-50 border-slate-200 focus-visible:ring-blue-600 rounded-xl"
+              placeholder="e.g., Q1 2025 Assessment"
+            />
           </div>
           <DialogFooter>
-            <Button variant="outline" type="submit" onClick={handleRenameSurvey}>Save changes</Button>
+            <Button variant="outline" className="border-slate-200 text-slate-700 font-semibold rounded-xl" onClick={() => setIsRenameDialogOpen(false)}>Cancel</Button>
+            <Button className="bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-xl" onClick={handleRenameSurvey}>Save changes</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>
+
+      <Dialog open={isProfileChangedDialogOpen} onOpenChange={setIsProfileChangedDialogOpen}>
+        <DialogContent className="bg-white max-w-md rounded-2xl border-slate-200 shadow-xl p-6">
+          <div className="flex flex-col items-center text-center space-y-4">
+            <div className="h-14 w-14 rounded-full bg-amber-100 flex items-center justify-center mb-2">
+              <Info className="h-7 w-7 text-amber-600" />
+            </div>
+            <DialogTitle className="text-xl font-bold text-slate-900">
+              Profile topics have changed
+            </DialogTitle>
+            <div className="text-slate-500 font-medium">
+              Your company's configured materiality topics have changed since this survey was created. Do you want to proceed with reporting, or run a new survey?
+            </div>
+          </div>
+          <DialogFooter className="mt-8 flex flex-col sm:flex-row w-full gap-3">
+            <Button variant="outline" className="w-full border-slate-200 text-slate-700 font-semibold rounded-xl h-11" onClick={() => {
+              setIsProfileChangedDialogOpen(false);
+              navigate(`/app/report/${surveyDetails.id}`);
+            }}>
+              Proceed to Report
+            </Button>
+            <Button className="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-xl h-11" onClick={() => {
+              setIsProfileChangedDialogOpen(false);
+              navigate('/app/materiality-assessment');
+            }}>
+              New Assessment
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
     </div>
   );
 };

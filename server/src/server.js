@@ -1,3 +1,5 @@
+require('dotenv').config();
+console.log("Gemini key:", process.env.GEMINI_API_KEY);
 const express = require('express');
 const cors = require('cors');
 const materialityRoutes = require('./api/materialityRoutes');
@@ -5,6 +7,8 @@ const authRoutes = require('./api/authRoutes');
 const surveyRoutes = require('./api/surveyRoutes'); // Survey line
 const extractionRoutes = require('./api/extractionRoutes'); // Extraction line
 const dataHubRoutes = require('./api/dataHubRoutes'); // Data Hub line
+const reportRoutes = require('./api/reportRoutes');
+
 
 // THIS IS THE MOST IMPORTANT LINE THAT WAS MISSING
 // It creates your application object.
@@ -25,6 +29,7 @@ app.use('/api/auth', authRoutes);
 app.use('/api/surveys', surveyRoutes);
 app.use('/api/extract', extractionRoutes);
 app.use('/api/data-hub', dataHubRoutes);
+app.use('/api/reports', reportRoutes);
 
 
 
@@ -33,5 +38,5 @@ app.use('/api/data-hub', dataHubRoutes);
 //   console.log(`Server running on http://localhost:${PORT}`);
 // });
 app.listen(PORT, '0.0.0.0', () => {
-  console.log(`Server running on port ${PORT}`);
+    console.log(`Server running on port ${PORT}`);
 });

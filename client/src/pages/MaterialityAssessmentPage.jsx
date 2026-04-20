@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 import React, { useState, useEffect, useMemo } from 'react';
 import axios from 'axios';
 import { useNavigate } from 'react-router-dom';
@@ -11,33 +12,40 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/ui/command";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { Badge } from "@/components/ui/badge";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Search, Plus, GripVertical, X, Info, Pencil, ChevronsUpDown, Check } from 'lucide-react';
+import { Search, Plus, GripVertical, X, Info, Pencil, ChevronsUpDown, Check, Sparkles, Target } from 'lucide-react';
 import { cn } from "@/lib/utils";
+import topicsData from "../data/materialityTopics.json";
 
-// ... (SelectedTopicItem component remains the same) ...
 function SelectedTopicItem({ id, title, index, onRemove }) {
-  const { attributes, listeners, setNodeRef, transform, transition } = useSortable({ id });
-  const style = {
-    transform: CSS.Transform.toString(transform),
-    transition,
-  };
+  const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({ id });
+  const style = { transform: CSS.Transform.toString(transform), transition };
 
   return (
-    <div ref={setNodeRef} style={style} className="flex items-center bg-white p-3 rounded-lg border mb-2">
-      <div {...attributes} {...listeners} className="cursor-grab p-2">
-        <GripVertical className="h-5 w-5 text-gray-400" />
+    <div 
+      ref={setNodeRef} 
+      style={style} 
+      className={cn(
+        "flex items-center bg-white p-3.5 rounded-xl border border-slate-200 mb-3 group hover:border-blue-300 transition-colors",
+        isDragging ? "shadow-lg shadow-blue-900/5 ring-1 ring-blue-500 z-10 opacity-90" : "shadow-sm"
+      )}
+    >
+      <div {...attributes} {...listeners} className="cursor-grab p-1.5 mr-2 rounded hover:bg-slate-100 text-slate-400 hover:text-slate-600 transition-colors">
+        <GripVertical className="h-5 w-5" />
       </div>
-      <span className="font-semibold text-gray-500 mr-4">{index + 1}</span>
-      <span className="flex-grow text-gray-800">{title}</span>
-      <button onClick={() => onRemove(id)} className="p-2 text-gray-500 hover:text-red-600">
+      <span className="flex items-center justify-center h-6 w-6 rounded-full bg-slate-100 text-xs font-bold text-slate-500 mr-4 shrink-0">
+        {index + 1}
+      </span>
+      <span className="flex-grow text-sm font-medium text-slate-700">{title}</span>
+      <button 
+        onClick={() => onRemove(id)} 
+        className="p-1.5 text-slate-400 hover:text-red-500 hover:bg-red-50 rounded transition-colors opacity-0 group-hover:opacity-100 focus:opacity-100"
+      >
         <X className="h-4 w-4" />
       </button>
     </div>
   );
 }
-
 
 const MaterialityAssessmentPage = () => {
   const navigate = useNavigate();
@@ -48,8 +56,11 @@ const MaterialityAssessmentPage = () => {
   const [selectedTopics, setSelectedTopics] = useState([]);
   const [isPopoverOpen, setIsPopoverOpen] = useState(false);
   const [isCreatingSurvey, setIsCreatingSurvey] = useState(false);
+  const [isAiLoading, setIsAiLoading] = useState(false);
+  const [dbTopics, setDbTopics] = useState([]);
+  const [aiTopics, setAiTopics] = useState([]);
+  const [isAiModalOpen, setIsAiModalOpen] = useState(false);
 
-  // ... (categoryCounts, getBadgeStyle, getBulletStyle helpers remain the same) ...
   const categoryCounts = useMemo(() => {
     return selectedTopics.reduce((acc, topic) => {
       if (topic.category) {
@@ -59,77 +70,117 @@ const MaterialityAssessmentPage = () => {
     }, {});
   }, [selectedTopics]);
 
+  const groupedAiTopics = useMemo(() => {
+    return aiTopics.reduce((acc, topic) => {
+      if (!acc[topic.category]) acc[topic.category] = [];
+      acc[topic.category].push(topic);
+      return acc;
+    }, {});
+  }, [aiTopics]);
+
+  const groupedTopics = useMemo(() => {
+    const allTopics = [...aiTopics, ...dbTopics];
+    return allTopics.reduce((acc, topic) => {
+      const category = topic.category || "Uncategorized";
+      if (!acc[category]) acc[category] = [];
+      acc[category].push(topic);
+      return acc;
+    }, {});
+  }, [aiTopics, dbTopics]);
+
   const getBadgeStyle = (category) => {
     switch (category?.toLowerCase()) {
-      case 'environmental': return "bg-green-100 text-green-800";
-      case 'governance': return "bg-gray-200 text-gray-800";
-      case 'labour': return "bg-red-100 text-red-800";
-      case 'economic': return "bg-blue-100 text-blue-800";
-      case 'social': return "bg-yellow-100 text-yellow-800";
-      default: return "bg-gray-100 text-gray-800";
+      case 'environmental': return "bg-emerald-50 text-emerald-700 border-emerald-200";
+      case 'governance': return "bg-indigo-50 text-indigo-700 border-indigo-200";
+      case 'labour': return "bg-rose-50 text-rose-700 border-rose-200";
+      case 'economic': return "bg-blue-50 text-blue-700 border-blue-200";
+      case 'social': return "bg-amber-50 text-amber-700 border-amber-200";
+      default: return "bg-slate-100 text-slate-700 border-slate-200";
     }
   };
 
   const getBulletStyle = (category) => {
     switch (category?.toLowerCase()) {
-      case 'environmental': return "bg-green-500";
-      case 'governance': return "bg-gray-500";
-      case 'labour': return "bg-red-500";
+      case 'environmental': return "bg-emerald-500";
+      case 'governance': return "bg-indigo-500";
+      case 'labour': return "bg-rose-500";
       case 'economic': return "bg-blue-500";
-      case 'social': return "bg-yellow-500";
-      default: return "bg-gray-400";
+      case 'social': return "bg-amber-500";
+      default: return "bg-slate-400";
     }
   };
 
-
   useEffect(() => {
-    const fetchIndustries = async () => {
-      try {
-        // const response = await axios.get('http://localhost:3001/api/materiality/industries');
-        const response = await axios.get(`${import.meta.env.VITE_API_URL}/api/materiality/industries`);
-        setIndustries(response.data);
-      } catch (error) { console.error("Error fetching industries:", error); }
-    };
-    fetchIndustries();
+    const uniqueIndustries = [...new Set(topicsData.map(topic => topic.industry))];
+    const formattedIndustries = uniqueIndustries.map((name, index) => ({
+      id: index + 1,
+      name: name
+    }));
+    setIndustries(formattedIndustries);
+    const topicsWithIds = topicsData.map((topic, index) => ({
+      ...topic,
+      id: `db-${index}`
+    }));
+    setDbTopics(topicsWithIds);
   }, []);
 
-  // --- THIS IS THE UPDATED LOGIC ---
   useEffect(() => {
-    const fetchTopics = async () => {
-      try {
-        let response;
-        if (selectedIndustries.length === 0) {
-          // If no industries are selected, fetch all topics
-          response = await axios.get('http://localhost:3001/api/materiality/all-topics');
-        } else {
-          // If industries are selected, fetch topics for them
-          const industryIds = selectedIndustries.map(i => i.id).join(',');
-          // response = await axios.get(`http://localhost:3001/api/materiality/topics?industryIds=${industryIds}&framework=${selectedFramework}`);
-          response = await axios.get(`${import.meta.env.VITE_API_URL}/api/materiality/topics?industryIds=${industryIds}&framework=${selectedFramework}`);
-        }
+    const filtered = topicsData.map((t, i) => ({...t, id: `db-${i}`})).filter((topic) => {
+      const industryMatch =
+        selectedIndustries.length === 0 ||
+        selectedIndustries.some(i => i.name.toLowerCase() === topic.industry?.toLowerCase());
+      const frameworkMatch =
+        selectedFramework === "all" ||
+        topic.framework?.toLowerCase() === selectedFramework;
+      return industryMatch && frameworkMatch;
+    });
 
-        const newAvailable = response.data.filter(topic => !selectedTopics.some(st => st.id === topic.id));
-        setAvailableTopics(newAvailable);
-
-      } catch (error) {
-        console.error("Error fetching topics:", error);
-        setAvailableTopics([]); // Clear topics on error
-      }
-    };
-
-    fetchTopics();
+    const newAvailable = filtered.filter(
+      topic => !selectedTopics.some(st => st.id === topic.id)
+    );
+    setDbTopics(newAvailable);
   }, [selectedIndustries, selectedFramework, selectedTopics]);
 
+  const handleAiSuggest = async () => {
+    if (selectedIndustries.length === 0) return alert("Select at least one industry.");
+    setIsAiLoading(true);
+    try {
+      const response = await axios.post(
+        `${import.meta.env.VITE_API_URL}/api/surveys/get-ai-suggestions`,
+        {
+          industryNames: selectedIndustries.map(i => i.name),
+          framework: selectedFramework
+        }
+      );
+      const aiTopics = response.data.map((item, index) => ({
+        id: item.id || `ai-${index}`,
+        title: item.title,
+        category: item.category,
+        gri_standards: item.gri_standards || [],
+        isAiGenerated: true
+      }));
+      setAiTopics(aiTopics);
+      setIsAiModalOpen(true);
+    } catch (error) {
+      alert("AI service failed. Please try again.");
+    } finally {
+      setIsAiLoading(false);
+    }
+  };
+
   const handleAddTopic = (topicToAdd) => {
-    setSelectedTopics((prev) => [...prev, topicToAdd]);
-    setAvailableTopics((prev) => prev.filter(topic => topic.id !== topicToAdd.id));
+    setSelectedTopics(prev => [...prev, topicToAdd]);
+    setDbTopics(prev => prev.filter(t => t.id !== topicToAdd.id));
+    setAiTopics(prev => prev.filter(t => t.id !== topicToAdd.id));
   };
 
   const handleRemoveTopic = (topicId) => {
-    const topicToRemove = selectedTopics.find(topic => topic.id === topicId);
-    setSelectedTopics((prev) => prev.filter(topic => topic.id !== topicId));
-    if (topicToRemove) {
-      setAvailableTopics((prev) => [...prev, topicToRemove]);
+    const topicToRemove = selectedTopics.find(t => t.id === topicId);
+    setSelectedTopics(prev => prev.filter(t => t.id !== topicId));
+    if (topicToRemove?.isAiGenerated) {
+      setAiTopics(prev => [topicToRemove, ...prev]);
+    } else {
+      setDbTopics(prev => [topicToRemove, ...prev]);
     }
   };
 
@@ -159,17 +210,14 @@ const MaterialityAssessmentPage = () => {
     }
     setIsCreatingSurvey(true);
     try {
-      // const response = await axios.post('http://localhost:3001/api/surveys', {
-      //   selectedTopics: selectedTopics,
-      //   industryId: selectedIndustries[0].id,
       const response = await axios.post(`${import.meta.env.VITE_API_URL}/api/surveys`, {
         selectedTopics: selectedTopics,
         industryId: selectedIndustries[0].id,
+        industryName: selectedIndustries[0].name,
+        framework: selectedFramework
       });
-      const newSurvey = response.data;
-      navigate(`/app/create-survey/${newSurvey.id}`);
+      navigate(`/app/create-survey/${response.data.id}`);
     } catch (error) {
-      console.error("Failed to create survey:", error);
       alert("Error: Could not create survey.");
     } finally {
       setIsCreatingSurvey(false);
@@ -177,114 +225,272 @@ const MaterialityAssessmentPage = () => {
   };
 
   return (
-    <div className="bg-white p-6 rounded-lg">
-      <h1 className="text-2xl font-bold text-gray-800 mb-6">Add topics</h1>
-      <div className="grid grid-cols-1 lg:grid-cols-5 gap-8">
+    <div className="bg-white p-6 lg:p-8 rounded-2xl shadow-sm border border-slate-200 font-sans">
+      
+      <div className="mb-8">
+        <h1 className="text-3xl font-bold text-slate-900 tracking-tight">Add Materiality Topics</h1>
+        <p className="text-slate-500 mt-2">Select and prioritize topics for your sustainability assessment.</p>
+      </div>
 
+      <div className="grid grid-cols-1 xl:grid-cols-5 gap-8">
         {/* Left Column: Available Topics */}
-        <div className="border rounded-lg p-4 space-y-4 lg:col-span-2">
-          {/* ... (This section remains the same) ... */}
-          <div className="flex items-center justify-between">
-            <h2 className="font-semibold">Topic recommendations</h2>
-            <Info className="h-4 w-4 text-gray-400" />
+        <div className="xl:col-span-2 border border-slate-200 bg-white rounded-xl p-5 shadow-sm flex flex-col">
+          
+          <div className="flex items-center justify-between mb-5">
+            <h2 className="text-lg font-semibold text-slate-800 flex items-center gap-2">
+              Recommendations
+            </h2>
+            <Button 
+              variant="outline" 
+              size="sm" 
+              className="border-blue-200 bg-blue-50 text-blue-700 hover:bg-blue-100 hover:border-blue-300 transition-all font-semibold"
+              onClick={handleAiSuggest}
+              disabled={isAiLoading || selectedIndustries.length === 0}
+            >
+              <Sparkles className="h-4 w-4 mr-2" />
+              {isAiLoading ? "Thinking..." : "AI Suggest"}
+            </Button>
           </div>
-          <div className="relative">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
-            <Input placeholder="Search" className="pl-10" />
+          
+          <div className="space-y-4 mb-6">
+            <div className="relative">
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+              <Input 
+                placeholder="Search topics..." 
+                className="pl-9 bg-slate-50 border-slate-200 focus-visible:ring-blue-600 transition-all" 
+              />
+            </div>
+            
+            <div className="grid grid-cols-2 gap-3">
+              <Popover open={isPopoverOpen} onOpenChange={setIsPopoverOpen}>
+                <PopoverTrigger asChild>
+                  <Button variant="outline" className="w-full justify-between bg-slate-50 border-slate-200 hover:bg-slate-100 text-slate-700 transition-all">
+                    <span className="truncate">
+                      {selectedIndustries.length > 0 ? selectedIndustries.map(i => i.name).join(', ') : "Select Industries"}
+                    </span>
+                    <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
+                  </Button>
+                </PopoverTrigger>
+                <PopoverContent className="w-[300px] p-0 z-50 bg-white shadow-xl border border-slate-200 rounded-xl">
+                  <Command>
+                    <CommandInput placeholder="Search industries..." />
+                    <CommandList>
+                      <CommandEmpty>No industry found.</CommandEmpty>
+                      <CommandGroup>
+                        {industries.map((industry) => (
+                          <CommandItem key={industry.id} onSelect={() => toggleIndustry(industry)} className="cursor-pointer">
+                            <Check className={cn("mr-2 h-4 w-4 text-blue-600", selectedIndustries.some(i => i.id === industry.id) ? "opacity-100" : "opacity-0")} />
+                            <span>{industry.name}</span>
+                          </CommandItem>
+                        ))}
+                      </CommandGroup>
+                    </CommandList>
+                  </Command>
+                </PopoverContent>
+              </Popover>
+
+              <Select onValueChange={setSelectedFramework} defaultValue="all">
+                <SelectTrigger className="bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100 transition-all focus:ring-blue-600">
+                  <SelectValue placeholder="Frameworks" />
+                </SelectTrigger>
+                <SelectContent className="z-50 bg-white shadow-xl border border-slate-200 rounded-xl">
+                  <SelectItem value="all">All Frameworks</SelectItem>
+                  <SelectItem value="gri">GRI</SelectItem>
+                  <SelectItem value="sasb">SASB</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
           </div>
-          <div className="grid grid-cols-2 gap-4">
-            <Popover open={isPopoverOpen} onOpenChange={setIsPopoverOpen}>
-              <PopoverTrigger asChild>
-                <Button variant="outline" role="combobox" aria-expanded={isPopoverOpen} className="w-full justify-between">
-                  <span className="truncate">
-                    {selectedIndustries.length > 0 ? selectedIndustries.map(i => i.name).join(', ') : "Select industry..."}
-                  </span>
-                  <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
-                </Button>
-              </PopoverTrigger>
-              <PopoverContent className="w-[--radix-popover-trigger-width] min-w-[200px] p-0 z-50 bg-white shadow-xl border" >
-                <Command>
-                  <CommandInput placeholder="Search industries..." />
-                  <CommandList>
-                    <CommandEmpty>No industry found.</CommandEmpty>
-                    <CommandGroup>
-                      {industries.map((industry) => (
-                        <CommandItem key={industry.id} onSelect={() => toggleIndustry(industry)} className="flex items-center">
-                          <Check className={cn("mr-2 h-4 w-4", selectedIndustries.some(i => i.id === industry.id) ? "opacity-100" : "opacity-0")} />
-                          <span>{industry.name}</span>
-                        </CommandItem>
-                      ))}
-                    </CommandGroup>
-                  </CommandList>
-                </Command>
-              </PopoverContent>
-            </Popover>
-            <Select onValueChange={setSelectedFramework} defaultValue="all">
-              <SelectTrigger>
-                <SelectValue placeholder="Frameworks" />
-              </SelectTrigger>
-              <SelectContent className="z-50 bg-white shadow-xl border">
-                <SelectItem value="all">All Frameworks</SelectItem>
-                <SelectItem value="gri">GRI</SelectItem>
-                <SelectItem value="sasb">SASB</SelectItem>
-              </SelectContent>
-            </Select>
-          </div>
-          <div className="space-y-2 h-96 overflow-y-auto">
-            {availableTopics.map(topic => (
-              <div key={topic.id} className="flex items-center justify-between p-3 rounded-lg hover:bg-gray-50">
-                <div className="flex items-center">
-                  <span className={cn("h-2 w-2 rounded-full mr-3", getBulletStyle(topic.category))}></span>
-                  <span>{topic.title}</span>
+
+          {/* Topics List with Custom Scrollbar styles */}
+          <div className="flex-1 overflow-y-auto pr-2 space-y-6 min-h-[400px] max-h-[600px] scrollbar-thin scrollbar-thumb-slate-200 scrollbar-track-transparent">
+            {["Environmental", "Social", "Governance", "Economic", "Labour"].map(category => (
+              groupedTopics[category] && groupedTopics[category].length > 0 && (
+                <div key={category}>
+                  <div className="flex items-center justify-between mb-3 border-b border-slate-100 pb-2">
+                    <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                      {category}
+                    </h4>
+                    <span className={cn("px-2 py-0.5 rounded-md text-[10px] font-bold uppercase border", getBadgeStyle(category))}>
+                      {groupedTopics[category].length}
+                    </span>
+                  </div>
+
+                  <div className="space-y-2">
+                    {groupedTopics[category].map(topic => (
+                      <div 
+                        key={topic.id} 
+                        className={cn(
+                          "group flex items-center justify-between p-3 rounded-xl border transition-all hover:shadow-sm",
+                          topic.isAiGenerated 
+                            ? "bg-blue-50/30 border-blue-100 hover:border-blue-300" 
+                            : "bg-white border-slate-100 hover:border-slate-300 hover:bg-slate-50"
+                        )}
+                      >
+                        <div className="flex items-start overflow-hidden pr-3">
+                          <span className={cn("h-2.5 w-2.5 rounded-full mt-1.5 mr-3 shrink-0", getBulletStyle(topic.category))}></span>
+                          <div className="flex flex-col">
+                            <span className="text-sm font-medium text-slate-700 leading-tight">{topic.title}</span>
+                            {topic.isAiGenerated && (
+                              <span className="text-[10px] text-blue-600 font-bold uppercase tracking-wider mt-1 flex items-center gap-1">
+                                <Sparkles className="h-3 w-3" /> AI Suggestion
+                              </span>
+                            )}
+                          </div>
+                        </div>
+                        <Button 
+                          variant="ghost" 
+                          size="icon" 
+                          onClick={() => handleAddTopic(topic)}
+                          className="h-8 w-8 shrink-0 text-slate-400 hover:text-blue-600 hover:bg-blue-50 rounded-full opacity-0 group-hover:opacity-100 transition-all focus:opacity-100"
+                        >
+                          <Plus className="h-4 w-4" />
+                        </Button>
+                      </div>
+                    ))}
+                  </div>
                 </div>
-                <Button variant="ghost" size="icon" onClick={() => handleAddTopic(topic)}>
-                  <Plus className="h-4 w-4" />
-                </Button>
-              </div>
+              )
             ))}
           </div>
         </div>
 
         {/* Right Column: Selected Topics */}
-        <div className="border rounded-lg p-4 bg-gray-50/50 lg:col-span-3">
-          {/* ... (Header and Topic List remain the same) ... */}
-          <div className="flex justify-between items-start mb-4">
+        <div className="xl:col-span-3 border border-slate-200 rounded-xl p-6 bg-slate-50 flex flex-col shadow-inner">
+          <div className="flex justify-between items-start mb-6 pb-6 border-b border-slate-200">
             <div>
-              <h2 className="font-bold">RECYGLO COMPANY PTE LTD's 2025 Materiality Assessment</h2>
-              <div className="flex flex-wrap gap-2 mt-2 text-xs">
+              <h2 className="text-xl font-bold text-slate-900">RECYGLO COMPANY PTE LTD</h2>
+              <p className="text-slate-500 font-medium">2025 Materiality Assessment</p>
+              
+              <div className="flex flex-wrap gap-2 mt-4">
                 {Object.entries(categoryCounts).map(([category, count]) => (
-                  <span key={category} className={cn("px-2 py-1 rounded-full", getBadgeStyle(category))}>
+                  <span key={category} className={cn("px-2.5 py-1 rounded-md text-xs font-semibold border", getBadgeStyle(category))}>
                     {category}: {count}
                   </span>
                 ))}
+                {Object.keys(categoryCounts).length === 0 && (
+                  <span className="text-xs text-slate-400 italic">No topics selected yet</span>
+                )}
               </div>
             </div>
-            <Button variant="ghost" size="icon"><Pencil className="h-4 w-4" /></Button>
+            <Button variant="ghost" size="icon" className="text-slate-400 hover:text-slate-700 hover:bg-white border border-transparent hover:border-slate-200 rounded-lg transition-all">
+              <Pencil className="h-4 w-4" />
+            </Button>
           </div>
-          <div className="flex items-center mb-4">
-            <h3 className="font-semibold">Selected topics</h3>
-            <Info className="h-4 w-4 text-gray-400 ml-2" />
+          
+          <div className="flex items-center justify-between mb-4">
+            <h3 className="font-semibold text-slate-800 flex items-center gap-2">
+              Selected & Prioritized Topics
+              <Info className="h-4 w-4 text-slate-400" />
+            </h3>
+            <span className="text-sm text-slate-500">{selectedTopics.length} total</span>
           </div>
 
           <DndContext collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
             <SortableContext items={selectedTopics} strategy={verticalListSortingStrategy}>
-              <div className="h-96 overflow-y-auto">
-                {selectedTopics.map((topic, index) => (
-                  <SelectedTopicItem key={topic.id} id={topic.id} title={topic.title} index={index} onRemove={handleRemoveTopic} />
-                ))}
+              <div className="flex-1 overflow-y-auto min-h-[300px] max-h-[500px] pr-2 scrollbar-thin scrollbar-thumb-slate-300 scrollbar-track-transparent">
+                {selectedTopics.length === 0 ? (
+                  <div className="h-full flex flex-col items-center justify-center text-slate-400 border-2 border-dashed border-slate-200 rounded-xl p-8 bg-slate-50/50">
+                    <Target className="h-12 w-12 mb-3 text-slate-300" />
+                    <p className="font-medium text-slate-500">No topics added</p>
+                    <p className="text-sm mt-1 text-center">Search for topics or use AI suggestions to begin building your assessment.</p>
+                  </div>
+                ) : (
+                  selectedTopics.map((topic, index) => (
+                    <SelectedTopicItem key={topic.id} id={topic.id} title={topic.title} index={index} onRemove={handleRemoveTopic} />
+                  ))
+                )}
               </div>
             </SortableContext>
           </DndContext>
 
-          <div className="flex justify-end gap-4 mt-6">
-            <Button onClick={() => navigate(`/app/surveys`)} variant="outline">Survey Dashboard</Button>
-            <Button onClick={handleCreateSurvey} disabled={isCreatingSurvey}>
-              {isCreatingSurvey ? 'Creating...' : 'Create Survey'}
+          <div className="flex justify-end gap-3 mt-8 pt-6 border-t border-slate-200">
+            <Button 
+              onClick={() => navigate(`/app/surveys`)} 
+              variant="outline"
+              className="bg-white border-slate-200 text-slate-700 hover:bg-slate-50 font-semibold"
+            >
+              Cancel
+            </Button>
+            <Button 
+              onClick={handleCreateSurvey} 
+              disabled={isCreatingSurvey || selectedTopics.length === 0}
+              className="bg-blue-600 hover:bg-blue-700 text-white shadow-md shadow-blue-600/20 font-semibold transition-all"
+            >
+              {isCreatingSurvey ? 'Creating Assessment...' : 'Create Assessment'}
             </Button>
           </div>
         </div>
-
       </div>
+
+      {/* AI Suggestion Modal */}
+      {isAiModalOpen && (
+        <div className="fixed inset-0 bg-slate-900/40 backdrop-blur-sm flex items-center justify-center z-50 p-4 transition-all">
+          <div className="bg-white w-full max-w-3xl max-h-[85vh] overflow-hidden flex flex-col rounded-2xl shadow-2xl border border-slate-200 animate-in fade-in zoom-in-95 duration-200">
+            
+            {/* Header */}
+            <div className="flex justify-between items-center p-6 border-b border-slate-100 bg-slate-50/50">
+              <div className="flex items-center gap-3">
+                <div className="h-10 w-10 rounded-full bg-blue-100 flex items-center justify-center">
+                  <Sparkles className="h-5 w-5 text-blue-600" />
+                </div>
+                <div>
+                  <h2 className="text-xl font-bold text-slate-900">AI Suggested Topics</h2>
+                  <p className="text-xs text-slate-500 font-medium">Tailored for your selected industries</p>
+                </div>
+              </div>
+              <Button variant="ghost" size="icon" onClick={() => setIsAiModalOpen(false)} className="text-slate-400 hover:text-slate-700 hover:bg-slate-100 rounded-full">
+                <X className="h-5 w-5" />
+              </Button>
+            </div>
+
+            {/* Content body */}
+            <div className="p-6 overflow-y-auto flex-1 space-y-6 bg-slate-50/30">
+              {["Environmental", "Social", "Governance", "Economic", "Labour"].map(category => {
+                const topics = groupedAiTopics[category];
+                if (!topics || topics.length === 0) return null;
+
+                return (
+                  <div key={category} className="bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
+                    <div className="flex justify-between items-center mb-4 border-b border-slate-100 pb-3">
+                      <h3 className="font-bold text-slate-800">{category}</h3>
+                      <span className={cn("px-2.5 py-1 rounded-md text-xs font-bold uppercase border", getBadgeStyle(category))}>
+                        {topics.length} Suggestions
+                      </span>
+                    </div>
+
+                    <div className="space-y-2">
+                      {topics.map(topic => (
+                        <div key={topic.id} className="group flex justify-between items-center p-3 rounded-lg border border-transparent hover:border-slate-200 hover:bg-slate-50 transition-all">
+                          <div className="flex flex-col pr-4">
+                            <span className="text-sm font-semibold text-slate-700">{topic.title || topic.topic}</span>
+                            {topic.gri_standards?.length > 0 && (
+                              <span className="text-xs text-slate-500 mt-1 font-medium bg-slate-100 w-fit px-2 py-0.5 rounded">
+                                GRI: {topic.gri_standards.join(", ")}
+                              </span>
+                            )}
+                          </div>
+                          <Button size="icon" variant="outline" onClick={() => handleAddTopic(topic)} className="shrink-0 h-8 w-8 text-blue-600 border-blue-200 hover:bg-blue-50 hover:border-blue-300 transition-all">
+                            <Plus className="h-4 w-4" />
+                          </Button>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Footer */}
+            <div className="flex justify-end p-5 border-t border-slate-100 bg-white">
+              <Button onClick={() => setIsAiModalOpen(false)} className="bg-slate-900 hover:bg-slate-800 text-white font-semibold px-6">
+                Done Reviewing
+              </Button>
+            </div>
+
+          </div>
+        </div>
+      )}
     </div>
   );
 };

@@ -5,7 +5,19 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { Download, Search } from 'lucide-react';
+import { 
+  Download, 
+  Search, 
+  ArrowLeft, 
+  FileText, 
+  Calendar, 
+  CheckCircle2, 
+  Clock, 
+  MessageSquare, 
+  ListOrdered,
+  Building2,
+  Mail
+} from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 const SurveyRepositoryPage = () => {
@@ -30,84 +42,229 @@ const SurveyRepositoryPage = () => {
 
   const formatDate = (dateString) => new Date(dateString).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
 
-  if (isLoading) return <div>Loading survey details...</div>;
-  if (!survey) return <div>Survey not found.</div>;
+  if (isLoading) {
+    return (
+      <div className="space-y-6 animate-pulse p-6">
+        <div className="h-8 w-48 bg-slate-200 rounded-md mb-8"></div>
+        <div className="h-32 w-full bg-slate-200 rounded-2xl mb-8"></div>
+        <div className="h-10 w-full max-w-sm bg-slate-200 rounded-xl mb-4"></div>
+        <div className="space-y-3">
+          {[1, 2, 3, 4].map(i => (
+            <div key={i} className="h-16 w-full bg-slate-100 rounded-xl"></div>
+          ))}
+        </div>
+      </div>
+    );
+  }
+
+  if (!survey) {
+    return (
+      <div className="flex flex-col items-center justify-center h-[60vh] text-center">
+        <FileText className="h-16 w-16 text-slate-300 mb-4" />
+        <h2 className="text-2xl font-bold text-slate-800">Survey Not Found</h2>
+        <p className="text-slate-500 mt-2 mb-6">We couldn't locate the details for this survey.</p>
+        <Button onClick={() => navigate(-1)} className="bg-blue-600 hover:bg-blue-700">Go Back</Button>
+      </div>
+    );
+  }
 
   return (
-    <div className="space-y-6">
-      <div className="flex justify-between items-center">
-        <h1 className="text-2xl font-bold">Survey repository</h1>
+    <div className="space-y-8 pb-10">
+      
+      {/* Header & Back Button */}
+      <div className="flex flex-col gap-2">
+        <Button 
+          variant="ghost" 
+          size="sm" 
+          className="w-fit text-slate-500 hover:text-slate-900 hover:bg-slate-100 -ml-2 rounded-lg" 
+          onClick={() => navigate(-1)}
+        >
+          <ArrowLeft className="h-4 w-4 mr-2" /> Back to Repository
+        </Button>
+        <div className="flex items-center gap-3">
+          <FileText className="h-8 w-8 text-blue-600" />
+          <h1 className="text-3xl font-bold text-slate-900 tracking-tight">Survey Details</h1>
+        </div>
       </div>
 
-      <Card>
-        <CardContent className="p-6">
-          <div className="flex justify-between items-center mb-6">
-            <div>
-              <h2 className="text-xl font-semibold">{survey.title}</h2>
-              <p className="text-sm text-gray-500">
-                <span className="text-blue-500">Active</span> • Start date {formatDate(survey.createdAt)} • End date {formatDate(survey.createdAt)}
-              </p>
+      {/* Survey Meta Card */}
+      <Card className="border-slate-200 shadow-sm rounded-2xl bg-white overflow-hidden relative">
+        <div className="absolute top-0 left-0 w-1.5 h-full bg-blue-600"></div>
+        <CardContent className="p-6 sm:p-8 flex flex-col md:flex-row justify-between md:items-center gap-6">
+          <div>
+            <h2 className="text-2xl font-bold text-slate-900 mb-3">{survey.title}</h2>
+            <div className="flex flex-wrap items-center gap-3 sm:gap-6 text-sm text-slate-600 font-medium">
+              <span className="flex items-center gap-1.5 px-3 py-1 rounded-md text-[11px] font-bold uppercase tracking-wider border bg-emerald-50 text-emerald-700 border-emerald-200 shadow-sm">
+                <CheckCircle2 className="h-3.5 w-3.5" /> Active
+              </span>
+              <span className="flex items-center gap-2 bg-slate-50 px-3 py-1 rounded-md border border-slate-100">
+                <Calendar className="h-4 w-4 text-slate-400" /> 
+                Start: <span className="text-slate-900">{formatDate(survey.createdAt)}</span>
+              </span>
+              {/* Assuming end date uses the same logic based on your original code */}
+              <span className="flex items-center gap-2 bg-slate-50 px-3 py-1 rounded-md border border-slate-100">
+                <Calendar className="h-4 w-4 text-slate-400" /> 
+                End: <span className="text-slate-900">{formatDate(survey.createdAt)}</span>
+              </span>
             </div>
-            <Button variant="outline" className="bg-green-50 text-green-800 border-green-200 hover:bg-green-100">
-              <Download className="h-4 w-4 mr-2" />
-              Download survey result
-            </Button>
           </div>
+          <Button variant="outline" className="shrink-0 border-slate-200 bg-white text-slate-700 hover:bg-blue-50 hover:text-blue-700 hover:border-blue-200 transition-all font-semibold rounded-xl h-11 px-5 shadow-sm">
+            <Download className="h-4 w-4 mr-2 text-blue-600" />
+            Download Full Results
+          </Button>
+        </CardContent>
+      </Card>
 
-          <div className="flex justify-between items-center mb-4">
-            <h3 className="font-semibold">Stakeholder response</h3>
-            <div className="relative w-full max-w-xs">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
-              <Input placeholder="Search stakeholder" className="pl-10" />
-            </div>
+      {/* Stakeholders Section */}
+      <div className="space-y-4">
+        <div className="flex flex-col sm:flex-row justify-between sm:items-end gap-4 mb-2">
+          <div>
+            <h3 className="text-xl font-bold text-slate-900">Stakeholder Responses</h3>
+            <p className="text-sm text-slate-500 mt-1">Review individual materiality rankings and comments.</p>
+          </div>
+          <div className="relative w-full sm:w-72">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+            <Input 
+              placeholder="Search by name or email..." 
+              className="pl-9 bg-white border-slate-200 focus-visible:ring-blue-600 rounded-xl shadow-sm" 
+            />
+          </div>
+        </div>
+
+        <Card className="border-slate-200 shadow-sm rounded-2xl bg-white overflow-hidden">
+          {/* Header Row for Desktop */}
+          <div className="hidden md:grid grid-cols-12 gap-4 px-6 py-4 bg-slate-50 border-b border-slate-100 text-xs font-bold uppercase tracking-wider text-slate-500">
+            <div className="col-span-4">Participant</div>
+            <div className="col-span-3">Category</div>
+            <div className="col-span-2">Relation</div>
+            <div className="col-span-3 text-right pr-6">Status</div>
           </div>
 
           <Accordion type="single" collapsible className="w-full">
-            {survey.recipients.map((stakeholder) => (
-              <AccordionItem value={`item-${stakeholder.id}`} key={stakeholder.id}>
-                <AccordionTrigger className="hover:no-underline">
-                  <div className="flex items-center gap-4 w-full text-sm">
-                    <div className="w-10 h-10 bg-orange-100 text-orange-800 rounded-full flex items-center justify-center font-bold">
-                      {(stakeholder.name || stakeholder.email).substring(0, 2).toUpperCase()}
-                    </div>
-                    <span className="font-semibold w-1/5 text-left">{stakeholder.name || 'N/A'}</span>
-                    <span className="w-1/5 text-left text-gray-600">{stakeholder.category || 'N/A'}</span>
-                    <span className="w-1/5 text-left text-orange-600">{stakeholder.external || 'N/A'}</span>
-                    <span className={cn("px-2 py-1 rounded-full text-xs", stakeholder.isSubmitted ? "bg-green-100 text-green-800" : "bg-yellow-100 text-yellow-800")}>
-                      {stakeholder.isSubmitted ? 'Responded' : 'Awaiting'}
-                    </span>
-                    <span className="w-1/5 text-left text-gray-600">{stakeholder.email}</span>
-                  </div>
-                </AccordionTrigger>
-                <AccordionContent className="p-4 bg-gray-50 rounded-b-md space-y-4">
-                  {stakeholder.isSubmitted ? (
-                    <>
-                      <div>
-                        <h4 className="font-semibold mb-2">Topic ranking</h4>
-                        <ol className="list-decimal list-inside text-sm space-y-1">
-                          {stakeholder.responses.map(response => (
-                            <li key={response.id}>{response.topic.title}</li>
-                          ))}
-                        </ol>
+            {survey.recipients.map((stakeholder) => {
+              const initials = (stakeholder.name || stakeholder.email || 'NA').substring(0, 2).toUpperCase();
+              
+              return (
+                <AccordionItem value={`item-${stakeholder.id}`} key={stakeholder.id} className="border-b border-slate-100 last:border-0">
+                  <AccordionTrigger className="hover:no-underline py-4 px-4 sm:px-6 hover:bg-slate-50/80 transition-colors data-[state=open]:bg-blue-50/30">
+                    
+                    {/* Responsive Grid Row */}
+                    <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-center w-full text-sm">
+                      
+                      {/* Avatar & Name/Email */}
+                      <div className="flex items-center gap-3 col-span-4 overflow-hidden">
+                        <div className="w-10 h-10 shrink-0 bg-gradient-to-br from-blue-100 to-indigo-100 border border-blue-200 text-blue-700 rounded-full flex items-center justify-center font-bold text-sm shadow-sm">
+                          {initials}
+                        </div>
+                        <div className="flex flex-col items-start text-left truncate">
+                          <span className="font-bold text-slate-900 truncate w-full">{stakeholder.name || 'Unknown Name'}</span>
+                          <span className="text-xs text-slate-500 truncate w-full flex items-center gap-1 mt-0.5">
+                            <Mail className="h-3 w-3" /> {stakeholder.email}
+                          </span>
+                        </div>
                       </div>
-                      {stakeholder.comment && (
-                        <div>
-                          <h4 className="font-semibold mb-2">Comment</h4>
-                          <p className="text-sm text-gray-700 italic">"{stakeholder.comment}"</p>
+
+                      {/* Category */}
+                      <div className="hidden md:flex items-center text-slate-600 col-span-3">
+                        <Building2 className="h-4 w-4 mr-2 text-slate-400 shrink-0" />
+                        <span className="truncate">{stakeholder.category || 'Uncategorized'}</span>
+                      </div>
+
+                      {/* External/Internal */}
+                      <div className="hidden md:flex items-center col-span-2">
+                         <span className="px-2.5 py-1 bg-slate-100 text-slate-600 rounded-md text-[11px] font-bold uppercase tracking-wider">
+                           {stakeholder.external || 'N/A'}
+                         </span>
+                      </div>
+
+                      {/* Status */}
+                      <div className="flex items-center justify-start md:justify-end col-span-3 pr-2">
+                        <span className={cn(
+                          "px-2.5 py-1 rounded-md text-[11px] font-bold uppercase tracking-wider border flex items-center gap-1.5", 
+                          stakeholder.isSubmitted 
+                            ? "bg-emerald-50 text-emerald-700 border-emerald-200" 
+                            : "bg-amber-50 text-amber-700 border-amber-200"
+                        )}>
+                          {stakeholder.isSubmitted ? <CheckCircle2 className="h-3.5 w-3.5" /> : <Clock className="h-3.5 w-3.5" />}
+                          {stakeholder.isSubmitted ? 'Responded' : 'Awaiting'}
+                        </span>
+                      </div>
+
+                    </div>
+                  </AccordionTrigger>
+                  
+                  {/* Expanded Content */}
+                  <AccordionContent className="p-0 border-t border-slate-100">
+                    <div className="bg-slate-50/50 p-6">
+                      {stakeholder.isSubmitted ? (
+                        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                          
+                          {/* Topic Rankings */}
+                          <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+                            <h4 className="font-bold text-slate-900 mb-4 flex items-center gap-2 pb-3 border-b border-slate-100">
+                              <ListOrdered className="h-5 w-5 text-blue-600" /> Topic Prioritization
+                            </h4>
+                            <div className="space-y-2">
+                              {stakeholder.responses.map((response, index) => (
+                                <div key={response.id} className="flex items-start gap-3 p-2 rounded-lg hover:bg-slate-50 transition-colors">
+                                  <span className="flex items-center justify-center h-6 w-6 rounded-full bg-slate-100 text-slate-600 text-xs font-bold shrink-0 mt-0.5">
+                                    {index + 1}
+                                  </span>
+                                  <span className="text-sm font-medium text-slate-700 pt-0.5 leading-snug">
+                                    {response.topic.title}
+                                  </span>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+
+                          {/* Comment Section (If exists) */}
+                          <div className="flex flex-col h-full">
+                            {stakeholder.comment ? (
+                              <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm h-full">
+                                <h4 className="font-bold text-slate-900 mb-4 flex items-center gap-2 pb-3 border-b border-slate-100">
+                                  <MessageSquare className="h-5 w-5 text-blue-600" /> Additional Comments
+                                </h4>
+                                <div className="relative">
+                                  <div className="absolute top-0 left-0 w-1 h-full bg-blue-200 rounded-full"></div>
+                                  <p className="text-sm text-slate-600 italic leading-relaxed pl-4 py-1">
+                                    "{stakeholder.comment}"
+                                  </p>
+                                </div>
+                              </div>
+                            ) : (
+                              <div className="flex flex-col items-center justify-center h-full bg-slate-50 border-2 border-dashed border-slate-200 rounded-xl p-6 text-center">
+                                <MessageSquare className="h-8 w-8 text-slate-300 mb-2" />
+                                <p className="text-sm font-medium text-slate-500">No additional comments provided.</p>
+                              </div>
+                            )}
+                          </div>
+
+                        </div>
+                      ) : (
+                        <div className="flex flex-col items-center justify-center py-10 text-center">
+                          <div className="h-12 w-12 bg-amber-50 rounded-full flex items-center justify-center mb-3">
+                            <Clock className="h-6 w-6 text-amber-500" />
+                          </div>
+                          <p className="text-sm font-semibold text-slate-700">Waiting for response</p>
+                          <p className="text-xs text-slate-500 mt-1 max-w-sm">This stakeholder has received the survey but hasn't submitted their feedback yet.</p>
                         </div>
                       )}
-                    </>
-                  ) : (
-                    <p className="text-sm text-gray-500">This stakeholder has not responded yet.</p>
-                  )}
-                </AccordionContent>
-              </AccordionItem>
-            ))}
+                    </div>
+                  </AccordionContent>
+                </AccordionItem>
+              );
+            })}
+            
+            {survey.recipients.length === 0 && (
+              <div className="text-center py-12 text-slate-500 font-medium bg-slate-50">
+                No stakeholders were added to this survey.
+              </div>
+            )}
           </Accordion>
-        </CardContent>
-      </Card>
-      
-      <Button variant="outline" onClick={() => navigate(-1)}>Back</Button>
+        </Card>
+      </div>
+
     </div>
   );
 };

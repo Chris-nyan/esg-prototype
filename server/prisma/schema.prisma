@@ -12,49 +12,57 @@ datasource db {
 
 // Stores admin user credentials
 model User {
-  id           String    @id @default(cuid())
-  email        String    @unique
+  id           String   @id @default(cuid())
+  email        String   @unique
   passwordHash String
   surveys      Survey[] // Relation: A user can create many surveys
-  createdAt    DateTime  @default(now())
+  createdAt    DateTime @default(now())
 }
 
 // A list of all possible industries
 model Industry {
   id      String   @id @default(cuid())
   name    String   @unique
-  topics  Topic[]  // Relation: An industry has many topics
+  topics  Topic[] // Relation: An industry has many topics
   surveys Survey[] // Relation: An industry can have many surveys
 }
 
 // All possible ESG topics, linked to an industry
 model Topic {
-  id                 String               @id @default(cuid())
-  title              String
-  description        String?
-  framework          String?
-  category           String?              // <-- ADD THIS LINE
-  industry           Industry             @relation(fields: [industryId], references: [id])
-  industryId         String
+  id          String   @id @default(cuid())
+  title       String
+  description String?
+  framework   String?
+  category    String? // <-- ADD THIS LINE
+  industry    Industry @relation(fields: [industryId], references: [id])
+  industryId  String
+
+  // --- NEW FIELD FOR THE CHEAT SHEET ---
+  dataRequirements String? @db.Text
+
   surveyTopics       SurveyTopic[]
   recipientResponses RecipientResponse[]
+
+  @@unique([title, industryId]) // 👈 REQUIRED
 }
 
 // Represents a survey created by an admin
 model Survey {
-  id          String             @id @default(cuid())
-  admin       User               @relation(fields: [adminId], references: [id])
-  adminId     String
-  industry    Industry           @relation(fields: [industryId], references: [id])
-  industryId  String
-  title         String?            // For the survey's internal name
+  id            String            @id @default(cuid())
+  userId        String
+  user          User              @relation(fields: [userId], references: [id])
+  industry      Industry          @relation(fields: [industryId], references: [id])
+  industryId    String
+  title         String? // For the survey's internal name
   emailSubject  String?
   emailHeadline String?
   emailContent  String?
-  status      String             @default("awaiting") // e.g., "draft", "sent", "completed"
-  createdAt   DateTime           @default(now())
-  topics      SurveyTopic[]      // Relation: A survey has a list of topics
-  recipients  SurveyRecipient[]  // Relation: A survey has many recipients
+  framework     String? // Store the framework used for this specific survey
+  status        String            @default("awaiting") // e.g., "draft", "sent", "completed"
+  createdAt     DateTime          @default(now())
+  topics        SurveyTopic[] // Relation: A survey has a list of topics
+  recipients    SurveyRecipient[] // Relation: A survey has many recipients
+  reports       Report[] // ADD for report 
 }
 
 // The specific topics included in a survey, with the admin's priority
@@ -64,45 +72,112 @@ model SurveyTopic {
   surveyId      String
   topic         Topic  @relation(fields: [topicId], references: [id])
   topicId       String
-  adminPriority Int    // The order set by the admin
+  adminPriority Int // The order set by the admin
 }
 
 // The people who will receive the survey link
 model SurveyRecipient {
-  id               String              @id @default(cuid())
-  survey           Survey              @relation(fields: [surveyId], references: [id])
-  surveyId         String
-  email            String
-  accessToken      String              @unique @default(cuid()) // Secure token for the survey link
-  isSubmitted      Boolean             @default(false)
-  submittedAt      DateTime?
-  responses        RecipientResponse[] // Relation: A recipient provides many responses
-  name        String?
-  role        String?
-  category    String?
+  id           String              @id @default(cuid())
+  survey       Survey              @relation(fields: [surveyId], references: [id])
+  surveyId     String
+  email        String
+  accessToken  String              @unique @default(cuid()) // Secure token for the survey link
+  isSubmitted  Boolean             @default(false)
+  submittedAt  DateTime?
+  responses    RecipientResponse[] // Relation: A recipient provides many responses
+  name         String?
+  role         String?
+  category     String?
   organization String?
-  external    String?
-  comment     String?
+  external     String?
+  comment      String?
 }
 
 // Stores the priority ranking from each recipient
 model RecipientResponse {
-  id                 String          @id @default(cuid())
-  recipient          SurveyRecipient @relation(fields: [recipientId], references: [id])
-  recipientId        String
-  topic              Topic           @relation(fields: [topicId], references: [id])
-  topicId            String
-  recipientPriority  Int             // The order set by the recipient
+  id                String          @id @default(cuid())
+  recipient         SurveyRecipient @relation(fields: [recipientId], references: [id])
+  recipientId       String
+  topic             Topic           @relation(fields: [topicId], references: [id])
+  topicId           String
+  recipientPriority Int // The order set by the recipient
 }
 
 // A data hub for storing extracted ESG metrics
 model EsgMetric {
   id        String   @id @default(cuid())
-  userId    String   // In the future, this would link to a specific user
-  metricKey String   // e.g., "Scope 1 Emissions"
-  value     String   // The extracted value, stored as a string for flexibility
-  unit      String?  // e.g., "tonnes", "kWh"
+  userId    String // In the future, this would link to a specific user
+  metricKey String // e.g., "Scope 1 Emissions"
+  value     String // The extracted value, stored as a string for flexibility
+  unit      String? // e.g., "tonnes", "kWh"
   year      Int?
-  source    String?  // e.g., "Utility Bill Q3"
+  source    String? // e.g., "Utility Bill Q3"
   createdAt DateTime @default(now())
+}
+
+// Update your existing Report model with these styling fields
+model Report {
+  id String @id @default(cuid())
+
+  survey   Survey @relation(fields: [surveyId], references: [id])
+  surveyId String
+
+  framework String // "gri", "sasb"
+  type      String // "standard", "entity"
+
+  name       String
+  periodFrom DateTime
+  periodTo   DateTime
+
+  complianceLevel String? 
+
+  // --- NEW STYLING FIELDS ---
+  logoUrl      String? // URL from your file upload
+  coverImage   String? // The selected image path/URL
+  coverLayout  String? // "centered", "full", etc.
+  // --------------------------
+
+  introduction   String?  @db.Text
+  blockchainLog  Boolean  @default(false)
+  evidenceDocs   Boolean  @default(false)
+  contentIndex   Boolean  @default(false)
+
+
+  status String @default("draft")
+  validationStatus   String?  // approved / rejected
+  validationComment  String?
+  validationSentAt   DateTime?
+  validatedAt        DateTime?
+  validationToken String? @unique
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  responses DisclosureResponse[]
+}
+
+
+model DisclosureResponse {
+  id           String   @id @default(cuid())
+  report       Report   @relation(fields: [reportId], references: [id])
+  reportId     String
+  
+  // The GRI code (e.g., "2-1-a", "306-1")
+  disclosureId String   
+  
+  // The user's actual text answer
+  answer       String?  @db.Text
+  
+  // Status of this specific question
+  isCompleted  Boolean  @default(false)
+  
+  // Links to uploaded files (Evidence)
+  evidenceUrls String[] 
+  
+  // For internal collaboration/comments
+  comments     String?  @db.Text
+
+  updatedAt    DateTime @updatedAt
+
+  @@unique([reportId, disclosureId])
 }

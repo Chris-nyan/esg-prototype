@@ -1,0 +1,2996 @@
+[
+  {
+    "group": "2-1 to 2-5 (The organisations and its reporting practices)",
+    "id": "2- 1",
+    "title": "Organisational details",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "2-1-a",
+    "title": "Report its legal name",
+    "guidance": "If the organization operates under a widely recognized trading or business name that differs from its legal name, it should disclose this alongside its legal name."
+  },
+  {
+    "group": "",
+    "id": "2-1-b",
+    "title": "Report its nature of ownership and legal form",
+    "guidance": "The type of ownership and the organization's legal structure pertain to whether it is owned publicly or privately, and whether it operates as a corporation, partnership, sole proprietorship, or another form such as a nonprofit, association, or charitable organization."
+  },
+  {
+    "group": "",
+    "id": "2-1-c",
+    "title": "Report the location of its headquarters",
+    "guidance": "Headquarters serve as the worldwide administrative hub of an organization, functioning as the location from which its management and direction are conducted."
+  },
+  {
+    "group": "",
+    "id": "2-1-d",
+    "title": "Report its countries of operation",
+    "guidance": "If the organization has disclosed its countries of operation in other documents, such as its audited consolidated financial statements or publicly filed financial reports, it may include a link or reference to that information. Additionally, the organization may specify the regions or particular locations within those countries (e.g., states, cities) where it operates, if doing so offers relevant context for comprehending the organization’s impacts."
+  },
+  {
+    "group": "2-1 to 2-5 (The organisations and its reporting practices)",
+    "id": "2- 2",
+    "title": "Entities included in the organisation's sustainabilty reporting",
+    "guidance": "The entities identified under 2-2-a serve as the foundation for disclosing information in this Standard and for identifying the organization’s material topics.\r\n\r\nRequirement 2-2-a encompasses entities that the organization controls or has an interest in and are part of its sustainability reporting, including subsidiaries, joint ventures, affiliates, and minority interests. The organization should provide information for the same group of entities as those included in its financial reporting. When assessing its material topics, the organization should also take into account the impacts of other entities with which it has business relationships that are not listed under 2-2-a. For further details, refer to section 1 in GRI 3: Material Topics 2021."
+  },
+  {
+    "group": "",
+    "id": "2-2- a",
+    "title": "List all its entities included in its sustainability reporting",
+    "guidance": "Instructions for 2-2-a and 2-2-b  \r\nWhen all entities covered in the organization’s financial reporting are likewise encompassed in its sustainability reporting, a concise declaration confirming this, along with a link or reference to the roster of entities featured in its audited consolidated financial statements or publicly filed financial information, is adequate to meet the requirements of 2-2-a and 2-2-b.  \r\n\r\nThe organization must clearly identify any extra entities incorporated in the sustainability reporting that do not appear in its financial reporting."
+  },
+  {
+    "group": "",
+    "id": "2-2- b",
+    "title": "If the organization has audited consolidated financial statements or financial information filed on public record, specify the differences between the list of entities included in its financial reporting and the list included in its sustainability reporting",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "2-2- c",
+    "title": "If the organization consists of multiple entities, explain the approach used for consolidating the information, including:",
+    "guidance": "A minority interest refers to a stake in an organization that is not governed by the parent company."
+  },
+  {
+    "group": "",
+    "id": "2-2-c-i",
+    "title": "Whether the approach involves adjustments to information for minority interests",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "2-2-c-ii",
+    "title": "How the approach takes into account mergers, acquisitions, and disposal of entities or parts of entities",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "2-2-c-iii",
+    "title": "Whether and how the approach differs across the disclosures in this standard and across material topics",
+    "guidance": "A minority interest refers to a stake in an organization that is not governed by the parent company."
+  },
+  {
+    "group": "2-1 to 2-5 (The organisations and its reporting practices)",
+    "id": "2-3",
+    "title": "Reporting period, Frequency and Contact Point",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "2-3- a",
+    "title": "Specify the reporting period for, and the frequency of, its sustainability reporting",
+    "guidance": "Guidance for 2-3-a  \r\nThe organization may define the sustainability reporting frequency as ‘annual’. For additional details, refer to the Timeliness principle outlined in GRI 1: Foundation 2021.\r\n\r\nGuidance for 2-3-a and 2-3-b  \r\nThe reporting period denotes the timeframe encompassed by the disclosed information and must specify the start and end dates (for example, 1 January 2022 to 31 December 2022, or 1 July 2022 to 30 June 2023).\r\n\r\nThe organization is expected to report information covering the same period as its financial reports. Additionally, where feasible, the organization should release the sustainability information concurrently with its financial reporting."
+  },
+  {
+    "group": "",
+    "id": "2-3- b",
+    "title": "Specify the reporting period for its financial reporting and, if it does not align with the period for its sustainability reporting, explain the reason for this",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "2-3- c",
+    "title": "Report the publication date of the report or reported information",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "2-3- d",
+    "title": "Specify the contact point for questions about the report or reported information",
+    "guidance": ""
+  },
+  {
+    "group": "2-1 to 2-5 (The organisations and its reporting practices)",
+    "id": "2-4",
+    "title": "Restatement of Information",
+    "guidance": "The organization is required to provide a restatement of information when it becomes aware that previously reported data needs revision. Such restatements from earlier reporting periods may correct errors or reflect changes in measurement methods or business operations. These restatements help maintain consistency and allow for the comparison of information across different reporting periods. For further details, refer to the Comparability principle in GRI 1: Foundation 2021.\r\n\r\nThe organization should disclose the criteria used to determine when a change or error in previously reported information is significant enough to warrant a restatement. A change or error is considered significant if it affects the decisions made by information users, such as impacting the analysis of changes in the organization’s impacts over time.\r\n\r\nFor instance, if an organization implements a new, more precise method for calculating greenhouse gas (GHG) emissions, it may find that its previously reported emissions are lower according to this updated method, meeting the restatement criteria. In this scenario, the organization must restate its prior GHG emissions data and explain that the restatement is due to the new measurement approach, which has resulted in reduced reported emissions. Additionally, the organization should report the specific quantitative difference observed (e.g., a 10% reduction in GHG emissions compared to previously reported figures).\r\n\r\nIf no restatements have been made during the reporting period, a brief statement confirming this suffices to meet the requirement."
+  },
+  {
+    "group": "",
+    "id": "2-4- a",
+    "title": "Report restatements of information made from previous reporting periods and explain:",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "2-4- a-i",
+    "title": "The reasons for the restatements",
+    "guidance": "Instances that may lead to the restatement of information include:\r\n\r\nalteration of the base period or the duration of the reporting interval;\r\nmodification in the business's nature;\r\nadjustments in measurement methods or the definitions applied;\r\ndisposals, mergers, or acquisitions;\r\nerrors identified in prior reporting periods."
+  },
+  {
+    "group": "",
+    "id": "2-4- a-ii",
+    "title": "The effect of the restatements",
+    "guidance": "The impact of the restatement pertains to the outcomes resulting from modifications or corrections applied to previously disclosed information. When the restatement involves quantitative data, the organization must clearly indicate the numerical adjustment in the revised information (for example, GHG emissions are 10% less than the previously reported figures)."
+  },
+  {
+    "group": "2-1 to 2-5 (The organisations and its reporting practices)",
+    "id": "2-5",
+    "title": "External assurance (See section 5.2 in GRI 1: Foundation 2021 for information on external assurance.",
+    "guidance": "Refer to section 5.2 in GRI 1: Foundation 2021 for details regarding external assurance."
+  },
+  {
+    "group": "",
+    "id": "2-5-a",
+    "title": "Describe its policy and practice for seeking external assurance, including whether and how the highest governance body and senior executives are involved",
+    "guidance": "Instances that may necessitate restating information include:\r\n\r\n- alteration of the base period or duration of the reporting timeframe;\r\n- modification in the type of business;\r\n- adjustments in measurement methods or the definitions applied;\r\n- disposals, mergers, acquisitions; errors identified in earlier reporting periods."
+  },
+  {
+    "group": "",
+    "id": "2-5- b",
+    "title": "If the organization’s sustainability reporting has been externally assured:",
+    "guidance": "The impact of the restatement pertains to the outcomes resulting from modifications or corrections applied to previously disclosed information. When the restatement involves quantitative data, the organization must clearly indicate the numerical adjustment in the revised information (for example, GHG emissions are 10% less than the previously reported figures)."
+  },
+  {
+    "group": "",
+    "id": "2-5-b-i",
+    "title": "Provide a link or reference to the external assurance report(s) or assurance statement(s)",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "2-5-b-ii",
+    "title": "Describe what has been assured and on what basis, including the assurance standards used, the level of assurance obtained, and any limitations of the assurance process",
+    "guidance": "If this information is included in the external assurance reports or statements that the organization has linked or referenced under 2-5-b-i, a concise acknowledgment of this fact is adequate to meet the requirement. The organization may also explain, in clear and accessible terms:\r\n\r\n- the range of information and processes included;\r\n- the organization's responsibilities in relation to the assurance provider;\r\n- the formal opinion or conclusions endorsed by the assurance provider;\r\n- an overview of the work carried out;\r\n- details regarding the assurance provider's experience and qualifications, such as the profiles and subject matter expertise levels of the personnel involved."
+  },
+  {
+    "group": "",
+    "id": "2-5-b-iii",
+    "title": "Describe the relationship between the organization and the assurance provider",
+    "guidance": "An assurance provider performing external assurance must establish independence from the organization in order to derive and disclose unbiased and objective conclusions regarding the organization’s sustainability reporting."
+  },
+  {
+    "group": "2-6 to 2-8 (Activities & Workers)",
+    "id": "2-6",
+    "title": "Activities, value chain and other business relationships",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "2-6-a",
+    "title": "Report the sector(S) in which it is active",
+    "guidance": "Sectors can be distinguished based on various categories, including the public versus private sector, or specific industries like the education or financial sectors. Depending on an organization’s operations, sectors may be classified using the GRI Sector Standards or other classification frameworks such as the Global Industry Classification Standard (GICS®), the Industry Classification Benchmark (ICB), the International Standard Industrial Classification of All Economic Activities (ISIC), and the Sustainable Industry Classification System (SICS®)."
+  },
+  {
+    "group": "",
+    "id": "2-6-b",
+    "title": "Describe its value chain, including:",
+    "guidance": "The organization’s value chain encompasses the series of activities performed by the organization itself, as well as by upstream and downstream entities, to deliver the organization’s products or services from initial concept to final use. Upstream entities supply products or services that contribute to the creation of the organization’s offerings, while downstream entities are recipients of the organization’s products or services. The value chain includes entities beyond just the immediate suppliers and customers, extending to multiple tiers both upstream and downstream.\r\n\r\nThe information presented in section 2-6-b offers a framework for understanding the organization’s impacts throughout its value chain, including those arising from the use of its products and services. Additionally, outlining the markets served gives insight into the customer segments targeted by the organization’s offerings.\r\n\r\nThe organization is not obligated to provide an exhaustive description of every activity within its value chain; rather, it may choose to present a broad overview of its value chain activities."
+  },
+  {
+    "group": "",
+    "id": "2-6-b-i",
+    "title": "The organization’s activities, products, services, and markets served",
+    "guidance": "When outlining its activities, the organization should disclose the total count of its operations and clarify the criteria used to define an ‘operation’.\r\n\r\nWhen detailing its products and services, the organization should provide:\r\n\r\n- the number of products or services delivered during the reporting period (for example, the quantity of products or services supplied, or the net sales of those products or services);\r\n- whether it offers products or services that are prohibited in certain markets or have raised stakeholder concerns or public debate, including the reasons for such bans or concerns and the organization’s response to these issues.\r\n\r\nWhen describing the markets served, the organization may include:\r\n\r\n- the geographic areas where its products and services are available;\r\n- demographic or other relevant characteristics of these markets;\r\n- data on the market size and its relative significance (such as net sales or net revenues)."
+  },
+  {
+    "group": "",
+    "id": "2-6-b-ii",
+    "title": "The organization’s supply chain",
+    "guidance": "The organization can provide details on:\r\n\r\n- the categories of suppliers (such as brokers, contractors, wholesalers);\r\n- the approximate number of suppliers within its supply chain and at each level (for example, first tier, second tier);\r\n- the types of activities performed by its suppliers related to the organization’s products and services (such as manufacturing or offering consulting services);\r\n- the nature of its business relationships with suppliers (including whether they are long-term or short-term, contractual or non-contractual, project-based or event-based);\r\n- specific characteristics of its supply chain relevant to the sector (for instance, labor-intensive);\r\n- the estimated financial value of payments made to suppliers;\r\n- the geographic distribution of its suppliers."
+  },
+  {
+    "group": "",
+    "id": "2-6-b-iii",
+    "title": "The entities downstream from the organization and their activities",
+    "guidance": "The organization is able to provide details on:\r\n\r\n- the categories of downstream entities (such as customers or beneficiaries);\r\n- the approximate quantity of these downstream entities;\r\n- the kinds of activities involving the organization's products and services performed by the downstream entities (for example, manufacturing, wholesale, or retail);\r\n- the characteristics of its business relationships with the downstream entities (including whether they are long-term or short-term, contractual or non-contractual, project-based or event-based);\r\n- the geographical locations where the downstream entities are situated."
+  },
+  {
+    "group": "",
+    "id": "2-6-c",
+    "title": "Report other relevant business relationships",
+    "guidance": "Additional pertinent business relationships encompass connections the organization maintains with entities not identified within its value chain as outlined in 2-6-b. These may involve business partners, such as joint ventures, and other entities directly associated with the organization’s operations, products, or services (refer to the note in the definition of ‘business relationships’ for examples). The organization may disclose the categories of these entities, their functions, and their geographic locations."
+  },
+  {
+    "group": "",
+    "id": "2-6-d",
+    "title": "Describe significant changes in 2-6-a, 2-6-b, and 2-6-c compared to the previous reporting period",
+    "guidance": "Requirement 2-6-d involves detailing major alterations in the organization’s sectors, value chain, and other business connections relative to the prior reporting period. This data assists in clarifying shifts in the organization’s impacts. Examples of notable changes to be reported under this disclosure include modifications in operations such as the launch, closure, or enlargement of facilities; adjustments in the organization’s supply chain structure or its interactions with suppliers, including their selection or discontinuation; or changes in supplier locations."
+  },
+  {
+    "group": "2-6 to 2-8 (Activities & Workers)",
+    "id": "2-7",
+    "title": "Employees",
+    "guidance": "Alongside Disclosure 2-8, this disclosure offers an overview of the organization’s employment strategy, detailing the extent and characteristics of the effects resulting from its employment practices. It also supplies contextual information that supports the interpretation of data presented in other disclosures and forms the foundation for calculations in additional disclosures, such as Disclosure 2-21 Annual total compensation ratio and Disclosure 2-30 Collective bargaining agreements within this Standard.\r\n\r\nThis disclosure encompasses all employees engaged in work for any of the organization’s entities covered in its sustainability reporting, as specified in Disclosure 2-2 of this Standard."
+  },
+  {
+    "group": "",
+    "id": "2-7-a",
+    "title": "Report the total number of employees, and a breakdown of this total by gender and by region",
+    "guidance": "An employee is defined as a person engaged in a working relationship with the organization in accordance with national legislation or customary practice.\r\n\r\nOffering a gender-based distribution of employees helps to understand the representation of different genders within the organization. Similarly, presenting employee data by region reveals geographical differences. The term region may denote a country or other geographic areas, including cities or global regions.\r\n\r\nRefer to Table 1 and Table 2 of this Standard for sample formats on how to display this data."
+  },
+  {
+    "group": "",
+    "id": "2-7-b",
+    "title": "Report the total number of:",
+    "guidance": "The definitions of permanent, temporary, non-guaranteed hours, full-time, and part-time employees vary across countries. When an organization employs staff in multiple countries, it should apply the definitions according to the national legislation of each country to calculate data at the country level. These country-specific figures should then be combined to determine overall totals, ignoring variations in legal definitions between countries.\r\n\r\nEmployees with non-guaranteed hours work for the organization without a contractual assurance of a minimum or fixed number of working hours. Such employees may be required to be available for work as needed, but the organization is not obligated to provide a set number of hours daily, weekly, or monthly. Examples of this category include casual workers, those on zero-hour contracts, and on-call employees.\r\n\r\nIf exact numbers cannot be provided, the organization may submit estimated employee counts rounded to the nearest ten, or to the nearest hundred if the total exceeds 1,000, with an explanation included under section 2-7-c.\r\n\r\nRefer to Table 1 and Table 2 of this Standard for sample formats on how to display this data."
+  },
+  {
+    "group": "",
+    "id": "2-7-b-i",
+    "title": "Permanent Employees by Gender",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "Permanent Employees by Region",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "2-7-b-ii",
+    "title": "Temporary Employees by Gender",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "Temporary Employees by Region",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "2-7-b-iii",
+    "title": "Non-guaranteed Employees by Gender",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "Non-guaranteed Employees by Region",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "2-7-b-iv",
+    "title": "Full-time Employees by Gender",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "Full-time Employees by Region",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "2-7-b-v",
+    "title": "Part-time Employees by Gender",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "Part-time Employees by Region",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "2-7-c",
+    "title": "Describe the methodologies and assumptions used to compile the data, including whether the numbers are reported:",
+    "guidance": "The organization may provide data on the total workforce, including counts of permanent, temporary, non-guaranteed hours, full-time, and part-time employees, either as headcount or full-time equivalent (FTE). Presenting these figures as headcount offers an understanding of the total number of individual employees, regardless of full-time or part-time status. In contrast, reporting in FTE reflects the actual hours worked.\r\n\r\nAlternatively, the organization can adopt a different approach for reporting these figures. Reporting employee numbers at the end of the reporting period delivers a snapshot of that specific moment, without reflecting any variations throughout the period. On the other hand, reporting average numbers over the reporting period accounts for fluctuations that occur during that time."
+  },
+  {
+    "group": "",
+    "id": "2-7-c-i",
+    "title": "In head count, full-time equivalent (fte), or using another methodology",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "2-7-c-ii",
+    "title": "At the end of the reporting period, as an average across the reporting period, or using another methodology",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "2-7-d",
+    "title": "Report contextual information necessary to understand the data reported under 2-7-a and 2-7-b",
+    "guidance": "Quantitative information, such as the count of temporary or part-time workers, is generally insufficient on its own. For instance, a high percentage of temporary or part-time staff might suggest a lack of job security for employees, but it could just as well reflect workplace flexibility when such arrangements are voluntarily chosen. Therefore, the organization must provide contextual details to assist information users in accurately interpreting the data.\r\n\r\nThe organization can clarify the reasons behind temporary employment. For example, this may include hiring staff for temporary or seasonal projects or events. Another example is the common practice of offering new hires a temporary contract (e.g., six months) prior to extending a permanent employment offer. The organization can also provide explanations for non-guaranteed hours employment.\r\n\r\nThe organization can describe how it defines full-time employment. If it operates in multiple countries, it can disclose the full-time employment definitions applied in the respective regions. Additionally, the organization can explain the rationale for part-time employment, such as accommodating employees’ requests for reduced hours or the inability to offer full-time positions to all staff.\r\n\r\nIf disparities exist in permanent, temporary, non-guaranteed hours, full-time, and part-time employment across genders or regions, the organization can provide explanations for these variations."
+  },
+  {
+    "group": "",
+    "id": "2-7-e",
+    "title": "Describe significant fluctuations in the number of employees during the reporting period and between reporting periods",
+    "guidance": "Requirement 2-7-e allows an organization to describe how the employee numbers have changed during the reporting period in comparison to previous periods, indicating whether there has been an increase or decrease. This explanation may also include the reasons behind such changes. For instance, a rise in employee numbers during the reporting period might be attributed to a seasonal event, while a decline compared to prior periods could result from the conclusion of a temporary project.\r\n\r\nThe organization is responsible for deciding which changes in employee numbers it deems significant enough to report under 2-7-e and should disclose the criteria it uses to define significant fluctuations.\r\n\r\nIf there are no notable changes in employee numbers during the reporting period or between periods, a brief statement confirming this is sufficient to meet the requirement."
+  },
+  {
+    "group": "2-6 to 2-8 (Activities & Workers)",
+    "id": "2-8",
+    "title": "Workers who are not employees",
+    "guidance": "This disclosure offers insight into the extent to which the organization depends on non-employee workers to carry out its operations, relative to its employees. This data is crucial for gaining a complete picture of the total workforce engaged by the organization, as non-employee workers are excluded from employment statistics presented in Disclosure 2-7.\r\n\r\nTogether with Disclosure 2-7, Disclosure 2-8 provides a deeper understanding of the organization’s employment strategy, as well as the breadth and nature of the effects resulting from its employment practices. Additionally, it delivers contextual information that supports comprehension of the data reported in other disclosures.\r\n\r\nThis disclosure encompasses all non-employee workers whose work is directed by any of the organization’s entities included in its sustainability reporting, as outlined in Disclosure 2-2 of this Standard.\r\n\r\nIf the organization’s entire workforce consists solely of employees and there are no non-employee workers, a concise statement to that effect is sufficient to fulfill the requirements of this disclosure."
+  },
+  {
+    "group": "",
+    "id": "2-8-a",
+    "title": "Report the total number of workers who are not employees and whose work is controlled by the organization and describe:",
+    "guidance": "Individuals who perform tasks for the organization but do not have an employment relationship with it are considered workers who are not employees.\r\n\r\nThis disclosure mandates that the organization disclose the number of such non-employee workers whose work is governed by the organization. Control over work means that the organization directs the tasks being carried out or manages the methods or means by which the work is conducted. The organization may have exclusive control or share control with one or more entities, such as suppliers, customers, or other business partners, including joint ventures.\r\n\r\nExamples of non-employee workers whose work is controlled by the organization include agency workers, apprentices, contractors, home-based workers, interns, self-employed individuals, sub-contractors, and volunteers. The organization should explain how it determines when it exercises control over the work performed by these non-employee workers.\r\n\r\nIllustrative examples of non-employee workers under the organization’s control, who must be reported in this disclosure, include:\r\n\r\n- Contractors engaged by the organization to carry out work onsite at the organization’s premises, in public spaces (such as roads), or directly at the client’s location.\r\n- Employees of the organization’s suppliers when the organization instructs the supplier to use specific materials or work techniques to produce goods or provide services.\r\n- Volunteers or interns contributing work to the organization.\r\n\r\nConversely, examples of non-employee workers whose work is not controlled by the organization, and therefore are excluded from this disclosure, include:\r\n\r\n- Personnel from an equipment supplier who perform routine maintenance on the supplier’s equipment (for example, photocopiers at the organization’s site) as outlined in the contract between the supplier and the organization.\r\n- Employees of a supplier from whom the organization purchases standard products made using the supplier’s own manufacturing processes (such as buying stationery that is a standard item produced by the supplier).\r\n\r\nIf the organization is unable to provide exact numbers, it may offer estimates of non-employee worker counts rounded to the nearest ten, or, if the total exceeds 1,000, rounded to the nearest hundred, with an explanation provided under section 2-8-b."
+  },
+  {
+    "group": "",
+    "id": "2-8-a-i",
+    "title": "The most common types of worker and their contractual relationship with the organization",
+    "guidance": "When disclosing its contractual relationships with the most prevalent categories of workers, the organization should indicate whether it hires them directly or through an intermediary, and if through an intermediary, identify that third party (such as an employment agency or contractor).\r\n\r\nA general overview from the organization is adequate. It is not necessary for the organization to detail the worker type, contractual arrangement, and tasks performed for each non-employee individually."
+  },
+  {
+    "group": "",
+    "id": "2-8-a-ii",
+    "title": "The type of work they perform",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "2-8-b",
+    "title": "Describe the methodologies and assumptions used to compile the data, including whether the number of workers who are not employees is reported:",
+    "guidance": "The organization may report the number of non-employee workers using either head count or full-time equivalent (FTE) metrics. Head count reflects the total number of individual workers, regardless of whether they work full-time or part-time. FTE, on the other hand, reflects the amount of hours worked. The organization may also choose to apply a different method for reporting this figure.\r\n\r\nReporting the number of non-employee workers at the end of the reporting period provides a snapshot of that specific moment, without accounting for variations throughout the period. Alternatively, reporting this figure as an average over the reporting period captures the fluctuations occurring during that time."
+  },
+  {
+    "group": "",
+    "id": "2-8-b-i",
+    "title": "In head count, full-time equivalent (fte), or using another methodology",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "2-8-b-ii",
+    "title": "At the end of the reporting period, as an average across the reporting period, or using another methodology",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "2-8-c",
+    "title": "Describe significant fluctuations in the number of workers who are not employees during the reporting period and between reporting periods",
+    "guidance": "Requirement 2-8-c allows the organization to describe how the count of non-employee workers changes throughout the reporting period or in comparison to prior periods (i.e., whether the numbers have risen or fallen). This explanation may also include the causes of such variations. For instance, an increase in non-employee workers during the reporting period might result from a seasonal event, while a decrease compared to the previous period could be due to the conclusion of a temporary project.\r\n\r\nThe organization has the discretion to decide which changes in the number of workers it deems significant enough to report under 2-8-c. It should also disclose the criteria it uses to identify significant fluctuations.\r\n\r\nIf there are no notable changes in the number of non-employee workers during or between reporting periods, a simple statement to that effect is adequate to fulfill the requirement."
+  },
+  {
+    "group": "2-9 to 2-21 (Governance)",
+    "id": "2-9",
+    "title": "Governance structure and composition",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "2-9-a",
+    "title": "Describe its governance structure, including committees of the highest governance body",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "2-9-b",
+    "title": "List the committees of the highest governance body that are responsible for decision-making on and overseeing the management of the organization’s impacts on the economy, environment, and people",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "2-9-c",
+    "title": "Describe the composition of the highest governance body and its committees by:",
+    "guidance": "The organization may detail the makeup of its top governance body and its committees using supplementary diversity indicators, including age, heritage and ethnic background, nationality, religion, disability, or any other relevant diversity factors applicable for reporting purposes."
+  },
+  {
+    "group": "",
+    "id": "2-9-c-i",
+    "title": "Describe the composition of the highest governance body with regards to executive and non-executive members",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "2-9-c-ii",
+    "title": "Describe the composition of the highest governance body with regards to independence",
+    "guidance": "‘Independence’ denotes the circumstances that allow members of the top governing body to make decisions autonomously, without being affected by outside pressures or conflicts of interest. For further details on the standards of independence for governance bodies, refer to reference [20] in the Bibliography."
+  },
+  {
+    "group": "",
+    "id": "2-9-c-iii",
+    "title": "Describe the composition of the highest governance body with regards to the tenure of members on the governance body",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "2-9-c-iv",
+    "title": "Describe the composition of the highest governance body with regards to number of other significant positions and commitments held by each member, and the nature of the commitments",
+    "guidance": "A role or obligation maintained by a member of the highest governing body is considered significant if the time and focus it requires hinder the member’s capacity to fulfill their responsibilities within the organization. Significant roles may also encompass memberships on multiple boards."
+  },
+  {
+    "group": "",
+    "id": "2-9-c-v",
+    "title": "Describe the composition of the highest governance body with regards to gender",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "2-9-c-vi",
+    "title": "Describe the composition of the highest governance body with regards to under-represented social groups",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "2-9-c-vii",
+    "title": "Describe the composition of the highest governance body with regards to competencies relevant to the impacts of the organization",
+    "guidance": "Competencies related to the organization's impacts encompass those commonly linked to the sectors, products, and geographic areas in which the organization operates."
+  },
+  {
+    "group": "",
+    "id": "2-9-c-viii",
+    "title": "Describe the composition of the highest governance body with regards to stakeholder representation",
+    "guidance": ""
+  },
+  {
+    "group": "2-9 to 2-21 (Governance)",
+    "id": "2-10",
+    "title": "Nomination and selection of the higest governance body",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "2-10-a",
+    "title": "Describe the nomination and selection processes for the highest governance body and its committees",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "2-10-b",
+    "title": "Describe the criteria used for nominating and selecting highest governance body members, including whether and how the following are taken into consideration:",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "2-10-b-i",
+    "title": "Describe whether and how views of stakeholders (including shareholders) are taken into consideration in the nomination and selection process of the highest governance body",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "2-10-b-ii",
+    "title": "Describe whether and how diversity is taken into consideration in the nomination and selection process of the highest governance body",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "2-10-b-iii",
+    "title": "Describe whether and how independence is taken into consideration in the nomination and selection process of the highest governance body",
+    "guidance": "Instructions for 2-10-b-iii ‘Independence’ pertain to the circumstances that allow members of the top governing body to make impartial decisions without being subject to external pressures or conflicts of interest. For additional details on independence standards for governance bodies, refer to reference [20] in the Bibliography. Instructions for 2-10-b-iv Competencies related to the organization’s impacts encompass skills pertinent to effects typically linked to the organization’s sectors, products, and geographic areas."
+  },
+  {
+    "group": "",
+    "id": "2-10-b-iv",
+    "title": "Describe whether and how competencies are taken into consideration in the nomination and selection process of the highest governance body",
+    "guidance": ""
+  },
+  {
+    "group": "2-9 to 2-21 (Governance)",
+    "id": "2-11",
+    "title": "Chair of the highest governance body",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "2-11-a",
+    "title": "Report whether the chair of the highest governance body is also a senior executive in the organization",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "2-11-b",
+    "title": "If the chair is also a senior executive, explain their function within the organization’s management, the reasons for this arrangement, and how conflicts of interest are prevented and mitigated",
+    "guidance": ""
+  },
+  {
+    "group": "2-9 to 2-21 (Governance)",
+    "id": "2-12",
+    "title": "Role of the highest governance body in overseeing the management of impacts",
+    "guidance": "For additional details regarding the responsibilities of the top governance body in supervising the management of the organization’s impacts, please refer to reference [20] in the Bibliography."
+  },
+  {
+    "group": "",
+    "id": "2-12-a",
+    "title": "Describe the role of the highest governance body and of senior executives in developing, approving, and updating the organization’s purpose, value or mission statements, strategies, policies, and goals related to sustainable development",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "2-12-b",
+    "title": "Describe the role of the highest governance body in overseeing the organization’s due diligence and other processes to identify and manage the organization’s impacts on the economy, environment, and people, including:",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "2-12-b-i",
+    "title": "Whether and how the highest governance body engages with stakeholders to support these processes",
+    "guidance": "Requirement 2-12-b-i addresses the involvement of the top governance body in engaging with stakeholders. Additionally, the organization must disclose information regarding stakeholder engagement in other sections, including those outlined in section 5 of this Standard.\r\n\r\nThe organization may outline how often the highest governance body interacts with stakeholders and the methods used for such engagement. If the responsibility for stakeholder engagement is delegated, the organization should specify to whom it is delegated and explain how the feedback collected is communicated back to the highest governance body."
+  },
+  {
+    "group": "",
+    "id": "2-12-b-ii",
+    "title": "How the highest governance body considers the outcomes of these processes",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "2-12-c",
+    "title": "Describe the role of the highest governance body in reviewing the effectiveness of the organization’s processes as described in 2-12-b, and report the frequency of this review",
+    "guidance": ""
+  },
+  {
+    "group": "2-9 to 2-21 (Governance)",
+    "id": "2-13",
+    "title": "Delegation of responsibility for managing impacts",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "2-13-a",
+    "title": "Describe how the highest governance body delegates responsibility for managing the organization’s impacts on the economy, environment, and people, including:",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "2-13-a-i",
+    "title": "Whether it has appointed any senior executives with responsibility for the management of impacts",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "2-13-a-ii",
+    "title": "Whether it has delegated responsibility for the management of impacts to other employees",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "2-13-b",
+    "title": "Describe the process and frequency for senior executives or other employees to report back to the highest governance body on the management of the organization’s impacts on the economy, environment, and people",
+    "guidance": ""
+  },
+  {
+    "group": "2-9 to 2-21 (Governance)",
+    "id": "2-14",
+    "title": "Role of the highest governance body in sustainability reporting",
+    "guidance": "The organization may disclose if the top governance body has formed a sustainability reporting committee to assist in its review and approval duties. Additionally, the organization can indicate whether the highest governance body assesses the effectiveness of internal controls to enhance the reliability and trustworthiness of its sustainability reporting (refer to section 5.2 in GRI 1: Foundation 2021 for further details). The participation of the highest governance body and senior leadership in creating the organization’s approach to obtaining external assurance is reported under Disclosure 2-5 in this Standard."
+  },
+  {
+    "group": "",
+    "id": "2-14-a",
+    "title": "Report whether the highest governance body is responsible for reviewing and approving the reported information, including the organization’s material topics, and if so, describe the process for reviewing and approving the information",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "2-14-b",
+    "title": "If the highest governance body is not responsible for reviewing and approving the reported information, including the organization’s material topics, explain the reason for this",
+    "guidance": ""
+  },
+  {
+    "group": "2-9 to 2-21 (Governance)",
+    "id": "2-15",
+    "title": "Conflicts of Interest",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "2-15-a",
+    "title": "Describe the processes for the highest governance body to ensure that conflicts of interest are prevented and mitigated",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "2-15-b",
+    "title": "Report whether conflicts of interest are disclosed to stakeholders, including, at a minimum, conflicts of interest relating to:",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "2-15-b-i",
+    "title": "Cross-board membership",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "2-15-b-ii",
+    "title": "Cross-shareholding with suppliers and other stakeholders",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "2-15-b-iii",
+    "title": "Existence of controlling shareholders",
+    "guidance": "The organization ought to apply the definition of controlling shareholder as utilized in its consolidated financial statements or corresponding documents."
+  },
+  {
+    "group": "",
+    "id": "2-15-b-iv",
+    "title": "Related parties, their relationships, transactions, and outstanding balances",
+    "guidance": ""
+  },
+  {
+    "group": "2-9 to 2-21 (Governance)",
+    "id": "2-16",
+    "title": "Communication of critical concerns",
+    "guidance": "Key issues encompass worries regarding the organization's possible and actual adverse effects on stakeholders, as highlighted through grievance procedures and other channels. Additionally, they involve concerns detected via other methods related to the organization's business practices within its operations and its commercial partnerships. For further details, refer to the guidance for Disclosure 2-25 and Disclosure 2-26 in this Standard."
+  },
+  {
+    "group": "",
+    "id": "2-16-a",
+    "title": "Describe whether and how critical concerns are communicated to the highest governance body",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "2-16-b",
+    "title": "Report the total number and the nature of critical concerns that were communicated to the highest governance body during the reporting period",
+    "guidance": ""
+  },
+  {
+    "group": "2-9 to 2-21 (Governance)",
+    "id": "2-17",
+    "title": "Collective knowledge of the highest governance body",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "2-17-a",
+    "title": "Report measures taken to advance the collective knowledge, skills, and experience of the highest governance body on sustainable development",
+    "guidance": ""
+  },
+  {
+    "group": "2-9 to 2-21 (Governance)",
+    "id": "2-18",
+    "title": "Evaluation of the performance of the highest governance body",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "2-18-a",
+    "title": "Describe the processes for evaluating the performance of the highest governance body in overseeing the management of the organization’s impacts on the economy, environment, and people",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "2-18-b",
+    "title": "Report whether the evaluations are independent or not, and the frequency of the evaluations",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "2-18-c",
+    "title": "Describe actions taken in response to the evaluations, including changes to the composition of the highest governance body and organizational practices",
+    "guidance": ""
+  },
+  {
+    "group": "2-9 to 2-21 (Governance)",
+    "id": "2-19",
+    "title": "Remuneration policies",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "2-19-a",
+    "title": "Describe the remuneration policies for members of the highest governance body and senior executives, including:",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "2-19-a-i",
+    "title": "Description of fixed and variable pay remuneration policies",
+    "guidance": "Fixed and variable compensation may encompass performance-linked pay, equity-related pay, bonuses, as well as deferred and vested shares. When an organization implements performance-based pay, it should explain how the remuneration structure for senior executives is crafted to incentivize long-term achievements."
+  },
+  {
+    "group": "",
+    "id": "2-19-a-ii",
+    "title": "Description of sign-on bonuses or recruitment incentive payments",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "2-19-a-iii",
+    "title": "Description of termination payment policies",
+    "guidance": "Termination payments encompass all forms of compensation and benefits granted to a departing member of the highest governance body or senior executive whose tenure is ending. These payments are not limited to cash but may also include the transfer of assets or the automatic or accelerated vesting of incentives.\r\n\r\nIf an organization offers termination payments, it should clarify whether:\r\n\r\n- the notice periods for members of the highest governance body and senior executives differ from those applicable to other employees;\r\n- termination payments for members of the highest governance body and senior executives vary from those provided to other employees;\r\n- departing members of the highest governance body and senior executives receive compensation beyond that related to the notice period;\r\n- any clauses for mitigation are incorporated within the termination agreements."
+  },
+  {
+    "group": "",
+    "id": "2-19-a-iv",
+    "title": "Description of clawback policies",
+    "guidance": "Clawbacks refer to the repayment of compensation previously awarded to a senior executive or member of the highest governance body, which they must return to their employer if specific employment conditions or objectives are not fulfilled."
+  },
+  {
+    "group": "",
+    "id": "2-19-a-v",
+    "title": "Description of retirement benefit policies",
+    "guidance": "The organization must disclose the variations in retirement benefit plans and contribution rates applicable to members of the highest governance body, senior executives, and all other employees."
+  },
+  {
+    "group": "",
+    "id": "2-19-b",
+    "title": "Describe how the remuneration policies for members of the highest governance body and senior executives relate to their objectives and performance in relation to the management of the organization’s impacts on the economy, environment, and people",
+    "guidance": ""
+  },
+  {
+    "group": "2-9 to 2-21 (Governance)",
+    "id": "2-20",
+    "title": "Process to determine remuneration",
+    "guidance": "Compensation policies are designed to guarantee that payment structures effectively attract, incentivize, and retain top members of the governing body, senior management, and other staff. These policies also reinforce the organization's strategic goals and commitment to sustainable development, aligning with the interests of stakeholders."
+  },
+  {
+    "group": "",
+    "id": "2-20-a",
+    "title": "Describe the process for designing its remuneration policies and for determining remuneration, including:",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "2-20-a-i",
+    "title": "Does an independent highest governance body or remuneration committee oversee the process for determining remuneration?",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "2-20-a-ii",
+    "title": "How the views of stakeholders (including shareholders) regarding remuneration are sought and taken into consideration",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "2-20-a-iii",
+    "title": "Whether remuneration consultants are involved in determining remuneration and, if so, whether they are independent of the organization, its highest governance body and senior executives;",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "2-20-b",
+    "title": "Report the results of votes of stakeholders (including shareholders) on remuneration policies and proposals, if applicable",
+    "guidance": ""
+  },
+  {
+    "group": "2-9 to 2-21 (Governance)",
+    "id": "2-21",
+    "title": "Annual total compensation ratio",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "2-21-a",
+    "title": "Report the ratio of the annual total compensation for the organization’s highest-paid individual to the median annual total compensation for all employees (excluding the highest-paid individual)",
+    "guidance": "Guidance for Sections 2-21-a and 2-21-b\r\nThis disclosure applies to all employees as identified in Disclosure 2-7 of this Standard.\r\nAnnual total compensation encompasses salary, bonuses, stock awards, option awards, non-equity incentive plan compensation, changes in pension value, and earnings from nonqualified deferred compensation accrued throughout the year. When determining the ratio, the organization should consider, based on its compensation policies and data availability, the following elements:\r\n\r\nBase salary, which includes guaranteed, short-term, and fixed cash compensation.\r\nTotal cash compensation, which combines base salary with cash allowances, bonuses, commissions, cash profit-sharing, and other variable cash payments.\r\nDirect compensation, which consists of total cash compensation plus the total fair value of all annual long-term incentives, such as stock option awards, restricted stock shares or units, performance stock shares or units, phantom stock shares, stock appreciation rights, and long-term cash awards.\r\n\r\nThe annual total compensation ratio is calculated as follows:\r\nAnnual total compensation of the organization’s highest-paid individual divided by the median annual total compensation of all other employees within the organization, excluding the highest-paid individual.\r\n\r\nThe change in the annual total compensation ratio is determined using this formula:\r\nPercentage increase in annual total compensation of the highest-paid individual divided by the median percentage increase in annual total compensation of all other employees, excluding the highest-paid individual."
+  },
+  {
+    "group": "",
+    "id": "2-21-b",
+    "title": "Report the ratio of the percentage increase in annual total compensation for the organization’s highest-paid individual to the median percentage increase in annual total compensation for all employees (excluding the highest-paid individual)",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "2-21-c",
+    "title": "Report contextual information necessary to understand the data and how the data has been compiled",
+    "guidance": "Quantitative metrics, like the annual total compensation ratio, alone may not fully capture the complexities of pay disparities and their underlying causes. Factors such as the organization’s size (e.g., revenue, workforce count), industry sector, employment practices (e.g., use of outsourced or part-time staff, extent of automation), and currency fluctuations can all impact pay ratios.\r\n\r\nVariations in reported pay disparities over time may stem from changes in the organization’s compensation policies or adjustments in the remuneration of its top earners, modifications in the calculation approach (such as the choice of median annual total compensation or inclusion/exclusion criteria), or enhancements in data collection methods. Therefore, it is essential for the organization to disclose contextual details to assist users in interpreting the data and understanding the compilation process.\r\n\r\nThe organization should disclose the following contextual information:\r\n\r\n- Whether any employees covered under Disclosure 2-7 of this Standard have been excluded.\r\n- Whether pay rates for part-time employees are converted to full-time equivalent (FTE) figures.\r\n- A detailed list of the types of compensation considered.\r\n- The job title of the highest-paid individual."
+  },
+  {
+    "group": "2-22 to 2-28 (Strategy, policies and practices)",
+    "id": "2-22",
+    "title": "Statement of sustainability development strategy",
+    "guidance": "The organization should provide an explanation of:\r\n\r\n- its vision and strategy for the short, medium, and long term to address its effects on the economy, environment, and people, including impacts on human rights, throughout its operations and business partnerships;\r\n- the ways in which its purpose, business strategy, and business model are designed to prevent adverse impacts and promote positive outcomes for the economy, environment, and people;\r\n- its strategic priorities for the short and medium term in supporting sustainable development, detailing how these priorities align with recognized intergovernmental frameworks;\r\n- the wider trends (such as macroeconomic, social, and political factors) influencing the organization and its approach to contributing to sustainable development;\r\n- significant events, accomplishments, and setbacks related to the organization’s sustainable development efforts during the reporting period;\r\n- an assessment of performance in relation to goals and targets connected to the organization’s key material topics over the reporting period;\r\n- the primary challenges, objectives, and targets the organization has set for enhancing its sustainable development contributions in the upcoming year and over the next three to five years."
+  },
+  {
+    "group": "",
+    "id": "2-22-a",
+    "title": "Report a statement from the highest governance body or most senior executive of the organization about the relevance of sustainable development to the organization and its strategy for contributing to sustainable development",
+    "guidance": ""
+  },
+  {
+    "group": "2-22 to 2-28 (Strategy, policies and practices)",
+    "id": "2-23",
+    "title": "Policy commitments",
+    "guidance": "This disclosure addresses the organization's policy pledges regarding responsible business practices, including the pledge to uphold human rights. These pledges may be presented in a separate policy document or incorporated into one or more other policy materials, such as codes of conduct.\r\n\r\nThe Organisation for Economic Co-operation and Development (OECD) Guidelines for Multinational Enterprises [12], the OECD Due Diligence Guidance for Responsible Business Conduct [11], and the United Nations (UN) Guiding Principles on Business and Human Rights [14] outline the anticipated standards for organizations concerning these policy pledges."
+  },
+  {
+    "group": "",
+    "id": "2-23-a",
+    "title": "Describe its policy commitments for responsible business conduct, including:",
+    "guidance": "The organization ought to disclose the expectations, values, principles, and behavioral standards outlined in the policy commitments. Additionally, the organization may explain the development process of the policy commitments, highlighting the internal and external expertise that contributed to their formulation."
+  },
+  {
+    "group": "",
+    "id": "2-23-a-i",
+    "title": "The authoritative intergovernmental instruments that the commitments reference",
+    "guidance": "Refer to the Bibliography for a compilation of recognized intergovernmental frameworks on responsible business conduct.\r\n\r\nThe organization may additionally cite other standards or initiatives in which it is involved."
+  },
+  {
+    "group": "",
+    "id": "2-23-a-ii",
+    "title": "Whether the commitments stipulate conducting due diligence",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "2-23-a-iii",
+    "title": "Whether the commitments stipulate applying the precautionary principle",
+    "guidance": "The precautionary principle is articulated in Principle 15 of the UN Rio Declaration on Environment and Development [18], which states: “In cases where there are threats of serious or irreversible harm, the absence of complete scientific certainty should not be used as a justification to delay cost-effective measures aimed at preventing environmental deterioration.”\r\n\r\nThis principle emphasizes the importance of taking proactive steps to avoid and reduce possible adverse effects in situations where definitive scientific proof is not available, but there is adequate reason to anticipate significant or irreversible damage.\r\n\r\nAlthough the precautionary principle is primarily linked to environmental protection, it is also applicable to other fields such as health and safety. Organizations may specify the areas in which they implement this principle.\r\n\r\nThe implementation of the precautionary principle can be documented under section 3-3-d-i in GRI 3: Material Topics 2021, reflecting the organization’s efforts to prevent or mitigate potential negative impacts related to each material topic."
+  },
+  {
+    "group": "",
+    "id": "2-23-a-iv",
+    "title": "Whether the commitments stipulate respecting human rights",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "2-23-b",
+    "title": "Describe its specific policy commitment to respect human rights, including:",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "2-23-b-i",
+    "title": "The internationally recognized human rights that the commitment covers",
+    "guidance": "Human rights are inherent to every individual and are interconnected, mutually reliant, and inseparable.\r\n\r\nThe human rights acknowledged internationally, at a minimum, encompass those outlined in the UN International Bill of Human Rights [15] as well as the fundamental rights principles detailed in the International Labour Organization (ILO) Declaration on Fundamental Principles and Rights at Work [5]. The UN International Bill of Human Rights comprises the Universal Declaration of Human Rights, the International Covenant on Economic, Social and Cultural Rights, and the International Covenant on Civil and Political Rights along with its two Optional Protocols.\r\n\r\nAdditional UN documents further specify the rights of indigenous peoples; women; national or ethnic, religious, and linguistic minorities; children; individuals with disabilities; and migrant workers and their families. Moreover, international humanitarian law standards apply during armed conflicts, including the 1949 Geneva Conventions by the International Committee of the Red Cross (ICRC).\r\n\r\nAt the regional level, both binding treaties and non-binding instruments establish human rights frameworks tailored to specific regions.\r\n\r\nIf a policy commitment encompasses all internationally recognized human rights, a concise statement confirming this is adequate to meet the requirement. The organization may also indicate if the policy highlights particular rights warranting special focus. For instance, an organization might declare that its policy commitment covers all internationally recognized human rights while specifically emphasizing the rights to privacy and freedom of expression due to the organization's identified impact on these rights.\r\n\r\nWhen a policy commitment addresses only certain internationally recognized human rights, the organization must specify which rights are included and may provide an explanation for limiting the scope of the commitment to those rights."
+  },
+  {
+    "group": "",
+    "id": "2-23-b-ii",
+    "title": "The categories of stakeholders, including at-risk or vulnerable groups, that the organization gives particular attention to in the commitment",
+    "guidance": "The organization may focus particularly on certain stakeholder groups, including consumers, customers, employees and other workers, as well as local communities. Additionally, attention may be given to individuals who belong to vulnerable or at-risk populations, such as children; human rights advocates; indigenous communities; migrant workers and their families; national, ethnic, religious, or linguistic minorities; individuals who may face discrimination based on sexual orientation, gender identity, gender expression, or sex characteristics; people with disabilities; and women.\r\n\r\nFor instance, a bank might emphasize in its policy commitment the importance of not discriminating against specific customer groups, while a mining company may prioritize protecting the rights of indigenous peoples to prevent violations."
+  },
+  {
+    "group": "",
+    "id": "2-23-c",
+    "title": "Provide links to the policy commitments if publicly available, or, if the policy commitments are not publicly available, explain the reason for this",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "2-23-d",
+    "title": "Report the level at which each of the policy commitments was approved within the organization, including whether this is the most senior level",
+    "guidance": "The highest level of seniority can vary across organizations. For instance, it might be the top governing entity (such as the board) or the leading executive officer (such as the CEO).\r\n\r\nAdditionally, the organization may disclose the dates when the policy commitments were approved and adopted, as well as the regularity with which these commitments are reviewed."
+  },
+  {
+    "group": "",
+    "id": "2-23-e",
+    "title": "Report the extent to which the policy commitments apply to the organization’s activities and to its business relationships",
+    "guidance": "If the policy commitments are relevant to all of the organization’s activities and business relationships uniformly, a simple statement confirming this is enough to meet the requirement.\r\n\r\nIf the policy commitments pertain only to certain activities within the organization (for example, only to entities in specific countries or particular subsidiaries), the organization should identify which activities are covered by the commitments and may also provide an explanation for why the commitments are restricted to those activities.\r\n\r\nIf the policy commitments apply only to certain types of business relationships, the organization should clearly indicate which types (such as distributors, franchisees, joint ventures, or suppliers) are included. Additionally, it can clarify the reasons for limiting the commitments to these specific relationships. The organization should also state whether these business partners are required to comply with the policy commitments or are simply encouraged to do so without an obligation."
+  },
+  {
+    "group": "",
+    "id": "2-23-f",
+    "title": "Describe how the policy commitments are communicated to workers, business partners, and other relevant parties",
+    "guidance": "The organization is able to disclose:\r\n\r\n- if the policy commitments must be reviewed, accepted, and periodically signed by all employees, business partners, and other pertinent stakeholders, including members of the governance body;\r\n- the methods used to convey the policy commitments (such as newsletters, formal or informal meetings, dedicated websites, or contractual arrangements);\r\n- the approach taken to recognize and eliminate possible obstacles to the communication or distribution of the policy commitments (for example, by ensuring they are accessible and provided in appropriate languages)."
+  },
+  {
+    "group": "2-22 to 2-28 (Strategy, policies and practices)",
+    "id": "2-24",
+    "title": "Embedding policy commitments",
+    "guidance": "This disclosure provides an understanding of how the organization integrates its policy commitments to responsible business practices, including the pledge to uphold human rights, across its operations and business partnerships. This guarantees that individuals at every level behave responsibly, with mindfulness and respect for human rights."
+  },
+  {
+    "group": "",
+    "id": "2-24-a",
+    "title": "Describe how it embeds each of its policy commitments for responsible business conduct throughout its activities and business relationships, including:",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "2-24-a-i",
+    "title": "How it allocates responsibility to implement the commitments across different levels within the organization",
+    "guidance": "Illustrations of various organizational tiers include the top governance body, senior management, and operational staff.\r\n\r\nThe organization may disclose:\r\n\r\n- the highest authority accountable for overseeing or ensuring the implementation of the policy commitments;\r\n- the departments or teams responsible for the daily execution of each policy commitment (for example, human resources managing the commitment to uphold workers' rights), including:\r\n> their reporting structure to senior leadership;\r\n> the rationale behind assigning them this responsibility;\r\n- whether responsible business conduct is officially addressed during meetings of the top governance body or senior executives, and if so, the specific topics covered;\r\n- whether there are other formal or structured mechanisms for discussing responsible business conduct across different organizational levels or functions (such as a cross-functional working group)."
+  },
+  {
+    "group": "",
+    "id": "2-24-a-ii",
+    "title": "How it integrates the commitments into organizational strategies, operational policies, and operational procedures",
+    "guidance": "The organization can explain:\r\n\r\n- the way it integrates its policy commitments with:\r\n> its overall risk management frameworks and management policies;\r\n> assessments of economic, environmental, social, and human rights impacts, along with other due diligence procedures;\r\n> policies and practices that establish financial and other performance incentives for management or employees;\r\n- the manner in which it implements the policy commitments in decision-making processes, including choices related to sourcing and operational sites;\r\n- the mechanisms (such as internal audits) it employs to oversee adherence to the policy commitments across all activities (spanning different functions and geographic areas) and within its business relationships."
+  },
+  {
+    "group": "",
+    "id": "2-24-a-iii",
+    "title": "How it implements its commitments with and through its business relationships",
+    "guidance": "The organization may outline:\r\n\r\n- its procurement or investment strategies and procedures, as well as its interactions with entities it conducts business with, including:\r\n> the use and manner of applying pre-qualification procedures, bidding standards, or screening measures that align with the expectations set forth in the commitments to responsible business conduct;\r\n> the consideration and integration of these policy commitments in contracts, investment agreements, or specific policies and codes of conduct for suppliers;\r\n- the approach taken to assess whether to start, maintain, or end a business relationship based on these policy commitments;\r\n- the methods it employs to assist or empower business partners and other stakeholders in implementing the policy commitments (such as capacity building or knowledge sharing);\r\n- the incentives provided to business partners and other stakeholders to encourage adherence to the policy commitments (for instance, price premiums, increased order volumes, or long-term contracts)."
+  },
+  {
+    "group": "",
+    "id": "2-24-a-iv",
+    "title": "Training that the organization provides on implementing the commitments",
+    "guidance": "The organization may disclose:\r\n\r\n- the details of the training content;\r\n- the recipients of the training and whether attendance is compulsory;\r\n- the format (such as in-person or online) and the frequency of the training sessions;\r\n- instances demonstrating how the organization has assessed the effectiveness of the training.\r\n\r\nThe organization may indicate whether the training addresses the general application of policy commitments or their implementation in specific contexts (for example, maintaining privacy commitments when managing customers’ personal information, or incorporating policy commitments into procurement processes).\r\n\r\nThe organization can clarify if training is provided to individuals responsible for daily execution, as well as those overseeing or accountable for enforcing the policy commitments. Additionally, it can specify if training extends to entities within its business network (such as distributors, franchisees, joint ventures, or suppliers). The organization may also report the number or proportion of employees, business partners, and other relevant parties who have completed the training during the reporting period."
+  },
+  {
+    "group": "2-22 to 2-28 (Strategy, policies and practices)",
+    "id": "2-25",
+    "title": "Processes to remediate negative impacts",
+    "guidance": "This disclosure pertains to the grievance mechanisms that the organization has either established or participates in. Such mechanisms allow stakeholders to voice concerns and seek remedies for potential or actual adverse effects the organization may have on them, including impacts on their human rights. Additionally, this disclosure encompasses other procedures through which the organization facilitates or collaborates in addressing negative impacts it has identified as having caused or contributed to.\r\n\r\nThe United Nations (UN) Guiding Principles on Business and Human Rights and the Organisation for Economic Co-operation and Development (OECD) Guidelines for Multinational Enterprises outline the expectation that organizations should provide for or collaborate in the remediation of negative impacts they have caused or contributed to, using legitimate processes. The organization is not accountable for remedying negative impacts that are directly linked to its operations, products, or services through its business relationships if it has not contributed to those impacts. Nevertheless, it may still participate in the remediation efforts.\r\n\r\nFor further details on causing, contributing to, or being directly linked to negative impacts, refer to Box 3 in GRI 3: Material Topics 2021.\r\n\r\nThese frameworks also expect organizations to implement or engage in effective operational-level grievance mechanisms.\r\n\r\nIt is important to distinguish grievance mechanisms from whistleblowing mechanisms. Whistleblowing mechanisms allow individuals to report concerns related to misconduct or legal violations within the organization’s operations or business relationships, regardless of whether the individuals themselves are affected. Whistleblowing mechanisms are addressed under Disclosure 2-26 in this Standard.\r\n\r\nThis disclosure focuses on the functioning of grievance mechanisms and other remediation processes. Actions taken to provide or cooperate in remedying actual negative impacts related to material topics are reported under 3-3-d-ii in GRI 3.\r\n\r\nThis disclosure is applicable to environmental remediation processes (such as soil contaminant removal) only when these are linked to stakeholder impacts or grievances raised by stakeholders. However, the remedies offered to stakeholders through the mechanisms and processes described here may include environmental remediation. The use of environmental remediation processes can be reported under 3-3-d-ii in GRI 3."
+  },
+  {
+    "group": "",
+    "id": "2-25-a",
+    "title": "Describe its commitments to provide for or cooperate in the remediation of negative impacts that the organization identifies it has caused or contributed to",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "2-25-b",
+    "title": "Describe its approach to identify and address grievances, including the grievance mechanisms that the organization has established or participates in",
+    "guidance": "Grievance mechanisms encompass any established, routine processes—whether state-based or non-state-based, judicial or non-judicial—through which stakeholders can submit complaints and seek remedies. Examples of state-based judicial and non-judicial mechanisms include courts handling criminal and civil cases, labor tribunals, national human rights institutions, National Contact Points under the OECD Guidelines for Multinational Enterprises, ombudsperson offices, consumer protection agencies, regulatory oversight bodies, and government-operated complaint offices.\r\n\r\nNon-state grievance mechanisms are those managed by the organization itself, either independently or in partnership with stakeholders. These include operational-level grievance mechanisms and those formed through collective bargaining agreements. Additionally, such mechanisms may be overseen by industry associations, international organizations, civil society groups, or multi-stakeholder initiatives.\r\n\r\nOperational-level grievance mechanisms are managed by the organization alone or in cooperation with other parties and are directly accessible to the organization’s stakeholders. They facilitate the early identification and resolution of grievances, helping to prevent harm and escalation. Moreover, they offer valuable feedback on the effectiveness of the organization’s due diligence efforts from those directly impacted.\r\n\r\nThe organization may explain:\r\n\r\n- The intended purpose and target users of the mechanisms (e.g., specific stakeholder groups, issues, or geographic areas), and whether these mechanisms allow stakeholders to raise concerns related to human rights. For instance, the organization might establish a complaints mechanism for community members affected by resettlement, alongside a separate hotline for workers to report rights-related issues such as health and safety;\r\n- The operational procedures and the party responsible for administering the mechanisms (either the organization or an external entity);\r\n- Whether operational-level grievance mechanisms are managed centrally at the organizational level or decentralized at lower levels (such as site or project level), and how information from these mechanisms is consolidated if decentralized;\r\n- The design foundations and guiding principles of the mechanisms, including whether they align with the effectiveness criteria outlined in UN Guiding Principle 31;\r\n- The investigation process for grievances;\r\n- Whether grievances are reported to the organization’s highest governance body;\r\n- The confidentiality measures applied to grievances;\r\n- Whether stakeholders can submit grievances anonymously or through a third-party representative;\r\n- Whether the organization mandates or incentivizes the establishment or enhancement of operational-level grievance mechanisms within supplier workplaces;\r\n- Whether the organization provides alternative grievance processes for supplier workplaces lacking operational-level mechanisms or where existing mechanisms have failed to resolve issues."
+  },
+  {
+    "group": "",
+    "id": "2-25-c",
+    "title": "Describe other processes by which the organization provides for or cooperates in the remediation of negative impacts that it identifies it has caused or contributed to",
+    "guidance": "Requirement 2-25-c pertains to remediation procedures aside from grievance mechanisms. These procedures result in addressing an impact without involving formal complaint filing systems. Examples include situations where the organization initiates corrective measures in response to an identified impact documented in an impact assessment or reported by a civil society organization."
+  },
+  {
+    "group": "",
+    "id": "2-25-d",
+    "title": "Describe how the stakeholders who are the intended users of the grievance mechanisms are involved in the design, review, operation, and improvement of these mechanisms",
+    "guidance": "The organization can explain, for instance, how it interacts with stakeholders who are the intended users of the grievance mechanisms, in order to comprehend their preferred methods for accessing the mechanisms to voice concerns, as well as their expectations regarding the operation of these mechanisms."
+  },
+  {
+    "group": "",
+    "id": "2-25-e",
+    "title": "Describe how the organization tracks the effectiveness of the grievance mechanisms and other remediation processes, and report examples of their effectiveness, including stakeholder feedback",
+    "guidance": "As outlined in UN Guiding Principle 31, effective grievance mechanisms should be legitimate, accessible, predictable, equitable, transparent, compatible with rights, and foster ongoing learning. Beyond these standards, operational-level grievance mechanisms that function effectively also rely on engagement and dialogue. It may be more challenging for an organization to evaluate the effectiveness of grievance mechanisms it participates in, compared to those it has established independently.\r\n\r\nThe organization may disclose:\r\n\r\n- whether and how the intended users are informed about the grievance mechanisms and remediation procedures;\r\n- whether and how the intended users receive training on utilizing the grievance mechanisms and remediation procedures;\r\n- the accessibility of the grievance mechanisms and remediation procedures, including operational hours and availability in multiple languages;\r\n- the measures taken by the organization to uphold users’ human rights and safeguard them from retaliation (i.e., protection against reprisals for raising complaints or concerns);\r\n- the level of user satisfaction with the grievance mechanisms, remediation processes, and outcomes, along with how the organization evaluates this satisfaction;\r\n- the quantity and types of grievances submitted during the reporting period, and the proportion of grievances addressed and resolved, including those resolved through remediation;\r\n- the number of grievances during the reporting period that are repeated or recurring;\r\n- modifications made to the grievance mechanisms and remediation processes based on lessons learned regarding their effectiveness.\r\n\r\nQuantitative data, such as grievance counts, is generally insufficient by itself. For instance, a low number of grievances might suggest either a limited occurrence of incidents or a lack of user trust in the mechanisms. Therefore, contextual information should accompany the data to assist users in accurately interpreting the information."
+  },
+  {
+    "group": "2-22 to 2-28 (Strategy, policies and practices)",
+    "id": "2-26",
+    "title": "Mechanisms for seeking advice and raising concerns",
+    "guidance": "This disclosure pertains to the organization’s systems that allow individuals to seek guidance and report concerns regarding responsible business practices within the organization’s operations and business partnerships. Examples of such systems include confidential interviews conducted during site visits, escalation procedures for raising issues through management tiers, hotlines, channels for reporting legal and regulatory non-compliance, and whistleblower systems.\r\n\r\nThese systems empower individuals to report misconduct or legal violations related to the organization’s operations or business relationships, regardless of whether the individuals themselves have been directly affected. They differ from grievance mechanisms, which provide stakeholders with a means to raise concerns and seek remedies or remediation for the organization’s potential or actual adverse impacts on them. Grievance mechanisms are addressed under Disclosure 2-25 of this Standard.\r\n\r\nIf the organization’s grievance mechanisms and its systems for seeking advice and raising concerns about responsible business conduct function similarly, the organization may offer a unified explanation of their operation and clarify which mechanisms are covered by this description.\r\n\r\nThe organization may disclose:\r\n\r\n- the target users of these mechanisms;\r\n- how the mechanisms function and which organizational level or department is responsible for them;\r\n- whether these mechanisms are managed independently from the organization (e.g., by an external party);\r\n- the procedure for investigating concerns;\r\n- whether requests for advice and reported concerns are handled confidentially;\r\n- whether the mechanisms allow for anonymous use.\r\n\r\nFurthermore, the organization may provide information on the effectiveness of these mechanisms, including:\r\n\r\n- how and whether intended users are informed about the mechanisms and trained in their use;\r\n- the accessibility of the mechanisms, such as operational hours and availability in multiple languages;\r\n- the measures taken to respect users’ human rights and protect them from retaliation (i.e., non-retaliation for raising concerns);\r\n- the level of user satisfaction with the mechanisms and their outcomes;\r\n- the quantity and types of advice requests received during the reporting period, along with the percentage of requests responded to;\r\n- the number and types of concerns raised within the reporting period, and the proportion of concerns that were addressed, resolved, or deemed unsubstantiated."
+  },
+  {
+    "group": "",
+    "id": "2-26-a",
+    "title": "Describe the mechanisms for individuals to:",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "2-26-a-i",
+    "title": "Seek advice on implementing the organization’s policies and practices for responsible business conduct",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "2-26-a-ii",
+    "title": "Raise concerns about the organization’s business conduct",
+    "guidance": ""
+  },
+  {
+    "group": "2-22 to 2-28 (Strategy, policies and practices)",
+    "id": "2-27",
+    "title": "Compliacne with laws and regulations",
+    "guidance": "This disclosure pertains to instances where the organization has failed to comply with applicable laws and regulations.\r\n\r\nInstances of non-compliance can provide valuable insight into management’s effectiveness in ensuring that the organization adheres to required performance standards.\r\n\r\nLaws and regulations may be established by various entities, such as local, regional, and national governments; regulatory bodies; and public agencies.\r\n\r\nThese laws and regulations encompass:\r\n\r\n- international declarations, conventions, and treaties;\r\n- regulations at the national, subnational, regional, and local levels;\r\n- binding voluntary agreements negotiated with regulatory authorities as alternatives to implementing new regulations;\r\n- voluntary agreements (or covenants) that the organization either directly participates in or that are made applicable to organizations within a jurisdiction through legislation or regulation by public agencies.\r\n\r\nThis disclosure covers notable cases of non-compliance that led to administrative or judicial penalties and fines under appeal during the reporting period.\r\n\r\nNon-monetary penalties may include restrictions imposed by governments, regulatory bodies, or public agencies on the organization’s operations or activities, such as the revocation of trading licenses or permits required to operate in heavily regulated sectors. They may also involve orders to halt or correct illegal activities.\r\n\r\nThe organization may reference information about fines disclosed in its audited consolidated financial statements or publicly filed financial reports, including those fines under appeal that might be recorded as reserves on the balance sheet.\r\n\r\nIf there were no significant non-compliance issues or fines paid during the reporting period, a concise statement to that effect will suffice to fulfill the disclosure requirements."
+  },
+  {
+    "group": "",
+    "id": "2-27-a",
+    "title": "Report the total number of significant instances of non-compliance with laws and regulations during the reporting period, and a breakdown of this total by:",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "2-27-a-i",
+    "title": "Instances for which fines were incurred",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "2-27-a-ii",
+    "title": "Instances for which non-monetary sanctions were incurred",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "2-27-b",
+    "title": "Report the total number and the monetary value of fines for instances of non-compliance with laws and regulations that were paid during the reporting period, and a breakdown of this total by:",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "2-27-b",
+    "title": "Total number and monetary value of fines for instances of non-compliance with laws and regulations",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "2-27-b-i",
+    "title": "Fines for instances of non-compliance with laws and regulations that occurred in the current reporting period",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "2-27-b-ii",
+    "title": "Fines for instances of non-compliance with laws and regulations that occurred in previous reporting periods",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "2-27-c",
+    "title": "Describe the significant instances of non-compliance",
+    "guidance": "The account of notable cases of non-compliance may encompass the geographic area where the case took place, as well as the issue involved, such as tax evasion or an environmental spill. The organization must provide adequate details to enable information users to comprehend the nature and context of these significant non-compliance instances.\r\n\r\nAdditionally, the organization may clarify if these significant cases are isolated or occur repeatedly."
+  },
+  {
+    "group": "",
+    "id": "2-27-d",
+    "title": "Describe how it has determined significant instances of non-compliance",
+    "guidance": "In identifying notable cases of non-compliance, the organization may evaluate:\r\n\r\n- the seriousness of the consequences stemming from the occurrence;\r\n- industry-specific external standards employed to define significant non-compliance instances."
+  },
+  {
+    "group": "2-22 to 2-28 (Strategy, policies and practices)",
+    "id": "2-28",
+    "title": "Membership associations",
+    "guidance": "An organization can play an important role in an association or advocacy group if it occupies a position within the governing body, engages in projects or committees, or contributes substantial funding exceeding standard membership fees. Additionally, the role is considered significant when the organization regards its membership as a strategic means to impact the association’s mission or goals, which are essential to the organization’s own operations."
+  },
+  {
+    "group": "",
+    "id": "2-28-a",
+    "title": "Report industry associations, other membership associations, and national or international advocacy organizations in which it participates in a significant role",
+    "guidance": ""
+  },
+  {
+    "group": "2-29 to 2-30 (Stakeholder engagement)",
+    "id": "2-29",
+    "title": "Approach to stakeholder engagement",
+    "guidance": "Stakeholders refer to individuals or groups whose interests are impacted or may be impacted by the organization’s actions. For further details on stakeholders, refer to section 2.4 in GRI 1: Foundation 2021.\r\n\r\nThis disclosure pertains to the stakeholder engagement conducted by the organization during its regular operations, rather than being carried out exclusively for sustainability reporting purposes."
+  },
+  {
+    "group": "",
+    "id": "2-29-a",
+    "title": "Describe its approach to engaging with stakeholders, including:",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "2-29-a-i",
+    "title": "The categories of stakeholders it engages with, and how they are identified",
+    "guidance": "Typical stakeholder groups for organizations include business partners, civil society groups, consumers, customers, employees and other laborers, government bodies, local communities, non-governmental organizations, shareholders and investors, suppliers, trade unions, and vulnerable populations.\r\n\r\nThe organization may clarify the criteria it uses to decide which stakeholder groups to interact with and which to exclude from engagement."
+  },
+  {
+    "group": "",
+    "id": "2-29-a-ii",
+    "title": "The purpose of the stakeholder engagement",
+    "guidance": "Stakeholder engagement may serve various purposes, such as identifying actual and potential impacts or developing strategies to prevent and mitigate possible negative effects. In certain instances, stakeholder engagement is a fundamental right itself, for example, workers’ rights to establish or join trade unions and to engage in collective bargaining.\r\n\r\nThe organization may also disclose:\r\n\r\n- the nature of stakeholder engagement (e.g., participation, consultation, information sharing) and how often it occurs (e.g., continuous, quarterly, annually);\r\n- instances when engagement is conducted directly with stakeholders versus through trusted stakeholder representatives, proxy groups, or other independent and credible experts, along with the rationale for this approach;\r\n- whether stakeholder engagement is conducted at the organizational level or at more localized levels such as individual sites or projects, and if at the latter, how the resulting information is consolidated;\r\n- the resources dedicated to stakeholder engagement, including financial and human capital.\r\n\r\nAdditional details regarding stakeholder engagement related to specific activities are provided under other disclosures. For instance, the organization is required to report on stakeholder engagement undertaken to identify and manage material topics as outlined in sections 3-1-b and 3-3-f of GRI 3: Material Topics 2021."
+  },
+  {
+    "group": "",
+    "id": "2-29-a-iii",
+    "title": "How the organization seeks to ensure meaningful engagement with stakeholders",
+    "guidance": "Effective stakeholder engagement involves reciprocal communication and relies on the sincere commitment of all parties involved. It is continuous, adaptive, and often requires consulting relevant stakeholders prior to making decisions. The organization may disclose:\r\n\r\n- the methods used to address potential obstacles to stakeholder participation (such as language and cultural barriers, gender and power disparities, or internal community divisions);\r\n- the strategies implemented to engage with vulnerable or at-risk groups, including tailored approaches and special consideration of possible challenges;\r\n- how it ensures stakeholders receive information that is clear and accessible through suitable communication methods;\r\n- the process for documenting stakeholder input, incorporating it into decision-making, and informing stakeholders about how their feedback has impacted outcomes;\r\n- the measures taken to uphold the human rights of all stakeholders involved, including rights to privacy, freedom of expression, and peaceful assembly or protest;\r\n- its collaboration with business partners to facilitate meaningful stakeholder engagement, along with the standards set for partners to respect stakeholder human rights during these interactions."
+  },
+  {
+    "group": "2-29 to 2-30 (Stakeholder engagement)",
+    "id": "2-30",
+    "title": "Collective bargaining agreements",
+    "guidance": "This disclosure offers an overview of the organization's approach to collective bargaining with its workforce. Collective bargaining is a fundamental labor right recognized by the International Labour Organization (ILO) under the Right to Organise and Collective Bargaining Convention.\r\n\r\nCollective bargaining involves negotiations between one or more employers or employers' associations and one or more workers' organizations, such as trade unions. The purpose of these discussions is to establish a collective agreement regarding employment terms and working conditions, including aspects like wages and working hours, as well as to govern the relationship between employers and employees. These negotiations are a crucial mechanism through which employers’ and workers’ organizations can enhance labor conditions and workplace relations.\r\n\r\nCollective agreements may be established at various levels, including within individual organizations, specific sites, industries, or nationally where applicable. Such agreements can apply to particular groups of employees, such as those engaged in certain tasks or based at specific locations.\r\n\r\nIf the organization has a formal statement or policy commitment concerning freedom of association and collective bargaining, this information should be disclosed under section 2-23-b-i of this Standard or section 3-3-c in GRI 3: Material Topics 2021."
+  },
+  {
+    "group": "",
+    "id": "2-30-a",
+    "title": "Report the percentage of total employees covered by collective bargaining agreements",
+    "guidance": "The organization must disclose the proportion of its workforce whose working conditions and employment terms are governed by one or more collective bargaining agreements.\r\n\r\nThis proportion is determined using the following calculation:\r\n\r\n(Number of employees subject to collective bargaining agreements / Total number of employees reported under 2-7-a) × 100\r\n\r\nEmployees covered by collective bargaining agreements are those to whom the organization is obligated to apply such agreements. If no employees are covered by any collective bargaining agreement, the reported percentage should be zero. An employee covered by multiple collective bargaining agreements should only be counted once.\r\n\r\nThis requirement does not request the percentage of employees represented by a works council or affiliated with trade unions, as these figures may differ. The percentage of employees under collective bargaining agreements can exceed the percentage of union members when the agreements cover both unionized and non-unionized employees. Conversely, it can be lower than the union membership percentage if no collective bargaining agreements exist or if the agreements do not encompass all unionized employees.\r\n\r\nAdditionally, the organization may provide a regional breakdown of employees covered by collective bargaining agreements or offer comparisons against industry benchmarks."
+  },
+  {
+    "group": "",
+    "id": "2-30-b",
+    "title": "For employees not covered by collective bargaining agreements, report whether the organization determines their working conditions and terms of employment based on collective bargaining agreements that cover its other employees or based on collective bargaining agreements from other organizations",
+    "guidance": "In certain situations, collective bargaining agreements might apply to some or none of the organization's employees. Nevertheless, the organization may influence or set the working conditions and employment terms for these employees through other collective bargaining agreements, such as those covering different employees or agreements from other organizations. If this occurs, the organization must disclose it in accordance with 2-30-b. If not, and the working conditions and employment terms are not affected or established by other collective bargaining agreements, a concise statement confirming this is adequate to fulfill the requirement."
+  },
+  {
+    "group": "3-1 to 3-3 (Disclosures on material topics)",
+    "id": "3-1",
+    "title": "Process to determine material topics",
+    "guidance": "This disclosure necessitates information on the process the organization used to identify its material topics. The compilation of these material topics is presented under Disclosure 3-2 within this Standard.\r\n\r\nThe organization must apply the relevant GRI Sector Standards when identifying its material topics. If the organization determines that any topics included in the applicable Sector Standards are not material, it is obligated to list these topics in the GRI content index and provide a rationale for their non-materiality. Refer to Requirement 5 and Requirement 7 in GRI 1: Foundation 2021, as well as Box 5 in this Standard, for further details.\r\n\r\nIf there are no applicable Sector Standards, the organization should describe how it has taken into account impacts typically linked to its sectors, indicating whether any of these impacts have been assessed as not material and explaining the reasons for this conclusion. Additionally, the organization should clarify how it has considered impacts generally associated with its products and geographic areas. For guidance on impacts commonly related to sectors, products, and geographic locations, see section 1 of this Standard and the Sector Standards."
+  },
+  {
+    "group": "",
+    "id": "3-1-a",
+    "title": "Describe the process it has followed to determine its material topics, including:",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "3-1-a-i",
+    "title": "How it has identified actual and potential, negative and positive impacts on the economy, environment, and people, including impacts on their human rights, across its activities and business relationships",
+    "guidance": "The organization ought to explain the approaches it employs to recognize its impacts, such as assessments of economic, environmental, social, and human rights impacts, grievance procedures, or utilizing data from external entities like civil society organizations. It should also detail the sources and evidence relied upon to determine these impacts.\r\n\r\nAdditionally, the organization should clarify the scope established during the impact identification process, indicating whether both short-term and long-term impacts were considered. Any limitations or exclusions should also be outlined, such as the omission of certain business relationships within parts of its value chain when assessing impacts.\r\n\r\nAccording to Disclosure 2-12 in GRI 2: General Disclosures 2021, the organization must provide information regarding the involvement of its highest governance body in supervising due diligence and other processes aimed at identifying its effects on the economy, environment, and people."
+  },
+  {
+    "group": "",
+    "id": "3-1-a-ii",
+    "title": "How it has prioritized the impacts for reporting based on their significance",
+    "guidance": "The organization should outline the process it used to evaluate the significance of impacts, including any assumptions and subjective assessments involved. The significance of an actual negative impact is assessed based on the severity of the impact, considering its scale, scope, and whether it is irreversible. For potential negative impacts, significance is determined by both the severity and the likelihood of the impact. In cases involving potential negative human rights impacts, severity is prioritized over likelihood.\r\n\r\nFor actual positive impacts, significance is judged by the scale and scope of the impact. Similarly, the significance of potential positive impacts depends on their scale, scope, and likelihood.\r\n\r\nRefer to section 1 of this Standard for further guidance on evaluating the significance of impacts.\r\n\r\nIf the organization has adopted a different method for prioritizing impacts—such as focusing solely on severity when prioritizing potential negative environmental impacts—it should clearly explain this approach.\r\n\r\nAdditionally, the organization should detail how it established the threshold for identifying which topics are material for reporting and whether it validated this selection with potential information users and experts. Under Disclosure 2-14 in GRI 2, the organization must disclose whether the highest governance body is accountable for reviewing and approving the reported information, including the organization’s material topics. Any modifications to the initial selection of material topics following internal approval and consultation with potential information users and experts should also be explained.\r\n\r\nTo enhance transparency, the organization may include a visual representation of the prioritization process, illustrating the initial list of identified topics alongside the reporting threshold it has set."
+  },
+  {
+    "group": "",
+    "id": "3-1-b",
+    "title": "Specify the stakeholders and experts whose views have informed the process of determining its material topics",
+    "guidance": "Requirement 3-1-b allows the organization to demonstrate how interactions with stakeholders and experts contribute to the continuous identification and evaluation of its impacts.\r\n\r\nThe organization may disclose if and how it has prioritized certain stakeholders for engagement, along with the approaches employed to interact with them. Additionally, it can disclose any disputes of interest that have emerged among various stakeholders and the manner in which the organization has addressed these conflicts."
+  },
+  {
+    "group": "3-1 to 3-3 (Disclosures on material topics)",
+    "id": "3-2",
+    "title": "List of material topics",
+    "guidance": "This disclosure mandates the provision of information regarding the organization’s material topics. The method used to identify these material topics is detailed under Disclosure 3-1 in this Standard.\r\n\r\nThe organization must incorporate the material topics specified in this disclosure within the GRI content index. If the organization has identified any topics from the relevant Sector Standards as not material, it is obligated to include them in the content index along with an explanation for their non-materiality. For further details, refer to Requirement 5 and Requirement 7 in GRI 1: Foundation 2021."
+  },
+  {
+    "group": "",
+    "id": "3-2-a",
+    "title": "List its material topics",
+    "guidance": "The organization may categorize material topics into relevant groups to better convey its impacts. For instance, it can highlight which material topics correspond to its adverse human rights effects."
+  },
+  {
+    "group": "",
+    "id": "3-2-b",
+    "title": "Report changes to the list of material topics compared to the previous reporting period",
+    "guidance": "Requirement 3-2-b allows the organization to clarify the reasons why a topic identified as material in the prior reporting period is no longer regarded as material, or why a new topic has been recognized as material for the current reporting period."
+  },
+  {
+    "group": "3-1 to 3-3 (Disclosures on material topics)",
+    "id": "3-3",
+    "title": "Management of material topics",
+    "guidance": "This disclosure mandates that the organization describe how it handles each of its material topics. Consequently, the organization must provide this disclosure for every material topic it has. The requirements outlined in this disclosure are applicable to all material topics.\r\n\r\nBeyond this disclosure, additional disclosures and guidance may be found in the Topic Standards and Sector Standards that relate to reporting on how the organization manages a topic. For instance, certain Topic Standards include disclosures about particular actions or strategies for managing a topic. If such information is already reported under another disclosure, the organization is not required to duplicate it under Disclosure 3-3. Instead, it may report the information once and reference it to meet the requirements of Disclosure 3-3.\r\n\r\nWhen the organization's management approach for a material topic, including policies or actions, is relevant to multiple material topics, it does not need to repeat this information for each one. The organization can provide the information once, clearly outlining all the topics it pertains to.\r\n\r\nIf the organization cannot provide the required information for an item specified in this disclosure because that item (such as a policy or action) does not exist, it may fulfill the requirement by stating this fact. The organization can also explain the reasons for the absence of the item or outline any plans to develop it. The disclosure does not obligate the organization to implement the item but requires it to report that the item is not currently in place.\r\n\r\nIf the organization does not manage a material topic, it can meet the disclosure requirements by explaining why the topic is not managed or by describing any intentions to manage it in the future."
+  },
+  {
+    "group": "",
+    "id": "3-3-a",
+    "title": "Describe the actual and potential, negative and positive impacts on the economy, environment, and people, including impacts on their human rights",
+    "guidance": "Requirement 3-3-a allows an organization to specify whether a topic is significant due to negative impacts, positive impacts, or both. It does not mandate a comprehensive list or detailed account of all identified impacts. Instead, the organization may offer a general summary of the impacts it has recognized.\r\n\r\nExplaining negative impacts\r\n\r\n- The organization may detail:\r\n- whether the negative impacts are actual or potential;\r\n- the timing of these negative impacts (i.e., if they are short-term or long-term and their anticipated occurrence);\r\n- whether the negative impacts are systemic in nature (such as child labor or forced labor in countries where the organization operates or sources materials) or related to specific incidents (for example, an oil spill);\r\n- the economic and environmental resources, along with stakeholders (without naming individuals), that are or could be adversely affected, including their geographic locations.\r\n\r\nProviding information about negative impacts can help the organization show its awareness of these issues and its actions or intentions to address them. Even when negative impacts are publicly known, the organization may have reservations about disclosing such information. However, failing to acknowledge these impacts and explain how they are being managed can lead to financial, operational, or reputational risks. If the organization cannot reveal certain details (e.g., due to privacy rights of stakeholders), it can present the information in aggregated or anonymized form, or refer to impacts commonly linked to its industry sectors, products, or locations.\r\n\r\nExplaining positive impacts\r\n\r\nThe organization may describe:\r\n\r\n- whether the positive impacts are actual or potential;\r\n- the timing of these positive impacts (i.e., whether they are short-term or long-term and when they are expected to occur);\r\n- the activities that generate these positive impacts (such as products, services, investments, or procurement practices);\r\n- the economic and environmental resources, along with stakeholders (without naming individuals), that are or could be positively affected, including their geographic locations."
+  },
+  {
+    "group": "",
+    "id": "3-3-b",
+    "title": "Report whether the organization is involved with the negative impacts through its activities or as a result of its business relationships, and describe the activities or business relationships",
+    "guidance": "The manner in which an organization is connected to negative impacts influences how it should respond to those impacts and whether it holds an obligation to address or assist in their remediation (refer to section 2.3 in GRI 1: Foundation 2021). Requirement 3-3-b offers contextual details that help clarify the measures the organization has implemented to manage its negative impacts. The specific actions taken are reported under sections 3-3-d-i and 3-3-d-ii.\r\n\r\nAccording to requirement 3-3-b, the organization must disclose whether its involvement with negative impacts arises from its own activities or through its business relationships. Whenever feasible, the organization should also indicate:\r\n\r\n- whether it is causing or contributing to the negative impacts through its activities; OR\r\n- whether the impacts are, or could be, directly associated with its operations, products, or services via its business relationships, even if it has not contributed to them.\r\n\r\nFor further clarification on causing, contributing, or being directly linked to negative impacts, refer to Box 3 in this Standard.\r\n\r\nAdditionally, under requirement 3-3-b, the organization must describe the relevant activities or business relationships. This allows the organization to specify if the impacts related to a material topic are widespread across its activities or business relationships, or if they pertain to particular activities or relationships.\r\n\r\nIf the impacts are specific to certain activities, the organization should detail the kinds of activities involved (e.g., manufacturing, retail) along with their geographic locations. If the impacts relate to specific business relationships, the organization should describe the types of these relationships (e.g., raw material suppliers, franchisees), their role within the value chain, and their geographic locations.\r\n\r\nFor instance, if the organization has determined that activities at particular sites may cause water pollution, it should describe the nature of these activities and the locations of the sites. Alternatively, if it has found that it is directly linked to child labor through its supply chain business relationships, it should identify the types of suppliers involved (e.g., subcontractors performing embroidery work for the organization’s products) and where these suppliers are located.\r\n\r\nThe organization may also offer further contextual information to better illustrate the scope of its impacts. Building on the previous examples, it could report the number or proportion of sites potentially causing water pollution (e.g., 60% of sites, or five out of twelve sites), the share of production these sites represent, or provide an estimate of the number of subcontractors using child labor for embroidery work within its supply chain."
+  },
+  {
+    "group": "",
+    "id": "3-3-c",
+    "title": "Describe its policies or commitments regarding the material topic",
+    "guidance": "Requirement 3-3-c involves outlining the specific policies or commitments the organization has established for the particular topic, in addition to the policy commitments disclosed under Disclosure 2-23 in GRI 2: General Disclosures 2021. If the organization has already detailed its policies for a material topic in Disclosure 2-23, it may simply refer to that information under 3-3-c without repeating the content. For guidance on reporting policy information, refer to Disclosure 2-23 in GRI 2.\r\n\r\nWhen presenting its commitments concerning the material topic, the organization should include a statement of intent to address the topic or clarify:\r\n\r\n- the organization’s position on the matter;\r\n- whether the commitment to manage the topic is solely to comply with regulations or goes beyond compliance;\r\n- adherence to relevant authoritative intergovernmental agreements related to the topic."
+  },
+  {
+    "group": "",
+    "id": "3-3-d",
+    "title": "Describe actions taken to manage the topic and related impacts, including:",
+    "guidance": "Requirement 3-3-d allows the organization to describe its approach to addressing its impacts. It does not mandate a detailed account of specific measures taken for each impact. Rather, the organization may offer a broad summary of how it handles its impacts.\r\n\r\nThe organization is expected to explain how it incorporates the results from identifying and assessing impacts into relevant internal functions and processes, including:\r\n\r\n- the organizational level and department assigned the responsibility for managing these impacts;\r\n- the internal procedures for decision-making, budget allocation, and oversight (such as internal audits) that support effective management of the impacts.\r\n\r\nDisclosures 2-12 and 2-13 in GRI 2 require details about the highest governance body's role in supervising the management of the organization's impacts and how responsibility for this oversight is delegated.\r\n\r\nAdditionally, the organization should report on how it manages ongoing impacts identified in prior reporting periods that remain under management during the current period."
+  },
+  {
+    "group": "",
+    "id": "3-3-d-i",
+    "title": "Actions to prevent or mitigate potential negative impacts",
+    "guidance": "The organization is expected to disclose:\r\n\r\n- Instances of measures implemented to prevent or reduce potential adverse effects (such as adaptation or modification strategies, facility enhancements, training programs, and alert systems);\r\n- Strategies employed to address or mitigate systemic adverse effects;\r\n- The manner in which the organization applies the precautionary principle, including:\r\n  - How it proactively communicates with the public regarding possible negative consequences of its activities, products, and services, as well as how it manages related inquiries and complaints;\r\n  - Its involvement in or support for scientific research aimed at assessing potential adverse impacts of its activities, products, and services;\r\n  - Its engagement in collaborative initiatives to exchange knowledge and prevent negative impacts associated with its activities, products, and services;\r\n  - How it leverages or increases its influence to encourage its business partners to prevent or reduce potential negative effects. This may include enforcing contractual obligations, offering incentives such as future orders, providing training and support, or actively collaborating with other stakeholders to motivate business relationships toward prevention or mitigation of adverse impacts;\r\n- Whether the organization has ended any business relationships due to insufficient leverage to prevent or mitigate potential negative impacts, and if so, whether it has evaluated whether terminating such relationships might itself lead to negative consequences.\r\n\r\nRefer to Guidance 2-23-a-iii in GRI 2 for further details on the ‘precautionary principle’."
+  },
+  {
+    "group": "",
+    "id": "3-3-d-ii",
+    "title": "Actions to address actual negative impacts, including actions to provide for or cooperate in their remediation",
+    "guidance": "The organization is expected to disclose:\r\n\r\n- instances of measures implemented to address actual adverse impacts, including specific examples of remedies or categories of remedies offered;\r\n- the manner in which grievance mechanisms or other remediation procedures (as detailed in Disclosure 2-25 of GRI 2) have facilitated the remediation of actual negative impacts.\r\n\r\nRefer to Disclosure 2-25 in GRI 2 for additional details on processes for addressing negative impacts."
+  },
+  {
+    "group": "",
+    "id": "3-3-d-iii",
+    "title": "Actions to manage actual and potential positive impacts",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "3-3-e",
+    "title": "Report the following information about tracking the effectiveness of the actions taken:",
+    "guidance": "Requirement 3-3-e allows the organization to communicate information regarding how well its actions to manage impacts are performing. Monitoring the success of these actions is essential for the organization to determine whether its policies and procedures are being executed effectively. It is also important for assessing whether the organization has adequately addressed its impacts and for promoting ongoing improvement.\r\n\r\nAdditionally, the organization should provide information about the effectiveness of its actions in managing actual impacts from earlier reporting periods. This is relevant when the organization has evaluated the success of these actions or gained insights during the current reporting period."
+  },
+  {
+    "group": "",
+    "id": "3-3-e-i",
+    "title": "Processes used to track the effectiveness of the actions",
+    "guidance": "Methods for monitoring the effectiveness of actions may involve internal or external audits or verifications, impact evaluations, measurement tools, input from stakeholders, complaint procedures, external performance evaluations, and comparative benchmarking."
+  },
+  {
+    "group": "",
+    "id": "3-3-e-ii",
+    "title": "Goals, targets, and indicators used to evaluate progress",
+    "guidance": "When disclosing information about goals and targets, the organization should include:\r\n\r\n- the process by which the goals and targets are established;\r\n- whether and how these goals and targets consider the sustainability context relevant to the impacts (such as sustainable development goals, environmental constraints, and demands). Refer to the Sustainability Context principle in GRI 1 for further details;\r\n- whether the goals and targets are guided by expectations set forth in authoritative intergovernmental agreements and, when applicable, scientific consensus;\r\n- whether the goals and targets are mandatory (legally required) or voluntary, specifying the relevant legislation if they are mandatory;\r\n- the specific organizational activities or business relationships to which the goals and targets pertain;\r\n- the baseline used for setting the goals and targets;\r\n- the timeframe designated for achieving the goals and targets.\r\nGoals and targets may be qualitative (for example, establishing a management system by a specified date) or quantitative (such as decreasing greenhouse gas [GHG] emissions by a set percentage by a certain deadline).\r\n\r\nProgress indicators can also be either qualitative or quantitative. Quantitative indicators provide accuracy and facilitate comparisons, while qualitative information is often essential for contextualizing quantitative data, aiding interpretation, and identifying the most valid comparisons and conclusions. Both qualitative and quantitative indicators are incorporated within the Topic Standards and Sector Standards."
+  },
+  {
+    "group": "",
+    "id": "3-3-e-iii",
+    "title": "The effectiveness of the actions, including progress toward the goals and targets",
+    "guidance": "Requirement 3-3-e-iii allows an organization to demonstrate how effective its actions have been. Effectiveness information can be gathered from sources such as the results of internal or external audits or verifications, data obtained through measurement systems, and feedback from stakeholders. The organization must establish a credible connection between the specific actions it has taken and the successful management of impacts.\r\n\r\nFor instance, to illustrate the success of efforts aimed at helping suppliers improve their working conditions, the organization might present survey responses from suppliers’ employees indicating improvements in those conditions. Additional evidence could include data reflecting a reduction in incidents identified through independent audits.\r\n\r\nLikewise, to prove the effectiveness of measures taken to enhance the quality of water discharge, the organization might provide data demonstrating a decline in the concentration of total dissolved solids (mg/L) in the discharged water. When reporting on progress toward goals and targets, the organization should indicate whether the progress is satisfactory. If a goal or target has not been met, an explanation should be provided."
+  },
+  {
+    "group": "",
+    "id": "3-3-e-iv",
+    "title": "Lessons learned and how these have been incorporated into the organization’s operational policies and procedures",
+    "guidance": "Managing impacts is generally a continuous effort that involves ongoing enhancement informed by practical experience.\r\n\r\nThe organization is not obligated to provide a comprehensive account of lessons learned for each significant topic. Instead, it may offer examples demonstrating how it applies these lessons to improve impact management over time.\r\n\r\nFor instance, the organization can succinctly outline lessons learned that have prompted modifications in its policies or procedures (such as implementing worker training or increasing oversight of supplier performance), or lessons that have resulted in planned changes aimed at more effective impact management in the future.\r\n\r\nThese lessons learned can originate from the organization’s internal processes (like root cause analysis), its business partnerships, or feedback from stakeholders or experts."
+  },
+  {
+    "group": "",
+    "id": "3-3-f",
+    "title": "Describe how engagement with stakeholders has informed the actions taken (3-3-d) and how it has informed whether the actions have been effective (3-3-e)",
+    "guidance": "The organization can clarify, for instance, if and in what manner impacted stakeholders have participated in identifying a suitable solution for an adverse effect, or how stakeholder input is utilized to evaluate the success of the measures implemented."
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  },
+  {
+    "group": "",
+    "id": "",
+    "title": "",
+    "guidance": ""
+  }
+]
