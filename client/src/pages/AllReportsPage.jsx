@@ -1,9 +1,10 @@
+/* eslint-disable no-unused-vars */
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import { pdf } from '@react-pdf/renderer';
+import { useTranslate } from "@/hooks/useTranslate";
 
-// Import your PDF generator and data sources
 import ReportPDFDocument from "@/components/layout/ReportPDFDocument";
 import universalRaw from "@/data/universal.json";
 import topicRaw from "@/data/topic.json";
@@ -21,7 +22,6 @@ import {
   Eye, 
   Download, 
   PlusCircle,
-  FolderOpen,
   Calendar,
   Trash2,
   Loader2
@@ -29,14 +29,14 @@ import {
 import { cn } from '@/lib/utils';
 
 const AllReportsPage = () => {
+  const t = useTranslate();
   const navigate = useNavigate();
   const [reports, setReports] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState("");
-  const [downloadingId, setDownloadingId] = useState(null); // Track which report is downloading
+  const [downloadingId, setDownloadingId] = useState(null);
 
   useEffect(() => {
-    // Fetch all reports from your database
     const fetchReports = async () => {
       try {
         const response = await axios.get(`${import.meta.env.VITE_API_URL}/api/reports`);
@@ -51,26 +51,21 @@ const AllReportsPage = () => {
   }, []);
 
   const handleDeleteReport = async (reportId) => {
-    if (!window.confirm("Are you sure you want to delete this report? This cannot be undone.")) return;
+    if (!window.confirm(t('reports.alerts.delete_confirm'))) return;
     
     try {
       await axios.delete(`${import.meta.env.VITE_API_URL}/api/reports/${reportId}`);
       setReports(reports.filter(r => r.id !== reportId));
     } catch (error) {
-      console.error("Failed to delete report:", error);
-      alert("Could not delete the report.");
+      alert(t('reports.alerts.delete_fail'));
     }
   };
 
-  // --- NEW DYNAMIC DOWNLOAD LOGIC ---
   const handleDownloadPDF = async (reportId, reportName) => {
     try {
       setDownloadingId(reportId);
-
-      // 1. Fetch the FULL report data (including responses) needed for the PDF
       const { data: fullReport } = await axios.get(`${import.meta.env.VITE_API_URL}/api/reports/${reportId}/full`);
 
-      // 2. Generate the PDF as a Blob in the background
       const blob = await pdf(
         <ReportPDFDocument 
           report={fullReport} 
@@ -79,21 +74,16 @@ const AllReportsPage = () => {
         />
       ).toBlob();
 
-      // 3. Create a temporary link and trigger the browser download
       const url = URL.createObjectURL(blob);
       const link = document.createElement('a');
       link.href = url;
       link.download = `${reportName ? reportName.replace(/\s+/g, '_') : 'Sustainability_Report'}.pdf`;
       document.body.appendChild(link);
       link.click();
-      
-      // Cleanup
       document.body.removeChild(link);
       URL.revokeObjectURL(url);
-
     } catch (error) {
-      console.error("Failed to generate PDF:", error);
-      alert("An error occurred while generating the PDF. Please try again.");
+      alert(t('reports.alerts.download_fail'));
     } finally {
       setDownloadingId(null);
     }
@@ -101,6 +91,7 @@ const AllReportsPage = () => {
 
   const formatDate = (dateString) => {
     if (!dateString) return "N/A";
+    // Check if useTranslate provides currentLanguage, if not default to 'en-US'
     return new Date(dateString).toLocaleDateString('en-US', {
       year: 'numeric', month: 'short', day: 'numeric'
     });
@@ -111,26 +102,26 @@ const AllReportsPage = () => {
       case 'approved':
         return (
           <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-bold uppercase tracking-wider bg-emerald-50 text-emerald-700 border border-emerald-200 shadow-sm w-fit">
-            <CheckCircle2 className="h-3.5 w-3.5" /> Approved
+            <CheckCircle2 className="h-3.5 w-3.5" /> {t('reports.status.approved')}
           </span>
         );
       case 'rejected':
         return (
           <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-bold uppercase tracking-wider bg-red-50 text-red-700 border border-red-200 shadow-sm w-fit">
-            <AlertCircle className="h-3.5 w-3.5" /> Needs Revision
+            <AlertCircle className="h-3.5 w-3.5" /> {t('reports.status.revision')}
           </span>
         );
       case 'pending':
       case 'in_review':
         return (
           <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-bold uppercase tracking-wider bg-amber-50 text-amber-700 border border-amber-200 shadow-sm w-fit">
-            <Clock className="h-3.5 w-3.5" /> In Review
+            <Clock className="h-3.5 w-3.5" /> {t('reports.status.review')}
           </span>
         );
       default:
         return (
           <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-bold uppercase tracking-wider bg-slate-100 text-slate-600 border border-slate-200 shadow-sm w-fit">
-            <FileText className="h-3.5 w-3.5" /> Draft / Local
+            <FileText className="h-3.5 w-3.5" /> {t('reports.status.draft')}
           </span>
         );
     }
@@ -148,11 +139,10 @@ const AllReportsPage = () => {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-3xl font-bold text-slate-900 tracking-tight flex items-center gap-3">
-            {/* <FolderOpen className="h-8 w-8 text-blue-600" /> */}
-            Report Library
+            {t('reports.title')}
           </h1>
           <p className="text-slate-500 mt-2 max-w-2xl">
-            View, download, and track the validation status of all your generated sustainability reports.
+            {t('reports.subtitle')}
           </p>
         </div>
         <Button 
@@ -160,7 +150,7 @@ const AllReportsPage = () => {
           onClick={() => navigate('/app/materiality-assessment')}
         >
           <PlusCircle className="h-5 w-5 mr-2" />
-          Create New Report
+          {t('reports.create_button')}
         </Button>
       </div>
 
@@ -170,7 +160,7 @@ const AllReportsPage = () => {
         {/* Table Toolbar */}
         <div className="bg-slate-50/80 border-b border-slate-100 p-4 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-2 px-2">
-            <h2 className="text-lg font-bold text-slate-800">All Reports</h2>
+            <h2 className="text-lg font-bold text-slate-800">{t('reports.table.title')}</h2>
             <span className="bg-blue-100 text-blue-800 text-xs font-bold px-2.5 py-0.5 rounded-full">
               {filteredReports.length}
             </span>
@@ -178,7 +168,7 @@ const AllReportsPage = () => {
           <div className="relative w-full sm:w-80">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
             <Input 
-              placeholder="Search by report name or framework..." 
+              placeholder={t('reports.table.search_placeholder')} 
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className="pl-9 bg-white border-slate-200 focus-visible:ring-blue-600 rounded-xl h-10 w-full shadow-sm" 
@@ -191,17 +181,16 @@ const AllReportsPage = () => {
             <Table>
               <TableHeader className="bg-slate-50">
                 <TableRow className="border-slate-200 hover:bg-slate-50">
-                  <TableHead className="font-bold text-slate-500 uppercase tracking-wider text-xs w-[30%]">Report Name</TableHead>
-                  <TableHead className="font-bold text-slate-500 uppercase tracking-wider text-xs">Framework</TableHead>
-                  <TableHead className="font-bold text-slate-500 uppercase tracking-wider text-xs">Reporting Period</TableHead>
-                  <TableHead className="font-bold text-slate-500 uppercase tracking-wider text-xs">Validation Status</TableHead>
-                  <TableHead className="font-bold text-slate-500 uppercase tracking-wider text-xs text-right pr-6">Actions</TableHead>
+                  <TableHead className="font-bold text-slate-500 uppercase tracking-wider text-xs w-[30%]">{t('reports.table.columns.name')}</TableHead>
+                  <TableHead className="font-bold text-slate-500 uppercase tracking-wider text-xs">{t('reports.table.columns.framework')}</TableHead>
+                  <TableHead className="font-bold text-slate-500 uppercase tracking-wider text-xs">{t('reports.table.columns.period')}</TableHead>
+                  <TableHead className="font-bold text-slate-500 uppercase tracking-wider text-xs">{t('reports.table.columns.status')}</TableHead>
+                  <TableHead className="font-bold text-slate-500 uppercase tracking-wider text-xs text-right pr-6">{t('reports.table.columns.actions')}</TableHead>
                 </TableRow>
               </TableHeader>
               
               <TableBody>
                 {isLoading ? (
-                  // Skeleton Loading State
                   Array.from({ length: 4 }).map((_, index) => (
                     <TableRow key={index} className="animate-pulse">
                       <TableCell><div className="h-5 w-3/4 bg-slate-200 rounded-md"></div></TableCell>
@@ -215,24 +204,21 @@ const AllReportsPage = () => {
                   filteredReports.map((report) => (
                     <TableRow key={report.id} className="border-slate-100 hover:bg-slate-50/50 transition-colors group">
                       
-                      {/* Name & Generation Date */}
                       <TableCell>
                         <div className="flex flex-col">
-                          <span className="font-bold text-slate-900 text-sm">{report.name || "Untitled Report"}</span>
+                          <span className="font-bold text-slate-900 text-sm">{report.name || t('reports.table.untitled')}</span>
                           <span className="text-xs text-slate-500 mt-0.5 flex items-center gap-1">
-                            Generated: {formatDate(report.createdAt)}
+                            {t('reports.table.generated')}: {formatDate(report.createdAt)}
                           </span>
                         </div>
                       </TableCell>
                       
-                      {/* Framework Badge */}
                       <TableCell>
                         <span className="bg-indigo-50 text-indigo-700 border border-indigo-100 px-2 py-0.5 rounded text-[11px] font-bold uppercase tracking-wider">
                           {report.framework || "N/A"}
                         </span>
                       </TableCell>
                       
-                      {/* Period */}
                       <TableCell>
                         <div className="flex items-center gap-1.5 text-sm text-slate-600 font-medium">
                           <Calendar className="h-3.5 w-3.5 text-slate-400" />
@@ -240,15 +226,12 @@ const AllReportsPage = () => {
                         </div>
                       </TableCell>
                       
-                      {/* Status */}
                       <TableCell>
                         {renderStatusBadge(report.validationStatus || report.status)}
                       </TableCell>
                       
-                      {/* Actions */}
                       <TableCell className="text-right pr-4">
                         <div className="flex justify-end gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
-                          
                           <Button 
                             variant="ghost" 
                             size="sm" 
@@ -262,7 +245,6 @@ const AllReportsPage = () => {
                             variant="ghost" 
                             size="icon" 
                             className="h-8 w-8 text-slate-400 hover:text-slate-800 hover:bg-slate-100 rounded-lg transition-colors"
-                            title="Download PDF"
                             onClick={() => handleDownloadPDF(report.id, report.name)}
                             disabled={downloadingId === report.id}
                           >
@@ -277,7 +259,6 @@ const AllReportsPage = () => {
                             variant="ghost" 
                             size="icon" 
                             className="h-8 w-8 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors"
-                            title="Delete Report"
                             onClick={() => handleDeleteReport(report.id)}
                           >
                             <Trash2 className="h-4 w-4" />
@@ -288,20 +269,19 @@ const AllReportsPage = () => {
                     </TableRow>
                   ))
                 ) : (
-                  // Empty State
                   <TableRow>
                     <TableCell colSpan="5" className="text-center py-20">
                       <div className="flex flex-col items-center justify-center">
                         <div className="h-16 w-16 bg-slate-50 rounded-full flex items-center justify-center mb-4 border border-slate-100">
                           <FileText className="h-8 w-8 text-slate-300" />
                         </div>
-                        <h3 className="text-lg font-bold text-slate-800">No Reports Found</h3>
+                        <h3 className="text-lg font-bold text-slate-800">{t('reports.table.empty.title')}</h3>
                         <p className="text-slate-500 max-w-sm mt-1 mb-6">
-                          {searchQuery ? "No reports match your current search query." : "You haven't generated any final reports yet."}
+                          {searchQuery ? t('reports.table.empty.search_desc') : t('reports.table.empty.initial_desc')}
                         </p>
                         {!searchQuery && (
                           <Button className="bg-blue-600 hover:bg-blue-700 text-white rounded-xl shadow-md" onClick={() => navigate('/app/materiality-assessment')}>
-                            <PlusCircle className="h-4 w-4 mr-2" /> Start First Report
+                            <PlusCircle className="h-4 w-4 mr-2" /> {t('reports.table.empty.cta')}
                           </Button>
                         )}
                       </div>

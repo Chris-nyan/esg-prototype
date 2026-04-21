@@ -1,6 +1,8 @@
+/* eslint-disable no-unused-vars */
 import React, { useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import axios from 'axios';
+import { useTranslate } from "@/hooks/useTranslate";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -20,7 +22,6 @@ import {
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
-// --- This is the data structure for categories ---
 const stakeholderCategories = [
   { value: 'Executive Committee', label: 'Executive Committee', type: 'Internal' },
   { value: 'Employees', label: 'Employees', type: 'Internal' },
@@ -32,36 +33,30 @@ const stakeholderCategories = [
 ];
 
 const CreateSurveyPage = () => {
+  const t = useTranslate();
   const navigate = useNavigate();
   const { surveyId } = useParams();
   const [stakeholders, setStakeholders] = useState([]);
   const [isSaving, setIsSaving] = useState(false);
   
-  // Form state
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [organization, setOrganization] = useState('');
   const [role, setRole] = useState('');
   const [category, setCategory] = useState('');
   
-  // --- Derived automatically ---
   const externalStatus = stakeholderCategories.find(c => c.value === category)?.type || '';
 
   const handleAddStakeholder = () => {
     if (name && email && organization && role && category) {
       const newStakeholder = { 
-        name, 
-        email, 
-        organization, 
-        role, 
-        category, 
-        external: externalStatus // Use the derived status
+        name, email, organization, role, category, 
+        external: externalStatus 
       };
       setStakeholders([...stakeholders, newStakeholder]);
-      // Clear form
       setName(''); setEmail(''); setOrganization(''); setRole(''); setCategory('');
     } else {
-      alert('Please fill all required fields');
+      alert(t('create_survey.alerts.fill_required'));
     }
   };
 
@@ -71,7 +66,7 @@ const CreateSurveyPage = () => {
 
   const handleContinue = async () => {
     if (stakeholders.length === 0) {
-      alert("Please add at least one stakeholder.");
+      alert(t('create_survey.alerts.add_one'));
       return;
     }
     setIsSaving(true);
@@ -81,8 +76,7 @@ const CreateSurveyPage = () => {
       });
       navigate(`/app/schedule-survey/${surveyId}`);
     } catch (error) {
-      console.error("Failed to save stakeholders:", error);
-      alert("Error: Could not save stakeholders.");
+      alert(t('create_survey.alerts.save_error'));
     } finally {
       setIsSaving(false);
     }
@@ -90,184 +84,133 @@ const CreateSurveyPage = () => {
 
   return (
     <div className="space-y-8 pb-10 max-w-7xl mx-auto">
-      
-      {/* Header */}
       <div>
-        <h1 className="text-3xl font-bold text-slate-900 tracking-tight">Survey Setup</h1>
-        <p className="text-slate-500 mt-2">Configure your participants and schedule your materiality assessment.</p>
+        <h1 className="text-3xl font-bold text-slate-900 tracking-tight">{t('create_survey.title')}</h1>
+        <p className="text-slate-500 mt-2">{t('create_survey.subtitle')}</p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        
-        {/* Left Column: Premium Stepper */}
         <div className="lg:col-span-3 lg:sticky lg:top-24">
           <div className="relative flex flex-col gap-8">
-            {/* Background connecting line */}
             <div className="absolute left-[19px] top-10 bottom-10 w-[2px] bg-slate-200 z-0 hidden lg:block"></div>
             
-            {/* Step 1: Active */}
             <div className="flex items-start gap-4 relative z-10">
-              <div className="flex items-center justify-center w-10 h-10 rounded-full bg-blue-600 text-white font-bold shadow-lg shadow-blue-600/30 shrink-0 ring-4 ring-white">
-                1
-              </div>
-              <div className="pt-2">
-                <h3 className="font-bold text-blue-700 text-lg leading-none">Participants</h3>
-                <p className="text-sm text-slate-500 mt-1.5 font-medium">Add internal & external stakeholders</p>
+              <div className="flex items-center justify-center w-10 h-10 rounded-full bg-blue-600 text-white font-bold shadow-lg shadow-blue-600/30 shrink-0 ring-4 ring-white">1</div>
+              <div className="pt-2 text-left">
+                <h3 className="font-bold text-blue-700 text-lg leading-none">{t('create_survey.stepper.step1_title')}</h3>
+                <p className="text-sm text-slate-500 mt-1.5 font-medium">{t('create_survey.stepper.step1_desc')}</p>
               </div>
             </div>
 
-            {/* Step 2: Inactive */}
             <div className="flex items-start gap-4 relative z-10 opacity-50">
-              <div className="flex items-center justify-center w-10 h-10 rounded-full bg-slate-200 text-slate-600 font-bold shrink-0 ring-4 ring-white">
-                2
-              </div>
-              <div className="pt-2">
-                <h3 className="font-bold text-slate-700 text-lg leading-none">Schedule</h3>
-                <p className="text-sm text-slate-500 mt-1.5 font-medium">Set dates & automated reminders</p>
+              <div className="flex items-center justify-center w-10 h-10 rounded-full bg-slate-200 text-slate-600 font-bold shrink-0 ring-4 ring-white">2</div>
+              <div className="pt-2 text-left">
+                <h3 className="font-bold text-slate-700 text-lg leading-none">{t('create_survey.stepper.step2_title')}</h3>
+                <p className="text-sm text-slate-500 mt-1.5 font-medium">{t('create_survey.stepper.step2_desc')}</p>
               </div>
             </div>
           </div>
         </div>
 
-        {/* Right Column: Content */}
         <div className="lg:col-span-9 space-y-6">
-          
-          {/* Add Stakeholder Card */}
           <Card className="border-slate-200 shadow-sm rounded-2xl overflow-hidden bg-white">
             <CardHeader className="bg-slate-50/50 border-b border-slate-100 pb-5">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div>
+                <div className="text-left">
                   <CardTitle className="text-xl text-slate-800 flex items-center gap-2">
-                    <UserPlus className="h-5 w-5 text-blue-600" /> Add New Participant
+                    <UserPlus className="h-5 w-5 text-blue-600" /> {t('create_survey.form.title')}
                   </CardTitle>
                   <CardDescription className="mt-1 text-slate-500">
-                    Manually enter a stakeholder's details below.
+                    {t('create_survey.form.description')}
                   </CardDescription>
                 </div>
                 <Button variant="outline" className="shrink-0 bg-white border-slate-200 text-slate-700 hover:text-blue-700 hover:bg-blue-50 font-semibold rounded-xl">
-                  <Upload className="h-4 w-4 mr-2" /> Bulk Upload CSV
+                  <Upload className="h-4 w-4 mr-2" /> {t('create_survey.form.bulk_upload')}
                 </Button>
               </div>
             </CardHeader>
             <CardContent className="p-6">
-              
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-5 mb-8">
-                
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-5 mb-8 text-left">
                 <div className="space-y-2">
-                  <Label htmlFor="name" className="text-slate-700 font-semibold flex items-center gap-1.5">
-                    <User className="h-4 w-4 text-slate-400" /> Full Name *
+                  <Label className="text-slate-700 font-semibold flex items-center gap-1.5">
+                    <User className="h-4 w-4 text-slate-400" /> {t('create_survey.form.label_name')}
                   </Label>
-                  <Input 
-                    id="name" 
-                    placeholder="e.g. Jane Doe" 
-                    value={name} 
-                    onChange={e => setName(e.target.value)} 
-                    className="bg-slate-50 border-slate-200 focus-visible:ring-blue-600 rounded-xl h-11"
-                  />
+                  <Input placeholder={t('create_survey.form.placeholder_name')} value={name} onChange={e => setName(e.target.value)} className="rounded-xl h-11" />
                 </div>
                 
                 <div className="space-y-2">
-                  <Label htmlFor="email" className="text-slate-700 font-semibold flex items-center gap-1.5">
-                    <Mail className="h-4 w-4 text-slate-400" /> Email Address *
+                  <Label className="text-slate-700 font-semibold flex items-center gap-1.5">
+                    <Mail className="h-4 w-4 text-slate-400" /> {t('create_survey.form.label_email')}
                   </Label>
-                  <Input 
-                    id="email" 
-                    type="email" 
-                    placeholder="name@company.com" 
-                    value={email} 
-                    onChange={e => setEmail(e.target.value)} 
-                    className="bg-slate-50 border-slate-200 focus-visible:ring-blue-600 rounded-xl h-11"
-                  />
+                  <Input type="email" placeholder={t('create_survey.form.placeholder_email')} value={email} onChange={e => setEmail(e.target.value)} className="rounded-xl h-11" />
                 </div>
 
                 <div className="space-y-2">
-                  <Label htmlFor="organization" className="text-slate-700 font-semibold flex items-center gap-1.5">
-                    <Building2 className="h-4 w-4 text-slate-400" /> Organization *
+                  <Label className="text-slate-700 font-semibold flex items-center gap-1.5">
+                    <Building2 className="h-4 w-4 text-slate-400" /> {t('create_survey.form.label_org')}
                   </Label>
-                  <Input 
-                    id="organization" 
-                    placeholder="e.g. RecyGlo" 
-                    value={organization} 
-                    onChange={e => setOrganization(e.target.value)} 
-                    className="bg-slate-50 border-slate-200 focus-visible:ring-blue-600 rounded-xl h-11"
-                  />
+                  <Input placeholder={t('create_survey.form.placeholder_org')} value={organization} onChange={e => setOrganization(e.target.value)} className="rounded-xl h-11" />
                 </div>
 
                 <div className="space-y-2">
-                  <Label htmlFor="role" className="text-slate-700 font-semibold flex items-center gap-1.5">
-                    <Briefcase className="h-4 w-4 text-slate-400" /> Job Role *
+                  <Label className="text-slate-700 font-semibold flex items-center gap-1.5">
+                    <Briefcase className="h-4 w-4 text-slate-400" /> {t('create_survey.form.label_role')}
                   </Label>
-                  <Input 
-                    id="role" 
-                    placeholder="e.g. Sustainability Lead" 
-                    value={role} 
-                    onChange={e => setRole(e.target.value)} 
-                    className="bg-slate-50 border-slate-200 focus-visible:ring-blue-600 rounded-xl h-11"
-                  />
+                  <Input placeholder={t('create_survey.form.placeholder_role')} value={role} onChange={e => setRole(e.target.value)} className="rounded-xl h-11" />
                 </div>
 
                 <div className="space-y-2">
-                  <Label htmlFor="category" className="text-slate-700 font-semibold">Stakeholder Category *</Label>
+                  <Label className="text-slate-700 font-semibold">{t('create_survey.form.label_category')}</Label>
                   <Select onValueChange={setCategory} value={category}>
-                    <SelectTrigger className="bg-slate-50 border-slate-200 focus:ring-blue-600 rounded-xl h-11">
-                      <SelectValue placeholder="Select a category..." />
+                    <SelectTrigger className="rounded-xl h-11">
+                      <SelectValue placeholder={t('create_survey.form.placeholder_category')} />
                     </SelectTrigger>
-                    <SelectContent className="bg-white shadow-xl border border-slate-200 rounded-xl">
+                    <SelectContent>
                       {stakeholderCategories.map(cat => (
-                        <SelectItem key={cat.value} value={cat.value} className="cursor-pointer hover:bg-slate-50">
-                          {cat.label}
-                        </SelectItem>
+                        <SelectItem key={cat.value} value={cat.value}>{cat.label}</SelectItem>
                       ))}
                     </SelectContent>
                   </Select>
                 </div>
 
                 <div className="space-y-2">
-                  <Label className="text-slate-700 font-semibold text-slate-400">Classification</Label>
+                  <Label className="text-slate-700 font-semibold text-slate-400">{t('create_survey.form.label_classification')}</Label>
                   <div className="h-11 flex items-center px-4 bg-slate-50/50 border border-slate-200 rounded-xl">
                     {externalStatus ? (
                       <span className={cn(
                         "px-2.5 py-1 rounded-md text-[11px] font-bold uppercase tracking-wider",
                         externalStatus === 'Internal' ? "bg-indigo-100 text-indigo-700" : "bg-emerald-100 text-emerald-700"
                       )}>
-                        {externalStatus} Stakeholder
+                        {externalStatus === 'Internal' ? t('create_survey.form.internal') : t('create_survey.form.external')}
                       </span>
                     ) : (
-                      <span className="text-sm text-slate-400 italic">Auto-assigned based on category</span>
+                      <span className="text-sm text-slate-400 italic">{t('create_survey.form.classification_auto')}</span>
                     )}
                   </div>
                 </div>
-
               </div>
 
-              <Button 
-                className="w-full h-11 bg-slate-900 hover:bg-slate-800 text-white font-semibold rounded-xl transition-all" 
-                onClick={handleAddStakeholder}
-              >
-                <UserPlus className="mr-2 h-4 w-4" /> Add Participant to Roster
+              <Button className="w-full h-11 bg-slate-900 text-white rounded-xl" onClick={handleAddStakeholder}>
+                <UserPlus className="mr-2 h-4 w-4" /> {t('create_survey.form.add_button')}
               </Button>
             </CardContent>
           </Card>
 
-          {/* Roster Card */}
           <Card className="border-slate-200 shadow-sm rounded-2xl overflow-hidden bg-white">
             <CardHeader className="bg-slate-50/50 border-b border-slate-100 py-4 px-6 flex flex-row items-center justify-between">
               <CardTitle className="text-lg text-slate-800 flex items-center gap-2">
-                <Users className="h-5 w-5 text-slate-500" /> 
-                Participant Roster
+                <Users className="h-5 w-5 text-slate-500" /> {t('create_survey.roster.title')}
               </CardTitle>
               <div className="bg-blue-100 text-blue-800 text-xs font-bold px-3 py-1 rounded-full">
-                {stakeholders.length} Added
+                {stakeholders.length} {t('create_survey.roster.added_count')}
               </div>
             </CardHeader>
             <CardContent className="p-0">
               {stakeholders.length === 0 ? (
                 <div className="flex flex-col items-center justify-center text-slate-500 py-16 px-4 text-center">
-                  <div className="h-16 w-16 bg-slate-50 rounded-full flex items-center justify-center mb-3">
-                    <Users className="h-8 w-8 text-slate-300" />
-                  </div>
-                  <p className="font-semibold text-slate-700">No participants added yet</p>
-                  <p className="text-sm mt-1 max-w-sm">Use the form above to add stakeholders or bulk upload a CSV file.</p>
+                  <div className="h-16 w-16 bg-slate-50 rounded-full flex items-center justify-center mb-3"><Users className="h-8 w-8 text-slate-300" /></div>
+                  <p className="font-semibold text-slate-700">{t('create_survey.roster.empty_title')}</p>
+                  <p className="text-sm mt-1 max-w-sm">{t('create_survey.roster.empty_desc')}</p>
                 </div>
               ) : (
                 <div className="divide-y divide-slate-100 max-h-[400px] overflow-y-auto">
@@ -275,31 +218,19 @@ const CreateSurveyPage = () => {
                     const initials = (s.name || s.email).substring(0, 2).toUpperCase();
                     return (
                       <div key={i} className="flex items-center justify-between p-4 hover:bg-slate-50 transition-colors group">
-                        <div className="flex items-center gap-4 overflow-hidden">
-                          {/* Avatar */}
-                          <div className="w-10 h-10 shrink-0 bg-blue-50 border border-blue-100 text-blue-600 rounded-full flex items-center justify-center font-bold text-sm">
-                            {initials}
-                          </div>
-                          {/* Info */}
+                        <div className="flex items-center gap-4 overflow-hidden text-left">
+                          <div className="w-10 h-10 shrink-0 bg-blue-50 border border-blue-100 text-blue-600 rounded-full flex items-center justify-center font-bold text-sm">{initials}</div>
                           <div className="flex flex-col truncate">
                             <span className="font-bold text-slate-900 text-sm truncate">{s.name}</span>
                             <span className="text-xs text-slate-500 truncate">{s.email}</span>
                           </div>
                         </div>
-
                         <div className="flex items-center gap-4 shrink-0">
-                          {/* Category Badge - Hidden on very small screens */}
                           <div className="hidden sm:flex flex-col items-end mr-4">
                             <span className="text-xs font-semibold text-slate-700">{s.role} at {s.organization}</span>
                             <span className="text-[10px] uppercase font-bold text-slate-400 mt-0.5">{s.category}</span>
                           </div>
-                          
-                          <Button 
-                            variant="ghost" 
-                            size="icon" 
-                            className="h-8 w-8 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors" 
-                            onClick={() => handleRemoveStakeholder(i)}
-                          >
+                          <Button variant="ghost" size="icon" className="hover:text-red-600 rounded-lg" onClick={() => handleRemoveStakeholder(i)}>
                             <Trash2 className="h-4 w-4" />
                           </Button>
                         </div>
@@ -311,26 +242,16 @@ const CreateSurveyPage = () => {
             </CardContent>
           </Card>
 
-          {/* Bottom Actions */}
           <div className="flex items-center justify-between mt-8 pt-6 border-t border-slate-200">
-            <Button 
-              variant="ghost" 
-              className="text-slate-500 hover:text-slate-900 hover:bg-slate-100 rounded-xl" 
-              onClick={() => navigate('/app/surveys')}
-            >
-              <ArrowLeft className="h-4 w-4 mr-2" /> Cancel & Return
+            <Button variant="ghost" className="rounded-xl" onClick={() => navigate('/app/surveys')}>
+              <ArrowLeft className="h-4 w-4 mr-2" /> {t('create_survey.actions.cancel')}
             </Button>
-            <Button 
-              onClick={handleContinue} 
-              disabled={stakeholders.length === 0 || isSaving}
-              className="bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-xl h-11 px-6 shadow-md shadow-blue-600/20 transition-all"
-            >
-              {isSaving ? 'Saving...' : (
-                <>Continue to Schedule <ArrowRight className="h-4 w-4 ml-2" /></>
+            <Button onClick={handleContinue} disabled={stakeholders.length === 0 || isSaving} className="bg-blue-600 text-white rounded-xl h-11 px-6 shadow-md">
+              {isSaving ? t('create_survey.actions.saving') : (
+                <>{t('create_survey.actions.continue')} <ArrowRight className="h-4 w-4 ml-2" /></>
               )}
             </Button>
           </div>
-          
         </div>
       </div>
     </div>

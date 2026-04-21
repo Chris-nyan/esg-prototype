@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 
 // Import our new professional layout
 import AppLayout from './components/layout/AppLayout';
+import { LanguageProvider } from "./context/LanguageContext";
 
 // Pages
 import LoginPage from './pages/LoginPage';
@@ -39,6 +40,7 @@ const ProtectedRoute = ({ children }) => {
 
 function App() {
   return (
+    <LanguageProvider>
     <BrowserRouter>
       <Routes>
         {/* --- Public Routes --- */}
@@ -78,12 +80,12 @@ function App() {
           <Route path="report/:id/preview" element={<ReportPreviewPage />} />
           <Route path="/app/report/:id/sasb" element={<SasbIntroductionPage />} />
           
-          
         </Route>
 
         <Route path="*" element={<Navigate to="/login" />} />
       </Routes>
     </BrowserRouter>
+    </LanguageProvider>
   );
 }
 

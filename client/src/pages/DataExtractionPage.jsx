@@ -1,7 +1,9 @@
+/* eslint-disable no-unused-vars */
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import * as XLSX from 'xlsx';
+import { useTranslate } from "@/hooks/useTranslate"; // Using your custom hook
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -12,14 +14,11 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } f
 import { Upload, Download, Loader2, Sparkles, Wand2, Save, CheckCircle2, Database, FileText } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
-const esgQuotes = [
-  "The future is green energy, sustainability, renewable energy.",
-  "Good ESG performance is a sign of a well-managed company.",
-  "Sustainability is no longer about doing less harm. It's about doing more good.",
-];
-
 const DataExtractionPage = () => {
+  const t  = useTranslate(); // Initialize hook
   const navigate = useNavigate();
+  
+  // Use translation for the default prompt
   const [prompt, setPrompt] = useState('Extract the total Scope 1 and Scope 2 emissions in tonnes.');
   const [textContent, setTextContent] = useState('');
   const [file, setFile] = useState(null);
@@ -35,10 +34,14 @@ const DataExtractionPage = () => {
 
   useEffect(() => {
     if (isLoading) {
-      const randomIndex = Math.floor(Math.random() * esgQuotes.length);
-      setQuote(esgQuotes[randomIndex]);
+      // Accessing the array of quotes from JSON
+      const quotes = t('extraction.quotes'); 
+      if (Array.isArray(quotes)) {
+        const randomIndex = Math.floor(Math.random() * quotes.length);
+        setQuote(quotes[randomIndex]);
+      }
     }
-  }, [isLoading]);
+  }, [isLoading, t]);
 
   const handleFileChange = (event) => {
     setFile(event.target.files[0]);
@@ -78,7 +81,7 @@ const DataExtractionPage = () => {
   const handleSubmit = async (event) => {
     event.preventDefault();
     if (!prompt || (!file && !textContent)) {
-        setError("Please provide a prompt and either a file or text content.");
+        setError(t('extraction.alerts.missing_fields'));
         return;
     }
     setIsLoading(true);
@@ -95,13 +98,11 @@ const DataExtractionPage = () => {
 
     try {
       const response = await axios.post(`${import.meta.env.VITE_API_URL}/api/extract`, formData, {
-        headers: {
-          'Content-Type': 'multipart/form-data',
-        },
+        headers: { 'Content-Type': 'multipart/form-data' },
       });
       processExtractedData(response.data);
     } catch (err) {
-      setError('Failed to extract data. The AI could not process the request.');
+      setError(t('extraction.alerts.extract_failed'));
       console.error(err);
     } finally {
       setIsLoading(false);
@@ -125,8 +126,7 @@ const DataExtractionPage = () => {
       }
       setIsSuccessOpen(true);
     } catch (error) {
-      console.error("Failed to save data to hub:", error);
-      alert("Error: Could not save data.");
+      alert(t('extraction.alerts.save_failed'));
     } finally {
       setIsSaving(false);
     }
@@ -143,10 +143,10 @@ const DataExtractionPage = () => {
       {/* Header Section */}
       <div className="mb-8">
         <h1 className="text-3xl font-bold text-slate-900 tracking-tight flex items-center gap-3">
-          AI Data Extraction
+          {t('extraction.title')}
         </h1>
         <p className="text-slate-500 mt-2 max-w-3xl leading-relaxed">
-          Automatically pull key ESG metrics from your documents. Upload a file or paste text, give the AI a prompt, and let it seamlessly extract the data into structured tables.
+          {t('extraction.subtitle')}
         </p>
       </div>
 
@@ -157,27 +157,27 @@ const DataExtractionPage = () => {
           <CardHeader className="bg-slate-50/50 border-b border-slate-100 pb-6">
             <CardTitle className="text-xl flex items-center gap-2 text-slate-800">
               <span className="flex items-center justify-center h-6 w-6 rounded-full bg-blue-100 text-blue-700 text-sm font-bold">1</span>
-              Provide Source Data
+              {t('extraction.input_card.title')}
             </CardTitle>
             <CardDescription className="text-slate-500">
-              Upload a document or paste text, then define your extraction goal.
+              {t('extraction.input_card.description')}
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-6 pt-6">
             
             <div className="space-y-2.5">
-              <Label htmlFor="prompt" className="text-sm font-semibold text-slate-700">What data are you looking for?</Label>
+              <Label htmlFor="prompt" className="text-sm font-semibold text-slate-700">{t('extraction.input_card.prompt_label')}</Label>
               <Input 
                 id="prompt" 
                 value={prompt} 
                 onChange={(e) => setPrompt(e.target.value)} 
-                placeholder="e.g., Extract total energy consumption in MWh" 
+                placeholder={t('extraction.input_card.prompt_placeholder')} 
                 className="bg-slate-50 border-slate-200 focus-visible:ring-blue-600 h-11 rounded-xl"
               />
             </div>
 
             <div className="space-y-2.5">
-              <Label htmlFor="fileUpload" className="text-sm font-semibold text-slate-700">Upload Document (PDF)</Label>
+              <Label htmlFor="fileUpload" className="text-sm font-semibold text-slate-700">{t('extraction.input_card.upload_label')}</Label>
               <label 
                 htmlFor="fileUpload" 
                 className={cn(
@@ -189,8 +189,15 @@ const DataExtractionPage = () => {
                   <div className={cn("p-3 rounded-full mb-3", file ? "bg-blue-100 text-blue-600" : "bg-white border border-slate-200 text-slate-400 shadow-sm")}>
                     {file ? <FileText className="w-6 h-6" /> : <Upload className="w-6 h-6" />}
                   </div>
-                  <p className="text-sm text-slate-600">
-                    {file ? <span className="font-semibold text-blue-700">{file.name}</span> : <span><span className="font-semibold text-blue-600">Click to upload</span> or drag & drop</span>}
+                  <p className="text-sm text-slate-600 text-center">
+                    {file ? (
+                      <span className="font-semibold text-blue-700">{file.name}</span>
+                    ) : (
+                      <>
+                        <span className="font-semibold text-blue-600">{t('extraction.input_card.upload_action')}</span>{" "}
+                        {t('extraction.input_card.upload_drag')}
+                      </>
+                    )}
                   </p>
                 </div>
                 <Input id="fileUpload" type="file" className="hidden" onChange={handleFileChange} accept=".pdf" />
@@ -200,7 +207,7 @@ const DataExtractionPage = () => {
             <div className="relative py-2">
                 <div className="absolute inset-0 flex items-center"><span className="w-full border-t border-slate-200" /></div>
                 <div className="relative flex justify-center text-xs font-bold uppercase tracking-widest text-slate-400">
-                  <span className="bg-white px-3">Or Paste Text</span>
+                  <span className="bg-white px-3">{t('extraction.input_card.or_paste')}</span>
                 </div>
             </div>
 
@@ -210,7 +217,7 @@ const DataExtractionPage = () => {
                 rows={5} 
                 value={textContent} 
                 onChange={handleTextChange} 
-                placeholder="Paste the body of an email, report, or other raw text here..." 
+                placeholder={t('extraction.input_card.paste_placeholder')} 
                 className="bg-slate-50 border-slate-200 focus-visible:ring-blue-600 rounded-xl resize-none"
               />
             </div>
@@ -222,10 +229,11 @@ const DataExtractionPage = () => {
               className="w-full h-12 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-xl shadow-md shadow-blue-600/20 transition-all group"
             >
               {isLoading ? (
-                <>Processing Data...</>
+                <>{t('extraction.buttons.processing')}</>
               ) : (
                 <>
-                  <Sparkles className="h-4 w-4 mr-2 group-hover:scale-110 transition-transform" /> Extract Data
+                  <Sparkles className="h-4 w-4 mr-2 group-hover:scale-110 transition-transform" /> 
+                  {t('extraction.buttons.extract')}
                 </>
               )}
             </Button>
@@ -244,10 +252,10 @@ const DataExtractionPage = () => {
             <div>
               <CardTitle className="text-xl flex items-center gap-2 text-slate-800">
                 <span className="flex items-center justify-center h-6 w-6 rounded-full bg-blue-100 text-blue-700 text-sm font-bold">2</span>
-                Review & Export
+                {t('extraction.output_card.title')}
               </CardTitle>
               <CardDescription className="text-slate-500 mt-1">
-                Verify the structured data extracted by the AI.
+                {t('extraction.output_card.description')}
               </CardDescription>
             </div>
             <div className="flex gap-2">
@@ -258,7 +266,7 @@ const DataExtractionPage = () => {
                   disabled={!extractedData || tableRows.length === 0}
                   className="border-slate-200 text-slate-700 hover:bg-slate-50 hover:text-blue-600 transition-colors font-medium rounded-lg"
                 >
-                  <Download className="h-4 w-4 mr-2" /> Export
+                  <Download className="h-4 w-4 mr-2" /> {t('extraction.buttons.export')}
                 </Button>
                 <Button 
                   size="sm"
@@ -267,7 +275,7 @@ const DataExtractionPage = () => {
                   disabled={!extractedData || isSaving}
                 >
                   {isSaving ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <Save className="h-4 w-4 mr-2" />}
-                  Save to Hub
+                  {t('extraction.buttons.save')}
                 </Button>
             </div>
           </CardHeader>
@@ -304,8 +312,8 @@ const DataExtractionPage = () => {
                   <div className="h-16 w-16 bg-amber-50 text-amber-500 rounded-full flex items-center justify-center mb-4">
                     <Database className="h-8 w-8 opacity-50" />
                   </div>
-                  <h3 className="text-lg font-semibold text-slate-800">No Structured Data Found</h3>
-                  <p className="text-slate-500 mt-2 max-w-sm">The AI analyzed the content but couldn't find data matching your prompt. Try refining your request.</p>
+                  <h3 className="text-lg font-semibold text-slate-800">{t('extraction.empty_state.no_data_title')}</h3>
+                  <p className="text-slate-500 mt-2 max-w-sm">{t('extraction.empty_state.no_data_desc')}</p>
                 </div>
               )
             ) : (
@@ -313,8 +321,8 @@ const DataExtractionPage = () => {
                 <div className="h-20 w-20 bg-slate-100 text-slate-300 rounded-full flex items-center justify-center mb-5 shadow-inner">
                   <Wand2 className="h-10 w-10" />
                 </div>
-                <h3 className="text-lg font-semibold text-slate-800">Awaiting Data</h3>
-                <p className="text-slate-500 mt-2 max-w-sm">Upload your document and run the extraction to see the structured results appear here.</p>
+                <h3 className="text-lg font-semibold text-slate-800">{t('extraction.empty_state.awaiting_title')}</h3>
+                <p className="text-slate-500 mt-2 max-w-sm">{t('extraction.empty_state.awaiting_desc')}</p>
               </div>
             )}
           </CardContent>
@@ -333,8 +341,8 @@ const DataExtractionPage = () => {
                 </div>
               </div>
             </div>
-            <h3 className="text-xl font-bold text-slate-900 mb-2">Analyzing Document</h3>
-            <p className="text-slate-500 text-sm mb-6">Our AI is parsing the text and extracting the requested metrics...</p>
+            <h3 className="text-xl font-bold text-slate-900 mb-2">{t('extraction.dialogs.loading_title')}</h3>
+            <p className="text-slate-500 text-sm mb-6">{t('extraction.dialogs.loading_desc')}</p>
             
             <div className="bg-white p-4 rounded-xl border border-slate-100 shadow-sm relative">
               <Sparkles className="h-4 w-4 text-amber-400 absolute top-3 left-3" />
@@ -352,16 +360,16 @@ const DataExtractionPage = () => {
                <div className="absolute inset-0 rounded-full bg-emerald-100 animate-ping opacity-20"></div>
                <CheckCircle2 className="h-10 w-10 text-emerald-600" />
             </div>
-            <DialogTitle className="text-2xl font-bold text-slate-900">Successfully Saved!</DialogTitle>
+            <DialogTitle className="text-2xl font-bold text-slate-900">{t('extraction.dialogs.success_title')}</DialogTitle>
             <DialogDescription className="mt-3 text-slate-500 text-base">
-              The extracted metrics have been logged securely into your central Data Hub.
+              {t('extraction.dialogs.success_desc')}
             </DialogDescription>
             <div className="w-full mt-8 space-y-3">
               <Button className="w-full h-12 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-xl text-md" onClick={handleGoToDataHub}>
-                View in Data Hub
+                {t('extraction.buttons.view_hub')}
               </Button>
               <Button variant="ghost" className="w-full h-12 text-slate-500 hover:text-slate-700 hover:bg-slate-50 rounded-xl" onClick={() => setIsSuccessOpen(false)}>
-                Extract More Data
+                {t('extraction.buttons.extract_more')}
               </Button>
             </div>
           </div>

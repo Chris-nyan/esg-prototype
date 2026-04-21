@@ -1,5 +1,7 @@
+/* eslint-disable no-unused-vars */
 import React, { useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
+import { useTranslate } from "@/hooks/useTranslate";
 import ReportWorkflowHeader from "@/components/ui/ReportWorkflowHeader";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -17,28 +19,8 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-const complianceInfo = [
-  { 
-    id: "in_accordance",
-    title: "In Accordance", 
-    icon: Globe2,
-    description: "Provide a comprehensive picture of significant impacts. Requires compliance with all GRI reporting requirements.", 
-  }, 
-  { 
-    id: "reference",
-    title: "GRI Reference", 
-    icon: BookOpen,
-    description: "Report with reference to specific standards. Ideal if you only want to use selected metrics for specific topics.", 
-  }, 
-  { 
-    id: "none",
-    title: "No Compliance", 
-    icon: XCircle,
-    description: "Browse and report against GRI metrics internally without strictly adhering to their official compliance requirements.", 
-  }
-];
-
 const ReportSetupPage = () => {
+  const t = useTranslate();
   const navigate = useNavigate();
   const { id, framework } = useParams();
 
@@ -52,27 +34,47 @@ const ReportSetupPage = () => {
   const [selectedCompliance, setSelectedCompliance] = useState("");
   const [loading, setLoading] = useState(false);
 
-  // COMBINED SUBMISSION LOGIC
+  // Moved inside to access t()
+  const complianceInfo = [
+    { 
+      id: "in_accordance",
+      title: t('report_setup.compliance.in_accordance_title'), 
+      icon: Globe2,
+      description: t('report_setup.compliance.in_accordance_desc'), 
+    }, 
+    { 
+      id: "reference",
+      title: t('report_setup.compliance.reference_title'), 
+      icon: BookOpen,
+      description: t('report_setup.compliance.reference_desc'), 
+    }, 
+    { 
+      id: "none",
+      title: t('report_setup.compliance.none_title'), 
+      icon: XCircle,
+      description: t('report_setup.compliance.none_desc'), 
+    }
+  ];
+
   const handleCreateReport = async () => {
     if (!name || !from || !to) {
-      alert("Please complete all required fields.");
+      alert(t('report_setup.alerts.fill_required'));
       return;
     }
 
     if (new Date(from) > new Date(to)) {
-      alert("Invalid reporting period. 'From' date must be before 'To' date.");
+      alert(t('report_setup.alerts.invalid_period'));
       return;
     }
 
     if (isGRI && !selectedCompliance) {
-      alert("Please select a GRI compliance level.");
+      alert(t('report_setup.alerts.select_compliance'));
       return;
     }
 
     setLoading(true);
 
     try {
-      // 1. Create the report
       const createRes = await fetch(`${import.meta.env.VITE_API_URL}/api/reports`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -89,7 +91,6 @@ const ReportSetupPage = () => {
       const data = await createRes.json();
       const newReportId = data.reportId;
 
-      // 2. If GRI, patch the compliance level immediately
       if (isGRI) {
         await fetch(`${import.meta.env.VITE_API_URL}/api/reports/${newReportId}/compliance`, {
           method: "PATCH",
@@ -97,20 +98,18 @@ const ReportSetupPage = () => {
           body: JSON.stringify({ complianceLevel: selectedCompliance }),
         });
 
-        // 3a. Route for GRI based on compliance
         if (selectedCompliance === "in_accordance") {
           navigate(`/app/report/${newReportId}/gri/setup/info`);
         } else {
           navigate(`/app/report/${newReportId}/materiality`);
         }
       } else {
-        // 3b. Route for SASB
         navigate(`/app/report/${newReportId}/${normalizedFramework}/setup/info`);
       }
 
     } catch (error) {
       console.error(error);
-      alert("Failed to configure and create report.");
+      alert(t('report_setup.alerts.failed'));
     } finally {
       setLoading(false);
     }
@@ -121,28 +120,24 @@ const ReportSetupPage = () => {
       
       <ReportWorkflowHeader currentStep={0} />
 
-      {/* Main Content Canvas */}
       <main className="flex-1 w-full max-w-3xl mx-auto px-6 py-12 flex flex-col gap-12 pb-32">
         
-        {/* Page Title */}
         <div className="text-center space-y-3 animate-in fade-in slide-in-from-bottom-4 duration-500">
           <div className="inline-flex items-center justify-center px-3 py-1 mb-2 rounded-full bg-blue-100 text-blue-700 text-xs font-bold uppercase tracking-widest">
-            Step 1 of Setup
+            {t('report_setup.step_count')}
           </div>
           <h1 className="text-4xl font-extrabold text-slate-900 tracking-tight">
-            Configure Your {normalizedFramework?.toUpperCase()} Report
+            {t('report_setup.title', { framework: normalizedFramework?.toUpperCase() })}
           </h1>
           <p className="text-lg text-slate-500 max-w-xl mx-auto">
-            Let's establish the foundation of your sustainability disclosure.
+            {t('report_setup.subtitle')}
           </p>
         </div>
 
-        {/* Section 1: Report Type */}
-        <div className="space-y-4 animate-in fade-in slide-in-from-bottom-6 duration-700">
-          <Label className="text-sm font-bold text-slate-400 uppercase tracking-wider ml-1">1. Report Structure</Label>
+        <div className="space-y-4 animate-in fade-in slide-in-from-bottom-6 duration-700 text-left">
+          <Label className="text-sm font-bold text-slate-400 uppercase tracking-wider ml-1">{t('report_setup.sections.structure')}</Label>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             
-            {/* Standard Report */}
             <div
               onClick={() => setReportType("standard")}
               className={cn(
@@ -166,39 +161,37 @@ const ReportSetupPage = () => {
                   {reportType === "standard" && <CheckCircle2 className="h-4 w-4 text-white" />}
                 </div>
               </div>
-              <h3 className="font-bold text-xl text-slate-900 mb-1">Standard Report</h3>
-              <p className="text-sm text-slate-500 leading-relaxed">Single organization sustainability disclosure for standard compliance.</p>
+              <h3 className="font-bold text-xl text-slate-900 mb-1">{t('report_setup.types.standard_title')}</h3>
+              <p className="text-sm text-slate-500 leading-relaxed">{t('report_setup.types.standard_desc')}</p>
             </div>
 
-            {/* Entity Report (Disabled) */}
             <div className="relative p-6 rounded-2xl border-2 border-transparent bg-slate-50 opacity-60 cursor-not-allowed">
-              <div className="absolute top-5 right-5">
+              <div className="absolute top-5 right-5 text-left">
                 <span className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider bg-slate-200 text-slate-600 px-2.5 py-1 rounded-full">
-                  <Lock className="h-3 w-3" /> Upgrade
+                  <Lock className="h-3 w-3" /> {t('report_setup.types.upgrade')}
                 </span>
               </div>
               <div className="p-3 rounded-xl bg-slate-200 text-slate-400 w-fit mb-4">
                 <Building2 className="h-6 w-6" />
               </div>
-              <h3 className="font-bold text-xl text-slate-500 mb-1">Entity Report</h3>
-              <p className="text-sm text-slate-400 leading-relaxed">Multi-entity or subsidiary consolidation for enterprise networks.</p>
+              <h3 className="font-bold text-xl text-slate-500 mb-1">{t('report_setup.types.entity_title')}</h3>
+              <p className="text-sm text-slate-400 leading-relaxed">{t('report_setup.types.entity_desc')}</p>
             </div>
 
           </div>
         </div>
 
-        {/* Section 2: Core Details */}
-        <div className="space-y-4 animate-in fade-in slide-in-from-bottom-8 duration-700">
-          <Label className="text-sm font-bold text-slate-400 uppercase tracking-wider ml-1">2. Core Details</Label>
+        <div className="space-y-4 animate-in fade-in slide-in-from-bottom-8 duration-700 text-left">
+          <Label className="text-sm font-bold text-slate-400 uppercase tracking-wider ml-1">{t('report_setup.sections.details')}</Label>
           <div className="bg-white p-6 sm:p-8 rounded-2xl shadow-sm space-y-8">
             
             <div className="space-y-3">
               <Label htmlFor="name" className="text-base font-semibold text-slate-800">
-                What should we call this report?
+                {t('report_setup.fields.name_label')}
               </Label>
               <Input
                 id="name"
-                placeholder="e.g., 2025 Annual Sustainability Report"
+                placeholder={t('report_setup.fields.name_placeholder')}
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 className="bg-slate-50/50 border-slate-200 focus-visible:ring-blue-600 rounded-xl h-14 text-lg shadow-inner"
@@ -207,7 +200,7 @@ const ReportSetupPage = () => {
 
             <div className="space-y-3">
               <Label className="text-base font-semibold text-slate-800">
-                Reporting Period
+                {t('report_setup.fields.period_label')}
               </Label>
               <div className="flex flex-col sm:flex-row items-center gap-3">
                 <div className="relative w-full">
@@ -216,9 +209,9 @@ const ReportSetupPage = () => {
                     type="date"
                     value={from}
                     onChange={(e) => setFrom(e.target.value)}
-                    className="pl-12 bg-slate-50/50 border-slate-200 focus-visible:ring-blue-600 rounded-xl h-14 text-base shadow-inner w-full"
+                    className="pl-12 bg-slate-50/50 border-slate-200 rounded-xl h-14 text-base"
                   />
-                  <span className="absolute -top-2 left-4 bg-white px-1 text-[10px] font-bold uppercase text-slate-400 tracking-wider">Start</span>
+                  <span className="absolute -top-2 left-4 bg-white px-1 text-[10px] font-bold uppercase text-slate-400 tracking-wider">{t('report_setup.fields.period_start')}</span>
                 </div>
                 <div className="text-slate-300 font-medium hidden sm:block">—</div>
                 <div className="relative w-full">
@@ -227,9 +220,9 @@ const ReportSetupPage = () => {
                     type="date"
                     value={to}
                     onChange={(e) => setTo(e.target.value)}
-                    className="pl-12 bg-slate-50/50 border-slate-200 focus-visible:ring-blue-600 rounded-xl h-14 text-base shadow-inner w-full"
+                    className="pl-12 bg-slate-50/50 border-slate-200 rounded-xl h-14 text-base"
                   />
-                  <span className="absolute -top-2 left-4 bg-white px-1 text-[10px] font-bold uppercase text-slate-400 tracking-wider">End</span>
+                  <span className="absolute -top-2 left-4 bg-white px-1 text-[10px] font-bold uppercase text-slate-400 tracking-wider">{t('report_setup.fields.period_end')}</span>
                 </div>
               </div>
             </div>
@@ -237,12 +230,11 @@ const ReportSetupPage = () => {
           </div>
         </div>
 
-        {/* Section 3: Inline GRI Compliance (Conditional) */}
         {isGRI && (
-          <div className="space-y-4 animate-in fade-in zoom-in-95 duration-500">
+          <div className="space-y-4 animate-in fade-in zoom-in-95 duration-500 text-left">
             <div className="flex items-center justify-between ml-1">
-              <Label className="text-sm font-bold text-slate-400 uppercase tracking-wider">3. GRI Compliance</Label>
-              <span className="text-xs font-semibold text-blue-600 bg-blue-50 px-2 py-1 rounded-md">Required</span>
+              <Label className="text-sm font-bold text-slate-400 uppercase tracking-wider">{t('report_setup.sections.compliance')}</Label>
+              <span className="text-xs font-semibold text-blue-600 bg-blue-50 px-2 py-1 rounded-md">{t('report_setup.compliance.required')}</span>
             </div>
             <div className="grid grid-cols-1 gap-3">
               {complianceInfo.map((info) => {
@@ -288,21 +280,20 @@ const ReportSetupPage = () => {
 
       </main>
 
-      {/* Floating Action Bar */}
       <div className="fixed bottom-6 left-0 md:left-[280px] right-0 z-40 flex justify-center px-6">
         <div className="w-full max-w-3xl bg-white/90 backdrop-blur-xl border border-slate-200/60 shadow-2xl rounded-2xl p-4 flex items-center justify-between">
           <div className="text-sm font-medium text-slate-500 hidden sm:block pl-2">
             {!name || !from || !to || (isGRI && !selectedCompliance) 
-              ? "Complete all fields to proceed." 
-              : "Ready to create report."}
+              ? t('report_setup.floating_bar.incomplete') 
+              : t('report_setup.floating_bar.ready')}
           </div>
           <Button
             onClick={handleCreateReport}
             disabled={loading || !name || !from || !to || (isGRI && !selectedCompliance)}
             className="w-full sm:w-auto bg-blue-600 hover:bg-blue-700 text-white px-8 h-12 rounded-xl text-base font-bold shadow-lg shadow-blue-600/20 transition-all group"
           >
-            {loading ? "Creating Report..." : (
-              <>Create Report <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" /></>
+            {loading ? t('report_setup.floating_bar.loading') : (
+              <>{t('report_setup.floating_bar.create_btn')} <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" /></>
             )}
           </Button>
         </div>

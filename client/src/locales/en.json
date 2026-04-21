@@ -1,0 +1,729 @@
+{
+    "materiality": {
+        "title": "Add Materiality Topics",
+        "subtitle": "Select and prioritize topics for your sustainability assessment.",
+
+        "recommendations": "Recommendations",
+        "ai_suggest": "AI Suggest",
+        "thinking": "Thinking...",
+
+        "search_topics": "Search topics...",
+        "select_industries": "Select Industries",
+        "search_industries": "Search industries...",
+        "no_industry_found": "No industry found.",
+
+        "frameworks": {
+            "all": "All Frameworks",
+            "gri": "GRI",
+            "sasb": "SASB"
+        },
+
+        "categories": {
+            "environmental": "Environmental",
+            "social": "Social",
+            "governance": "Governance",
+            "economic": "Economic",
+            "labour": "Labour",
+            "uncategorized": "Uncategorized"
+        },
+
+        "ai_suggestion_badge": "AI Suggestion",
+
+        "company_name": "RECYGLO COMPANY PTE LTD",
+        "assessment_year": "2025 Materiality Assessment",
+
+        "no_topics_selected": "No topics selected yet",
+
+        "selected_topics": "Selected & Prioritized Topics",
+        "total": "total",
+
+        "empty_state": {
+            "title": "No topics added",
+            "description": "Search for topics or use AI suggestions to begin building your assessment."
+        },
+
+        "buttons": {
+            "cancel": "Cancel",
+            "create": "Create Assessment",
+            "creating": "Creating Assessment...",
+            "done_reviewing": "Done Reviewing"
+        },
+
+        "alerts": {
+            "select_industry": "Select at least one industry.",
+            "select_required": "Please select at least one industry and one topic.",
+            "ai_failed": "AI service failed. Please try again.",
+            "create_failed": "Error: Could not create survey."
+        },
+
+        "modal": {
+            "title": "AI Suggested Topics",
+            "subtitle": "Tailored for your selected industries",
+            "suggestions": "Suggestions"
+        }
+    },
+
+    "layout": {
+        "menu": "Platform Menu",
+        "nav": {
+            "materiality": "Materiality Topics",
+            "surveys": "Surveys",
+            "data_extraction": "Data Extraction",
+            "data_hub": "Data Hub",
+            "reports": "Reports"
+        },
+        "search": "Search surveys, topics, or data...",
+        "invite": "Invite Team",
+        "account_settings": "Account Settings",
+        "help": "Help & Support",
+        "logout": "Sign Out"
+    },
+
+    "dashboard": {
+        "title": "Survey Dashboard",
+        "subtitle": "Monitor stakeholder engagement and materiality rankings.",
+
+        "buttons": {
+            "view_all": "View All Surveys",
+            "new_survey": "New Survey",
+            "export_chart": "Export Chart",
+            "add_participant": "Add Participant",
+            "export_csv": "Export CSV",
+            "remind": "Remind",
+            "delete": "Delete",
+            "cancel": "Cancel",
+            "save": "Save changes",
+            "start_report": "Start Report",
+            "proceed_report": "Proceed to Report",
+            "new_assessment": "New Assessment"
+        },
+
+        "status": {
+            "active": "Active Survey",
+            "responded": "Responded",
+            "awaiting": "Awaiting"
+        },
+
+        "metrics": {
+            "responses": "Total Responses",
+            "participants": "Invited Participants",
+            "drafts": "Draft Surveys",
+            "drafts_desc": "waiting to be sent",
+            "previous": "Previous Surveys",
+            "previous_desc": "completed"
+        },
+
+        "chart": {
+            "title": "Stakeholder Topic Ranking",
+            "subtitle": "Aggregated scoring based on survey responses.",
+            "low": "Less Material",
+            "high": "Highly Material",
+            "empty": "Waiting for responses to generate chart."
+        },
+
+        "table": {
+            "title": "Participant Roster",
+            "search": "Search by name or email...",
+            "columns": {
+                "no": "No.",
+                "name": "Stakeholder Name",
+                "category": "Category",
+                "email": "Email Address",
+                "status": "Status",
+                "actions": "Actions"
+            },
+            "empty": "No participants added to this survey yet."
+        },
+
+        "cta": {
+            "title": "Ready to generate your ESG Report?",
+            "description": "Compile your stakeholder responses and materiality rankings into a structured, compliance-ready report."
+        },
+
+        "dialogs": {
+            "rename_title": "Rename Survey",
+            "survey_title": "Survey Title",
+            "profile_changed_title": "Profile topics have changed",
+            "profile_changed_desc": "Your company's configured materiality topics have changed since this survey was created. Do you want to proceed with reporting, or run a new survey?"
+        },
+
+        "alerts": {
+            "delete_confirm": "Are you sure you want to delete this stakeholder?",
+            "delete_failed": "Could not delete stakeholder.",
+            "resend_success": "Survey reminder sent successfully!",
+            "resend_failed": "Could not send reminder.",
+            "rename_failed": "Could not rename survey."
+        },
+
+        "empty_state": {
+            "title": "No active surveys found",
+            "description": "You haven't created any stakeholder surveys yet. Start by building a materiality assessment.",
+            "cta": "Create a New Survey"
+        },
+
+        "loading": "Loading dashboard data..."
+    },
+
+    "extraction": {
+        "title": "AI Data Extraction",
+        "subtitle": "Automatically pull key ESG metrics from your documents. Upload a file or paste text, give the AI a prompt, and let it seamlessly extract the data into structured tables.",
+        "input_card": {
+            "title": "Provide Source Data",
+            "description": "Upload a document or paste text, then define your extraction goal.",
+            "prompt_label": "What data are you looking for?",
+            "prompt_placeholder": "e.g., Extract total energy consumption in MWh",
+            "upload_label": "Upload Document (PDF)",
+            "upload_action": "Click to upload",
+            "upload_drag": "or drag & drop",
+            "or_paste": "Or Paste Text",
+            "paste_placeholder": "Paste the body of an email, report, or other raw text here..."
+        },
+        "output_card": {
+            "title": "Review & Export",
+            "description": "Verify the structured data extracted by the AI."
+        },
+        "buttons": {
+            "extract": "Extract Data",
+            "processing": "Processing Data...",
+            "export": "Export",
+            "save": "Save to Hub",
+            "view_hub": "View in Data Hub",
+            "extract_more": "Extract More Data"
+        },
+        "empty_state": {
+            "no_data_title": "No Structured Data Found",
+            "no_data_desc": "The AI analyzed the content but couldn't find data matching your prompt. Try refining your request.",
+            "awaiting_title": "Awaiting Data",
+            "awaiting_desc": "Upload your document and run the extraction to see the structured results appear here."
+        },
+        "dialogs": {
+            "loading_title": "Analyzing Document",
+            "loading_desc": "Our AI is parsing the text and extracting the requested metrics...",
+            "success_title": "Successfully Saved!",
+            "success_desc": "The extracted metrics have been logged securely into your central Data Hub."
+        },
+        "alerts": {
+            "missing_fields": "Please provide a prompt and either a file or text content.",
+            "extract_failed": "Failed to extract data. The AI could not process the request.",
+            "save_failed": "Error: Could not save data."
+        },
+        "quotes": [
+            "The future is green energy, sustainability, renewable energy.",
+            "Good ESG performance is a sign of a well-managed company.",
+            "Sustainability is no longer about doing less harm. It's about doing more good."
+        ]
+    },
+
+    "data_hub": {
+        "title": "Data Hub",
+        "description": "Your single source of truth for all ESG metrics. Review, edit, and manage data extracted by AI or entered manually.",
+        "buttons": {
+            "export": "Export",
+            "add_metric": "Add Metric",
+            "save_metric": "Save Metric",
+            "saving": "Saving...",
+            "cancel": "Cancel",
+            "add_first": "Add Your First Metric"
+        },
+        "table": {
+            "title": "Saved Metrics Data",
+            "search_placeholder": "Search metrics or sources...",
+            "columns": {
+                "name": "Metric Name",
+                "value": "Value",
+                "source": "Source",
+                "year": "Year",
+                "date_logged": "Date Logged",
+                "actions": "Actions"
+            },
+            "manual_entry": "Manual Entry",
+            "empty": {
+                "title": "No Data Available",
+                "description": "Your data hub is currently empty. Use AI extraction or add metrics manually to build your database."
+            }
+        },
+        "dialog": {
+            "add_title": "Add New Metric",
+            "edit_title": "Edit Metric",
+            "add_desc": "Manually log a new ESG metric to your central hub.",
+            "edit_desc": "Update the details for this saved data point.",
+            "labels": {
+                "name": "Metric Name *",
+                "value": "Value *",
+                "unit": "Unit",
+                "year": "Year",
+                "source": "Source"
+            },
+            "placeholders": {
+                "name": "e.g., Total Scope 1 Emissions",
+                "value": "e.g., 12500",
+                "unit": "e.g., tCO2e",
+                "source": "e.g., 2024 Audit Report"
+            }
+        },
+        "alerts": {
+            "delete_confirm": "Are you sure you want to delete this metric? This action cannot be undone.",
+            "delete_fail": "Could not delete metric.",
+            "save_fail": "Could not save metric."
+        }
+    },
+
+    "reports": {
+        "title": "Report Library",
+        "subtitle": "View, download, and track the validation status of all your generated sustainability reports.",
+        "create_button": "Create New Report",
+        "table": {
+            "title": "All Reports",
+            "search_placeholder": "Search by report name or framework...",
+            "columns": {
+                "name": "Report Name",
+                "framework": "Framework",
+                "period": "Reporting Period",
+                "status": "Validation Status",
+                "actions": "Actions"
+            },
+            "generated": "Generated",
+            "untitled": "Untitled Report",
+            "empty": {
+                "title": "No Reports Found",
+                "search_desc": "No reports match your current search query.",
+                "initial_desc": "You haven't generated any final reports yet.",
+                "cta": "Start First Report"
+            }
+        },
+        "status": {
+            "approved": "Approved",
+            "revision": "Needs Revision",
+            "review": "In Review",
+            "draft": "Draft / Local"
+        },
+        "alerts": {
+            "delete_confirm": "Are you sure you want to delete this report? This cannot be undone.",
+            "delete_fail": "Could not delete the report.",
+            "download_fail": "An error occurred while generating the PDF. Please try again."
+        }
+    },
+
+    "surveys": {
+        "title": "Survey Repository",
+        "subtitle": "Manage your drafts and view past materiality assessments.",
+        "create_button": "Create New Survey",
+        "filter_label": "Filter By:",
+        "filters": {
+            "year": "Current Year",
+            "completed": "Completed",
+            "drafts": "Drafts"
+        },
+        "search_placeholder": "Search surveys by title...",
+        "empty": {
+            "title": "No surveys found",
+            "description": "You haven't created any surveys yet. Click the button above to start your first materiality assessment."
+        },
+        "card": {
+            "created": "Created",
+            "responded": "Responded",
+            "participants": "Participants",
+            "draft_status": "Draft awaiting completion",
+            "edit_draft": "Edit Draft",
+            "view_details": "View Details"
+        },
+        "footer": {
+            "return": "Return to Dashboard"
+        },
+        "alerts": {
+            "delete_confirm": "Are you sure you want to delete this draft?"
+        }
+    },
+
+    "survey_details": {
+        "back_to_repo": "Back to Repository",
+        "title": "Survey Details",
+        "not_found": {
+            "title": "Survey Not Found",
+            "description": "We couldn't locate the details for this survey.",
+            "button": "Go Back"
+        },
+        "meta": {
+            "active": "Active",
+            "start": "Start",
+            "end": "End",
+            "download_btn": "Download Full Results"
+        },
+        "stakeholders": {
+            "title": "Stakeholder Responses",
+            "subtitle": "Review individual materiality rankings and comments.",
+            "search_placeholder": "Search by name or email...",
+            "columns": {
+                "participant": "Participant",
+                "category": "Category",
+                "relation": "Relation",
+                "status": "Status"
+            },
+            "status_responded": "Responded",
+            "status_awaiting": "Awaiting",
+            "uncategorized": "Uncategorized",
+            "prioritization": "Topic Prioritization",
+            "comments": "Additional Comments",
+            "no_comments": "No additional comments provided.",
+            "waiting_desc": "This stakeholder has received the survey but hasn't submitted their feedback yet.",
+            "empty_list": "No stakeholders were added to this survey."
+        }
+    },
+
+    "create_survey": {
+        "title": "Survey Setup",
+        "subtitle": "Configure your participants and schedule your materiality assessment.",
+        "stepper": {
+            "step1_title": "Participants",
+            "step1_desc": "Add internal & external stakeholders",
+            "step2_title": "Schedule",
+            "step2_desc": "Set dates & automated reminders"
+        },
+        "form": {
+            "title": "Add New Participant",
+            "description": "Manually enter a stakeholder's details below.",
+            "bulk_upload": "Bulk Upload CSV",
+            "label_name": "Full Name *",
+            "placeholder_name": "e.g. Jane Doe",
+            "label_email": "Email Address *",
+            "placeholder_email": "name@company.com",
+            "label_org": "Organization *",
+            "placeholder_org": "e.g. RecyGlo",
+            "label_role": "Job Role *",
+            "placeholder_role": "e.g. Sustainability Lead",
+            "label_category": "Stakeholder Category *",
+            "placeholder_category": "Select a category...",
+            "label_classification": "Classification",
+            "classification_auto": "Auto-assigned based on category",
+            "internal": "Internal Stakeholder",
+            "external": "External Stakeholder",
+            "add_button": "Add Participant to Roster"
+        },
+        "roster": {
+            "title": "Participant Roster",
+            "added_count": "Added",
+            "empty_title": "No participants added yet",
+            "empty_desc": "Use the form above to add stakeholders or bulk upload a CSV file."
+        },
+        "actions": {
+            "cancel": "Cancel & Return",
+            "continue": "Continue to Schedule",
+            "saving": "Saving..."
+        },
+        "alerts": {
+            "fill_required": "Please fill all required fields",
+            "add_one": "Please add at least one stakeholder.",
+            "save_error": "Error: Could not save stakeholders."
+        }
+    },
+
+    "schedule": {
+        "title": "Schedule & Launch",
+        "subtitle": "Customize your email invitation and launch your materiality assessment.",
+        "stepper": {
+            "step1_title": "Participants",
+            "step1_desc": "Internal & external added",
+            "step2_title": "Schedule",
+            "step2_desc": "Set dates & invitations"
+        },
+        "config": {
+            "title": "Email Configuration",
+            "description": "Personalize the email your stakeholders will receive.",
+            "label_subject": "Email Subject *",
+            "label_headline": "Email Headline *",
+            "label_body": "Email Body Content *",
+            "default_subject": "Invitation to Participate: RecyGlo ESG Materiality Survey",
+            "default_headline": "Your Voice Matters: Help Shape Our Sustainability Priorities",
+            "default_body": "At RecyGlo, we are proud to have you as one of our key stakeholders. As part of our sustainability reporting process, we are reaching out to gather your views as to the key sustainability topics we should report on.\n\nThis will help us to not only produce a better report but also to become a more sustainable company by focusing our attention to the most important issues!\n\nPlease let us know what you think by participating in this short survey."
+        },
+        "preview": {
+            "title": "Live Preview",
+            "from": "From:",
+            "sender": "RecyGlo Sustainability Team",
+            "subject": "Subject:",
+            "no_subject": "(No Subject)",
+            "no_headline": "Headline goes here",
+            "no_content": "Your email content will appear here...",
+            "button": "Take the Survey"
+        },
+        "actions": {
+            "back": "Back to Participants",
+            "launch": "Launch Survey",
+            "launching": "Launching Survey...",
+            "success": "Survey launched successfully!",
+            "error": "Error: Could not launch survey.",
+            "fill_required": "Please fill all email fields."
+        }
+    },
+
+    "framework_selection": {
+        "back_btn": "Back to Dashboard",
+        "title": "Select a Reporting Framework",
+        "subtitle": "Frameworks dictate how your sustainability data is structured and disclosed. Choose the standard that best aligns with your organization's regulatory needs and stakeholder expectations.",
+        "gri": {
+            "badge": "Industry Standard",
+            "title": "GRI Standards",
+            "description": "The Global Reporting Initiative (GRI) provides the world's most widely used standards for sustainability reporting. Best for companies looking to report on a broad range of economic, environmental, and social impacts.",
+            "action": "Select GRI Framework"
+        },
+        "sasb": {
+            "badge": "Investor Focused",
+            "title": "SASB Standards",
+            "description": "The Sustainability Accounting Standards Board (SASB) guides the disclosure of financially material sustainability information. Best for communicating ESG risks and opportunities directly to investors.",
+            "action": "Select SASB Framework"
+        }
+    },
+
+    "gri_intro": {
+        "back_btn": "Back to Frameworks",
+        "badge": "2021 Update",
+        "title": "Global Reporting Initiative (GRI)",
+        "description": "The foundation for comprehensive sustainability reporting, designed to help organizations take responsibility for their impacts.",
+        "benefits": [
+            "Helps you communicate your impacts on key sustainability issues with a broad range of stakeholders.",
+            "Applicable across all industries, countries, company sizes, public and private firms.",
+            "The first and most widely adopted standards for sustainability reporting globally."
+        ],
+        "action_btn": "Begin GRI Setup"
+    },
+
+    "report_setup": {
+        "step_count": "Step 1 of Setup",
+        "title": "Configure Your {{framework}} Report",
+        "subtitle": "Let's establish the foundation of your sustainability disclosure.",
+        "sections": {
+            "structure": "1. Report Structure",
+            "details": "2. Core Details",
+            "compliance": "3. GRI Compliance"
+        },
+        "types": {
+            "standard_title": "Standard Report",
+            "standard_desc": "Single organization sustainability disclosure for standard compliance.",
+            "entity_title": "Entity Report",
+            "entity_desc": "Multi-entity or subsidiary consolidation for enterprise networks.",
+            "upgrade": "Upgrade"
+        },
+        "fields": {
+            "name_label": "What should we call this report?",
+            "name_placeholder": "e.g., 2025 Annual Sustainability Report",
+            "period_label": "Reporting Period",
+            "period_start": "Start",
+            "period_end": "End"
+        },
+        "compliance": {
+            "required": "Required",
+            "in_accordance_title": "In Accordance",
+            "in_accordance_desc": "Provide a comprehensive picture of significant impacts. Requires compliance with all GRI reporting requirements.",
+            "reference_title": "GRI Reference",
+            "reference_desc": "Report with reference to specific standards. Ideal if you only want to use selected metrics for specific topics.",
+            "none_title": "No Compliance",
+            "none_desc": "Browse and report against GRI metrics internally without strictly adhering to their official compliance requirements."
+        },
+        "floating_bar": {
+            "incomplete": "Complete all fields to proceed.",
+            "ready": "Ready to create report.",
+            "create_btn": "Create Report",
+            "loading": "Creating Report..."
+        },
+        "alerts": {
+            "fill_required": "Please complete all required fields.",
+            "invalid_period": "Invalid reporting period. 'From' date must be before 'To' date.",
+            "select_compliance": "Please select a GRI compliance level.",
+            "failed": "Failed to configure and create report."
+        }
+    },
+
+    "report_info": {
+        "guidebook_title": "{{framework}} Guidebook",
+        "main_title": "Framework Fundamentals",
+        "slide_counter": "Slide {{current}} of {{total}}",
+        "buttons": {
+            "previous": "Previous",
+            "next": "Next",
+            "back": "Back",
+            "continue": "Continue to Next Step",
+            "next_step_mobile": "Next Step"
+        },
+        "gri_slides": [{
+                "title": "Introduction to Global Reporting Initiative (GRI) 2021",
+                "content": "The GRI Standards enable any organization — large or small, private or public — to understand and report on their impacts on the economy, environment, and people in a comparable and credible way, thereby increasing transparency on their contribution to sustainable development. In addition to reporting companies, the Standards are highly relevant to many stakeholders — including investors, policymakers, capital markets, and civil society.\n\nThe GRI Standards create a common language for organizations and stakeholders, with which the economic, environmental, and social impacts of organizations can be communicated and understood. The Standards are designed to enhance the global comparability and quality of information on these impacts, thereby enabling greater transparency and accountability of organizations.\n\nSustainability reporting based on the GRI Standards should provide a balanced and reasonable representation of an organization’s positive and negative contributions towards the goal of sustainable development."
+            },
+            {
+                "title": "Structure of the GRI 2021 Standards",
+                "content": "The GRI Standards are structured as a system of interrelated standards that are organized into three series: GRI Universal Standards, GRI Sector Standards, and GRI Topic Standards.\n\nUniversal Standards (GRI 1, GRI 2, and GRI 3): These comprise the foundation of the GRI system and explain key concepts for sustainability reporting. They are used by all organizations when reporting in accordance with the GRI Standards.\n\nSector Standards: These recommend material topics and topic standards based on the sector in which an organization operates. Currently, GRI only has 1 Sector Standard in effect (Oil and Gas).\n\nTopic Standards: These include numerous topic-specific Standards used to report information on an organization’s impacts related to economic, environmental, and social topics. Organizations use these according to their list of material topics."
+            },
+            {
+                "title": "Four Steps for Determining Material Topics",
+                "content": "Step 1: Understand the Organization’s Context\nBegin by developing an overview of the organization’s activities, business relationships, and stakeholders. Include all entities under its control, such as subsidiaries or affiliates, and involve key departments (e.g., communications, HR, legal). Reference sector-specific standards to guide this process. Key aspects include purpose, business model, activities, and stakeholders.\n\nStep 2: Identify Actual and Potential Impacts\nAssess both actual and potential impacts—positive and negative—on the economy, environment, and people. Sources of information include internal audits, stakeholder feedback, external reports, and grievance mechanisms. Identify impacts across the organization’s value chain and adjust assessments as activities evolve.\n\nStep 3: Assess Impact Significance\nPrioritize impacts by assessing their significance. This involves considering the severity, scale, scope, and likelihood of negative impacts (e.g., non-compliance or human rights violations). For positive impacts, assess the potential benefit and likelihood. Prioritization ensures resources focus on the most significant issues.\n\nStep 4: Prioritize Material Topics for Reporting\nGroup and rank impacts to determine material topics for reporting, based solely on significance. Set a threshold for which impacts to include. Negative impacts are prioritized separately from positive ones. Testing and approval of material topics should involve sector experts and governance bodies."
+            },
+            {
+                "title": "GRI 2021 Content Index",
+                "content": "The GRI Content Index is a key component of the Global Reporting Initiative (GRI) Standards, which helps companies ensure that their sustainability reports are clear, transparent, and easily navigable for stakeholders. The index is essentially a table that lists all the GRI disclosures relevant to a company’s sustainability efforts, specifying where in the report each disclosure is addressed. It provides a structured overview of the report's alignment with GRI Standards, enabling stakeholders, such as investors and regulators, to easily track the company's compliance with these globally recognized reporting frameworks.\n\nPublishing a content index is a mandatory requirement under the GRI Standards. After reviewing and addressing each disclosure, companies must ensure that all relevant information is accurately integrated into a GRI Content Index.\n\nGRI provides a template you could use to publish your content index. By using GRI's content index template, you can create a complete GRI content index that helps stakeholders navigate the disclosures and information that your organization has reported."
+            }
+        ],
+        "sasb_slides": [{
+                "title": "Introduction to SASB",
+                "content": "SASB (Sustainability Accounting Standards Board) provides industry-specific standards that help companies disclose financially material sustainability information to investors.\n\nBy focusing on financial materiality, SASB standards enable businesses to identify, manage, and communicate the sustainability factors most likely to impact their financial condition or operating performance."
+            },
+            {
+                "title": "Structure of SASB",
+                "content": "SASB standards are organized by industry and focus on financially material ESG topics relevant to each sector.\n\nRather than a one-size-fits-all approach, SASB provides tailored metrics for 77 distinct industries across 11 overarching sectors, ensuring that disclosures are highly relevant to the specific operational realities of your business."
+            }
+        ]
+    },
+    "disclosure_selection": {
+        "step_label": "Step 2",
+        "title_sasb": "Select SASB Disclosures",
+        "title_gri": "Select Disclosures",
+        "subtitle_sasb": "All disclosures relevant to your materiality profile have been organized below. You can make changes or add topics from different industries.",
+        "subtitle_gri": "Choose the specific topics and standards you wish to include in this report.",
+        "actions": {
+            "select_all": "Select All",
+            "clear_all": "Clear All",
+            "items_selected": "{{count}} items selected",
+            "back": "Back",
+            "continue": "Continue"
+        },
+        "sasb": {
+            "empty": "No SASB data found for your industry selection."
+        },
+        "gri": {
+            "universal_title": "Universal Standards",
+            "universal_desc": "Foundational reporting requirements",
+            "universal_empty": "No universal standards available.",
+            "topic_title": "Topic Standards",
+            "topic_desc": "Specific economic, environmental & social impacts",
+            "topic_empty": "No topic standards available."
+        },
+        "alerts": {
+            "none_selected": "You haven't selected any disclosures. Are you sure you want to continue?"
+        }
+    },
+
+    "data_entry": {
+        "sidebar": {
+            "title": "Report Contents",
+            "metrics_selected": "{{count}} Metrics Selected",
+            "sasb_title": "SASB Standards",
+            "universal_title": "Universal Standards",
+            "topic_title": "Topic Standards"
+        },
+        "main": {
+            "metric_label": "Metric",
+            "guidance_title": "Official {{framework}} Guidance",
+            "no_guidance": "No specific reporting guidance provided for this disclosure. Please refer to standard framework practices.",
+            "requirement_label": "Requirement",
+            "placeholder": "Draft your response here...",
+            "autosave": "Auto-saving enabled",
+            "saving_status": "Saving Progress...",
+            "btn_continue": "Save & Continue",
+            "btn_finish": "Finish & Review",
+            "empty_title": "Workspace Ready",
+            "empty_desc": "Select an item from the left timeline to begin drafting your disclosures."
+        },
+        "alerts": {
+            "save_failed": "Failed to save your answer! Please check your connection."
+        }
+    },
+
+    "report_design": {
+        "badge": "Branding & Design",
+        "title": "Customize Your Report Cover",
+        "subtitle": "Upload your company logo, select a stunning cover image, and choose a layout to make your report stand out.",
+        "sections": {
+            "logo_title": "Upload Company Logo",
+            "logo_placeholder": "Click to browse or drag & drop",
+            "logo_hint": "PNG, JPG, or SVG (max. 5MB)",
+            "logo_uploading": "Uploading logo...",
+            "logo_change": "Change Logo",
+            "cover_title": "Select Cover Image",
+            "cover_upload": "Upload Custom",
+            "layout_title": "Select Cover Layout"
+        },
+        "mock": {
+            "report_title": "Sustainability Report",
+            "company_placeholder": "Company Name"
+        },
+        "actions": {
+            "back": "Back",
+            "save_continue": "Save & Continue",
+            "next_step": "Next Step",
+            "saving": "Saving..."
+        },
+        "alerts": {
+            "select_cover": "Please select or upload a cover image."
+        }
+    },
+
+    "report_content": {
+        "badge": "Document Structure",
+        "title": "Configure Report Content",
+        "subtitle": "Set up the introductory sections of your sustainability report before generating the final preview.",
+        "executive_intro": {
+            "title": "Executive Introduction",
+            "description": "Include an opening statement from your CEO or Sustainability Lead to set the context for this report.",
+            "toggle_on": "On",
+            "toggle_off": "Off"
+        },
+        "editor": {
+            "label": "Introduction Content",
+            "placeholder": "E.g., Welcome to our 2025 Sustainability Report. This year, we have made significant strides in our commitment to...",
+            "word_count": "{{count}} words",
+            "drafting": "Drafting..."
+        },
+        "actions": {
+            "back": "Back",
+            "continue": "Continue to Preview",
+            "preview_mobile": "Preview",
+            "generating": "Generating..."
+        },
+        "alerts": {
+            "save_failed": "Failed to save content configuration."
+        }
+    },
+
+    "report_preview": {
+        "loading": {
+            "title": "Generating Document",
+            "desc": "Compiling your sustainability data into PDF format..."
+        },
+        "sidebar": {
+            "back_btn": "Back to Editor",
+            "title": "Document Preview",
+            "status_badge": "Draft Status",
+            "info_title": "Untitled Report",
+            "info_desc": "Review your generated PDF. Once you are satisfied with the layout and content, you can download it or send it directly to stakeholders for final validation.",
+            "download_btn": "Download Local Copy",
+            "preparing_pdf": "Preparing PDF...",
+            "validate_btn": "Request Validation"
+        },
+        "dialog": {
+            "success_title": "Request Sent!",
+            "success_desc": "The validation request has been successfully sent to the reviewer.",
+            "title": "Request Validation",
+            "description": "Send a secure link to a reviewer so they can approve the contents of this report.",
+            "email_label": "Reviewer Email Address",
+            "email_placeholder": "e.g., auditor@company.com",
+            "cancel": "Cancel",
+            "send": "Send Request",
+            "sending": "Sending..."
+        },
+        "alerts": {
+            "invalid_email": "Please enter a valid email address.",
+            "send_fail": "Failed to send validation request."
+        }
+    },
+
+    "sasb_intro": {
+        "back_btn": "Back to Frameworks",
+        "badge": "Standards",
+        "title": "Sustainability Accounting Standards Board (SASB)",
+        "description": "The standard for disclosing financially material sustainability information to investors in a cost-effective and decision-useful format.",
+        "benefits": [
+            "Focuses explicitly on financially material sustainability topics for investors and shareholders.",
+            "Provides highly targeted, industry-specific disclosure standards tailored to your sector.",
+            "Helps companies communicate ESG risks and growth opportunities clearly and effectively."
+        ],
+        "action_btn": "Begin SASB Setup"
+    }
+}

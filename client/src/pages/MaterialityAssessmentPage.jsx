@@ -16,6 +16,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Search, Plus, GripVertical, X, Info, Pencil, ChevronsUpDown, Check, Sparkles, Target } from 'lucide-react';
 import { cn } from "@/lib/utils";
 import topicsData from "../data/materialityTopics.json";
+import { useTranslate } from "@/hooks/useTranslate";
 
 function SelectedTopicItem({ id, title, index, onRemove }) {
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({ id });
@@ -60,6 +61,7 @@ const MaterialityAssessmentPage = () => {
   const [dbTopics, setDbTopics] = useState([]);
   const [aiTopics, setAiTopics] = useState([]);
   const [isAiModalOpen, setIsAiModalOpen] = useState(false);
+  const t = useTranslate();
 
   const categoryCounts = useMemo(() => {
     return selectedTopics.reduce((acc, topic) => {
@@ -142,7 +144,7 @@ const MaterialityAssessmentPage = () => {
   }, [selectedIndustries, selectedFramework, selectedTopics]);
 
   const handleAiSuggest = async () => {
-    if (selectedIndustries.length === 0) return alert("Select at least one industry.");
+    if (selectedIndustries.length === 0) return alert(t("materiality.alerts.select_industry"));
     setIsAiLoading(true);
     try {
       const response = await axios.post(
@@ -162,7 +164,7 @@ const MaterialityAssessmentPage = () => {
       setAiTopics(aiTopics);
       setIsAiModalOpen(true);
     } catch (error) {
-      alert("AI service failed. Please try again.");
+      alert(t("materiality.alerts.ai_failed"));
     } finally {
       setIsAiLoading(false);
     }
@@ -205,7 +207,7 @@ const MaterialityAssessmentPage = () => {
 
   const handleCreateSurvey = async () => {
     if (selectedTopics.length === 0 || selectedIndustries.length === 0) {
-      alert("Please select at least one industry and one topic.");
+      alert(t("materiality.alerts.select_required"));
       return;
     }
     setIsCreatingSurvey(true);
@@ -218,7 +220,7 @@ const MaterialityAssessmentPage = () => {
       });
       navigate(`/app/create-survey/${response.data.id}`);
     } catch (error) {
-      alert("Error: Could not create survey.");
+      alert(t("materiality.alerts.create_failed"));
     } finally {
       setIsCreatingSurvey(false);
     }
@@ -228,8 +230,12 @@ const MaterialityAssessmentPage = () => {
     <div className="bg-white p-6 lg:p-8 rounded-2xl shadow-sm border border-slate-200 font-sans">
       
       <div className="mb-8">
-        <h1 className="text-3xl font-bold text-slate-900 tracking-tight">Add Materiality Topics</h1>
-        <p className="text-slate-500 mt-2">Select and prioritize topics for your sustainability assessment.</p>
+        <h1 className="text-3xl font-bold text-slate-900 tracking-tight">
+          {t("materiality.title")}
+        </h1>
+        <p className="text-slate-500 mt-2">
+          {t("materiality.subtitle")}
+        </p>
       </div>
 
       <div className="grid grid-cols-1 xl:grid-cols-5 gap-8">
@@ -237,9 +243,7 @@ const MaterialityAssessmentPage = () => {
         <div className="xl:col-span-2 border border-slate-200 bg-white rounded-xl p-5 shadow-sm flex flex-col">
           
           <div className="flex items-center justify-between mb-5">
-            <h2 className="text-lg font-semibold text-slate-800 flex items-center gap-2">
-              Recommendations
-            </h2>
+            <h2>{t("materiality.recommendations")}</h2>
             <Button 
               variant="outline" 
               size="sm" 
@@ -248,7 +252,7 @@ const MaterialityAssessmentPage = () => {
               disabled={isAiLoading || selectedIndustries.length === 0}
             >
               <Sparkles className="h-4 w-4 mr-2" />
-              {isAiLoading ? "Thinking..." : "AI Suggest"}
+              {isAiLoading ? t("materiality.thinking") : t("materiality.ai_suggest")}
             </Button>
           </div>
           
@@ -256,7 +260,7 @@ const MaterialityAssessmentPage = () => {
             <div className="relative">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
               <Input 
-                placeholder="Search topics..." 
+                placeholder={t("materiality.search_topics")} 
                 className="pl-9 bg-slate-50 border-slate-200 focus-visible:ring-blue-600 transition-all" 
               />
             </div>
@@ -266,16 +270,16 @@ const MaterialityAssessmentPage = () => {
                 <PopoverTrigger asChild>
                   <Button variant="outline" className="w-full justify-between bg-slate-50 border-slate-200 hover:bg-slate-100 text-slate-700 transition-all">
                     <span className="truncate">
-                      {selectedIndustries.length > 0 ? selectedIndustries.map(i => i.name).join(', ') : "Select Industries"}
+                      {selectedIndustries.length > 0 ? selectedIndustries.map(i => i.name).join(', ') : t("materiality.select_industries")}
                     </span>
                     <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
                   </Button>
                 </PopoverTrigger>
                 <PopoverContent className="w-[300px] p-0 z-50 bg-white shadow-xl border border-slate-200 rounded-xl">
                   <Command>
-                    <CommandInput placeholder="Search industries..." />
+                    <CommandInput placeholder={t("materiality.search_industries")} />
                     <CommandList>
-                      <CommandEmpty>No industry found.</CommandEmpty>
+                      <CommandEmpty>{t("materiality.no_industry_found")}</CommandEmpty>
                       <CommandGroup>
                         {industries.map((industry) => (
                           <CommandItem key={industry.id} onSelect={() => toggleIndustry(industry)} className="cursor-pointer">
@@ -294,9 +298,9 @@ const MaterialityAssessmentPage = () => {
                   <SelectValue placeholder="Frameworks" />
                 </SelectTrigger>
                 <SelectContent className="z-50 bg-white shadow-xl border border-slate-200 rounded-xl">
-                  <SelectItem value="all">All Frameworks</SelectItem>
-                  <SelectItem value="gri">GRI</SelectItem>
-                  <SelectItem value="sasb">SASB</SelectItem>
+                  <SelectItem value="all">{t("materiality.frameworks.all")}</SelectItem>
+                  <SelectItem value="gri">{t("materiality.frameworks.gri")}</SelectItem>
+                  <SelectItem value="sasb">{t("materiality.frameworks.sasb")}</SelectItem>
                 </SelectContent>
               </Select>
             </div>
@@ -333,7 +337,7 @@ const MaterialityAssessmentPage = () => {
                             <span className="text-sm font-medium text-slate-700 leading-tight">{topic.title}</span>
                             {topic.isAiGenerated && (
                               <span className="text-[10px] text-blue-600 font-bold uppercase tracking-wider mt-1 flex items-center gap-1">
-                                <Sparkles className="h-3 w-3" /> AI Suggestion
+                                <Sparkles className="h-3 w-3" /> {t("materiality.ai_suggestion_badge")}
                               </span>
                             )}
                           </div>
@@ -359,8 +363,8 @@ const MaterialityAssessmentPage = () => {
         <div className="xl:col-span-3 border border-slate-200 rounded-xl p-6 bg-slate-50 flex flex-col shadow-inner">
           <div className="flex justify-between items-start mb-6 pb-6 border-b border-slate-200">
             <div>
-              <h2 className="text-xl font-bold text-slate-900">RECYGLO COMPANY PTE LTD</h2>
-              <p className="text-slate-500 font-medium">2025 Materiality Assessment</p>
+              <h2 className="text-xl font-bold text-slate-900">{t("materiality.company_name")}</h2>
+              <p className="text-slate-500 font-medium">{t("materiality.assessment_year")}</p>
               
               <div className="flex flex-wrap gap-2 mt-4">
                 {Object.entries(categoryCounts).map(([category, count]) => (
@@ -369,7 +373,7 @@ const MaterialityAssessmentPage = () => {
                   </span>
                 ))}
                 {Object.keys(categoryCounts).length === 0 && (
-                  <span className="text-xs text-slate-400 italic">No topics selected yet</span>
+                  <span className="text-xs text-slate-400 italic">{t("materiality.no_topics_selected")}</span>
                 )}
               </div>
             </div>
@@ -380,7 +384,7 @@ const MaterialityAssessmentPage = () => {
           
           <div className="flex items-center justify-between mb-4">
             <h3 className="font-semibold text-slate-800 flex items-center gap-2">
-              Selected & Prioritized Topics
+              {t("materiality.selected_topics")}
               <Info className="h-4 w-4 text-slate-400" />
             </h3>
             <span className="text-sm text-slate-500">{selectedTopics.length} total</span>
@@ -392,8 +396,8 @@ const MaterialityAssessmentPage = () => {
                 {selectedTopics.length === 0 ? (
                   <div className="h-full flex flex-col items-center justify-center text-slate-400 border-2 border-dashed border-slate-200 rounded-xl p-8 bg-slate-50/50">
                     <Target className="h-12 w-12 mb-3 text-slate-300" />
-                    <p className="font-medium text-slate-500">No topics added</p>
-                    <p className="text-sm mt-1 text-center">Search for topics or use AI suggestions to begin building your assessment.</p>
+                    <p className="font-medium text-slate-500">{t("materiality.empty_state.title")}</p>
+                    <p className="text-sm mt-1 text-center">{t("materiality.empty_state.description")}</p>
                   </div>
                 ) : (
                   selectedTopics.map((topic, index) => (
@@ -410,14 +414,14 @@ const MaterialityAssessmentPage = () => {
               variant="outline"
               className="bg-white border-slate-200 text-slate-700 hover:bg-slate-50 font-semibold"
             >
-              Cancel
+              {t("materiality.buttons.cancel")}
             </Button>
             <Button 
               onClick={handleCreateSurvey} 
               disabled={isCreatingSurvey || selectedTopics.length === 0}
               className="bg-blue-600 hover:bg-blue-700 text-white shadow-md shadow-blue-600/20 font-semibold transition-all"
             >
-              {isCreatingSurvey ? 'Creating Assessment...' : 'Create Assessment'}
+              {isCreatingSurvey ? t("materiality.buttons.creating")  : t("materiality.buttons.create")}
             </Button>
           </div>
         </div>
@@ -435,8 +439,8 @@ const MaterialityAssessmentPage = () => {
                   <Sparkles className="h-5 w-5 text-blue-600" />
                 </div>
                 <div>
-                  <h2 className="text-xl font-bold text-slate-900">AI Suggested Topics</h2>
-                  <p className="text-xs text-slate-500 font-medium">Tailored for your selected industries</p>
+                  <h2 className="text-xl font-bold text-slate-900">{t("materiality.modal.title")}</h2>
+                  <p className="text-xs text-slate-500 font-medium">{t("materiality.modal.subtitle")}</p>
                 </div>
               </div>
               <Button variant="ghost" size="icon" onClick={() => setIsAiModalOpen(false)} className="text-slate-400 hover:text-slate-700 hover:bg-slate-100 rounded-full">
@@ -455,7 +459,7 @@ const MaterialityAssessmentPage = () => {
                     <div className="flex justify-between items-center mb-4 border-b border-slate-100 pb-3">
                       <h3 className="font-bold text-slate-800">{category}</h3>
                       <span className={cn("px-2.5 py-1 rounded-md text-xs font-bold uppercase border", getBadgeStyle(category))}>
-                        {topics.length} Suggestions
+                        {topics.length} {t("materiality.modal.suggestions")}
                       </span>
                     </div>
 
@@ -484,7 +488,7 @@ const MaterialityAssessmentPage = () => {
             {/* Footer */}
             <div className="flex justify-end p-5 border-t border-slate-100 bg-white">
               <Button onClick={() => setIsAiModalOpen(false)} className="bg-slate-900 hover:bg-slate-800 text-white font-semibold px-6">
-                Done Reviewing
+                {t("materiality.buttons.done_reviewing")}
               </Button>
             </div>
 

@@ -12,6 +12,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
 import { Download, PlusCircle, Eye, Search, MessageSquare, Trash2, Info, Pencil, BarChart3, Users, CheckCircle2, FileText, ArrowRight } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { useTranslate } from "@/hooks/useTranslate";
 
 // --- Premium Chart Customizations ---
 const CustomYAxisTick = ({ x, y, payload }) => {
@@ -66,6 +67,7 @@ const SurveyDashboardPage = () => {
   const [isLoading, setIsLoading] = useState(true);
   const [isRenameDialogOpen, setIsRenameDialogOpen] = useState(false);
   const [newSurveyName, setNewSurveyName] = useState('');
+  const t = useTranslate();
   const [isProfileChangedDialogOpen, setIsProfileChangedDialogOpen] = useState(false);
   const [filters, setFilters] = useState({
     showGraph: true,
@@ -104,7 +106,7 @@ const SurveyDashboardPage = () => {
   }, []);
 
   const handleDeleteStakeholder = async (recipientId) => {
-    if (window.confirm('Are you sure you want to delete this stakeholder?')) {
+    if (window.confirm(t("dashboard.alerts.delete_confirm"))) {
         try {
             await axios.delete(`${import.meta.env.VITE_API_URL}/api/surveys/recipients/${recipientId}`);
             fetchDashboardData();
@@ -173,7 +175,7 @@ const SurveyDashboardPage = () => {
     <div className="flex h-[400px] items-center justify-center text-slate-500 font-medium">
       <div className="animate-pulse flex items-center gap-2">
         <div className="h-4 w-4 bg-blue-500 rounded-full animate-bounce"></div>
-        Loading dashboard data...
+        {t("dashboard.loading")}
       </div>
     </div>
   );
@@ -182,10 +184,10 @@ const SurveyDashboardPage = () => {
     return (
         <div className="flex flex-col items-center justify-center h-[60vh] text-center bg-white border border-slate-200 rounded-2xl shadow-sm">
             <FileText className="h-16 w-16 text-slate-300 mb-4" />
-            <h1 className="text-2xl font-bold text-slate-900">No active surveys found</h1>
-            <p className="text-slate-500 mt-2 mb-6 max-w-sm">You haven't created any stakeholder surveys yet. Start by building a materiality assessment.</p>
+            <h1 className="text-2xl font-bold text-slate-900">{t("dashboard.empty_state.title")}</h1>
+            <p className="text-slate-500 mt-2 mb-6 max-w-sm">{t("dashboard.empty_state.description")}</p>
             <Button size="lg" className="bg-blue-600 hover:bg-blue-700 text-white shadow-md" onClick={() => navigate('/app/materiality-assessment')}>
-                <PlusCircle className="mr-2 h-5 w-5" /> Create a New Survey
+                <PlusCircle className="mr-2 h-5 w-5" /> {t("dashboard.empty_state.cta")}
             </Button>
         </div>
     )
@@ -197,15 +199,15 @@ const SurveyDashboardPage = () => {
       {/* Page Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold text-slate-900 tracking-tight">Survey Dashboard</h1>
-          <p className="text-slate-500 mt-1">Monitor stakeholder engagement and materiality rankings.</p>
+          <h1 className="text-3xl font-bold text-slate-900 tracking-tight">{t("dashboard.title")}</h1>
+          <p className="text-slate-500 mt-1">{t("dashboard.subtitle")}</p>
         </div>
         <div className="flex gap-3">
           <Button variant="outline" className="bg-white border-slate-200 text-slate-700 hover:bg-slate-50 font-semibold" onClick={() => navigate('/app/surveys/all')}>
-            View All Surveys
+            {t("dashboard.buttons.view_all")}
           </Button>
           <Button className="bg-blue-600 hover:bg-blue-700 text-white shadow-md shadow-blue-600/20 font-semibold" onClick={() => navigate('/app/materiality-assessment')}>
-            <PlusCircle className="mr-2 h-4 w-4" /> New Survey
+            <PlusCircle className="mr-2 h-4 w-4" /> {t("dashboard.buttons.new_survey")}
           </Button>
         </div>
       </div>
@@ -220,7 +222,7 @@ const SurveyDashboardPage = () => {
               <div>
                 <div className="flex items-center gap-3 mb-1">
                   <span className="flex h-2.5 w-2.5 rounded-full bg-blue-600 ring-4 ring-blue-100"></span>
-                  <span className="text-xs font-bold text-blue-700 uppercase tracking-wider">Active Survey</span>
+                  <span className="text-xs font-bold text-blue-700 uppercase tracking-wider">{t("dashboard.status.active")}</span>
                 </div>
                 <div className="flex items-center gap-2 mt-2">
                   <h3 className="text-xl font-bold text-slate-900">{surveyDetails.title}</h3>
@@ -230,7 +232,7 @@ const SurveyDashboardPage = () => {
                 </div>
               </div>
               <Button variant="outline" size="sm" className="bg-white border-blue-200 text-blue-700 hover:bg-blue-50 font-medium" onClick={() => navigate(`/app/surveys/${surveyDetails.id}`)}>
-                <Eye className="h-4 w-4 mr-2" /> View Survey Details
+                <Eye className="h-4 w-4 mr-2" /> {t("dashboard.buttons.view_all")}
               </Button>
             </div>
             
@@ -241,7 +243,7 @@ const SurveyDashboardPage = () => {
                 </div>
                 <div>
                   <p className="text-3xl font-extrabold text-slate-900">{surveyDetails.respondedCount}</p>
-                  <p className="text-sm font-medium text-slate-500">Total Responses</p>
+                  <p className="text-sm font-medium text-slate-500">{t("dashboard.metrics.responses")}</p>
                 </div>
               </div>
               <div className="flex items-center gap-3">
@@ -250,7 +252,7 @@ const SurveyDashboardPage = () => {
                 </div>
                 <div>
                   <p className="text-3xl font-extrabold text-slate-900">{surveyDetails.participantCount}</p>
-                  <p className="text-sm font-medium text-slate-500">Invited Participants</p>
+                  <p className="text-sm font-medium text-slate-500">{t("dashboard.metrics.participants")}</p>
                 </div>
               </div>
             </div>
@@ -261,18 +263,18 @@ const SurveyDashboardPage = () => {
         <Card className="border-slate-200 bg-white shadow-sm rounded-2xl flex flex-col justify-center">
           <CardContent className="p-6 space-y-6">
             <div>
-              <p className="text-sm font-semibold text-slate-500 mb-1">Draft Surveys</p>
+              <p className="text-sm font-semibold text-slate-500 mb-1">{t("dashboard.metrics.drafts")}</p>
               <div className="flex items-end gap-2">
                 <p className="text-3xl font-bold text-slate-800">{surveyCounts.drafts}</p>
-                <p className="text-sm text-slate-400 mb-1">waiting to be sent</p>
+                <p className="text-sm text-slate-400 mb-1">{t("dashboard.metrics.drafts_desc")}</p>
               </div>
             </div>
             <div className="h-px w-full bg-slate-100"></div>
             <div>
-              <p className="text-sm font-semibold text-slate-500 mb-1">Previous Surveys</p>
+              <p className="text-sm font-semibold text-slate-500 mb-1">{t("dashboard.metrics.previous")}</p>
               <div className="flex items-end gap-2">
                 <p className="text-3xl font-bold text-slate-800">{surveyCounts.previous}</p>
-                <p className="text-sm text-slate-400 mb-1">completed</p>
+                <p className="text-sm text-slate-400 mb-1">{t("dashboard.metrics.previous_desc")}</p>
               </div>
             </div>
           </CardContent>
@@ -287,8 +289,8 @@ const SurveyDashboardPage = () => {
               <BarChart3 className="h-5 w-5" />
             </div>
             <div>
-              <CardTitle className="text-lg">Stakeholder Topic Ranking</CardTitle>
-              <p className="text-xs text-slate-500 mt-1">Aggregated scoring based on survey responses.</p>
+              <CardTitle className="text-lg">{t("dashboard.metrics.previous_desc")}</CardTitle>
+              <p className="text-xs text-slate-500 mt-1">{t("dashboard.chart.subtitle")}</p>
             </div>
           </div>
           <div className="flex flex-col sm:flex-row items-center gap-4">
@@ -306,15 +308,15 @@ const SurveyDashboardPage = () => {
             </div>
 
             <Button variant="outline" className="border-slate-200 text-slate-700 hover:bg-slate-50 transition-all font-semibold" onClick={handleDownloadChart}>
-              <Download className="h-4 w-4 mr-2" /> Export Chart
+              <Download className="h-4 w-4 mr-2" /> {t("dashboard.buttons.export_chart")}
             </Button>
           </div>
         </CardHeader>
         <CardContent className="p-6 bg-white">
           <div ref={chartRef} className="bg-white pt-2 pb-6 px-4">
             <div className="flex justify-between text-xs font-bold uppercase tracking-wider text-slate-400 pl-[185px] pr-[30px] mb-4">
-              <span>Less Material</span>
-              <span>Highly Material</span>
+              <span>{t("dashboard.chart.low")}</span>
+              <span>{t("dashboard.chart.high")}</span>
             </div>
             <div className="w-full h-[450px]">
               {chartData.length > 0 ? (
@@ -338,7 +340,7 @@ const SurveyDashboardPage = () => {
               ) : (
                 <div className="flex flex-col items-center justify-center h-full text-slate-400 border-2 border-dashed border-slate-100 rounded-xl">
                   <BarChart3 className="h-10 w-10 mb-2 opacity-20" />
-                  <p className="font-medium">Waiting for responses to generate chart.</p>
+                  <p className="font-medium">{t("dashboard.chart.empty")}</p>
                 </div>
               )}
             </div>
@@ -352,19 +354,19 @@ const SurveyDashboardPage = () => {
           <div className="flex flex-col md:flex-row justify-between md:items-center gap-4">
             <div>
               <CardTitle className="text-lg flex items-center gap-2">
-                Participant Roster <span className="bg-slate-100 text-slate-600 text-xs py-0.5 px-2 rounded-full">{stakeholders.length}</span>
+                {t("dashboard.table.title")} <span className="bg-slate-100 text-slate-600 text-xs py-0.5 px-2 rounded-full">{stakeholders.length}</span>
               </CardTitle>
             </div>
             <div className="flex flex-wrap gap-3">
               <div className="relative w-full md:w-64">
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
-                <Input placeholder="Search by name or email..." className="pl-9 bg-slate-50 border-slate-200 focus-visible:ring-blue-600 rounded-lg h-9" />
+                <Input placeholder={t("dashboard.table.search")} className="pl-9 bg-slate-50 border-slate-200 focus-visible:ring-blue-600 rounded-lg h-9" />
               </div>
               <Button variant="outline" size="sm" className="border-slate-200 text-slate-700 hover:bg-slate-50 h-9" onClick={() => navigate(`/app/create-survey/${surveyDetails.id}`)}>
-                <PlusCircle className="mr-2 h-4 w-4" /> Add Participant
+                <PlusCircle className="mr-2 h-4 w-4" /> {t("dashboard.buttons.add_participant")}
               </Button>
               <Button variant="outline" size="sm" className="border-slate-200 text-slate-700 hover:bg-slate-50 h-9" onClick={handleDownloadExcel}>
-                <Download className="mr-2 h-4 w-4" /> Export CSV
+                <Download className="mr-2 h-4 w-4" /> {t("dashboard.buttons.export_csv")}
               </Button>
             </div>
           </div>
@@ -373,12 +375,12 @@ const SurveyDashboardPage = () => {
           <Table>
             <TableHeader className="bg-slate-50/80">
               <TableRow className="border-slate-200 hover:bg-transparent">
-                <TableHead className="w-[60px] font-semibold text-slate-600">No.</TableHead>
-                <TableHead className="font-semibold text-slate-600">Stakeholder Name</TableHead>
-                <TableHead className="font-semibold text-slate-600">Category</TableHead>
-                <TableHead className="font-semibold text-slate-600">Email Address</TableHead>
-                <TableHead className="font-semibold text-slate-600">Status</TableHead>
-                <TableHead className="text-right font-semibold text-slate-600 pr-6">Actions</TableHead>
+                <TableHead className="w-[60px] font-semibold text-slate-600">{t("dashboard.table.columns.no")}</TableHead>
+                <TableHead className="font-semibold text-slate-600">{t("dashboard.table.columns.name")}</TableHead>
+                <TableHead className="font-semibold text-slate-600">{t("dashboard.table.columns.category")}</TableHead>
+                <TableHead className="font-semibold text-slate-600">{t("dashboard.table.columns.email")}</TableHead>
+                <TableHead className="font-semibold text-slate-600">{t("dashboard.table.columns.status")}</TableHead>
+                <TableHead className="text-right font-semibold text-slate-600 pr-6">{t("dashboard.table.columns.actions")}</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -415,7 +417,7 @@ const SurveyDashboardPage = () => {
               {stakeholders.length === 0 && (
                 <TableRow>
                   <TableCell colSpan={6} className="text-center py-8 text-slate-500">
-                    No participants added to this survey yet.
+                    {t("dashboard.table.empty")}
                   </TableCell>
                 </TableRow>
               )}
@@ -436,9 +438,9 @@ const SurveyDashboardPage = () => {
               <FileText className="h-7 w-7 text-white" />
             </div>
             <div>
-              <h3 className="text-2xl font-bold mb-1">Ready to generate your ESG Report?</h3>
+              <h3 className="text-2xl font-bold mb-1">{t("dashboard.cta.title")}</h3>
               <p className="text-blue-100 font-medium max-w-lg">
-                Compile your stakeholder responses and materiality rankings into a structured, compliance-ready report.
+                {t("dashboard.cta.description")}
               </p>
             </div>
           </div>
@@ -447,7 +449,7 @@ const SurveyDashboardPage = () => {
             className="bg-white text-blue-700 hover:bg-blue-50 hover:text-blue-800 shadow-lg font-bold rounded-xl px-8 h-12 w-full md:w-auto transition-transform hover:scale-105"
             onClick={() => setIsProfileChangedDialogOpen(true)}
           >
-            Start Report <ArrowRight className="ml-2 h-5 w-5" />
+            {t("dashboard.buttons.start_report")} <ArrowRight className="ml-2 h-5 w-5" />
           </Button>
         </CardContent>
       </Card>
@@ -456,10 +458,10 @@ const SurveyDashboardPage = () => {
       <Dialog open={isRenameDialogOpen} onOpenChange={setIsRenameDialogOpen}>
         <DialogContent className="bg-white rounded-2xl border-slate-200 shadow-xl max-w-md">
           <DialogHeader>
-            <DialogTitle className="text-xl font-bold text-slate-900">Rename Survey</DialogTitle>
+            <DialogTitle className="text-xl font-bold text-slate-900">{t("dashboard.dialogs.rename_title")}</DialogTitle>
           </DialogHeader>
           <div className="py-4 space-y-2">
-            <label className="text-sm font-medium text-slate-700">Survey Title</label>
+            <label className="text-sm font-medium text-slate-700">{t("dashboard.dialogs.survey_title")}</label>
             <Input 
               value={newSurveyName} 
               onChange={(e) => setNewSurveyName(e.target.value)} 
@@ -468,8 +470,8 @@ const SurveyDashboardPage = () => {
             />
           </div>
           <DialogFooter>
-            <Button variant="outline" className="border-slate-200 text-slate-700 font-semibold rounded-xl" onClick={() => setIsRenameDialogOpen(false)}>Cancel</Button>
-            <Button className="bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-xl" onClick={handleRenameSurvey}>Save changes</Button>
+            <Button variant="outline" className="border-slate-200 text-slate-700 font-semibold rounded-xl" onClick={() => setIsRenameDialogOpen(false)}>{t("dashboard.buttons.cancel")}</Button>
+            <Button className="bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-xl" onClick={handleRenameSurvey}>{t("dashboard.buttons.save")}</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>
@@ -481,10 +483,10 @@ const SurveyDashboardPage = () => {
               <Info className="h-7 w-7 text-amber-600" />
             </div>
             <DialogTitle className="text-xl font-bold text-slate-900">
-              Profile topics have changed
+             {t("dashboard.dialogs.profile_changed_title")}
             </DialogTitle>
             <div className="text-slate-500 font-medium">
-              Your company's configured materiality topics have changed since this survey was created. Do you want to proceed with reporting, or run a new survey?
+              {t("dashboard.dialogs.profile_changed_desc")}
             </div>
           </div>
           <DialogFooter className="mt-8 flex flex-col sm:flex-row w-full gap-3">
@@ -492,13 +494,13 @@ const SurveyDashboardPage = () => {
               setIsProfileChangedDialogOpen(false);
               navigate(`/app/report/${surveyDetails.id}`);
             }}>
-              Proceed to Report
+              {t("dashboard.buttons.proceed_report")}
             </Button>
             <Button className="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-xl h-11" onClick={() => {
               setIsProfileChangedDialogOpen(false);
               navigate('/app/materiality-assessment');
             }}>
-              New Assessment
+              {t("dashboard.buttons.new_assessment")}
             </Button>
           </DialogFooter>
         </DialogContent>

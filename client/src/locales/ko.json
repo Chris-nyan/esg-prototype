@@ -1,0 +1,689 @@
+{
+    "materiality": {
+        "title": "중대성 주제 추가",
+        "subtitle": "지속가능성 평가를 위한 주제를 선택하고 우선순위를 지정하십시오.",
+        "recommendations": "권장 사항",
+        "ai_suggest": "AI 추천",
+        "thinking": "생각 중...",
+        "search_topics": "주제 검색...",
+        "select_industries": "산업 선택",
+        "search_industries": "산업 검색...",
+        "no_industry_found": "산업을 찾을 수 없습니다.",
+        "frameworks": {
+            "all": "모든 프레임워크",
+            "gri": "GRI",
+            "sasb": "SASB"
+        },
+        "categories": {
+            "environmental": "환경",
+            "social": "사회",
+            "governance": "지배구조",
+            "economic": "경제",
+            "labour": "노동",
+            "uncategorized": "미분류"
+        },
+        "ai_suggestion_badge": "AI 제안",
+        "company_name": "RECYGLO COMPANY PTE LTD",
+        "assessment_year": "2025 중대성 평가",
+        "no_topics_selected": "선택된 주제 없음",
+        "selected_topics": "선택 및 우선순위 지정 주제",
+        "total": "합계",
+        "empty_state": {
+            "title": "추가된 주제 없음",
+            "description": "평가 구축을 시작하려면 주제를 검색하거나 AI 추천을 사용하십시오."
+        },
+        "buttons": {
+            "cancel": "취소",
+            "create": "평가 생성",
+            "creating": "평가 생성 중...",
+            "done_reviewing": "검토 완료"
+        },
+        "alerts": {
+            "select_industry": "최소 하나 이상의 산업을 선택하십시오.",
+            "select_required": "최소 하나 이상의 산업과 주제를 선택하십시오.",
+            "ai_failed": "AI 서비스에 실패했습니다. 다시 시도하십시오.",
+            "create_failed": "오류: 설문을 생성할 수 없습니다."
+        },
+        "modal": {
+            "title": "AI 추천 주제",
+            "subtitle": "선택한 산업에 맞춤화됨",
+            "suggestions": "제안"
+        }
+    },
+    "layout": {
+        "menu": "플랫폼 메뉴",
+        "nav": {
+            "materiality": "중대성 주제",
+            "surveys": "설문조사",
+            "data_extraction": "데이터 추출",
+            "data_hub": "데이터 허브",
+            "reports": "보고서"
+        },
+        "search": "설문, 주제 또는 데이터 검색...",
+        "invite": "팀 초대",
+        "account_settings": "계정 설정",
+        "help": "도움말 및 지원",
+        "logout": "로그아웃"
+    },
+    "dashboard": {
+        "title": "설문 대시보드",
+        "subtitle": "이해관계자 참여 및 중대성 순위를 모니터링하십시오.",
+        "buttons": {
+            "view_all": "모든 설문 보기",
+            "new_survey": "새 설문조사",
+            "export_chart": "차트 내보내기",
+            "add_participant": "참가자 추가",
+            "export_csv": "CSV 내보내기",
+            "remind": "미리 알림",
+            "delete": "삭제",
+            "cancel": "취소",
+            "save": "변경 사항 저장",
+            "start_report": "보고서 시작",
+            "proceed_report": "보고서로 이동",
+            "new_assessment": "새 평가"
+        },
+        "status": {
+            "active": "활성 설문",
+            "responded": "응답 완료",
+            "awaiting": "대기 중"
+        },
+        "metrics": {
+            "responses": "총 응답 수",
+            "participants": "초대된 참가자",
+            "drafts": "임시 저장 설문",
+            "drafts_desc": "전송 대기 중",
+            "previous": "이전 설문",
+            "previous_desc": "완료됨"
+        },
+        "chart": {
+            "title": "이해관계자 주제 순위",
+            "subtitle": "설문 응답에 기반한 합계 점수입니다.",
+            "low": "낮은 중요도",
+            "high": "높은 중요도",
+            "empty": "차트를 생성하기 위해 응답을 기다리는 중입니다."
+        },
+        "table": {
+            "title": "참가자 명단",
+            "search": "이름 또는 이메일로 검색...",
+            "columns": {
+                "no": "번호",
+                "name": "이해관계자 이름",
+                "category": "카테고리",
+                "email": "이메일 주소",
+                "status": "상태",
+                "actions": "작업"
+            },
+            "empty": "이 설문에 아직 참가자가 추가되지 않았습니다."
+        },
+        "cta": {
+            "title": "ESG 보고서를 생성할 준비가 되셨습니까?",
+            "description": "이해관계자 응답과 중대성 순위를 구조화된 규정 준수 보고서로 컴파일하십시오."
+        },
+        "dialogs": {
+            "rename_title": "설문 이름 변경",
+            "survey_title": "설문 제목",
+            "profile_changed_title": "프로필 주제가 변경되었습니다",
+            "profile_changed_desc": "이 설문이 생성된 이후 회사의 중대성 주제 설정이 변경되었습니다. 보고를 계속하시겠습니까, 아니면 새 설문을 실행하시겠습니까?"
+        },
+        "alerts": {
+            "delete_confirm": "이 이해관계자를 삭제하시겠습니까?",
+            "delete_failed": "이해관계자를 삭제할 수 없습니다.",
+            "resend_success": "설문 미리 알림이 성공적으로 전송되었습니다!",
+            "resend_failed": "미리 알림을 보낼 수 없습니다.",
+            "rename_failed": "설문 이름을 변경할 수 없습니다."
+        },
+        "empty_state": {
+            "title": "활성 설문을 찾을 수 없음",
+            "description": "아직 이해관계자 설문을 생성하지 않았습니다. 중대성 평가를 구축하여 시작하십시오.",
+            "cta": "새 설문조사 생성"
+        },
+        "loading": "대시보드 데이터를 불러오는 중..."
+    },
+    "extraction": {
+        "title": "AI 데이터 추출",
+        "subtitle": "문서에서 핵심 ESG 지표를 자동으로 추출합니다. 파일을 업로드하거나 텍스트를 붙여넣고 AI에게 요청하면 구조화된 테이블로 데이터를 추출합니다.",
+        "input_card": {
+            "title": "소스 데이터 제공",
+            "description": "문서를 업로드하거나 텍스트를 붙여넣은 다음 추출 목표를 정의하십시오.",
+            "prompt_label": "어떤 데이터를 찾고 계십니까?",
+            "prompt_placeholder": "예: 톤 단위의 총 Scope 1 및 Scope 2 배출량 추출",
+            "upload_label": "문서 업로드 (PDF)",
+            "upload_action": "클릭하여 업로드",
+            "upload_drag": "또는 드래그 앤 드롭",
+            "or_paste": "또는 텍스트 붙여넣기",
+            "paste_placeholder": "이메일 본문, 보고서 또는 기타 원시 텍스트를 여기에 붙여넣으십시오..."
+        },
+        "output_card": {
+            "title": "검토 및 내보내기",
+            "description": "AI가 추출한 구조화된 데이터를 확인하십시오."
+        },
+        "buttons": {
+            "extract": "데이터 추출",
+            "processing": "데이터 처리 중...",
+            "export": "내보내기",
+            "save": "허브에 저장",
+            "view_hub": "데이터 허브에서 보기",
+            "extract_more": "추가 데이터 추출"
+        },
+        "empty_state": {
+            "no_data_title": "구조화된 데이터를 찾을 수 없음",
+            "no_data_desc": "AI가 콘텐츠를 분석했지만 요청과 일치하는 데이터를 찾지 못했습니다. 요청을 구체화해 보십시오.",
+            "awaiting_title": "데이터 대기 중",
+            "awaiting_desc": "문서를 업로드하고 추출을 실행하면 구조화된 결과가 여기에 표시됩니다."
+        },
+        "dialogs": {
+            "loading_title": "문서 분석 중",
+            "loading_desc": "AI가 텍스트를 파싱하고 요청된 지표를 추출하고 있습니다...",
+            "success_title": "성공적으로 저장되었습니다!",
+            "success_desc": "추출된 지표가 중앙 데이터 허브에 안전하게 기록되었습니다."
+        },
+        "alerts": {
+            "missing_fields": "요청 사항과 파일 또는 텍스트 콘텐츠를 모두 제공하십시오.",
+            "extract_failed": "데이터 추출에 실패했습니다. AI가 요청을 처리할 수 없습니다.",
+            "save_failed": "오류: 데이터를 저장할 수 없습니다."
+        },
+        "quotes": [
+            "미래는 녹색 에너지, 지속가능성, 재생 에너지에 있습니다.",
+            "우수한 ESG 성과는 잘 관리된 기업의 신호입니다.",
+            "지속가능성은 더 이상 피해를 줄이는 것이 아니라 더 많은 선을 행하는 것입니다."
+        ]
+    },
+    "data_hub": {
+        "title": "데이터 허브",
+        "description": "모든 ESG 지표를 위한 단일 소스입니다. AI가 추출하거나 수동으로 입력한 데이터를 검토, 편집 및 관리하십시오.",
+        "buttons": {
+            "export": "내보내기",
+            "add_metric": "지표 추가",
+            "save_metric": "지표 저장",
+            "saving": "저장 중...",
+            "cancel": "취소",
+            "add_first": "첫 번째 지표 추가"
+        },
+        "table": {
+            "title": "저장된 지표 데이터",
+            "search_placeholder": "지표 또는 소스 검색...",
+            "columns": {
+                "name": "지표 이름",
+                "value": "값",
+                "source": "소스",
+                "year": "연도",
+                "date_logged": "기록 날짜",
+                "actions": "작업"
+            },
+            "manual_entry": "수동 입력",
+            "empty": {
+                "title": "사용 가능한 데이터 없음",
+                "description": "데이터 허브가 현재 비어 있습니다. AI 추출을 사용하거나 지표를 수동으로 추가하여 데이터베이스를 구축하십시오."
+            }
+        },
+        "dialog": {
+            "add_title": "새 지표 추가",
+            "edit_title": "지표 편집",
+            "add_desc": "중앙 허브에 새 ESG 지표를 수동으로 기록합니다.",
+            "edit_desc": "이 저장된 데이터 포인트의 세부 정보를 업데이트합니다.",
+            "labels": {
+                "name": "지표 이름 *",
+                "value": "값 *",
+                "unit": "단위",
+                "year": "연도",
+                "source": "소스"
+            },
+            "placeholders": {
+                "name": "예: 총 Scope 1 배출량",
+                "value": "예: 12500",
+                "unit": "예: tCO2e",
+                "source": "예: 2024 감사 보고서"
+            }
+        },
+        "alerts": {
+            "delete_confirm": "이 지표를 삭제하시겠습니까? 이 작업은 취소할 수 없습니다.",
+            "delete_fail": "지표를 삭제할 수 없습니다.",
+            "save_fail": "지표를 저장할 수 없습니다."
+        }
+    },
+    "reports": {
+        "title": "보고서 라이브러리",
+        "subtitle": "생성된 모든 지속가능성 보고서의 검증 상태를 확인하고 다운로드 및 추적하십시오.",
+        "create_button": "새 보고서 생성",
+        "table": {
+            "title": "모든 보고서",
+            "search_placeholder": "보고서 이름 또는 프레임워크로 검색...",
+            "columns": {
+                "name": "보고서 이름",
+                "framework": "프레임워크",
+                "period": "보고 기간",
+                "status": "검증 상태",
+                "actions": "작업"
+            },
+            "generated": "생성됨",
+            "untitled": "제목 없는 보고서",
+            "empty": {
+                "title": "보고서를 찾을 수 없음",
+                "search_desc": "검색어와 일치하는 보고서가 없습니다.",
+                "initial_desc": "아직 최종 보고서를 생성하지 않았습니다.",
+                "cta": "첫 번째 보고서 시작"
+            }
+        },
+        "status": {
+            "approved": "승인됨",
+            "revision": "수정 필요",
+            "review": "검토 중",
+            "draft": "초안 / 로컬"
+        },
+        "alerts": {
+            "delete_confirm": "이 보고서를 삭제하시겠습니까? 이 작업은 취소할 수 없습니다.",
+            "delete_fail": "보고서를 삭제할 수 없습니다.",
+            "download_fail": "PDF를 생성하는 동안 오류가 발생했습니다. 다시 시도하십시오."
+        }
+    },
+    "surveys": {
+        "title": "설문 저장소",
+        "subtitle": "초안을 관리하고 과거 중대성 평가를 확인하십시오.",
+        "create_button": "새 설문조사 생성",
+        "filter_label": "필터:",
+        "filters": {
+            "year": "현재 연도",
+            "completed": "완료됨",
+            "drafts": "초안"
+        },
+        "search_placeholder": "제목으로 설문 검색...",
+        "empty": {
+            "title": "설문을 찾을 수 없음",
+            "description": "아직 설문을 생성하지 않았습니다. 위의 버튼을 클릭하여 첫 번째 중대성 평가를 시작하십시오."
+        },
+        "card": {
+            "created": "생성일",
+            "responded": "응답 완료",
+            "participants": "참가자",
+            "draft_status": "완료 대기 중인 초안",
+            "edit_draft": "초안 편집",
+            "view_details": "상세 보기"
+        },
+        "footer": {
+            "return": "대시보드로 돌아가기"
+        },
+        "alerts": {
+            "delete_confirm": "이 초안을 삭제하시겠습니까?"
+        }
+    },
+    "survey_details": {
+        "back_to_repo": "저장소로 돌아가기",
+        "title": "설문 상세 정보",
+        "not_found": {
+            "title": "설문을 찾을 수 없음",
+            "description": "이 설문의 세부 정보를 찾을 수 없습니다.",
+            "button": "돌아가기"
+        },
+        "meta": {
+            "active": "활성",
+            "start": "시작",
+            "end": "종료",
+            "download_btn": "전체 결과 다운로드"
+        },
+        "stakeholders": {
+            "title": "이해관계자 응답",
+            "subtitle": "개별 중대성 순위 및 의견을 검토하십시오.",
+            "search_placeholder": "이름 또는 이메일로 검색...",
+            "columns": {
+                "participant": "참가자",
+                "category": "카테고리",
+                "relation": "관계",
+                "status": "상태"
+            },
+            "status_responded": "응답 완료",
+            "status_awaiting": "대기 중",
+            "uncategorized": "미분류",
+            "prioritization": "주제 우선순위 지정",
+            "comments": "추가 의견",
+            "no_comments": "추가 의견이 제공되지 않았습니다.",
+            "waiting_desc": "이 이해관계자는 설문을 받았으나 아직 의견을 제출하지 않았습니다.",
+            "empty_list": "이 설문에 추가된 이해관계자가 없습니다."
+        }
+    },
+    "create_survey": {
+        "title": "설문 설정",
+        "subtitle": "참가자를 구성하고 중대성 평가 일정을 설정하십시오.",
+        "stepper": {
+            "step1_title": "참가자",
+            "step1_desc": "내부 및 외부 이해관계자 추가",
+            "step2_title": "일정",
+            "step2_desc": "날짜 및 자동 미리 알림 설정"
+        },
+        "form": {
+            "title": "새 참가자 추가",
+            "description": "아래에 이해관계자 세부 정보를 수동으로 입력하십시오.",
+            "bulk_upload": "CSV 대량 업로드",
+            "label_name": "전체 이름 *",
+            "placeholder_name": "예: 홍길동",
+            "label_email": "이메일 주소 *",
+            "placeholder_email": "name@company.com",
+            "label_org": "조직 *",
+            "placeholder_org": "예: RecyGlo",
+            "label_role": "직무 *",
+            "placeholder_role": "예: 지속가능성 팀장",
+            "label_category": "이해관계자 카테고리 *",
+            "placeholder_category": "카테고리 선택...",
+            "label_classification": "분류",
+            "classification_auto": "카테고리에 따라 자동 할당됨",
+            "internal": "내부 이해관계자",
+            "external": "외부 이해관계자",
+            "add_button": "명단에 참가자 추가"
+        },
+        "roster": {
+            "title": "참가자 명단",
+            "added_count": "추가됨",
+            "empty_title": "아직 참가자가 추가되지 않음",
+            "empty_desc": "위의 양식을 사용하여 이해관계자를 추가하거나 CSV 파일을 대량 업로드하십시오."
+        },
+        "actions": {
+            "cancel": "취소 및 돌아가기",
+            "continue": "일정 설정으로 이동",
+            "saving": "저장 중..."
+        },
+        "alerts": {
+            "fill_required": "모든 필수 필드를 채워주십시오",
+            "add_one": "최소 한 명 이상의 이해관계자를 추가하십시오.",
+            "save_error": "오류: 이해관계자를 저장할 수 없습니다."
+        }
+    },
+    "schedule": {
+        "title": "일정 및 시작",
+        "subtitle": "이메일 초대장을 사용자 정의하고 중대성 평가를 시작하십시오.",
+        "stepper": {
+            "step1_title": "참가자",
+            "step1_desc": "내부 및 외부 추가됨",
+            "step2_title": "일정",
+            "step2_desc": "날짜 및 초대 설정"
+        },
+        "config": {
+            "title": "이메일 구성",
+            "description": "이해관계자가 받을 이메일을 개인화하십시오.",
+            "label_subject": "이메일 제목 *",
+            "label_headline": "이메일 헤드라인 *",
+            "label_body": "이메일 본문 내용 *",
+            "default_subject": "참여 초대: RecyGlo ESG 중대성 설문조사",
+            "default_headline": "여러분의 목소리가 중요합니다: 당사의 지속가능성 우선순위를 정하는 데 도움을 주십시오",
+            "default_body": "RecyGlo는 귀하를 주요 이해관계자 중 한 명으로 모시게 된 것을 자랑스럽게 생각합니다. 당사의 지속가능성 보고 프로세스의 일환으로, 당사가 보고해야 할 주요 지속가능성 주제에 대한 귀하의 의견을 수렴하고자 연락드렸습니다.\n\n이는 당사가 더 나은 보고서를 작성하는 데 도움이 될 뿐만 아니라, 가장 중요한 문제에 집중함으로써 더 지속 가능한 기업이 되는 데 도움이 될 것입니다!\n\n이 짧은 설문조사에 참여하여 귀하의 생각을 알려주시기 바랍니다."
+        },
+        "preview": {
+            "title": "라이브 미리보기",
+            "from": "보낸 사람:",
+            "sender": "RecyGlo 지속가능성 팀",
+            "subject": "제목:",
+            "no_subject": "(제목 없음)",
+            "no_headline": "헤드라인이 여기에 표시됩니다",
+            "no_content": "이메일 내용이 여기에 표시됩니다...",
+            "button": "설문 참여하기"
+        },
+        "actions": {
+            "back": "참가자 설정으로 돌아가기",
+            "launch": "설문 시작",
+            "launching": "설문 시작 중...",
+            "success": "설문이 성공적으로 시작되었습니다!",
+            "error": "오류: 설문을 시작할 수 없습니다.",
+            "fill_required": "모든 이메일 필드를 채워주십시오."
+        }
+    },
+    "framework_selection": {
+        "back_btn": "대시보드로 돌아가기",
+        "title": "보고 프레임워크 선택",
+        "subtitle": "프레임워크는 지속가능성 데이터가 구조화되고 공개되는 방식을 규정합니다. 조직의 규제 요구 사항 및 이해관계자의 기대에 가장 부합하는 표준을 선택하십시오.",
+        "gri": {
+            "badge": "업계 표준",
+            "title": "GRI 표준",
+            "description": "GRI(Global Reporting Initiative)는 세계에서 가장 널리 사용되는 지속가능성 보고 표준을 제공합니다. 광범위한 경제, 환경 및 사회적 영향을 보고하려는 기업에 가장 적합합니다.",
+            "action": "GRI 프레임워크 선택"
+        },
+        "sasb": {
+            "badge": "투자자 중심",
+            "title": "SASB 표준",
+            "description": "지속가능성 회계 표준 위원회(SASB)는 재무적으로 중요한 지속가능성 정보의 공개를 안내합니다. ESG 리스크와 성장 기회를 투자자에게 직접 전달하는 데 가장 적합합니다.",
+            "action": "SASB 프레임워크 선택"
+        }
+    },
+    "gri_intro": {
+        "back_btn": "프레임워크로 돌아가기",
+        "badge": "2021 업데이트",
+        "title": "Global Reporting Initiative (GRI)",
+        "description": "조직이 자신의 영향에 대해 책임을 지도록 돕기 위해 설계된 포괄적인 지속가능성 보고의 기초입니다.",
+        "benefits": [
+            "광범위한 이해관계자와 주요 지속가능성 이슈에 대한 영향을 소통하는 데 도움이 됩니다.",
+            "모든 산업, 국가, 기업 규모, 공기업 및 사기업에 적용 가능합니다.",
+            "전 세계적으로 지속가능성 보고를 위해 가장 먼저 만들어지고 가장 널리 채택된 표준입니다."
+        ],
+        "action_btn": "GRI 설정 시작"
+    },
+    "report_setup": {
+        "step_count": "설정 1단계",
+        "title": "{{framework}} 보고서 구성",
+        "subtitle": "지속가능성 공시의 기반을 마련해 보겠습니다.",
+        "sections": {
+            "structure": "1. 보고서 구조",
+            "details": "2. 핵심 세부 정보",
+            "compliance": "3. GRI 준수"
+        },
+        "types": {
+            "standard_title": "표준 보고서",
+            "standard_desc": "표준 준수를 위한 단일 조직 지속가능성 공시입니다.",
+            "entity_title": "엔티티 보고서",
+            "entity_desc": "기업 네트워크를 위한 다중 엔티티 또는 자회사 통합 보고서입니다.",
+            "upgrade": "업그레이드"
+        },
+        "fields": {
+            "name_label": "이 보고서의 이름을 무엇으로 하시겠습니까?",
+            "name_placeholder": "예: 2025 연례 지속가능성 보고서",
+            "period_label": "보고 기간",
+            "period_start": "시작",
+            "period_end": "종료"
+        },
+        "compliance": {
+            "required": "필수",
+            "in_accordance_title": "준거 보고 (In Accordance)",
+            "in_accordance_desc": "중요한 영향에 대한 포괄적인 그림을 제공합니다. 모든 GRI 보고 요구 사항을 준수해야 합니다.",
+            "reference_title": "참조 보고 (GRI Reference)",
+            "reference_desc": "특정 표준을 참조하여 보고합니다. 특정 주제에 대해 선택된 지표만 사용하려는 경우에 이상적입니다.",
+            "none_title": "준수하지 않음",
+            "none_desc": "공식적인 준수 요구 사항을 엄격히 따르지 않고 내부적으로 GRI 지표를 탐색하고 보고합니다."
+        },
+        "floating_bar": {
+            "incomplete": "진행하려면 모든 필드를 채워주십시오.",
+            "ready": "보고서를 생성할 준비가 되었습니다.",
+            "create_btn": "보고서 생성",
+            "loading": "보고서 생성 중..."
+        },
+        "alerts": {
+            "fill_required": "모든 필수 필드를 완료해 주십시오.",
+            "invalid_period": "유효하지 않은 보고 기간입니다. '시작' 날짜는 '종료' 날짜보다 빨라야 합니다.",
+            "select_compliance": "GRI 준수 수준을 선택하십시오.",
+            "failed": "보고서 구성 및 생성에 실패했습니다."
+        }
+    },
+    "report_info": {
+        "guidebook_title": "{{framework}} 가이드북",
+        "main_title": "프레임워크 기본 사항",
+        "slide_counter": "{{total}}개 중 {{current}}번 슬라이드",
+        "buttons": {
+            "previous": "이전",
+            "next": "다음",
+            "back": "뒤로",
+            "continue": "다음 단계로 계속",
+            "next_step_mobile": "다음 단계"
+        },
+        "gri_slides": [{
+                "title": "Global Reporting Initiative (GRI) 2021 소개",
+                "content": "GRI 표준은 규모나 업종, 공사 여부에 관계없이 모든 조직이 경제, 환경 및 사람에게 미치는 영향을 비교 가능하고 신뢰할 수 있는 방식으로 이해하고 보고할 수 있도록 하여 지속 가능한 발전에 대한 기여의 투명성을 높입니다. 보고 기업 외에도 이 표준은 투자자, 정책 입안자, 자본 시장 및 시민 사회를 포함한 많은 이해관계자에게 매우 중요합니다.\n\nGRI 표준은 조직과 이해관계자가 조직의 경제적, 환경적, 사회적 영향을 소통하고 이해할 수 있는 공통 언어를 만듭니다. 이 표준은 이러한 영향에 대한 정보의 글로벌 비교 가능성과 품질을 향상시키도록 설계되어 조직의 투명성과 책임성을 높일 수 있습니다.\n\nGRI 표준에 기반한 지속가능성 보고서는 지속 가능한 발전 목표에 대한 조직의 긍정적 및 부정적 기여를 균형 있고 합리적으로 나타내야 합니다."
+            },
+            {
+                "title": "GRI 2021 표준의 구조",
+                "content": "GRI 표준은 GRI 유니버설 표준, GRI 섹터 표준, GRI 토픽 표준의 세 가지 시리즈로 구성된 상호 관련 표준 시스템으로 구조화되어 있습니다.\n\n유니버설 표준 (GRI 1, GRI 2, GRI 3): 이는 GRI 시스템의 기초를 형성하며 지속가능성 보고를 위한 핵심 개념을 설명합니다. GRI 표준에 따라 보고할 때 모든 조직에서 사용됩니다.\n\n섹터 표준: 조직이 운영되는 부문에 따라 중대 주제 및 주제 표준을 권장합니다. 현재 GRI에는 정유 및 가스 섹터 표준이 유효합니다.\n\n토픽 표준: 경제, 환경 및 사회적 주제와 관련된 조직의 영향에 대한 정보를 보고하는 데 사용되는 수많은 주제별 표준이 포함됩니다. 조직은 중대 주제 목록에 따라 이를 사용합니다."
+            },
+            {
+                "title": "중대 주제 결정을 위한 4단계",
+                "content": "1단계: 조직의 맥락 이해\n조직의 활동, 비즈니스 관계 및 이해관계자에 대한 개요를 작성하는 것부터 시작하십시오. 자회사나 계열사 등 통제 하에 있는 모든 엔티티를 포함하고 주요 부서(예: 홍보, 인사, 법무)를 참여시키십시오.\n\n2단계: 실제 및 잠재적 영향 식별\n경제, 환경 및 사람에 미치는 긍정적 및 부정적 영향(실제 및 잠재적)을 모두 평가하십시오. 정보 소스에는 내부 감사, 이해관계자 피드백, 외부 보고서 및 고충 처리 메커니즘이 포함됩니다.\n\n3단계: 영향의 유의성 평가\n영향의 유의성을 평가하여 우선순위를 정하십시오. 여기에는 부정적 영향(예: 비준수 또는 인권 침해)의 심각성, 규모, 범위 및 가능성을 고려하는 것이 포함됩니다.\n\n4단계: 보고를 위한 중대 주제 우선순위 지정\n유의성만을 기준으로 보고할 중대 주제를 결정하기 위해 영향을 그룹화하고 순위를 매깁니다. 포함할 영향에 대한 임계값을 설정하십시오. 중대 주제의 테스트 및 승인에는 섹터 전문가와 지배 기구가 참여해야 합니다."
+            },
+            {
+                "title": "GRI 2021 색인(Content Index)",
+                "content": "GRI 색인은 GRI 표준의 핵심 구성 요소로, 기업이 지속가능성 보고서를 명확하고 투명하며 이해관계자가 쉽게 탐색할 수 있도록 돕습니다. 색인은 기본적으로 보고서의 어느 부분에서 각 공시 사항이 다루어지는지 명시하는 표입니다. 이는 보고서가 GRI 표준과 어떻게 일치하는지에 대한 구조화된 개요를 제공하여 이해관계자가 회사의 준수 여부를 쉽게 추적할 수 있도록 합니다."
+            }
+        ],
+        "sasb_slides": [{
+                "title": "SASB 소개",
+                "content": "SASB(Sustainability Accounting Standards Board)는 기업이 재무적으로 중요한 지속가능성 정보를 투자자에게 공개하는 데 도움이 되는 산업별 표준을 제공합니다.\n\n재무적 중대성에 집중함으로써 SASB 표준은 비즈니스가 재무 상태나 운영 성과에 영향을 미칠 가능성이 가장 높은 지속가능성 요인을 식별, 관리 및 소통할 수 있도록 합니다."
+            },
+            {
+                "title": "SASB의 구조",
+                "content": "SASB 표준은 산업별로 구성되어 있으며 각 섹터와 관련된 재무적으로 중요한 ESG 주제에 집중합니다.\n\n획일적인 접근 방식 대신 SASB는 11개 주요 섹터에 걸친 77개 산업에 대해 맞춤형 지표를 제공하여 공시 사항이 비즈니스의 구체적인 운영 현실과 높은 관련성을 갖도록 보장합니다."
+            }
+        ]
+    },
+    "disclosure_selection": {
+        "step_label": "2단계",
+        "title_sasb": "SASB 공시 항목 선택",
+        "title_gri": "공시 항목 선택",
+        "subtitle_sasb": "귀하의 중대성 프로필과 관련된 모든 공시 항목이 아래에 정리되어 있습니다. 다른 산업의 주제를 변경하거나 추가할 수 있습니다.",
+        "subtitle_gri": "이 보고서에 포함할 구체적인 주제와 표준을 선택하십시오.",
+        "actions": {
+            "select_all": "모두 선택",
+            "clear_all": "모두 지우기",
+            "items_selected": "{{count}}개 항목 선택됨",
+            "back": "뒤로",
+            "continue": "계속"
+        },
+        "sasb": {
+            "empty": "선택한 산업에 대한 SASB 데이터를 찾을 수 없습니다."
+        },
+        "gri": {
+            "universal_title": "유니버설 표준",
+            "universal_desc": "기초 보고 요구 사항",
+            "universal_empty": "사용 가능한 유니버설 표준이 없습니다.",
+            "topic_title": "토픽 표준",
+            "topic_desc": "구체적인 경제, 환경 및 사회적 영향",
+            "topic_empty": "사용 가능한 토픽 표준이 없습니다."
+        },
+        "alerts": {
+            "none_selected": "선택된 공시 항목이 없습니다. 계속하시겠습니까?"
+        }
+    },
+    "data_entry": {
+        "sidebar": {
+            "title": "보고서 내용",
+            "metrics_selected": "{{count}}개 지표 선택됨",
+            "sasb_title": "SASB 표준",
+            "universal_title": "유니버설 표준",
+            "topic_title": "토픽 표준"
+        },
+        "main": {
+            "metric_label": "지표",
+            "guidance_title": "공식 {{framework}} 가이드라인",
+            "no_guidance": "이 공시 항목에 대해 제공된 구체적인 보고 가이드라인이 없습니다. 표준 프레임워크 관행을 참조하십시오.",
+            "requirement_label": "요구 사항",
+            "placeholder": "여기에 응답 초안을 작성하십시오...",
+            "autosave": "자동 저장 활성화됨",
+            "saving_status": "진행 상황 저장 중...",
+            "btn_continue": "저장 및 계속",
+            "btn_finish": "완료 및 검토",
+            "empty_title": "워크스페이스 준비 완료",
+            "empty_desc": "왼쪽 타임라인에서 항목을 선택하여 공시 초안 작성을 시작하십시오."
+        },
+        "alerts": {
+            "save_failed": "응답 저장에 실패했습니다! 연결 상태를 확인하십시오."
+        }
+    },
+    "report_design": {
+        "badge": "브랜딩 및 디자인",
+        "title": "보고서 표지 사용자 정의",
+        "subtitle": "회사 로고를 업로드하고 멋진 표지 이미지를 선택하고 레이아웃을 골라 보고서를 돋보이게 만드십시오.",
+        "sections": {
+            "logo_title": "회사 로고 업로드",
+            "logo_placeholder": "클릭하여 찾아보기 또는 드래그 앤 드롭",
+            "logo_hint": "PNG, JPG 또는 SVG (최대 5MB)",
+            "logo_uploading": "로고 업로드 중...",
+            "logo_change": "로고 변경",
+            "cover_title": "표지 이미지 선택",
+            "cover_upload": "사용자 정의 업로드",
+            "layout_title": "표지 레이아웃 선택"
+        },
+        "mock": {
+            "report_title": "지속가능성 보고서",
+            "company_placeholder": "회사명"
+        },
+        "actions": {
+            "back": "뒤로",
+            "save_continue": "저장 및 계속",
+            "next_step": "다음 단계",
+            "saving": "저장 중..."
+        },
+        "alerts": {
+            "select_cover": "표지 이미지를 선택하거나 업로드하십시오."
+        }
+    },
+    "report_content": {
+        "badge": "문서 구조",
+        "title": "보고서 내용 구성",
+        "subtitle": "최종 미리보기를 생성하기 전에 지속가능성 보고서의 도입 섹션을 설정하십시오.",
+        "executive_intro": {
+            "title": "경영진 서문",
+            "description": "보고서의 맥락을 설정하기 위해 CEO 또는 지속가능성 책임자의 개회사를 포함하십시오.",
+            "toggle_on": "켜짐",
+            "toggle_off": "꺼짐"
+        },
+        "editor": {
+            "label": "도입 내용",
+            "placeholder": "예: 2025 지속가능성 보고서에 오신 것을 환영합니다. 올해 저희는 ...에 대한 약속에서 큰 진전을 이루었습니다.",
+            "word_count": "{{count}} 단어",
+            "drafting": "초안 작성 중..."
+        },
+        "actions": {
+            "back": "뒤로",
+            "continue": "미리보기로 계속",
+            "preview_mobile": "미리보기",
+            "generating": "생성 중..."
+        },
+        "alerts": {
+            "save_failed": "콘텐츠 구성 저장에 실패했습니다."
+        }
+    },
+    "report_preview": {
+        "loading": {
+            "title": "문서 생성 중",
+            "desc": "지속가능성 데이터를 PDF 형식으로 컴파일하고 있습니다..."
+        },
+        "sidebar": {
+            "back_btn": "편집기로 돌아가기",
+            "title": "문서 미리보기",
+            "status_badge": "초안 상태",
+            "info_title": "제목 없는 보고서",
+            "info_desc": "생성된 PDF를 검토하십시오. 레이아웃과 내용이 만족스러우면 다운로드하거나 최종 검증을 위해 이해관계자에게 직접 보낼 수 있습니다.",
+            "download_btn": "로컬 사본 다운로드",
+            "preparing_pdf": "PDF 준비 중...",
+            "validate_btn": "검증 요청"
+        },
+        "dialog": {
+            "success_title": "요청 전송 완료!",
+            "success_desc": "검증 요청이 검토자에게 성공적으로 전송되었습니다.",
+            "title": "검증 요청",
+            "description": "검토자에게 보안 링크를 보내 이 보고서의 내용을 승인받을 수 있습니다.",
+            "email_label": "검토자 이메일 주소",
+            "email_placeholder": "예: auditor@company.com",
+            "cancel": "취소",
+            "send": "요청 보내기",
+            "sending": "전송 중..."
+        },
+        "alerts": {
+            "invalid_email": "유효한 이메일 주소를 입력하십시오.",
+            "send_fail": "검증 요청 전송에 실패했습니다."
+        }
+    },
+    "sasb_intro": {
+        "back_btn": "프레임워크로 돌아가기",
+        "badge": "표준",
+        "title": "Sustainability Accounting Standards Board (SASB)",
+        "description": "투자자에게 재무적으로 중요한 지속가능성 정보를 비용 효율적이고 의사 결정에 유용한 형식으로 공개하기 위한 표준입니다.",
+        "benefits": [
+            "투자자와 주주를 위해 재무적으로 중요한 지속가능성 주제에 명시적으로 집중합니다.",
+            "해당 부문에 맞춰 고도로 타겟팅된 산업별 공시 표준을 제공합니다.",
+            "기업이 ESG 리스크와 성장 기회를 명확하고 효과적으로 소통할 수 있도록 돕습니다."
+        ],
+        "action_btn": "SASB 설정 시작"
+    }
+}

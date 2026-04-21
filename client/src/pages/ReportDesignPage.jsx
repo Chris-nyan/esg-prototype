@@ -1,5 +1,7 @@
+/* eslint-disable no-unused-vars */
 import React, { useState, useRef } from "react";
 import { useNavigate, useParams } from "react-router-dom";
+import { useTranslate } from "@/hooks/useTranslate";
 import ReportWorkflowHeader from "@/components/ui/ReportWorkflowHeader";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -16,10 +18,10 @@ import {
 import { cn } from "@/lib/utils";
 
 const ReportDesignPage = () => {
+  const t = useTranslate();
   const { id } = useParams();
   const navigate = useNavigate();
   
-  // Refs to trigger hidden file inputs
   const logoInputRef = useRef(null);
   const coverInputRef = useRef(null);
 
@@ -37,29 +39,21 @@ const ReportDesignPage = () => {
     { id: 6, url: "/covers/dock.jpg", alt: "Water Dock" },
   ];
 
-  // The actual GCP Upload Logic
   const uploadToGCS = async (file, type) => {
     try {
       setIsUploading(true);
-
       const res = await fetch(
         `${import.meta.env.VITE_API_URL}/api/reports/upload-url?fileName=${file.name}&fileType=${file.type}&reportId=${id}&type=${type}`
       );
-
       const data = await res.json();
-
-      if (!res.ok) {
-        throw new Error(data.error || "Failed to get upload URL");
-      }
+      if (!res.ok) throw new Error(data.error || "Failed to get upload URL");
 
       const { uploadUrl, publicUrl } = data;
-
       await fetch(uploadUrl, {
         method: "PUT",
         body: file,
         headers: { "Content-Type": file.type },
       });
-
       return publicUrl;
     } catch (err) {
       console.error("Upload failed", err);
@@ -84,7 +78,7 @@ const ReportDesignPage = () => {
 
   const handleFinish = async () => {
     if (!selectedCover) {
-      alert("Please select or upload a cover image.");
+      alert(t('report_design.alerts.select_cover'));
       return;
     }
 
@@ -99,7 +93,6 @@ const ReportDesignPage = () => {
           coverLayout: layout,
         }),
       });
-
       navigate(`/app/report/${id}/content`);
     } catch (err) {
       console.error("Save failed", err);
@@ -114,27 +107,26 @@ const ReportDesignPage = () => {
       
       <main className="max-w-5xl mx-auto px-6 py-10">
         
-        {/* Page Header */}
-        <div className="mb-10">
+        <div className="mb-10 text-left">
           <div className="inline-flex items-center gap-2 px-3 py-1 mb-4 rounded-full bg-blue-100 text-blue-700 text-xs font-bold uppercase tracking-widest border border-blue-200">
-            <Palette className="h-3.5 w-3.5" /> Branding & Design
+            <Palette className="h-3.5 w-3.5" /> {t('report_design.badge')}
           </div>
           <h1 className="text-3xl font-extrabold text-slate-900 tracking-tight">
-            Customize Your Report Cover
+            {t('report_design.title')}
           </h1>
           <p className="text-slate-500 mt-2 text-lg max-w-2xl">
-            Upload your company logo, select a stunning cover image, and choose a layout to make your report stand out.
+            {t('report_design.subtitle')}
           </p>
         </div>
 
         <Card className="rounded-3xl shadow-xl shadow-slate-200/40 border border-slate-200 overflow-hidden bg-white">
-          <CardContent className="p-8 sm:p-12 space-y-12">
+          <CardContent className="p-8 sm:p-12 space-y-12 text-left">
 
             {/* 1. Logo Section */}
             <section>
               <div className="flex items-center gap-3 mb-5">
                 <div className="flex items-center justify-center w-8 h-8 rounded-full bg-blue-100 text-blue-700 font-bold text-sm">1</div>
-                <h3 className="text-xl font-bold text-slate-800">Upload Company Logo</h3>
+                <h3 className="text-xl font-bold text-slate-800">{t('report_design.sections.logo_title')}</h3>
               </div>
               
               <input type="file" ref={logoInputRef} className="hidden" onChange={onLogoChange} accept="image/*" />
@@ -151,19 +143,19 @@ const ReportDesignPage = () => {
                     <img src={logo} alt="Logo preview" className="max-h-full max-w-[200px] object-contain drop-shadow-sm" />
                     <div className="absolute inset-0 bg-white/80 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity rounded-xl">
                       <span className="text-sm font-bold text-blue-600 flex items-center gap-2">
-                        <UploadCloud className="h-4 w-4" /> Change Logo
+                        <UploadCloud className="h-4 w-4" /> {t('report_design.sections.logo_change')}
                       </span>
                     </div>
                   </div>
                 ) : (
                   <>
-                    <div className="w-14 h-14 bg-white border border-slate-200 rounded-full flex items-center justify-center mb-3 shadow-sm group-hover:scale-110 group-hover:border-blue-200 group-hover:text-blue-600 transition-all text-slate-400">
+                    <div className="w-14 h-14 bg-white border border-slate-200 rounded-full flex items-center justify-center mb-3 shadow-sm group-hover:scale-110 transition-all text-slate-400">
                       {isUploading ? <Loader2 className="h-6 w-6 animate-spin text-blue-600" /> : <UploadCloud className="h-6 w-6" />}
                     </div>
                     <p className="text-sm font-semibold text-slate-700">
-                      {isUploading ? "Uploading logo..." : "Click to browse or drag & drop"}
+                      {isUploading ? t('report_design.sections.logo_uploading') : t('report_design.sections.logo_placeholder')}
                     </p>
-                    <p className="text-xs text-slate-400 mt-1">PNG, JPG, or SVG (max. 5MB)</p>
+                    <p className="text-xs text-slate-400 mt-1">{t('report_design.sections.logo_hint')}</p>
                   </>
                 )}
               </div>
@@ -175,24 +167,22 @@ const ReportDesignPage = () => {
             <section>
               <div className="flex items-center gap-3 mb-5">
                 <div className="flex items-center justify-center w-8 h-8 rounded-full bg-blue-100 text-blue-700 font-bold text-sm">2</div>
-                <h3 className="text-xl font-bold text-slate-800">Select Cover Image <span className="text-red-500">*</span></h3>
+                <h3 className="text-xl font-bold text-slate-800">{t('report_design.sections.cover_title')} <span className="text-red-500">*</span></h3>
               </div>
               
               <input type="file" ref={coverInputRef} className="hidden" onChange={onCustomCoverChange} accept="image/*" />
               
               <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
-                {/* Upload Custom Cover Tile */}
                 <div 
                   onClick={() => coverInputRef.current.click()}
                   className="border-2 border-dashed border-slate-300 bg-slate-50 hover:bg-blue-50 hover:border-blue-400 rounded-2xl flex flex-col items-center justify-center p-4 text-center cursor-pointer transition-all group min-h-[140px]"
                 >
-                  <div className="w-10 h-10 bg-white border border-slate-200 rounded-full flex items-center justify-center mb-3 shadow-sm group-hover:scale-110 group-hover:border-blue-200 group-hover:text-blue-600 transition-all text-slate-400">
+                  <div className="w-10 h-10 bg-white border border-slate-200 rounded-full flex items-center justify-center mb-3 shadow-sm group-hover:scale-110 transition-all text-slate-400">
                     <ImageIcon className="h-5 w-5" />
                   </div>
-                  <span className="text-sm font-bold text-slate-700 group-hover:text-blue-700">Upload Custom</span>
+                  <span className="text-sm font-bold text-slate-700 group-hover:text-blue-700">{t('report_design.sections.cover_upload')}</span>
                 </div>
                 
-                {/* Preset Images */}
                 {coverImages.map((img) => {
                   const isSelected = selectedCover === img.url;
                   return (
@@ -205,10 +195,7 @@ const ReportDesignPage = () => {
                       )}
                     >
                       <img src={img.url} alt={img.alt} className="w-full h-full object-cover" />
-                      
-                      {/* Dark overlay gradient for better contrast */}
                       <div className={cn("absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 transition-opacity", isSelected && "opacity-100")}></div>
-
                       {isSelected && (
                         <div className="absolute top-3 right-3 bg-blue-600 text-white rounded-full p-1 shadow-md">
                           <CheckCircle2 className="h-5 w-5" />
@@ -226,7 +213,7 @@ const ReportDesignPage = () => {
             <section>
               <div className="flex items-center gap-3 mb-5">
                 <div className="flex items-center justify-center w-8 h-8 rounded-full bg-blue-100 text-blue-700 font-bold text-sm">3</div>
-                <h3 className="text-xl font-bold text-slate-800">Select Cover Layout <span className="text-red-500">*</span></h3>
+                <h3 className="text-xl font-bold text-slate-800">{t('report_design.sections.layout_title')} <span className="text-red-500">*</span></h3>
               </div>
 
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-6">
@@ -243,7 +230,6 @@ const ReportDesignPage = () => {
                           : "border-2 border-slate-200 hover:border-blue-400 hover:shadow-lg"
                       )}
                     >
-                      {/* Background Cover */}
                       {selectedCover ? (
                         <img src={selectedCover} className="absolute inset-0 w-full h-full object-cover" alt="Cover preview" />
                       ) : (
@@ -252,12 +238,20 @@ const ReportDesignPage = () => {
                         </div>
                       )}
 
-                      {/* Mock Layout Overlays */}
-                      {i === 1 && (
-                        <div className="absolute bottom-3 left-3 right-3 bg-white/95 backdrop-blur-sm p-3 rounded-lg shadow-lg text-center transform transition-transform group-hover:-translate-y-1">
-                          {logo && <img src={logo} className="h-5 mx-auto mb-2 object-contain" alt="logo" />}
-                          <div className="text-[11px] font-extrabold text-slate-800 leading-tight">Sustainability Report</div>
-                          <div className="text-[9px] text-slate-500 font-medium mt-0.5">Company Name</div>
+                      {/* Mock Layout Overlays with Translations */}
+                      {(i === 1 || i === 3) && (
+                        <div className={cn(
+                          "absolute left-3 right-3 bg-white/95 backdrop-blur-sm p-3 rounded-lg shadow-lg text-center transform transition-transform group-hover:-translate-y-1",
+                          i === 1 ? "bottom-3" : "bottom-3"
+                        )}>
+                          {i === 3 && (
+                             <div className="absolute -top-16 left-0 right-0 bg-white/95 backdrop-blur-sm p-2 rounded-lg shadow-md mb-2">
+                               {logo && <img src={logo} className="h-4 mx-auto object-contain" alt="logo" />}
+                             </div>
+                          )}
+                          {i === 1 && logo && <img src={logo} className="h-5 mx-auto mb-2 object-contain" alt="logo" />}
+                          <div className="text-[11px] font-extrabold text-slate-800 leading-tight">{t('report_design.mock.report_title')}</div>
+                          <div className="text-[9px] text-slate-500 font-medium mt-0.5">{t('report_design.mock.company_placeholder')}</div>
                         </div>
                       )}
 
@@ -265,33 +259,20 @@ const ReportDesignPage = () => {
                         <div className="absolute inset-0 flex items-center justify-center p-4">
                           <div className="bg-white/95 backdrop-blur-sm p-4 w-full rounded-xl shadow-xl text-center transform transition-transform group-hover:scale-105">
                             {logo && <img src={logo} className="h-5 mx-auto mb-2 object-contain" alt="logo" />}
-                            <div className="text-[11px] font-extrabold text-slate-800 leading-tight">Sustainability Report</div>
-                            <div className="text-[9px] text-slate-500 font-medium mt-0.5">Company Name</div>
+                            <div className="text-[11px] font-extrabold text-slate-800 leading-tight">{t('report_design.mock.report_title')}</div>
+                            <div className="text-[9px] text-slate-500 font-medium mt-0.5">{t('report_design.mock.company_placeholder')}</div>
                           </div>
                         </div>
-                      )}
-
-                      {i === 3 && (
-                        <>
-                          <div className="absolute top-3 left-3 right-3 bg-white/95 backdrop-blur-sm p-2 rounded-lg shadow-md text-center">
-                            {logo && <img src={logo} className="h-4 mx-auto object-contain" alt="logo" />}
-                          </div>
-                          <div className="absolute bottom-3 left-3 right-3 bg-white/95 backdrop-blur-sm p-3 rounded-lg shadow-lg text-center transform transition-transform group-hover:-translate-y-1">
-                            <div className="text-[11px] font-extrabold text-slate-800 leading-tight">Sustainability Report</div>
-                            <div className="text-[9px] text-slate-500 font-medium mt-0.5">Company Name</div>
-                          </div>
-                        </>
                       )}
 
                       {i === 4 && (
                         <div className="absolute top-3 left-3 right-3 bg-white/95 backdrop-blur-sm p-3 rounded-lg shadow-lg text-center transform transition-transform group-hover:translate-y-1">
                           {logo && <img src={logo} className="h-5 mx-auto mb-2 object-contain" alt="logo" />}
-                          <div className="text-[11px] font-extrabold text-slate-800 leading-tight">Sustainability Report</div>
-                          <div className="text-[9px] text-slate-500 font-medium mt-0.5">Company Name</div>
+                          <div className="text-[11px] font-extrabold text-slate-800 leading-tight">{t('report_design.mock.report_title')}</div>
+                          <div className="text-[9px] text-slate-500 font-medium mt-0.5">{t('report_design.mock.company_placeholder')}</div>
                         </div>
                       )}
 
-                      {/* Selection Checkmark */}
                       {isSelected && (
                         <div className="absolute top-3 right-3 bg-blue-600 text-white rounded-full p-1 shadow-md z-10">
                           <CheckCircle2 className="h-4 w-4" />
@@ -308,29 +289,28 @@ const ReportDesignPage = () => {
 
       </main>
 
-      {/* Fixed Bottom Action Bar */}
-      <div className="fixed bottom-0 left-0 md:left-[280px] right-0 bg-white/90 backdrop-blur-md border-t border-slate-200 px-6 sm:px-10 py-4 flex justify-between items-center z-40 shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.05)]">
+      <div className="fixed bottom-0 left-0 md:left-[280px] right-0 bg-white/90 backdrop-blur-md border-t border-slate-200 px-6 sm:px-10 py-4 flex justify-between items-center z-40 shadow-sm">
         <Button
           variant="ghost"
           onClick={() => navigate(-1)}
           className="text-slate-500 hover:text-slate-900 hover:bg-slate-100 rounded-xl px-4 font-semibold"
         >
-          <ArrowLeft className="h-4 w-4 mr-2" /> Back
+          <ArrowLeft className="h-4 w-4 mr-2" /> {t('report_design.actions.back')}
         </Button>
 
         <Button
           onClick={handleFinish}
           disabled={isUploading || !selectedCover}
-          className="bg-blue-600 hover:bg-blue-700 text-white px-6 sm:px-8 h-12 rounded-xl text-sm sm:text-base font-bold shadow-lg shadow-blue-600/20 transition-all group disabled:opacity-70 disabled:cursor-not-allowed"
+          className="bg-blue-600 hover:bg-blue-700 text-white px-6 sm:px-8 h-12 rounded-xl text-sm sm:text-base font-bold shadow-lg shadow-blue-600/20 transition-all group disabled:opacity-70"
         >
           {isUploading ? (
             <>
-              <Loader2 className="h-5 w-5 mr-2 animate-spin" /> Saving...
+              <Loader2 className="h-5 w-5 mr-2 animate-spin" /> {t('report_design.actions.saving')}
             </>
           ) : (
             <>
-              <span className="hidden sm:inline">Save & Continue</span>
-              <span className="sm:hidden">Next Step</span>
+              <span className="hidden sm:inline">{t('report_design.actions.save_continue')}</span>
+              <span className="sm:hidden">{t('report_design.actions.next_step')}</span>
               <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
             </>
           )}

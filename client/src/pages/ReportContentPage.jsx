@@ -1,5 +1,7 @@
+/* eslint-disable no-unused-vars */
 import React, { useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
+import { useTranslate } from "@/hooks/useTranslate";
 import ReportWorkflowHeader from "@/components/ui/ReportWorkflowHeader";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -15,6 +17,7 @@ import {
 import { cn } from "@/lib/utils";
 
 const ReportContentPage = () => {
+  const t = useTranslate();
   const { id } = useParams();
   const navigate = useNavigate();
 
@@ -37,7 +40,7 @@ const ReportContentPage = () => {
       navigate(`/app/report/${id}/preview`);
     } catch (err) {
       console.error(err);
-      alert("Failed to save content configuration.");
+      alert(t('report_content.alerts.save_failed'));
     } finally {
       setIsSaving(false);
     }
@@ -47,18 +50,18 @@ const ReportContentPage = () => {
     <div className="min-h-screen bg-slate-50 font-sans pb-24 selection:bg-blue-100 selection:text-blue-900">
       <ReportWorkflowHeader currentStep={1} />
 
-      <main className="max-w-4xl mx-auto px-6 py-12">
+      <main className="max-w-4xl mx-auto px-6 py-12 text-left">
         
         {/* Page Header */}
         <div className="mb-10">
           <div className="inline-flex items-center gap-2 px-3 py-1 mb-4 rounded-full bg-blue-100 text-blue-700 text-xs font-bold uppercase tracking-widest border border-blue-200">
-            <LayoutTemplate className="h-3.5 w-3.5" /> Document Structure
+            <LayoutTemplate className="h-3.5 w-3.5" /> {t('report_content.badge')}
           </div>
           <h1 className="text-3xl font-extrabold text-slate-900 tracking-tight">
-            Configure Report Content
+            {t('report_content.title')}
           </h1>
           <p className="text-slate-500 mt-2 text-lg max-w-2xl">
-            Set up the introductory sections of your sustainability report before generating the final preview.
+            {t('report_content.subtitle')}
           </p>
         </div>
 
@@ -73,9 +76,9 @@ const ReportContentPage = () => {
                   <AlignLeft className="h-6 w-6" />
                 </div>
                 <div>
-                  <h2 className="text-xl font-bold text-slate-800">Executive Introduction</h2>
+                  <h2 className="text-xl font-bold text-slate-800">{t('report_content.executive_intro.title')}</h2>
                   <p className="text-sm text-slate-500 mt-1 leading-relaxed max-w-md">
-                    Include an opening statement from your CEO or Sustainability Lead to set the context for this report.
+                    {t('report_content.executive_intro.description')}
                   </p>
                 </div>
               </div>
@@ -90,7 +93,7 @@ const ReportContentPage = () => {
                 />
                 <div className="w-14 h-8 bg-slate-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-100 rounded-full peer peer-checked:after:translate-x-6 peer-checked:after:border-white after:content-[''] after:absolute after:top-[4px] after:left-[4px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-6 after:w-6 after:transition-all peer-checked:bg-blue-600 shadow-inner"></div>
                 <span className="ml-3 text-sm font-bold text-slate-700 uppercase tracking-wider w-8">
-                  {enableIntro ? "On" : "Off"}
+                  {enableIntro ? t('report_content.executive_intro.toggle_on') : t('report_content.executive_intro.toggle_off')}
                 </span>
               </label>
             </div>
@@ -104,7 +107,7 @@ const ReportContentPage = () => {
                 <div className="flex items-center gap-2 mb-4">
                   <Type className="h-4 w-4 text-slate-400" />
                   <label className="text-sm font-bold text-slate-700 uppercase tracking-wider">
-                    Introduction Content
+                    {t('report_content.editor.label')}
                   </label>
                 </div>
                 
@@ -112,13 +115,14 @@ const ReportContentPage = () => {
                   <Textarea
                     value={introText}
                     onChange={(e) => setIntroText(e.target.value)}
-                    placeholder="E.g., Welcome to our 2025 Sustainability Report. This year, we have made significant strides in our commitment to..."
+                    placeholder={t('report_content.editor.placeholder')}
                     className="w-full bg-slate-50 border-2 border-slate-100 focus-visible:bg-white rounded-2xl p-6 min-h-[250px] text-base text-slate-700 leading-relaxed resize-y focus-visible:ring-0 focus-visible:border-blue-400 shadow-inner transition-all placeholder:text-slate-400"
                   />
-                  {/* Subtle word count or tip indicator */}
                   <div className="absolute bottom-4 right-6 opacity-0 group-focus-within:opacity-100 transition-opacity">
                     <span className="text-xs font-medium text-slate-400">
-                      {introText.trim().length > 0 ? `${introText.trim().split(/\s+/).length} words` : "Drafting..."}
+                      {introText.trim().length > 0 
+                        ? t('report_content.editor.word_count', { count: introText.trim().split(/\s+/).length }) 
+                        : t('report_content.editor.drafting')}
                     </span>
                   </div>
                 </div>
@@ -137,7 +141,7 @@ const ReportContentPage = () => {
           onClick={() => navigate(-1)}
           className="text-slate-500 hover:text-slate-900 hover:bg-slate-100 rounded-xl px-4 font-semibold transition-colors"
         >
-          <ArrowLeft className="h-4 w-4 mr-2" /> Back
+          <ArrowLeft className="h-4 w-4 mr-2" /> {t('report_content.actions.back')}
         </Button>
 
         <Button
@@ -147,12 +151,12 @@ const ReportContentPage = () => {
         >
           {isSaving ? (
             <>
-              <Loader2 className="h-5 w-5 mr-2 animate-spin" /> Generating...
+              <Loader2 className="h-5 w-5 mr-2 animate-spin" /> {t('report_content.actions.generating')}
             </>
           ) : (
             <>
-              <span className="hidden sm:inline">Continue to Preview</span>
-              <span className="sm:hidden">Preview</span>
+              <span className="hidden sm:inline">{t('report_content.actions.continue')}</span>
+              <span className="sm:hidden">{t('report_content.actions.preview_mobile')}</span>
               <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
             </>
           )}

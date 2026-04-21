@@ -1,0 +1,708 @@
+{
+    "materiality": {
+        "title": "Thêm các chủ đề trọng yếu",
+        "subtitle": "Chọn và ưu tiên các chủ đề cho đánh giá tính bền vững của bạn.",
+        "recommendations": "Gợi ý",
+        "ai_suggest": "AI Gợi ý",
+        "thinking": "Đang suy nghĩ...",
+        "search_topics": "Tìm kiếm chủ đề...",
+        "select_industries": "Chọn ngành nghề",
+        "search_industries": "Tìm kiếm ngành nghề...",
+        "no_industry_found": "Không tìm thấy ngành nghề.",
+        "frameworks": {
+            "all": "Tất cả khung báo cáo",
+            "gri": "GRI",
+            "sasb": "SASB"
+        },
+        "categories": {
+            "environmental": "Môi trường",
+            "social": "Xã hội",
+            "governance": "Quản trị",
+            "economic": "Kinh tế",
+            "labour": "Lao động",
+            "uncategorized": "Chưa phân loại"
+        },
+        "ai_suggestion_badge": "Gợi ý từ AI",
+        "company_name": "CÔNG TY TNHH RECYGLO",
+        "assessment_year": "Đánh giá tính trọng yếu 2025",
+        "no_topics_selected": "Chưa có chủ đề nào được chọn",
+        "selected_topics": "Các chủ đề đã chọn & ưu tiên",
+        "total": "tổng cộng",
+        "empty_state": {
+            "title": "Chưa có chủ đề nào được thêm",
+            "description": "Tìm kiếm các chủ đề hoặc sử dụng gợi ý từ AI để bắt đầu xây dựng đánh giá của bạn."
+        },
+        "buttons": {
+            "cancel": "Hủy",
+            "create": "Tạo đánh giá",
+            "creating": "Đang tạo đánh giá...",
+            "done_reviewing": "Hoàn tất xem xét"
+        },
+        "alerts": {
+            "select_industry": "Vui lòng chọn ít nhất một ngành nghề.",
+            "select_required": "Vui lòng chọn ít nhất một ngành nghề và một chủ đề.",
+            "ai_failed": "Dịch vụ AI gặp lỗi. Vui lòng thử lại.",
+            "create_failed": "Lỗi: Không thể tạo khảo sát."
+        },
+        "modal": {
+            "title": "Các chủ đề AI gợi ý",
+            "subtitle": "Được thiết kế riêng cho các ngành nghề bạn đã chọn",
+            "suggestions": "Gợi ý"
+        }
+    },
+
+    "layout": {
+        "menu": "Danh mục nền tảng",
+        "nav": {
+            "materiality": "Chủ đề trọng yếu",
+            "surveys": "Khảo sát",
+            "data_extraction": "Trích xuất dữ liệu",
+            "data_hub": "Trung tâm dữ liệu",
+            "reports": "Báo cáo"
+        },
+        "search": "Tìm kiếm khảo sát, chủ đề hoặc dữ liệu...",
+        "invite": "Mời nhóm",
+        "account_settings": "Cài đặt tài khoản",
+        "help": "Trợ giúp & Hỗ trợ",
+        "logout": "Đăng xuất"
+    },
+
+    "dashboard": {
+        "title": "Bảng điều khiển khảo sát",
+        "subtitle": "Theo dõi sự tham gia của các bên liên quan và xếp hạng tính trọng yếu.",
+        "buttons": {
+            "view_all": "Xem tất cả khảo sát",
+            "new_survey": "Khảo sát mới",
+            "export_chart": "Xuất biểu đồ",
+            "add_participant": "Thêm người tham gia",
+            "export_csv": "Xuất CSV",
+            "remind": "Nhắc nhở",
+            "delete": "Xóa",
+            "cancel": "Hủy",
+            "save": "Lưu thay đổi",
+            "start_report": "Bắt đầu báo cáo",
+            "proceed_report": "Tiếp tục đến báo cáo",
+            "new_assessment": "Đánh giá mới"
+        },
+        "status": {
+            "active": "Khảo sát đang hoạt động",
+            "responded": "Đã phản hồi",
+            "awaiting": "Đang chờ"
+        },
+        "metrics": {
+            "responses": "Tổng số phản hồi",
+            "participants": "Người tham gia được mời",
+            "drafts": "Khảo sát nháp",
+            "drafts_desc": "đang chờ gửi",
+            "previous": "Khảo sát trước đây",
+            "previous_desc": "đã hoàn thành"
+        },
+        "chart": {
+            "title": "Xếp hạng chủ đề của các bên liên quan",
+            "subtitle": "Điểm tổng hợp dựa trên các phản hồi khảo sát.",
+            "low": "Ít trọng yếu",
+            "high": "Rất trọng yếu",
+            "empty": "Đang chờ phản hồi để tạo biểu đồ."
+        },
+        "table": {
+            "title": "Danh sách người tham gia",
+            "search": "Tìm theo tên hoặc email...",
+            "columns": {
+                "no": "STT",
+                "name": "Tên bên liên quan",
+                "category": "Danh mục",
+                "email": "Địa chỉ Email",
+                "status": "Trạng thái",
+                "actions": "Hành động"
+            },
+            "empty": "Chưa có người tham gia nào được thêm vào khảo sát này."
+        },
+        "cta": {
+            "title": "Sẵn sàng tạo báo cáo ESG?",
+            "description": "Tổng hợp các phản hồi của bên liên quan và xếp hạng tính trọng yếu vào một báo cáo có cấu trúc, sẵn sàng để tuân thủ."
+        },
+        "dialogs": {
+            "rename_title": "Đổi tên khảo sát",
+            "survey_title": "Tiêu đề khảo sát",
+            "profile_changed_title": "Các chủ đề hồ sơ đã thay đổi",
+            "profile_changed_desc": "Các chủ đề trọng yếu đã cấu hình của công ty bạn đã thay đổi kể từ khi khảo sát này được tạo. Bạn muốn tiếp tục báo cáo hay chạy một khảo sát mới?"
+        },
+        "alerts": {
+            "delete_confirm": "Bạn có chắc chắn muốn xóa bên liên quan này không?",
+            "delete_failed": "Không thể xóa bên liên quan.",
+            "resend_success": "Đã gửi lời nhắc khảo sát thành công!",
+            "resend_failed": "Không thể gửi lời nhắc.",
+            "rename_failed": "Không thể đổi tên khảo sát."
+        },
+        "empty_state": {
+            "title": "Không tìm thấy khảo sát nào",
+            "description": "Bạn chưa tạo bất kỳ khảo sát bên liên quan nào. Hãy bắt đầu bằng cách xây dựng một đánh giá tính trọng yếu.",
+            "cta": "Tạo khảo sát mới"
+        },
+        "loading": "Đang tải dữ liệu bảng điều khiển..."
+    },
+
+    "extraction": {
+        "title": "Trích xuất dữ liệu bằng AI",
+        "subtitle": "Tự động lấy các chỉ số ESG chính từ tài liệu của bạn. Tải lên tệp hoặc dán văn bản, đưa ra yêu cầu cho AI và để nó trích xuất dữ liệu vào các bảng có cấu trúc.",
+        "input_card": {
+            "title": "Cung cấp dữ liệu nguồn",
+            "description": "Tải lên tài liệu hoặc dán văn bản, sau đó xác định mục tiêu trích xuất của bạn.",
+            "prompt_label": "Bạn đang tìm kiếm dữ liệu gì?",
+            "prompt_placeholder": "VD: Trích xuất tổng lượng phát thải Phạm vi 1 và Phạm vi 2 tính bằng tấn",
+            "upload_label": "Tải tài liệu lên (PDF)",
+            "upload_action": "Nhấp để tải lên",
+            "upload_drag": "hoặc kéo và thả",
+            "or_paste": "Hoặc dán văn bản",
+            "paste_placeholder": "Dán nội dung email, báo cáo hoặc văn bản thô vào đây..."
+        },
+        "output_card": {
+            "title": "Xem lại & Xuất",
+            "description": "Xác minh dữ liệu có cấu trúc được AI trích xuất."
+        },
+        "buttons": {
+            "extract": "Trích xuất dữ liệu",
+            "processing": "Đang xử lý dữ liệu...",
+            "export": "Xuất tệp",
+            "save": "Lưu vào Hub",
+            "view_hub": "Xem trong Data Hub",
+            "extract_more": "Trích xuất thêm dữ liệu"
+        },
+        "empty_state": {
+            "no_data_title": "Không tìm thấy dữ liệu có cấu trúc",
+            "no_data_desc": "AI đã phân tích nội dung nhưng không tìm thấy dữ liệu khớp với yêu cầu của bạn. Hãy thử tinh chỉnh lại yêu cầu.",
+            "awaiting_title": "Đang chờ dữ liệu",
+            "awaiting_desc": "Tải lên tài liệu và chạy trích xuất để xem kết quả có cấu trúc xuất hiện tại đây."
+        },
+        "dialogs": {
+            "loading_title": "Đang phân tích tài liệu",
+            "loading_desc": "AI của chúng tôi đang phân tích văn bản và trích xuất các chỉ số được yêu cầu...",
+            "success_title": "Đã lưu thành công!",
+            "success_desc": "Các chỉ số được trích xuất đã được ghi lại an toàn vào Trung tâm dữ liệu tập trung của bạn."
+        },
+        "alerts": {
+            "missing_fields": "Vui lòng cung cấp yêu cầu trích xuất và tệp hoặc nội dung văn bản.",
+            "extract_failed": "Trích xuất dữ liệu thất bại. AI không thể xử lý yêu cầu.",
+            "save_failed": "Lỗi: Không thể lưu dữ liệu."
+        },
+        "quotes": [
+            "Tương lai là năng lượng xanh, sự bền vững và năng lượng tái tạo.",
+            "Hiệu suất ESG tốt là dấu hiệu của một công ty được quản lý tốt.",
+            "Sự bền vững không còn là làm hại ít đi, mà là làm điều tốt nhiều hơn."
+        ]
+    },
+
+    "data_hub": {
+        "title": "Trung tâm dữ liệu",
+        "description": "Nguồn dữ liệu tin cậy duy nhất cho tất cả các chỉ số ESG của bạn. Xem lại, chỉnh sửa và quản lý dữ liệu được trích xuất bởi AI hoặc nhập thủ công.",
+        "buttons": {
+            "export": "Xuất tệp",
+            "add_metric": "Thêm chỉ số",
+            "save_metric": "Lưu chỉ số",
+            "saving": "Đang lưu...",
+            "cancel": "Hủy",
+            "add_first": "Thêm chỉ số đầu tiên của bạn"
+        },
+        "table": {
+            "title": "Dữ liệu chỉ số đã lưu",
+            "search_placeholder": "Tìm kiếm chỉ số hoặc nguồn...",
+            "columns": {
+                "name": "Tên chỉ số",
+                "value": "Giá trị",
+                "source": "Nguồn",
+                "year": "Năm",
+                "date_logged": "Ngày ghi nhận",
+                "actions": "Hành động"
+            },
+            "manual_entry": "Nhập thủ công",
+            "empty": {
+                "title": "Không có dữ liệu",
+                "description": "Trung tâm dữ liệu của bạn hiện đang trống. Sử dụng trích xuất AI hoặc thêm chỉ số thủ công để xây dựng cơ sở dữ liệu."
+            }
+        },
+        "dialog": {
+            "add_title": "Thêm chỉ số mới",
+            "edit_title": "Chỉnh sửa chỉ số",
+            "add_desc": "Ghi nhận thủ công một chỉ số ESG mới vào trung tâm của bạn.",
+            "edit_desc": "Cập nhật chi tiết cho điểm dữ liệu đã lưu này.",
+            "labels": {
+                "name": "Tên chỉ số *",
+                "value": "Giá trị *",
+                "unit": "Đơn vị",
+                "year": "Năm",
+                "source": "Nguồn"
+            },
+            "placeholders": {
+                "name": "VD: Tổng phát thải Phạm vi 1",
+                "value": "VD: 12500",
+                "unit": "VD: tCO2e",
+                "source": "VD: Báo cáo kiểm toán 2024"
+            }
+        },
+        "alerts": {
+            "delete_confirm": "Bạn có chắc chắn muốn xóa chỉ số này không? Hành động này không thể hoàn tác.",
+            "delete_fail": "Không thể xóa chỉ số.",
+            "save_fail": "Không thể lưu chỉ số."
+        }
+    },
+
+    "reports": {
+        "title": "Thư viện báo cáo",
+        "subtitle": "Xem, tải xuống và theo dõi trạng thái xác thực của tất cả các báo cáo bền vững đã tạo.",
+        "create_button": "Tạo báo cáo mới",
+        "table": {
+            "title": "Tất cả báo cáo",
+            "search_placeholder": "Tìm theo tên báo cáo hoặc khung báo cáo...",
+            "columns": {
+                "name": "Tên báo cáo",
+                "framework": "Khung báo cáo",
+                "period": "Kỳ báo cáo",
+                "status": "Trạng thái xác thực",
+                "actions": "Hành động"
+            },
+            "generated": "Đã tạo",
+            "untitled": "Báo cáo không tên",
+            "empty": {
+                "title": "Không tìm thấy báo cáo nào",
+                "search_desc": "Không có báo cáo nào khớp với tìm kiếm của bạn.",
+                "initial_desc": "Bạn chưa tạo báo cáo cuối cùng nào.",
+                "cta": "Bắt đầu báo cáo đầu tiên"
+            }
+        },
+        "status": {
+            "approved": "Đã phê duyệt",
+            "revision": "Cần chỉnh sửa",
+            "review": "Đang xem xét",
+            "draft": "Nháp / Nội bộ"
+        },
+        "alerts": {
+            "delete_confirm": "Bạn có chắc chắn muốn xóa báo cáo này không? Hành động này không thể hoàn tác.",
+            "delete_fail": "Không thể xóa báo cáo.",
+            "download_fail": "Đã xảy ra lỗi khi tạo tệp PDF. Vui lòng thử lại."
+        }
+    },
+
+    "surveys": {
+        "title": "Kho lưu trữ khảo sát",
+        "subtitle": "Quản lý các bản nháp và xem các đánh giá tính trọng yếu trước đây.",
+        "create_button": "Tạo khảo sát mới",
+        "filter_label": "Lọc theo:",
+        "filters": {
+            "year": "Năm hiện tại",
+            "completed": "Đã hoàn thành",
+            "drafts": "Bản nháp"
+        },
+        "search_placeholder": "Tìm kiếm khảo sát theo tiêu đề...",
+        "empty": {
+            "title": "Không tìm thấy khảo sát nào",
+            "description": "Bạn chưa tạo khảo sát nào. Nhấp vào nút phía trên để bắt đầu đánh giá tính trọng yếu đầu tiên của bạn."
+        },
+        "card": {
+            "created": "Đã tạo",
+            "responded": "Đã phản hồi",
+            "participants": "Người tham gia",
+            "draft_status": "Bản nháp đang chờ hoàn tất",
+            "edit_draft": "Chỉnh sửa nháp",
+            "view_details": "Xem chi tiết"
+        },
+        "footer": {
+            "return": "Quay lại bảng điều khiển"
+        },
+        "alerts": {
+            "delete_confirm": "Bạn có chắc chắn muốn xóa bản nháp này không?"
+        }
+    },
+
+    "survey_details": {
+        "back_to_repo": "Quay lại kho lưu trữ",
+        "title": "Chi tiết khảo sát",
+        "not_found": {
+            "title": "Không tìm thấy khảo sát",
+            "description": "Chúng tôi không thể tìm thấy chi tiết cho khảo sát này.",
+            "button": "Quay lại"
+        },
+        "meta": {
+            "active": "Đang hoạt động",
+            "start": "Bắt đầu",
+            "end": "Kết thúc",
+            "download_btn": "Tải xuống toàn bộ kết quả"
+        },
+        "stakeholders": {
+            "title": "Phản hồi của bên liên quan",
+            "subtitle": "Xem xét thứ hạng trọng yếu và bình luận của từng cá nhân.",
+            "search_placeholder": "Tìm theo tên hoặc email...",
+            "columns": {
+                "participant": "Người tham gia",
+                "category": "Danh mục",
+                "relation": "Quan hệ",
+                "status": "Trạng thái"
+            },
+            "status_responded": "Đã phản hồi",
+            "status_awaiting": "Đang chờ",
+            "uncategorized": "Chưa phân loại",
+            "prioritization": "Ưu tiên các chủ đề",
+            "comments": "Bình luận bổ sung",
+            "no_comments": "Không có bình luận bổ sung.",
+            "waiting_desc": "Bên liên quan này đã nhận được khảo sát nhưng chưa gửi phản hồi.",
+            "empty_list": "Không có bên liên quan nào được thêm vào khảo sát này."
+        }
+    },
+
+    "create_survey": {
+        "title": "Thiết lập khảo sát",
+        "subtitle": "Cấu hình người tham gia và lên lịch cho đánh giá tính trọng yếu của bạn.",
+        "stepper": {
+            "step1_title": "Người tham gia",
+            "step1_desc": "Thêm các bên liên quan nội bộ & bên ngoài",
+            "step2_title": "Lịch trình",
+            "step2_desc": "Đặt ngày & nhắc nhở tự động"
+        },
+        "form": {
+            "title": "Thêm người tham gia mới",
+            "description": "Nhập thủ công thông tin chi tiết của bên liên quan bên dưới.",
+            "bulk_upload": "Tải lên hàng loạt từ CSV",
+            "label_name": "Họ và tên *",
+            "placeholder_name": "VD: Nguyễn Văn A",
+            "label_email": "Địa chỉ Email *",
+            "placeholder_email": "ten@congty.com",
+            "label_org": "Tổ chức *",
+            "placeholder_org": "VD: RecyGlo",
+            "label_role": "Vai trò công việc *",
+            "placeholder_role": "VD: Trưởng bộ phận bền vững",
+            "label_category": "Danh mục bên liên quan *",
+            "placeholder_category": "Chọn một danh mục...",
+            "label_classification": "Phân loại",
+            "classification_auto": "Tự động gán dựa trên danh mục",
+            "internal": "Bên liên quan nội bộ",
+            "external": "Bên liên quan bên ngoài",
+            "add_button": "Thêm người tham gia vào danh sách"
+        },
+        "roster": {
+            "title": "Danh sách người tham gia",
+            "added_count": "Đã thêm",
+            "empty_title": "Chưa có người tham gia nào",
+            "empty_desc": "Sử dụng biểu mẫu phía trên để thêm hoặc tải lên hàng loạt từ tệp CSV."
+        },
+        "actions": {
+            "cancel": "Hủy & Quay lại",
+            "continue": "Tiếp tục thiết lập lịch trình",
+            "saving": "Đang lưu..."
+        },
+        "alerts": {
+            "fill_required": "Vui lòng điền tất cả các trường bắt buộc",
+            "add_one": "Vui lòng thêm ít nhất một bên liên quan.",
+            "save_error": "Lỗi: Không thể lưu bên liên quan."
+        }
+    },
+
+    "schedule": {
+        "title": "Lịch trình & Khởi chạy",
+        "subtitle": "Tùy chỉnh thư mời email và khởi chạy đánh giá tính trọng yếu của bạn.",
+        "stepper": {
+            "step1_title": "Người tham gia",
+            "step1_desc": "Đã thêm bên nội bộ & bên ngoài",
+            "step2_title": "Lịch trình",
+            "step2_desc": "Đặt ngày & thư mời"
+        },
+        "config": {
+            "title": "Cấu hình Email",
+            "description": "Cá nhân hóa nội dung email các bên liên quan sẽ nhận được.",
+            "label_subject": "Tiêu đề Email *",
+            "label_headline": "Tiêu đề chính Email *",
+            "label_body": "Nội dung chính Email *",
+            "default_subject": "Lời mời tham gia: Khảo sát tính trọng yếu ESG của RecyGlo",
+            "default_headline": "Tiếng nói của bạn rất quan trọng: Hãy giúp định hình các ưu tiên bền vững của chúng tôi",
+            "default_body": "Tại RecyGlo, chúng tôi tự hào khi có bạn là một trong những bên liên quan chính. Là một phần của quy trình báo cáo bền vững, chúng tôi mong muốn thu thập ý kiến của bạn về các chủ đề bền vững quan trọng mà chúng tôi nên báo cáo.\n\nĐiều này không chỉ giúp chúng tôi tạo ra một báo cáo tốt hơn mà còn giúp công ty trở nên bền vững hơn bằng cách tập trung vào những vấn đề quan trọng nhất!\n\nVui lòng chia sẻ suy nghĩ của bạn bằng cách tham gia khảo sát ngắn này."
+        },
+        "preview": {
+            "title": "Xem trước trực tiếp",
+            "from": "Từ:",
+            "sender": "Đội ngũ bền vững RecyGlo",
+            "subject": "Tiêu đề:",
+            "no_subject": "(Không có tiêu đề)",
+            "no_headline": "Tiêu đề sẽ hiển thị tại đây",
+            "no_content": "Nội dung email của bạn sẽ hiển thị tại đây...",
+            "button": "Thực hiện khảo sát"
+        },
+        "actions": {
+            "back": "Quay lại trang Người tham gia",
+            "launch": "Khởi chạy khảo sát",
+            "launching": "Đang khởi chạy...",
+            "success": "Khởi chạy khảo sát thành công!",
+            "error": "Lỗi: Không thể khởi chạy khảo sát.",
+            "fill_required": "Vui lòng điền tất cả các trường email."
+        }
+    },
+
+    "framework_selection": {
+        "back_btn": "Quay lại bảng điều khiển",
+        "title": "Chọn khung báo cáo",
+        "subtitle": "Khung báo cáo quy định cách dữ liệu bền vững của bạn được cấu trúc và công bố. Hãy chọn tiêu chuẩn phù hợp nhất với nhu cầu pháp lý và kỳ vọng của bên liên quan.",
+        "gri": {
+            "badge": "Tiêu chuẩn ngành",
+            "title": "Tiêu chuẩn GRI",
+            "description": "Sáng kiến Báo cáo Toàn cầu (GRI) cung cấp các tiêu chuẩn được sử dụng rộng rãi nhất trên thế giới. Tốt nhất cho các công ty muốn báo cáo về phạm vi rộng các tác động kinh tế, môi trường và xã hội.",
+            "action": "Chọn khung GRI"
+        },
+        "sasb": {
+            "badge": "Tập trung vào Nhà đầu tư",
+            "title": "Tiêu chuẩn SASB",
+            "description": "Hội đồng Tiêu chuẩn Kế toán Bền vững (SASB) hướng dẫn công bố các thông tin bền vững có ý nghĩa quan trọng về mặt tài chính. Tốt nhất để truyền thông các rủi ro và cơ hội ESG trực tiếp đến nhà đầu tư.",
+            "action": "Chọn khung SASB"
+        }
+    },
+
+    "gri_intro": {
+        "back_btn": "Quay lại trang Khung báo cáo",
+        "badge": "Cập nhật 2021",
+        "title": "Global Reporting Initiative (GRI)",
+        "description": "Nền tảng cho báo cáo bền vững toàn diện, được thiết kế để giúp các tổ chức chịu trách nhiệm về các tác động của mình.",
+        "benefits": [
+            "Giúp bạn truyền thông các tác động lên các vấn đề bền vững then chốt với nhiều bên liên quan.",
+            "Áp dụng cho mọi ngành nghề, quốc gia, quy mô công ty, doanh nghiệp công và tư.",
+            "Bộ tiêu chuẩn đầu tiên và được áp dụng rộng rãi nhất cho báo cáo bền vững trên toàn cầu."
+        ],
+        "action_btn": "Bắt đầu thiết lập GRI"
+    },
+
+    "report_setup": {
+        "step_count": "Bước 1 của Thiết lập",
+        "title": "Cấu hình báo cáo {{framework}} của bạn",
+        "subtitle": "Hãy cùng thiết lập nền tảng cho việc công bố thông tin bền vững của bạn.",
+        "sections": {
+            "structure": "1. Cấu trúc báo cáo",
+            "details": "2. Chi tiết cốt lõi",
+            "compliance": "3. Mức độ tuân thủ GRI"
+        },
+        "types": {
+            "standard_title": "Báo cáo tiêu chuẩn",
+            "standard_desc": "Công bố tính bền vững của một tổ chức duy nhất cho việc tuân thủ tiêu chuẩn.",
+            "entity_title": "Báo cáo đa thực thể",
+            "entity_desc": "Hợp nhất nhiều thực thể hoặc công ty con cho mạng lưới doanh nghiệp.",
+            "upgrade": "Nâng cấp"
+        },
+        "fields": {
+            "name_label": "Chúng ta nên gọi báo cáo này là gì?",
+            "name_placeholder": "VD: Báo cáo Bền vững Thường niên 2025",
+            "period_label": "Kỳ báo cáo",
+            "period_start": "Từ ngày",
+            "period_end": "Đến ngày"
+        },
+        "compliance": {
+            "required": "Bắt buộc",
+            "in_accordance_title": "Tuân thủ đầy đủ (In Accordance)",
+            "in_accordance_desc": "Cung cấp bức tranh toàn diện về các tác động đáng kể. Yêu cầu tuân thủ tất cả các yêu cầu báo cáo của GRI.",
+            "reference_title": "Tham chiếu GRI (GRI Reference)",
+            "reference_desc": "Báo cáo có tham chiếu đến các tiêu chuẩn cụ thể. Lý tưởng nếu bạn chỉ muốn sử dụng một số chỉ số cho các chủ đề nhất định.",
+            "none_title": "Không tuân thủ",
+            "none_desc": "Duyệt và báo cáo theo các chỉ số GRI nội bộ mà không tuân thủ nghiêm ngặt các yêu cầu chính thức."
+        },
+        "floating_bar": {
+            "incomplete": "Hoàn thành tất cả các trường để tiếp tục.",
+            "ready": "Sẵn sàng tạo báo cáo.",
+            "create_btn": "Tạo báo cáo",
+            "loading": "Đang tạo báo cáo..."
+        },
+        "alerts": {
+            "fill_required": "Vui lòng hoàn thành tất cả các trường bắt buộc.",
+            "invalid_period": "Kỳ báo cáo không hợp lệ. Ngày 'Từ' phải trước ngày 'Đến'.",
+            "select_compliance": "Vui lòng chọn mức độ tuân thủ GRI.",
+            "failed": "Cấu hình và tạo báo cáo thất bại."
+        }
+    },
+
+    "report_info": {
+        "guidebook_title": "Sổ tay hướng dẫn {{framework}}",
+        "main_title": "Nguyên tắc cơ bản của Khung báo cáo",
+        "slide_counter": "Trang {{current}} trên {{total}}",
+        "buttons": {
+            "previous": "Trở về",
+            "next": "Tiếp theo",
+            "back": "Quay lại",
+            "continue": "Tiếp tục bước tiếp theo",
+            "next_step_mobile": "Tiếp theo"
+        },
+        "gri_slides": [{
+                "title": "Giới thiệu về Sáng kiến Báo cáo Toàn cầu (GRI) 2021",
+                "content": "Tiêu chuẩn GRI cho phép mọi tổ chức — lớn hay nhỏ, tư nhân hay công cộng — hiểu và báo cáo về các tác động của họ đối với nền kinh tế, môi trường và con người một cách có thể so sánh và đáng tin cậy, từ đó tăng cường tính minh bạch về đóng góp của họ cho sự phát triển bền vững. Ngoài các công ty báo cáo, Tiêu chuẩn này còn có liên quan mật thiết đến nhiều bên liên quan — bao gồm các nhà đầu tư, nhà hoạch định chính sách, thị trường vốn và xã hội dân sự.\n\nTiêu chuẩn GRI tạo ra một ngôn ngữ chung cho các tổ chức và các bên liên quan, qua đó các tác động kinh tế, môi trường và xã hội của tổ chức có thể được truyền đạt và thấu hiểu. Các Tiêu chuẩn được thiết kế để nâng cao khả năng so sánh toàn cầu và chất lượng thông tin về các tác động này, từ đó cho phép tính minh bạch và trách nhiệm giải trình cao hơn của các tổ chức.\n\nBáo cáo bền vững dựa trên Tiêu chuẩn GRI nên cung cấp một sự trình bày cân bằng và hợp lý về những đóng góp tích cực và tiêu cực của một tổ chức đối với mục tiêu phát triển bền vững."
+            },
+            {
+                "title": "Cấu trúc của Tiêu chuẩn GRI 2021",
+                "content": "Tiêu chuẩn GRI được cấu trúc thành một hệ thống các tiêu chuẩn có mối liên hệ chặt chẽ với nhau, được tổ chức thành ba nhóm chính: Tiêu chuẩn Phổ quát (Universal), Tiêu chuẩn Ngành (Sector) và Tiêu chuẩn Chủ đề (Topic).\n\nTiêu chuẩn Phổ quát (GRI 1, GRI 2 và GRI 3): Đây là nền tảng của hệ thống GRI và giải thích các khái niệm then chốt cho báo cáo bền vững. Chúng được sử dụng bởi tất cả các tổ chức khi báo cáo theo Tiêu chuẩn GRI.\n\nTiêu chuẩn Ngành: Những tiêu chuẩn này khuyến nghị các chủ đề trọng yếu và tiêu chuẩn chủ đề dựa trên lĩnh vực mà tổ chức hoạt động. Hiện tại, GRI đang phát triển dần các nhóm ngành này.\n\nTiêu chuẩn Chủ đề: Bao gồm nhiều Tiêu chuẩn dành riêng cho chủ đề được sử dụng để báo cáo thông tin về tác động của tổ chức liên quan đến các chủ đề kinh tế, môi trường và xã hội. Tổ chức sử dụng các tiêu chuẩn này dựa trên danh sách các chủ đề trọng yếu đã chọn lọc."
+            },
+            {
+                "title": "Bốn bước để xác định các chủ đề trọng yếu",
+                "content": "Bước 1: Hiểu bối cảnh của tổ chức\nBắt đầu bằng việc phát triển cái nhìn tổng quan về các hoạt động, mối quan hệ kinh doanh và các bên liên quan của tổ chức. Bao gồm tất cả các thực thể dưới sự kiểm soát của mình và lôi kéo các bộ phận chính tham gia.\n\nBước 2: Xác định các tác động thực tế và tiềm tàng\nĐánh giá cả các tác động tích cực và tiêu cực đối với kinh tế, môi trường và con người. Nguồn thông tin bao gồm kiểm toán nội bộ, phản hồi của các bên liên quan và báo cáo bên ngoài.\n\nBước 3: Đánh giá mức độ quan trọng của tác động\nƯu tiên các tác động bằng cách đánh giá mức độ quan trọng của chúng. Điều này liên quan đến việc xem xét mức độ nghiêm trọng, quy mô, phạm vi và khả năng xảy ra của các tác động tiêu cực.\n\nBước 4: Ưu tiên các chủ đề trọng yếu để báo cáo\nNhóm và xếp hạng các tác động để xác định các chủ đề trọng yếu cho báo cáo, chỉ dựa trên mức độ quan trọng. Việc thử nghiệm và phê duyệt các chủ đề trọng yếu nên có sự tham gia của các cơ quan quản trị."
+            },
+            {
+                "title": "Chỉ số nội dung GRI 2021",
+                "content": "Chỉ số Nội dung GRI là một thành phần chính của Tiêu chuẩn GRI, giúp các công ty đảm bảo rằng các báo cáo bền vững của họ rõ ràng, minh bạch và dễ dàng tra cứu đối với các bên liên quan. Chỉ số về cơ bản là một bảng liệt kê tất cả các mục công bố GRI liên quan đến nỗ lực bền vững của công ty, chỉ rõ vị trí mà mỗi mục được đề cập trong báo cáo. Nó cung cấp một cái nhìn tổng quan có cấu trúc về sự phù hợp của báo cáo với các Tiêu chuẩn GRI."
+            }
+        ],
+        "sasb_slides": [{
+                "title": "Giới thiệu về SASB",
+                "content": "SASB (Hội đồng Tiêu chuẩn Kế toán Bền vững) cung cấp các tiêu chuẩn theo từng ngành cụ thể giúp các công ty công bố thông tin bền vững có ý nghĩa quan trọng về mặt tài chính cho các nhà đầu tư.\n\nBằng cách tập trung vào tính trọng yếu về tài chính, các tiêu chuẩn SASB cho phép doanh nghiệp xác định, quản lý và truyền đạt các yếu tố bền vững có khả năng ảnh hưởng nhất đến tình trạng tài chính hoặc hiệu quả hoạt động của họ."
+            },
+            {
+                "title": "Cấu trúc của SASB",
+                "content": "Các tiêu chuẩn SASB được tổ chức theo ngành nghề và tập trung vào các chủ đề ESG có ý nghĩa trọng yếu về mặt tài chính liên quan đến từng lĩnh vực.\n\nThay vì một cách tiếp cận chung cho tất cả, SASB cung cấp các chỉ số được thiết kế riêng cho 77 ngành nghề khác nhau thuộc 11 lĩnh vực bao quát, đảm bảo rằng các công bố thông tin có liên quan cao đến thực tế vận hành cụ thể của doanh nghiệp bạn."
+            }
+        ]
+    },
+
+    "disclosure_selection": {
+        "step_label": "Bước 2",
+        "title_sasb": "Chọn các mục công bố SASB",
+        "title_gri": "Chọn các mục công bố",
+        "subtitle_sasb": "Tất cả các công bố liên quan đến hồ sơ trọng yếu của bạn đã được sắp xếp bên dưới. Bạn có thể thay đổi hoặc thêm các chủ đề từ các ngành khác nhau.",
+        "subtitle_gri": "Chọn các chủ đề và tiêu chuẩn cụ thể mà bạn muốn đưa vào báo cáo này.",
+        "actions": {
+            "select_all": "Chọn tất cả",
+            "clear_all": "Xóa tất cả",
+            "items_selected": "Đã chọn {{count}} mục",
+            "back": "Trở về",
+            "continue": "Tiếp tục"
+        },
+        "sasb": {
+            "empty": "Không tìm thấy dữ liệu SASB cho ngành nghề bạn đã chọn."
+        },
+        "gri": {
+            "universal_title": "Tiêu chuẩn Phổ quát",
+            "universal_desc": "Các yêu cầu báo cáo nền tảng",
+            "universal_empty": "Không có tiêu chuẩn phổ quát nào.",
+            "topic_title": "Tiêu chuẩn Chủ đề",
+            "topic_desc": "Các tác động kinh tế, môi trường và xã hội cụ thể",
+            "topic_empty": "Không có tiêu chuẩn chủ đề nào."
+        },
+        "alerts": {
+            "none_selected": "Bạn chưa chọn bất kỳ mục công bố nào. Bạn có chắc chắn muốn tiếp tục không?"
+        }
+    },
+
+    "data_entry": {
+        "sidebar": {
+            "title": "Nội dung báo cáo",
+            "metrics_selected": "Đã chọn {{count}} chỉ số",
+            "sasb_title": "Tiêu chuẩn SASB",
+            "universal_title": "Tiêu chuẩn Phổ quát",
+            "topic_title": "Tiêu chuẩn Chủ đề"
+        },
+        "main": {
+            "metric_label": "Chỉ số",
+            "guidance_title": "Hướng dẫn chính thức từ {{framework}}",
+            "no_guidance": "Không có hướng dẫn báo cáo cụ thể nào cho mục công bố này. Vui lòng tham khảo các thực hành khung tiêu chuẩn.",
+            "requirement_label": "Yêu cầu",
+            "placeholder": "Soạn thảo phản hồi của bạn tại đây...",
+            "autosave": "Đã bật tự động lưu",
+            "saving_status": "Đang lưu tiến độ...",
+            "btn_continue": "Lưu & Tiếp tục",
+            "btn_finish": "Hoàn tất & Xem lại",
+            "empty_title": "Không gian làm việc đã sẵn sàng",
+            "empty_desc": "Chọn một mục từ danh sách bên trái để bắt đầu soạn thảo các công bố của bạn."
+        },
+        "alerts": {
+            "save_failed": "Lưu câu trả lời thất bại! Vui lòng kiểm tra kết nối của bạn."
+        }
+    },
+
+    "report_design": {
+        "badge": "Thương hiệu & Thiết kế",
+        "title": "Tùy chỉnh trang bìa báo cáo",
+        "subtitle": "Tải lên logo công ty, chọn một hình ảnh bìa tuyệt đẹp và chọn bố cục để làm cho báo cáo của bạn nổi bật.",
+        "sections": {
+            "logo_title": "Tải lên Logo công ty",
+            "logo_placeholder": "Nhấp để duyệt hoặc kéo và thả",
+            "logo_hint": "PNG, JPG, hoặc SVG (tối đa 5MB)",
+            "logo_uploading": "Đang tải logo lên...",
+            "logo_change": "Thay đổi Logo",
+            "cover_title": "Chọn hình ảnh bìa",
+            "cover_upload": "Tải ảnh tùy chỉnh",
+            "layout_title": "Chọn bố cục trang bìa"
+        },
+        "mock": {
+            "report_title": "Báo cáo Bền vững",
+            "company_placeholder": "Tên Công ty"
+        },
+        "actions": {
+            "back": "Trở về",
+            "save_continue": "Lưu & Tiếp tục",
+            "next_step": "Bước tiếp theo",
+            "saving": "Đang lưu..."
+        },
+        "alerts": {
+            "select_cover": "Vui lòng chọn hoặc tải lên một hình ảnh bìa."
+        }
+    },
+
+    "report_content": {
+        "badge": "Cấu trúc tài liệu",
+        "title": "Cấu hình nội dung báo cáo",
+        "subtitle": "Thiết lập các phần mở đầu của báo cáo bền vững trước khi tạo bản xem trước cuối cùng.",
+        "executive_intro": {
+            "title": "Lời mở đầu ban lãnh đạo",
+            "description": "Bao gồm tuyên bố mở đầu từ CEO hoặc Trưởng bộ phận Bền vững để đặt bối cảnh cho báo cáo này.",
+            "toggle_on": "Bật",
+            "toggle_off": "Tắt"
+        },
+        "editor": {
+            "label": "Nội dung lời mở đầu",
+            "placeholder": "VD: Chào mừng đến với Báo cáo Bền vững 2025. Năm nay, chúng tôi đã đạt được những bước tiến đáng kể trong cam kết...",
+            "word_count": "{{count}} từ",
+            "drafting": "Đang soạn thảo..."
+        },
+        "actions": {
+            "back": "Trở về",
+            "continue": "Tiếp tục xem trước",
+            "preview_mobile": "Xem trước",
+            "generating": "Đang tạo..."
+        },
+        "alerts": {
+            "save_failed": "Không thể lưu cấu hình nội dung."
+        }
+    },
+
+    "report_preview": {
+        "loading": {
+            "title": "Đang tạo tài liệu",
+            "desc": "Đang tổng hợp dữ liệu bền vững của bạn thành định dạng PDF..."
+        },
+        "sidebar": {
+            "back_btn": "Quay lại soạn thảo",
+            "title": "Xem trước tài liệu",
+            "status_badge": "Trạng thái Nháp",
+            "info_title": "Báo cáo không tên",
+            "info_desc": "Xem lại tệp PDF đã tạo. Khi bạn hài lòng với bố cục và nội dung, bạn có thể tải xuống hoặc gửi trực tiếp cho các bên liên quan để xác thực cuối cùng.",
+            "download_btn": "Tải bản sao nội bộ",
+            "preparing_pdf": "Đang chuẩn bị PDF...",
+            "validate_btn": "Yêu cầu xác thực"
+        },
+        "dialog": {
+            "success_title": "Yêu cầu đã được gửi!",
+            "success_desc": "Yêu cầu xác thực đã được gửi thành công đến người thẩm định.",
+            "title": "Yêu cầu xác thực",
+            "description": "Gửi một liên kết an toàn cho người thẩm định để họ có thể phê duyệt nội dung báo cáo này.",
+            "email_label": "Địa chỉ Email người thẩm định",
+            "email_placeholder": "VD: kiemtoan@congty.com",
+            "cancel": "Hủy",
+            "send": "Gửi yêu cầu",
+            "sending": "Đang gửi..."
+        },
+        "alerts": {
+            "invalid_email": "Vui lòng nhập một địa chỉ email hợp lệ.",
+            "send_fail": "Gửi yêu cầu xác thực thất bại."
+        }
+    },
+
+    "sasb_intro": {
+        "back_btn": "Quay lại trang Khung báo cáo",
+        "badge": "Tiêu chuẩn",
+        "title": "Sustainability Accounting Standards Board (SASB)",
+        "description": "Tiêu chuẩn cho việc công bố các thông tin bền vững có ý nghĩa quan trọng về mặt tài chính cho các nhà đầu tư theo định dạng tiết kiệm chi phí và hữu ích cho việc ra quyết định.",
+        "benefits": [
+            "Tập trung rõ ràng vào các chủ đề bền vững có ý nghĩa trọng yếu về tài chính cho các nhà đầu tư và cổ đông.",
+            "Cung cấp các tiêu chuẩn công bố thông tin được nhắm mục tiêu cao, phù hợp với từng ngành nghề cụ thể của bạn.",
+            "Giúp các công ty truyền đạt các rủi ro ESG và các cơ hội tăng trưởng một cách rõ ràng và hiệu quả."
+        ],
+        "action_btn": "Bắt đầu thiết lập SASB"
+    }
+}

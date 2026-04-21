@@ -1,0 +1,667 @@
+{
+    "materiality": {
+        "title": "Tambah Topik Materialiti",
+        "subtitle": "Pilih dan susun keutamaan topik untuk penilaian kelestarian anda.",
+        "recommendations": "Syor",
+        "ai_suggest": "Cadangan AI",
+        "thinking": "Berfikir...",
+        "search_topics": "Cari topik...",
+        "select_industries": "Pilih Industri",
+        "search_industries": "Cari industri...",
+        "no_industry_found": "Industri tidak dijumpai.",
+        "frameworks": {
+            "all": "Semua Rangka Kerja",
+            "gri": "GRI",
+            "sasb": "SASB"
+        },
+        "categories": {
+            "environmental": "Alam Sekitar",
+            "social": "Sosial",
+            "governance": "Tadbir Urus",
+            "economic": "Ekonomi",
+            "labour": "Buruh",
+            "uncategorized": "Tanpa Kategori"
+        },
+        "ai_suggestion_badge": "Cadangan AI",
+        "company_name": "RECYGLO COMPANY PTE LTD",
+        "assessment_year": "Penilaian Materialiti 2025",
+        "no_topics_selected": "Tiada topik dipilih lagi",
+        "selected_topics": "Topik Dipilih & Diutamakan",
+        "total": "jumlah",
+        "empty_state": {
+            "title": "Tiada topik ditambah",
+            "description": "Cari topik atau gunakan cadangan AI untuk mula membina penilaian anda."
+        },
+        "buttons": {
+            "cancel": "Batal",
+            "create": "Cipta Penilaian",
+            "creating": "Mencipta Penilaian...",
+            "done_reviewing": "Selesai Menyemak"
+        },
+        "alerts": {
+            "select_industry": "Sila pilih sekurang-kurangnya satu industri.",
+            "select_required": "Sila pilih sekurang-kurangnya satu industri dan satu topik.",
+            "ai_failed": "Perkhidmatan AI gagal. Sila cuba lagi.",
+            "create_failed": "Ralat: Tidak dapat mencipta tinjauan."
+        },
+        "modal": {
+            "title": "Topik Cadangan AI",
+            "subtitle": "Disesuaikan untuk industri yang anda pilih",
+            "suggestions": "Cadangan"
+        }
+    },
+    "layout": {
+        "menu": "Menu Platform",
+        "nav": {
+            "materiality": "Topik Materialiti",
+            "surveys": "Tinjauan",
+            "data_extraction": "Pengekstrakan Data",
+            "data_hub": "Hab Data",
+            "reports": "Laporan"
+        },
+        "search": "Cari tinjauan, topik, atau data...",
+        "invite": "Jemput Pasukan",
+        "account_settings": "Tetapan Akaun",
+        "help": "Bantuan & Sokongan",
+        "logout": "Log Keluar"
+    },
+    "dashboard": {
+        "title": "Papan Pemuka Tinjauan",
+        "subtitle": "Pantau penglibatan pihak berkepentingan dan kedudukan materialiti.",
+        "buttons": {
+            "view_all": "Lihat Semua Tinjauan",
+            "new_survey": "Tinjauan Baru",
+            "export_chart": "Eksport Carta",
+            "add_participant": "Tambah Peserta",
+            "export_csv": "Eksport CSV",
+            "remind": "Ingatkan",
+            "delete": "Padam",
+            "cancel": "Batal",
+            "save": "Simpan perubahan",
+            "start_report": "Mula Laporan",
+            "proceed_report": "Teruskan ke Laporan",
+            "new_assessment": "Penilaian Baru"
+        },
+        "status": {
+            "active": "Tinjauan Aktif",
+            "responded": "Telah Maklum Balas",
+            "awaiting": "Menunggu"
+        },
+        "metrics": {
+            "responses": "Jumlah Maklum Balas",
+            "participants": "Peserta Dijemput",
+            "drafts": "Draf Tinjauan",
+            "drafts_desc": "menunggu untuk dihantar",
+            "previous": "Tinjauan Terdahulu",
+            "previous_desc": "selesai"
+        },
+        "chart": {
+            "title": "Kedudukan Topik Pihak Berkepentingan",
+            "subtitle": "Skor agregat berdasarkan maklum balas tinjauan.",
+            "low": "Kurang Material",
+            "high": "Sangat Material",
+            "empty": "Menunggu maklum balas untuk menjana carta."
+        },
+        "table": {
+            "title": "Senarai Peserta",
+            "search": "Cari melalui nama atau emel...",
+            "columns": {
+                "no": "No.",
+                "name": "Nama Pihak Berkepentingan",
+                "category": "Kategori",
+                "email": "Alamat Emel",
+                "status": "Status",
+                "actions": "Tindakan"
+            },
+            "empty": "Tiada peserta ditambah ke tinjauan ini lagi."
+        },
+        "cta": {
+            "title": "Sedia untuk menjana laporan ESG anda?",
+            "description": "Susun maklum balas pihak berkepentingan dan kedudukan materialiti ke dalam laporan yang berstruktur dan patuh."
+        },
+        "dialogs": {
+            "rename_title": "Namakan Semula Tinjauan",
+            "survey_title": "Tajuk Tinjauan",
+            "profile_changed_title": "Topik profil telah berubah",
+            "profile_changed_desc": "Topik materialiti syarikat anda telah berubah sejak tinjauan ini dicipta. Adakah anda mahu meneruskan laporan, atau menjalankan tinjauan baru?"
+        },
+        "alerts": {
+            "delete_confirm": "Adakah anda pasti mahu memadam pihak berkepentingan ini?",
+            "delete_failed": "Tidak dapat memadam pihak berkepentingan.",
+            "resend_success": "Peringatan tinjauan berjaya dihantar!",
+            "resend_failed": "Tidak dapat menghantar peringatan.",
+            "rename_failed": "Tidak dapat menamakan semula tinjauan."
+        },
+        "empty_state": {
+            "title": "Tiada tinjauan aktif dijumpai",
+            "description": "Anda belum mencipta sebarang tinjauan pihak berkepentingan. Mula dengan membina penilaian materialiti.",
+            "cta": "Cipta Tinjauan Baru"
+        },
+        "loading": "Memuatkan data papan pemuka..."
+    },
+    "extraction": {
+        "title": "Pengekstrakan Data AI",
+        "subtitle": "Ambil metrik ESG utama dari dokumen anda secara automatik. Muat naik fail atau tampal teks, beri arahan kepada AI, dan biarkan ia mengekstrak data ke dalam jadual berstruktur.",
+        "input_card": {
+            "title": "Sediakan Data Sumber",
+            "description": "Muat naik dokumen atau tampal teks, kemudian tentukan matlamat pengekstrakan anda.",
+            "prompt_label": "Apakah data yang anda cari?",
+            "prompt_placeholder": "cth., Ekstrak jumlah pelepasan Skop 1 và Skop 2 dalam tan.",
+            "upload_label": "Muat Naik Dokumen (PDF)",
+            "upload_action": "Klik untuk muat naik",
+            "upload_drag": "atau seret & lepas",
+            "or_paste": "Atau Tampal Teks",
+            "paste_placeholder": "Tampal isi emel, laporan, atau teks mentah lain di sini..."
+        },
+        "output_card": {
+            "title": "Semak & Eksport",
+            "description": "Sahkan data berstruktur yang diekstrak oleh AI."
+        },
+        "buttons": {
+            "extract": "Ekstrak Data",
+            "processing": "Memproses Data...",
+            "export": "Eksport",
+            "save": "Simpan ke Hab",
+            "view_hub": "Lihat di Hab Data",
+            "extract_more": "Ekstrak Lebih Banyak Data"
+        },
+        "empty_state": {
+            "no_data_title": "Tiada Data Berstruktur Dijumpai",
+            "no_data_desc": "AI menganalisis kandungan tetapi tidak menemui data yang sepadan dengan arahan anda. Cuba perhalusi permintaan anda.",
+            "awaiting_title": "Menunggu Data",
+            "awaiting_desc": "Muat naik dokumen anda dan jalankan pengekstrakan untuk melihat hasil berstruktur di sini."
+        },
+        "dialogs": {
+            "loading_title": "Menganalisis Dokumen",
+            "loading_desc": "AI kami sedang memproses teks và mengekstrak metrik yang diminta...",
+            "success_title": "Berjaya Disimpan!",
+            "success_desc": "Metrik yang diekstrak telah direkodkan dengan selamat ke dalam Hab Data pusat anda."
+        },
+        "alerts": {
+            "missing_fields": "Sila sediakan arahan và sama ada fail atau kandungan teks.",
+            "extract_failed": "Gagal mengekstrak data. AI tidak dapat memproses permintaan.",
+            "save_failed": "Ralat: Tidak dapat menyimpan data."
+        },
+        "quotes": [
+            "Masa depan adalah tenaga hijau, kelestarian, và tenaga boleh diperbaharui.",
+            "Prestasi ESG yang baik adalah tanda syarikat yang diurus dengan baik.",
+            "Kelestarian bukan lagi tentang mengurangkan kemudaratan. Ia adalah tentang melakukan lebih banyak kebaikan."
+        ]
+    },
+    "data_hub": {
+        "title": "Hab Data",
+        "description": "Sumber kebenaran tunggal anda untuk semua metrik ESG. Semak, edit, và urus data yang diekstrak oleh AI atau dimasukkan secara manual.",
+        "buttons": {
+            "export": "Eksport",
+            "add_metric": "Tambah Metrik",
+            "save_metric": "Simpan Metrik",
+            "saving": "Menyimpan...",
+            "cancel": "Batal",
+            "add_first": "Tambah Metrik Pertama Anda"
+        },
+        "table": {
+            "title": "Data Metrik Disimpan",
+            "search_placeholder": "Cari metrik atau sumber...",
+            "columns": {
+                "name": "Nama Metrik",
+                "value": "Nilai",
+                "source": "Sumber",
+                "year": "Tahun",
+                "date_logged": "Tarikh Direkod",
+                "actions": "Tindakan"
+            },
+            "manual_entry": "Kemasukan Manual",
+            "empty": {
+                "title": "Tiada Data Tersedia",
+                "description": "Hab data anda kosong buat masa ini. Gunakan pengekstrakan AI atau tambah metrik secara manual untuk membina pangkalan data anda."
+            }
+        },
+        "dialog": {
+            "add_title": "Tambah Metrik Baru",
+            "edit_title": "Edit Metrik",
+            "add_desc": "Rekodkan metrik ESG baru secara manual ke hab pusat anda.",
+            "edit_desc": "Kemas kini butiran untuk titik data yang disimpan ini.",
+            "labels": {
+                "name": "Nama Metrik *",
+                "value": "Nilai *",
+                "unit": "Unit",
+                "year": "Tahun",
+                "source": "Sumber"
+            },
+            "placeholders": {
+                "name": "cth., Jumlah Pelepasan Skop 1",
+                "value": "cth., 12500",
+                "unit": "cth., tCO2e",
+                "source": "cth., Laporan Audit 2024"
+            }
+        },
+        "alerts": {
+            "delete_confirm": "Adakah anda pasti mahu memadam metrik ini? Tindakan ini tidak boleh dibatalkan.",
+            "delete_fail": "Tidak dapat memadam metrik.",
+            "save_fail": "Tidak dapat menyimpan metrik."
+        }
+    },
+    "reports": {
+        "title": "Perpustakaan Laporan",
+        "subtitle": "Lihat, muat turun, và pantau status pengesahan semua laporan kelestarian yang dijana.",
+        "create_button": "Cipta Laporan Baru",
+        "table": {
+            "title": "Semua Laporan",
+            "search_placeholder": "Cari mengikut nama laporan atau rangka kerja...",
+            "columns": {
+                "name": "Nama Laporan",
+                "framework": "Rangka Kerja",
+                "period": "Tempoh Pelaporan",
+                "status": "Status Pengesahan",
+                "actions": "Tindakan"
+            },
+            "generated": "Dijana",
+            "untitled": "Laporan Tanpa Tajuk",
+            "empty": {
+                "title": "Tiada Laporan Dijumpai",
+                "search_desc": "Tiada laporan sepadan dengan carian anda.",
+                "initial_desc": "Anda belum menjana sebarang laporan akhir lagi.",
+                "cta": "Mula Laporan Pertama"
+            }
+        },
+        "status": {
+            "approved": "Diluluskan",
+            "revision": "Perlu Semakan",
+            "review": "Dalam Semakan",
+            "draft": "Draf / Lokal"
+        },
+        "alerts": {
+            "delete_confirm": "Adakah anda pasti mahu memadam laporan ini? Tindakan ini tidak boleh dibatalkan.",
+            "delete_fail": "Tidak dapat memadam laporan.",
+            "download_fail": "Ralat berlaku semasa menjana PDF. Sila cuba lagi."
+        }
+    },
+    "surveys": {
+        "title": "Repositori Tinjauan",
+        "subtitle": "Urus draf anda và lihat penilaian materialiti terdahulu.",
+        "create_button": "Cipta Tinjauan Baru",
+        "filter_label": "Tapis Mengikut:",
+        "filters": {
+            "year": "Tahun Semasa",
+            "completed": "Selesai",
+            "drafts": "Draf"
+        },
+        "search_placeholder": "Cari tinjauan mengikut tajuk...",
+        "empty": {
+            "title": "Tiada tinjauan dijumpai",
+            "description": "Anda belum mencipta sebarang tinjauan lagi. Klik butang di atas untuk memulakan penilaian materialiti pertama anda."
+        },
+        "card": {
+            "created": "Dicipta",
+            "responded": "Telah Maklum Balas",
+            "participants": "Peserta",
+            "draft_status": "Draf menunggu penyelesaian",
+            "edit_draft": "Edit Draf",
+            "view_details": "Lihat Butiran"
+        },
+        "footer": {
+            "return": "Kembali ke Papan Pemuka"
+        },
+        "alerts": {
+            "delete_confirm": "Adakah anda pasti mahu memadam draf ini?"
+        }
+    },
+    "survey_details": {
+        "back_to_repo": "Kembali ke Repositori",
+        "title": "Butiran Tinjauan",
+        "not_found": {
+            "title": "Tinjauan Tidak Dijumpai",
+            "description": "Kami tidak dapat mencari butiran untuk tinjauan ini.",
+            "button": "Kembali"
+        },
+        "meta": {
+            "active": "Aktif",
+            "start": "Mula",
+            "end": "Tamat",
+            "download_btn": "Muat Turun Keputusan Penuh"
+        },
+        "stakeholders": {
+            "title": "Maklum Balas Pihak Berkepentingan",
+            "subtitle": "Semak kedudukan materialiti individu và komen.",
+            "search_placeholder": "Cari mengikut nama atau emel...",
+            "columns": {
+                "participant": "Peserta",
+                "category": "Kategori",
+                "relation": "Hubungan",
+                "status": "Status"
+            },
+            "status_responded": "Telah Maklum Balas",
+            "status_awaiting": "Menunggu",
+            "uncategorized": "Tanpa Kategori",
+            "prioritization": "Keutamaan Topik",
+            "comments": "Komen Tambahan",
+            "no_comments": "Tiada komen tambahan diberikan.",
+            "waiting_desc": "Pihak berkepentingan ini telah menerima tinjauan tetapi belum menghantar maklum balas.",
+            "empty_list": "Tiada pihak berkepentingan ditambah ke tinjauan ini."
+        }
+    },
+    "create_survey": {
+        "title": "Persediaan Tinjauan",
+        "subtitle": "Konfigurasi peserta và jadualkan penilaian materialiti anda.",
+        "stepper": {
+            "step1_title": "Peserta",
+            "step1_desc": "Tambah pihak berkepentingan dalaman & luaran",
+            "step2_title": "Jadual",
+            "step2_desc": "Tetapkan tarikh & peringatan automatik"
+        },
+        "form": {
+            "title": "Tambah Peserta Baru",
+            "description": "Masukkan butiran pihak berkepentingan secara manual di bawah.",
+            "bulk_upload": "Muat Naik Pukal CSV",
+            "label_name": "Nama Penuh *",
+            "placeholder_name": "cth. Jane Doe",
+            "label_email": "Alamat Emel *",
+            "placeholder_email": "nama@syarikat.com",
+            "label_org": "Organisasi *",
+            "placeholder_org": "cth. RecyGlo",
+            "label_role": "Peranan Kerja *",
+            "placeholder_role": "cth. Ketua Kelestarian",
+            "label_category": "Kategori Pihak Berkepentingan *",
+            "placeholder_category": "Pilih kategori...",
+            "label_classification": "Klasifikasi",
+            "classification_auto": "Ditetapkan secara automatik berdasarkan kategori",
+            "internal": "Pihak Berkepentingan Dalaman",
+            "external": "Pihak Berkepentingan Luaran",
+            "add_button": "Tambah Peserta ke Senarai"
+        },
+        "roster": {
+            "title": "Senarai Peserta",
+            "added_count": "Ditambah",
+            "empty_title": "Tiada peserta ditambah lagi",
+            "empty_desc": "Gunakan borang di atas untuk menambah pihak berkepentingan atau muat naik fail CSV secara pukal."
+        },
+        "actions": {
+            "cancel": "Batal & Kembali",
+            "continue": "Teruskan ke Jadual",
+            "saving": "Menyimpan..."
+        },
+        "alerts": {
+            "fill_required": "Sila isi semua ruangan yang wajib",
+            "add_one": "Sila tambah sekurang-kurangnya satu pihak berkepentingan.",
+            "save_error": "Ralat: Tidak dapat menyimpan pihak berkepentingan."
+        }
+    },
+    "schedule": {
+        "title": "Jadual & Lancar",
+        "subtitle": "Sesuaikan jemputan emel và lancarkan penilaian materialiti anda.",
+        "stepper": {
+            "step1_title": "Peserta",
+            "step1_desc": "Dalaman & luaran telah ditambah",
+            "step2_title": "Jadual",
+            "step2_desc": "Tetapkan tarikh & jemputan"
+        },
+        "config": {
+            "title": "Konfigurasi Emel",
+            "description": "Peribadikan emel yang akan diterima oleh pihak berkepentingan anda.",
+            "label_subject": "Subjek Emel *",
+            "label_headline": "Tajuk Utama Emel *",
+            "label_body": "Kandungan Isi Emel *",
+            "default_subject": "Jemputan untuk Menyertai: Tinjauan Materialiti ESG RecyGlo",
+            "default_headline": "Suara Anda Penting: Bantu Tetapkan Keutamaan Kelestarian Kami",
+            "default_body": "Di RecyGlo, kami berbangga mempunyai anda sebagai salah satu pihak berkepentingan utama kami. Sebagai sebahagian daripada proses pelaporan kelestarian kami, kami menghubungi anda untuk mengumpul pandangan anda tentang topik kelestarian utama yang harus kami laporkan.\n\nIni akan membantu kami bukan sahaja menghasilkan laporan yang lebih baik tetapi juga menjadi syarikat yang lebih lestari dengan menumpukan perhatian kepada isu-isu yang paling penting!\n\nSila beritahu kami pendapat anda dengan menyertai tinjauan singkat ini."
+        },
+        "preview": {
+            "title": "Pratonton Langsung",
+            "from": "Daripada:",
+            "sender": "Pasukan Kelestarian RecyGlo",
+            "subject": "Subjek:",
+            "no_subject": "(Tiada Subjek)",
+            "no_headline": "Tajuk utama akan muncul di sini",
+            "no_content": "Kandungan emel anda akan muncul di sini...",
+            "button": "Ambil Tinjauan"
+        },
+        "actions": {
+            "back": "Kembali ke Peserta",
+            "launch": "Lancharkan Tinjauan",
+            "launching": "Melancarkan Tinjauan...",
+            "success": "Tinjauan berjaya dilancarkan!",
+            "error": "Ralat: Tidak dapat melancarkan tinjauan.",
+            "fill_required": "Sila isi semua ruangan emel."
+        }
+    },
+    "framework_selection": {
+        "back_btn": "Kembali ke Papan Pemuka",
+        "title": "Pilih Rangka Kerja Pelaporan",
+        "subtitle": "Rangka kerja menentukan bagaimana data kelestarian anda disusun và didedahkan. Pilih standard yang paling sesuai dengan keperluan kawal selia organisasi và jangkaan pihak berkepentingan anda.",
+        "gri": {
+            "badge": "Standard Industri",
+            "title": "Standard GRI",
+            "description": "Global Reporting Initiative (GRI) menyediakan standard yang paling banyak digunakan di dunia untuk pelaporan kelestarian. Terbaik untuk syarikat yang ingin melapor pelbagai kesan ekonomi, alam sekitar, và sosial.",
+            "action": "Pilih Rangka Kerja GRI"
+        },
+        "sasb": {
+            "badge": "Fokus Pelabur",
+            "title": "Standard SASB",
+            "description": "Sustainability Accounting Standards Board (SASB) membimbing pendedahan maklumat kelestarian yang material secara kewangan. Terbaik untuk menyampaikan risiko và peluang ESG terus kepada pelabur.",
+            "action": "Pilih Rangka Kerja SASB"
+        }
+    },
+    "gri_intro": {
+        "back_btn": "Kembali ke Rangka Kerja",
+        "badge": "Kemas Kini 2021",
+        "title": "Global Reporting Initiative (GRI)",
+        "description": "Asas untuk pelaporan kelestarian yang komprehensif, direka untuk membantu organisasi bertanggungjawab atas kesan mereka.",
+        "benefits": [
+            "Membantu anda menyampaikan kesan anda terhadap isu kelestarian utama dengan pelbagai pihak berkepentingan.",
+            "Boleh diguna pakai di semua industri, negara, saiz syarikat, firma awam và swasta.",
+            "Standard pertama và yang paling luas diterima pakai untuk pelaporan kelestarian di peringkat global."
+        ],
+        "action_btn": "Mulakan Persediaan GRI"
+    },
+    "report_setup": {
+        "step_count": "Langkah 1 Persediaan",
+        "title": "Konfigurasi Laporan {{framework}} Anda",
+        "subtitle": "Mari kita tetapkan asas pendedahan kelestarian anda.",
+        "sections": {
+            "structure": "1. Struktur Laporan",
+            "details": "2. Butiran Teras",
+            "compliance": "3. Pematuhan GRI"
+        },
+        "types": {
+            "standard_title": "Laporan Standard",
+            "standard_desc": "Pendedahan kelestarian organisasi tunggal untuk pematuhan standard.",
+            "entity_title": "Laporan Entiti",
+            "entity_desc": "Penyatuan pelbagai entiti atau anak syarikat untuk rangkaian perusahaan.",
+            "upgrade": "Naik Taraf"
+        },
+        "fields": {
+            "name_label": "Apakah nama yang ingin diberikan kepada laporan ini?",
+            "name_placeholder": "cth., Laporan Kelestarian Tahunan 2025",
+            "period_label": "Tempoh Pelaporan",
+            "period_start": "Mula",
+            "period_end": "Tamat"
+        },
+        "compliance": {
+            "required": "Wajib",
+            "in_accordance_title": "Secara Selaras (In Accordance)",
+            "in_accordance_desc": "Memberikan gambaran komprehensif tentang kesan ketara. Memerlukan pematuhan dengan semua keperluan pelaporan GRI.",
+            "reference_title": "Rujukan GRI (GRI Reference)",
+            "reference_desc": "Melapor dengan rujukan kepada standard tertentu. Ideal jika anda hanya mahu menggunakan metrik terpilih untuk topik tertentu.",
+            "none_title": "Tiada Pematuhan",
+            "none_desc": "Semak và lapor terhadap metrik GRI secara dalaman tanpa mematuhi keperluan pematuhan rasmi secara ketat."
+        },
+        "floating_bar": {
+            "incomplete": "Lengkapkan semua ruangan untuk meneruskan.",
+            "ready": "Sedia untuk mencipta laporan.",
+            "create_btn": "Cipta Laporan",
+            "loading": "Mencipta Laporan..."
+        },
+        "alerts": {
+            "fill_required": "Sila lengkapkan semua ruangan yang wajib.",
+            "invalid_period": "Tempoh pelaporan tidak sah. Tarikh 'Mula' mestilah sebelum tarikh 'Tamat'.",
+            "select_compliance": "Sila pilih tahap pematuhan GRI.",
+            "failed": "Gagal mengkonfigurasi và mencipta laporan."
+        }
+    },
+    "report_info": {
+        "guidebook_title": "Buku Panduan {{framework}}",
+        "main_title": "Asas Rangka Kerja",
+        "slide_counter": "Slaid {{current}} daripada {{total}}",
+        "buttons": {
+            "previous": "Sebelumnya",
+            "next": "Seterusnya",
+            "back": "Kembali",
+            "continue": "Teruskan ke Langkah Seterusnya",
+            "next_step_mobile": "Langkah Seterusnya"
+        },
+        "gri_slides": [{
+            "title": "Pengenalan kepada Global Reporting Initiative (GRI) 2021",
+            "content": "Standard GRI membolehkan mana-mana organisasi — besar atau kecil, swasta atau awam — untuk memahami và melaporkan kesan mereka terhadap ekonomi, alam sekitar, và manusia dengan cara yang boleh dibandingkan và dipercayai, seterusnya meningkatkan ketelusan mengenai sumbangan mereka kepada pembangunan lestari."
+        }]
+    },
+    "disclosure_selection": {
+        "step_label": "Langkah 2",
+        "title_sasb": "Pilih Pendedahan SASB",
+        "title_gri": "Pilih Pendedahan",
+        "subtitle_sasb": "Semua pendedahan yang relevan dengan profil materialiti anda telah disusun di bawah.",
+        "subtitle_gri": "Pilih topik và standard khusus yang ingin anda masukkan dalam laporan ini.",
+        "actions": {
+            "select_all": "Pilih Semua",
+            "clear_all": "Kosongkan Semua",
+            "items_selected": "{{count}} item dipilih",
+            "back": "Kembali",
+            "continue": "Teruskan"
+        },
+        "sasb": {
+            "empty": "Tiada data SASB dijumpai untuk industri yang anda pilih."
+        },
+        "gri": {
+            "universal_title": "Standard Universal",
+            "universal_desc": "Keperluan pelaporan asas",
+            "universal_empty": "Tiada standard universal tersedia.",
+            "topic_title": "Standard Topik",
+            "topic_desc": "Kesan ekonomi, alam sekitar & sosial yang khusus",
+            "topic_empty": "Tiada standard topik tersedia."
+        },
+        "alerts": {
+            "none_selected": "Anda belum memilih sebarang pendedahan. Adakah anda pasti mahu meneruskan?"
+        }
+    },
+    "data_entry": {
+        "sidebar": {
+            "title": "Kandungan Laporan",
+            "metrics_selected": "{{count}} Metrik Dipilih",
+            "sasb_title": "Standard SASB",
+            "universal_title": "Standard Universal",
+            "topic_title": "Standard Topik"
+        },
+        "main": {
+            "metric_label": "Metrik",
+            "guidance_title": "Panduan Rasmi {{framework}}",
+            "no_guidance": "Tiada panduan pelaporan khusus diberikan untuk pendedahan ini. Sila rujuk amalan rangka kerja standard.",
+            "requirement_label": "Keperluan",
+            "placeholder": "Draft maklum balas anda di sini...",
+            "autosave": "Simpan automatik diaktifkan",
+            "saving_status": "Menyimpan kemajuan...",
+            "btn_continue": "Simpan & Teruskan",
+            "btn_finish": "Selesai & Semak",
+            "empty_title": "Ruang Kerja Sedia",
+            "empty_desc": "Pilih item dari garis masa kiri untuk mula merangka pendedahan anda."
+        },
+        "alerts": {
+            "save_failed": "Gagal menyimpan maklum balas anda! Sila periksa sambungan anda."
+        }
+    },
+    "report_design": {
+        "badge": "Penjenamaan & Reka Bentuk",
+        "title": "Sesuaikan Kulit Laporan Anda",
+        "subtitle": "Muat naik logo syarikat, pilih imej kulit yang menarik, và pilih susun atur untuk menonjolkan laporan anda.",
+        "sections": {
+            "logo_title": "Muat Naik Logo Syarikat",
+            "logo_placeholder": "Klik untuk semak atau seret & lepas",
+            "logo_hint": "PNG, JPG, atau SVG (maks. 5MB)",
+            "logo_uploading": "Memuat naik logo...",
+            "logo_change": "Tukar Logo",
+            "cover_title": "Pilih Imej Kulit",
+            "cover_upload": "Muat Naik Imej Sendiri",
+            "layout_title": "Pilih Susun Atur Kulit"
+        },
+        "mock": {
+            "report_title": "Laporan Kelestarian",
+            "company_placeholder": "Nama Syarikat"
+        },
+        "actions": {
+            "back": "Kembali",
+            "save_continue": "Simpan & Teruskan",
+            "next_step": "Langkah Seterusnya",
+            "saving": "Menyimpan..."
+        },
+        "alerts": {
+            "select_cover": "Sila pilih atau muat naik imej kulit."
+        }
+    },
+    "report_content": {
+        "badge": "Struktur Dokumen",
+        "title": "Konfigurasi Kandungan Laporan",
+        "subtitle": "Tetapkan bahagian pengenalan laporan kelestarian anda sebelum menjana pratonton akhir.",
+        "executive_intro": {
+            "title": "Pengenalan Eksekutif",
+            "description": "Masukkan kenyataan pembukaan daripada CEO atau Ketua Kelestarian anda untuk menetapkan konteks laporan.",
+            "toggle_on": "Hidup",
+            "toggle_off": "Mati"
+        },
+        "editor": {
+            "label": "Kandungan Pengenalan",
+            "placeholder": "cth., Selamat datang ke Laporan Kelestarian 2025 kami. Tahun ini, kami telah mencapai kemajuan ketara dalam komitmen kami untuk...",
+            "word_count": "{{count}} patah perkataan",
+            "drafting": "Merangka..."
+        },
+        "actions": {
+            "back": "Kembali",
+            "continue": "Teruskan ke Pratonton",
+            "preview_mobile": "Pratonton",
+            "generating": "Menjana..."
+        },
+        "alerts": {
+            "save_failed": "Gagal menyimpan konfigurasi kandungan."
+        }
+    },
+    "report_preview": {
+        "loading": {
+            "title": "Menjana Dokumen",
+            "desc": "Menyusun data kelestarian anda ke dalam format PDF..."
+        },
+        "sidebar": {
+            "back_btn": "Kembali ke Editor",
+            "title": "Pratonton Dokumen",
+            "status_badge": "Status Draf",
+            "info_title": "Laporan Tanpa Tajuk",
+            "info_desc": "Semak PDF yang dijana. Setelah anda berpuas hati dengan susun atur và kandungan, anda boleh memuat turunnya atau menghantarnya terus kepada pihak berkepentingan untuk pengesahan akhir.",
+            "download_btn": "Muat Turun Salinan Lokal",
+            "preparing_pdf": "Menyediakan PDF...",
+            "validate_btn": "Mohon Pengesahan"
+        },
+        "dialog": {
+            "success_title": "Permintaan Dihantar!",
+            "success_desc": "Permintaan pengesahan telah berjaya dihantar kepada penyemak.",
+            "title": "Mohon Pengesahan",
+            "description": "Hantar pautan selamat kepada penyemak supaya mereka boleh meluluskan kandungan laporan ini.",
+            "email_label": "Alamat Emel Penyemak",
+            "email_placeholder": "cth., auditor@syarikat.com",
+            "cancel": "Batal",
+            "send": "Hantar Permintaan",
+            "sending": "Menghantar..."
+        },
+        "alerts": {
+            "invalid_email": "Sila masukkan alamat emel yang sah.",
+            "send_fail": "Gagal menghantar permintaan pengesahan."
+        }
+    },
+    "sasb_intro": {
+        "back_btn": "Kembali ke Rangka Kerja",
+        "badge": "Standard",
+        "title": "Sustainability Accounting Standards Board (SASB)",
+        "description": "Standard untuk mendedahkan maklumat kelestarian material kewangan kepada pelabur dalam format yang kos-efektif và berguna untuk keputusan.",
+        "benefits": [
+            "Fokus secara eksplisit pada topik kelestarian material kewangan untuk pelabur và pemegang saham.",
+            "Menyediakan standard pendedahan khusus industri yang disesuaikan dengan sektor anda.",
+            "Membantu syarikat menyampaikan risiko ESG và peluang pertumbuhan dengan jelas và berkesan."
+        ],
+        "action_btn": "Mulakan Persediaan SASB"
+    }
+}
