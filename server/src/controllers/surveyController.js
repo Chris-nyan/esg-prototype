@@ -144,18 +144,18 @@ exports.getAiSuggestions = async(req, res) => {
 };
 // Function: Create survey ensuring AI topics are saved to DB first
 exports.createSurveyFromTopics = async(req, res) => {
-    const { selectedTopics, industryName, framework } = req.body;
+    // 🔥 ADD 'status' TO THE DESTRUCTURING HERE
+    const { selectedTopics, industryName, framework, status } = req.body;
 
     if (!industryName || !selectedTopics) {
         return res.status(400).json({ error: "Missing required fields" });
     }
 
-    const adminId = "cmmtzforw0000ko9qk1nv5fem";
+    // Ensure you use the logged-in user's ID if available, otherwise fallback
+    const adminId = (req.user && req.user.id) ? req.user.id : "cmmtzforw0000ko9qk1nv5fem";
 
     try {
         const newSurvey = await prisma.$transaction(async(tx) => {
-
-            // ✅ 1. CREATE / GET INDUSTRY FIRST
             const industry = await tx.industry.upsert({
                 where: { name: industryName },
                 update: {},
@@ -163,10 +163,7 @@ exports.createSurveyFromTopics = async(req, res) => {
             });
 
             const topicLinks = [];
-
             for (const item of selectedTopics) {
-
-                // ✅ 2. UPSERT TOPIC
                 const topic = await tx.topic.upsert({
                     where: {
                         title_industryId: {
@@ -177,31 +174,22 @@ exports.createSurveyFromTopics = async(req, res) => {
                     update: {},
                     create: {
                         title: item.title,
-                        description: "",
-                        framework: (framework || 'gri').toLowerCase() === 'all' ?
-                            'gri' :
-                            (framework || 'gri').toLowerCase(),
-                        dataRequirements: "",
+                        framework: (framework || 'gri').toLowerCase(),
                         category: item.category || "Social",
                         industryId: industry.id
                     }
                 });
-
                 topicLinks.push(topic.id);
             }
 
-            // ✅ 3. CREATE SURVEY
             return await tx.survey.create({
                 data: {
-                    title: `Materiality Assessment ${new Date().getFullYear()}`,
-                    status: "draft",
+                    title: `Self-Assessed Materiality ${new Date().getFullYear()}`,
+                    // 🔥 USE THE STATUS FROM REQ.BODY OR DEFAULT TO DRAFT
+                    status: status || "draft",
                     framework: framework,
-                    user: { connect: { id: adminId } },
-
-                    industry: {
-                        connect: { id: industry.id }
-                    },
-
+                    userId: adminId,
+                    industryId: industry.id,
                     topics: {
                         create: topicLinks.map((id, index) => ({
                             topicId: id,
@@ -213,9 +201,7 @@ exports.createSurveyFromTopics = async(req, res) => {
         });
 
         res.status(201).json(newSurvey);
-
     } catch (error) {
-        console.error("CREATE SURVEY ERROR:");
         console.error(error);
         res.status(500).json({ error: error.message });
     }

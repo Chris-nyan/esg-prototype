@@ -71,22 +71,56 @@ exports.updateReportDesign = async(req, res) => {
  * Save Disclosure Response (Upsert logic)
  */
 exports.saveDisclosureResponse = async(req, res) => {
-    // 🔥 THE FIX: Grab 'id' from the URL params and assign it to reportId
-    const { id: reportId } = req.params;
-    const { disclosureId, answer } = req.body;
+    const reportId = req.params.id;
+    const body = req.body;
 
     try {
-        const response = await prisma.disclosureResponse.upsert({
+        // 1. Determine Omission Status
+        let omissionStatus = false;
+        if (body.isOmitted === true) {
+            omissionStatus = true;
+        }
+
+        // 2. Determine Answer
+        let finalAnswer = "";
+        if (omissionStatus === true) {
+            finalAnswer = null;
+        } else if (body.answer !== undefined) {
+            finalAnswer = body.answer;
+        }
+
+        // 3. Determine Reason and Status
+        const finalReason = omissionStatus ? body.reason : null;
+        const statusFlag = body.isCompleted === true ? true : false;
+
+        // 4. Database Call
+        const result = await prisma.disclosureResponse.upsert({
             where: {
-                reportId_disclosureId: { reportId, disclosureId }
+                reportId_disclosureId: {
+                    reportId: reportId,
+                    disclosureId: body.disclosureId
+                }
             },
-            update: { answer },
-            create: { reportId, disclosureId, answer }
+            update: {
+                answer: finalAnswer,
+                isOmitted: omissionStatus,
+                omissionReason: finalReason,
+                isCompleted: statusFlag
+            },
+            create: {
+                reportId: reportId,
+                disclosureId: body.disclosureId,
+                answer: finalAnswer,
+                isOmitted: omissionStatus,
+                omissionReason: finalReason,
+                isCompleted: statusFlag
+            }
         });
-        res.json(response);
+
+        return res.status(200).json(result);
     } catch (error) {
-        console.error("Database save error:", error); // This will now log in your terminal if it fails!
-        res.status(500).json({ error: "Failed to save response" });
+        console.error("SAVE_ERROR:", error);
+        return res.status(500).json({ error: "Internal Server Error" });
     }
 };
 
@@ -469,7 +503,15 @@ exports.getAllReports = async(req, res) => {
     try {
         const reports = await prisma.report.findMany({
             orderBy: {
-                createdAt: 'desc' // Shows the newest reports at the top
+                createdAt: 'desc'
+            },
+            include: {
+                // ADD THIS: This ensures evidence data is sent to the table
+                responses: {
+                    select: {
+                        evidenceUrls: true
+                    }
+                }
             }
         });
 
@@ -502,5 +544,170 @@ exports.deleteReport = async(req, res) => {
     } catch (error) {
         console.error("Error deleting report:", error);
         res.status(500).json({ error: "Failed to delete report" });
+    }
+};
+
+// 1. Send request to colleague (Authenticated)
+exports.requestDataFromStakeholder = async(req, res) => {
+    try {
+        const { id: reportId } = req.params;
+        const { disclosureId, email, message } = req.body;
+
+        const token = crypto.randomBytes(32).toString("hex");
+        const expiresAt = new Date();
+        expiresAt.setDate(expiresAt.getDate() + 7); // 7 days expiry
+
+        await prisma.collaborationRequest.create({
+            data: {
+                token,
+                reportId,
+                disclosureId,
+                recipientEmail: email,
+                message,
+                expiresAt
+            }
+        });
+
+        const requestLink = `${process.env.CLIENT_URL}/public/respond/${token}`;
+
+        await transporter.sendMail({
+            from: process.env.EMAIL_FROM,
+            to: email,
+            subject: `Data Request: ${disclosureId}`,
+            html: `
+                <div style="font-family: sans-serif; padding: 20px;">
+                    <h2>Data Request for Sustainability Report</h2>
+                    <p>You have been requested to provide data for disclosure: <b>${disclosureId}</b></p>
+                    <p><b>Message:</b> ${message || "No message provided."}</p>
+                    <a href="${requestLink}" style="padding: 10px 20px; background: #2563eb; color: white; text-decoration: none; border-radius: 5px;">Provide Information</a>
+                </div>
+            `
+        });
+
+        res.json({ success: true });
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({ error: "Failed to send request" });
+    }
+};
+
+// 2. Get request info for public page (Public)
+exports.getCollaborationDetails = async(req, res) => {
+    try {
+        const { token } = req.params;
+        const request = await prisma.collaborationRequest.findUnique({
+            where: { token },
+            include: { report: true }
+        });
+
+        if (!request || request.expiresAt < new Date()) {
+            return res.status(404).json({ error: "Request expired or not found" });
+        }
+
+        res.json({
+            disclosureId: request.disclosureId,
+            reportName: request.report.name,
+            message: request.message,
+            framework: request.report.framework
+        });
+    } catch (error) {
+        res.status(500).json({ error: "Server error" });
+    }
+};
+
+// 3. Save stakeholder response (Public)
+exports.submitCollaborationResponse = async(req, res) => {
+    try {
+        const { token } = req.params;
+        const { answer } = req.body;
+
+        const request = await prisma.collaborationRequest.findUnique({
+            where: { token }
+        });
+
+        if (!request) return res.status(404).json({ error: "Invalid token" });
+
+        // Save directly to the report's responses
+        await prisma.disclosureResponse.upsert({
+            where: {
+                reportId_disclosureId: {
+                    reportId: request.reportId,
+                    disclosureId: request.disclosureId
+                }
+            },
+            update: { answer, isCompleted: true },
+            create: {
+                reportId: request.reportId,
+                disclosureId: request.disclosureId,
+                answer,
+                isCompleted: true
+            }
+        });
+
+        // Cleanup: Remove the token after successful submission
+        await prisma.collaborationRequest.delete({ where: { token } });
+
+        res.json({ success: true });
+    } catch (error) {
+        res.status(500).json({ error: "Failed to submit response" });
+    }
+};
+
+exports.addEvidence = async(req, res) => {
+    const { id: reportId } = req.params;
+    const { disclosureId, evidenceUrl } = req.body;
+
+    try {
+        // Find the specific response or create it if it doesn't exist
+        const updatedResponse = await prisma.disclosureResponse.upsert({
+            where: {
+                reportId_disclosureId: { reportId, disclosureId }
+            },
+            update: {
+                evidenceUrls: {
+                    push: evidenceUrl // Prisma array push for Postgres
+                }
+            },
+            create: {
+                reportId,
+                disclosureId,
+                evidenceUrls: [evidenceUrl],
+                isCompleted: false // Keeping it false until user finishes text
+            }
+        });
+
+        res.json(updatedResponse);
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({ error: "Failed to save evidence URL to database" });
+    }
+};
+
+exports.saveOmission = async(req, res) => {
+    const { id: reportId } = req.params;
+    const { disclosureId, reason, isOmitted } = req.body;
+
+    try {
+        const response = await prisma.disclosureResponse.upsert({
+            where: {
+                reportId_disclosureId: { reportId, disclosureId }
+            },
+            update: {
+                isOmitted: isOmitted,
+                omissionReason: reason,
+                answer: null, // Clear the answer if it's being omitted
+                isCompleted: true
+            },
+            create: {
+                reportId,
+                disclosureId,
+                isOmitted: isOmitted,
+                omissionReason: reason,
+                isCompleted: true
+            }
+        });
+        res.json(response);
+    } catch (error) {
+        res.status(500).json({ error: "Failed to save omission" });
     }
 };

@@ -18,6 +18,9 @@ router.get("/upload-url", reportController.getUploadUrl);
 // Public validation access (Must be above /:id)
 router.get("/validate/:token", reportController.getReportByValidationAccess);
 
+// NEW: Collaboration Public Access
+router.get("/collab/:token", reportController.getCollaborationDetails);
+router.post("/collab/:token/respond", reportController.submitCollaborationResponse);
 
 // ==========================================
 // 2. DYNAMIC ID ROUTES (Must go LAST)
@@ -40,5 +43,14 @@ router.post("/:id/responses", reportController.saveDisclosureResponse);
 // Validation Workflow
 router.post("/:id/send-validation", reportController.sendReportForValidation);
 router.post("/:id/submit-validation", reportController.submitReportValidation);
+
+// NEW: Request Data from Colleague
+router.post("/:id/request-data", reportController.requestDataFromStakeholder);
+
+// Add evidence to a specific disclosure response
+router.post("/:id/evidence", reportController.addEvidence);
+
+// Add this to your dynamic ID routes section
+router.post("/:id/omissions", reportController.saveOmission);
 
 module.exports = router;

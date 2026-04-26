@@ -28,6 +28,7 @@ import ReportPreviewPage from './pages/ReportPreviewPage';
 import ValidateReportPage from './pages/ValidateReportPage';
 import SasbIntroductionPage from "./pages/SasbIntroductionPage";
 import AllReportsPage from './pages/AllReportsPage';
+import ExternalResponsePage from './pages/ExternalResponsePage'; // Import the new external response page
 
 // This is a simple protected route component
 const ProtectedRoute = ({ children }) => {
@@ -48,6 +49,8 @@ function App() {
         <Route path="/login" element={<LoginPage />} />
         <Route path="/survey/:accessToken" element={<PublicSurveyPage />} /> {/* This is the new public route */}
         <Route path="/validate-report/:token" element={<ValidateReportPage />} />
+        // Public route (Recipient clicks link in email)
+        <Route path="/public/respond/:token" element={<ExternalResponsePage />} />
 
         {/* --- Protected Routes (for admins) --- */}
         <Route

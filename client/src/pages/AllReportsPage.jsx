@@ -185,6 +185,7 @@ const AllReportsPage = () => {
                   <TableHead className="font-bold text-slate-500 uppercase tracking-wider text-xs">{t('reports.table.columns.framework')}</TableHead>
                   <TableHead className="font-bold text-slate-500 uppercase tracking-wider text-xs">{t('reports.table.columns.period')}</TableHead>
                   <TableHead className="font-bold text-slate-500 uppercase tracking-wider text-xs">{t('reports.table.columns.status')}</TableHead>
+                  <TableHead className="font-bold text-slate-500 uppercase tracking-wider text-xs">Evidence</TableHead> {/* New Column */}
                   <TableHead className="font-bold text-slate-500 uppercase tracking-wider text-xs text-right pr-6">{t('reports.table.columns.actions')}</TableHead>
                 </TableRow>
               </TableHeader>
@@ -228,6 +229,20 @@ const AllReportsPage = () => {
                       
                       <TableCell>
                         {renderStatusBadge(report.validationStatus || report.status)}
+                      </TableCell>
+
+                      <TableCell>
+                        <div className="flex flex-wrap gap-1">
+                          {/* Calculate total evidence files across all responses in this report */}
+                          {report.responses?.some(r => r.evidenceUrls?.length > 0) ? (
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[10px] font-bold">
+                              <FileText className="h-3 w-3" />
+                              {report.responses.reduce((acc, r) => acc + (r.evidenceUrls?.length || 0), 0)} Files
+                            </span>
+                          ) : (
+                            <span className="text-slate-400 text-[10px]">No Evidence</span>
+                          )}
+                        </div>
                       </TableCell>
                       
                       <TableCell className="text-right pr-4">

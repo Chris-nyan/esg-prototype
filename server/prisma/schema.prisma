@@ -154,6 +154,8 @@ model Report {
   updatedAt DateTime @updatedAt
 
   responses DisclosureResponse[]
+
+  collaborationRequests CollaborationRequest[] // Add for collaboration
 }
 
 
@@ -173,6 +175,9 @@ model DisclosureResponse {
   
   // Links to uploaded files (Evidence)
   evidenceUrls String[] 
+
+  isOmitted      Boolean  @default(false)
+  omissionReason String?  @db.Text
   
   // For internal collaboration/comments
   comments     String?  @db.Text
@@ -180,4 +185,17 @@ model DisclosureResponse {
   updatedAt    DateTime @updatedAt
 
   @@unique([reportId, disclosureId])
+}
+
+// Add this model to your schema
+model CollaborationRequest {
+  id             String   @id @default(cuid())
+  token          String   @unique
+  reportId       String
+  disclosureId   String
+  recipientEmail String
+  message        String?  @db.Text
+  report         Report   @relation(fields: [reportId], references: [id], onDelete: Cascade)
+  createdAt      DateTime @default(now())
+  expiresAt      DateTime
 }

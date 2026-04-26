@@ -493,6 +493,8 @@ const SurveyDashboardPage = () => {
             <Button variant="outline" className="w-full border-slate-200 text-slate-700 font-semibold rounded-xl h-11" onClick={() => {
               setIsProfileChangedDialogOpen(false);
               navigate(`/app/report/${surveyDetails.id}`);
+              // Inside SurveyDashboardPage.jsx
+              // navigate(`/app/report/${surveyDetails.id}/${surveyDetails.framework}/setup/disclosures`);
             }}>
               {t("dashboard.buttons.proceed_report")}
             </Button>
