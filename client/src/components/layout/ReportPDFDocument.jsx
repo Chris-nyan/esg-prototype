@@ -62,10 +62,26 @@ const styles = StyleSheet.create({
     width: "35%",
     padding: 10,
     borderRight: "1px solid #e2e8f0",
-    fontSize: 10,
-    color: "#334155",
-    fontWeight: "bold",
     backgroundColor: "#f8fafc"
+  },
+  cellQuestionLabel: {
+    fontSize: 9,
+    color: "#64748b",
+    fontWeight: "bold",
+    textTransform: "uppercase",
+    marginBottom: 4
+  },
+  cellQuestionTitle: {
+    fontSize: 10,
+    color: "#0f172a",
+    fontWeight: "bold",
+    lineHeight: 1.4
+  },
+  cellQuestionSub: {
+    fontSize: 9,
+    color: "#2563eb",
+    marginTop: 4,
+    lineHeight: 1.3
   },
   cellAnswer: {
     width: "65%",
@@ -82,7 +98,7 @@ const styles = StyleSheet.create({
   omitBox: {
     marginTop: 10,
     padding: 12,
-    backgroundColor: "#fef2f2", // Light red background
+    backgroundColor: "#fef2f2",
     border: "1px solid #fecaca",
     borderRadius: 6
   },
@@ -146,42 +162,42 @@ const styles = StyleSheet.create({
 });
 
 /* ================= HELPERS ================= */
-const formatData = (rawData = []) => {
+// 🔥 FIX: Updated formatData to properly parse your new_topic.json framework
+const formatData = (rawData = [], frameworkType = 'gri') => {
   const map = {};
   if (!rawData || !Array.isArray(rawData)) return map;
 
   rawData.forEach((row) => {
     if (!row?.id) return;
-    const originalId = String(row.id).trim();
-    let parentId = originalId;
+    const rowId = String(row.id).trim();
+    let parentId = rowId;
 
-    const isSasbFormat = originalId.includes('.');
-    if (isSasbFormat) {
-      const match = originalId.match(/^([^.]+\.\d+)/);
+    if (frameworkType === "sasb") {
+      const match = rowId.match(/^([^.]+\.\d+)/);
       if (match) parentId = match[1];
-    } else {
-      const parts = originalId.split("-");
-      parentId = parts.length > 2 ? parts.slice(0, 2).join("-") : originalId;
+    } else if (row.group !== undefined) {
+      const parts = rowId.split('-');
+      if (parts.length > 2) parentId = parts.slice(0, 2).join('-');
     }
 
     if (!map[parentId]) {
       map[parentId] = {
         id: parentId,
-        title: row.title || originalId,
+        title: row.disclosure || row.title || parentId,
         questions: []
       };
     }
 
-    const subItems = rawData.filter(r => r.id && String(r.id).trim().startsWith(parentId));
-    const isParentRow = originalId === parentId;
+    const childCount = rawData.filter(r => r.id && String(r.id).startsWith(parentId)).length;
+    const isParentRow = rowId === parentId;
 
-    if (isSasbFormat) {
-      if (isParentRow && subItems.length > 1) return; 
-      map[parentId].questions.push({ id: originalId, text: row.title || originalId });
-    } else {
-      if (!isParentRow || subItems.length === 1) {
-        map[parentId].questions.push({ id: originalId, text: row.title || originalId });
-      }
+    // Push questions ensuring we get sub-questions perfectly
+    if (!row.group || !isParentRow || childCount === 1) {
+      map[parentId].questions.push({
+        label: row.question || row.id,
+        title: row.title || row.question || row.id,
+        subQuestion: row.subQuestion || ""
+      });
     }
   });
   return map;
@@ -205,10 +221,11 @@ export default function ReportPDFDocument({
   sasbRaw = []
 }) {
   
+  // Create mapping directories
   const disclosureMap = {
-    ...formatData(universalRaw),
-    ...formatData(topicRaw),
-    ...formatData(sasbRaw)
+    ...formatData(universalRaw, 'gri'),
+    ...formatData(topicRaw, 'gri'),
+    ...formatData(sasbRaw, 'sasb')
   };
 
   const introPage = report?.introduction ? 1 : 0;
@@ -219,7 +236,6 @@ export default function ReportPDFDocument({
     disclosuresStart: 2 + introPage + 1,
   };
 
-  const layout = report?.coverLayout || "layout-1";
   const periodText = `${report?.periodFrom ? new Date(report.periodFrom).toLocaleDateString() : ""} - ${report?.periodTo ? new Date(report.periodTo).toLocaleDateString() : ""}`;
 
   return (
@@ -263,9 +279,10 @@ export default function ReportPDFDocument({
 
       {/* 4. DISCLOSURES & EVIDENCE */}
       {report?.responses?.map((r, i) => {
-        const disclosure = disclosureMap[r.disclosureId] || {
-          title: r.disclosureId,
-          questions: [{ id: r.disclosureId, text: "Reported Metric" }]
+        const disclosureId = String(r.disclosureId).trim();
+        const disclosure = disclosureMap[disclosureId] || {
+          title: disclosureId,
+          questions: [{ label: disclosureId, title: "Reported Metric", subQuestion: "" }]
         };
 
         const answers = r.answer?.split("\n\n") || [];
@@ -273,7 +290,7 @@ export default function ReportPDFDocument({
         return (
           <Page key={i} size="A4" style={styles.page} wrap>
             <Text style={styles.headerTitle}>
-              {r.disclosureId}: {disclosure.title}
+              {disclosureId}: {disclosure.title}
             </Text>
 
             {/* Response Table */}
@@ -284,15 +301,22 @@ export default function ReportPDFDocument({
               </View>
 
               {disclosure.questions.map((q, idx) => {
-                // Find if THIS specific sub-requirement was omitted
-                // We assume your report.responses array contains objects with requirementId
-                const specificResponse = report.responses.find(resp => resp.disclosureId === q.id);
-                const isOmitted = specificResponse?.isOmitted;
-                const reason = specificResponse?.omissionReason;
+                const isOmitted = r.isOmitted;
+                const reason = r.omissionReason;
 
                 return (
                   <View key={idx} style={styles.tableRow} wrap={false}>
-                    <Text style={styles.cellQuestion}>{q.id} {q.text}</Text>
+                    <View style={styles.cellQuestion}>
+                       {/* FIX: Formats the Question nicely showing the sub-question */}
+                       <Text style={styles.cellQuestionLabel}>Requirement {q.label}</Text>
+                       <Text style={styles.cellQuestionTitle}>{q.title}</Text>
+                       {q.subQuestion && (
+                         <Text style={styles.cellQuestionSub}>
+                           Breakdown: {q.subQuestion.replace(/\\n/g, ', ')}
+                         </Text>
+                       )}
+                    </View>
+
                     <View style={styles.cellAnswer}>
                       {isOmitted ? (
                         <View style={styles.omitBox}>

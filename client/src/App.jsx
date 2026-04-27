@@ -76,7 +76,7 @@ function App() {
           <Route path="/app/report/:id/:framework/setup" element={<ReportSetupPage />} />
           <Route path="/app/report/:id/:framework/setup/info" element={<ReportInfoPage />} />
          <Route path="/app/report/:id/:framework/setup/select-disclosures" element={<DisclosureSelectionPage />} />
-          <Route path="report/:id/:framework/setup/materiality" element={<DataEntryPage />} />
+          <Route path="/app/report/:id/:framework/setup/data-entry" element={<DataEntryPage />} />
           // Inside your App.js or Routes file
           <Route path="/app/report/:id/design" element={<ReportDesignPage />} />
           <Route path="report/:id/content" element={<ReportContentPage />} />

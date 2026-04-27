@@ -6,11 +6,12 @@ import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Loader2, CheckCircle2, Send, FileText, BookOpen, AlertTriangle } from 'lucide-react';
+import { cn } from "@/lib/utils";
 
-// Data Imports - Ensure these paths are 100% correct
+// 🔥 FIX 1: Updated Data Imports to match your new filenames
 import universalRaw from "../data/universal.json";
-import topicRaw from "../data/topic.json";
-import sasbRaw from "../data/sasb.json"; 
+import topicRaw from "../data/new_topic.json"; 
+import sasbRaw from "../data/sasbTopics.json"; 
 
 const ExternalResponsePage = () => {
     const { token } = useParams();
@@ -26,10 +27,7 @@ const ExternalResponsePage = () => {
             try {
                 setLoading(true);
                 const baseUrl = import.meta.env.VITE_API_URL.replace(/\/$/, "");
-                console.log("Fetching collab data for token:", token);
-                
                 const res = await axios.get(`${baseUrl}/api/reports/collab/${token}`);
-                console.log("Server Response:", res.data);
                 setRequestData(res.data);
             } catch (err) {
                 console.error("API Error:", err);
@@ -41,53 +39,71 @@ const ExternalResponsePage = () => {
         fetchData();
     }, [token]);
 
+    // 🔥 FIX 2: Updated logic to accurately extract questions & sub-questions
     const disclosureInfo = useMemo(() => {
         if (!requestData || !requestData.disclosureId) return null;
         
         const framework = requestData.framework?.toLowerCase() || 'gri';
-        const targetId = requestData.disclosureId.trim(); 
+        const targetId = String(requestData.disclosureId).trim(); 
         
-        console.log(`Searching for ID: ${targetId} in ${framework}`);
+        let rawSource = framework === 'sasb' ? sasbRaw : [...universalRaw, ...topicRaw];
 
-        let rawSource = [];
-        if (framework === 'sasb') {
-            rawSource = sasbRaw;
-        } else {
-            rawSource = [...universalRaw, ...topicRaw];
-        }
-
-        // Logic fix: Some IDs in JSON might be "2-1" but you requested "2-1"
-        // Others might be "2-1-a". We want BOTH.
+        // 1. Find all rows associated with the requested ID
         const relatedRows = rawSource.filter(row => {
             const rowId = String(row.id).trim();
-            return rowId === targetId || 
-                   rowId.startsWith(`${targetId}-`) || 
-                   rowId.startsWith(`${targetId}.`) ||
-                   rowId.startsWith(`${targetId} `);
+            if (framework === "sasb") {
+                const match = rowId.match(/^([^.]+\.\d+)/);
+                const parentId = match ? match[1] : rowId;
+                return parentId === targetId || rowId.startsWith(targetId);
+            } else {
+               const parts = rowId.split('-');
+               const parentId = parts.length > 2 ? parts.slice(0, 2).join('-') : rowId;
+               return parentId === targetId || rowId === targetId || rowId.startsWith(`${targetId}-`);
+            }
         });
 
-        console.log("Matching rows found:", relatedRows.length);
-
+        // If no matching rows are found in JSON, fallback to generic request
         if (relatedRows.length === 0) {
-            // Fallback: If no sub-questions found, just create one generic question
             return {
                 title: targetId,
                 guidance: "Please provide the requested data for this section.",
-                questions: [{ id: targetId, title: "Requested Information" }]
+                questions: [{ uid: `${targetId}_0`, label: targetId, title: "Requested Information", subQuestion: "" }]
             };
         }
 
-        const title = relatedRows.find(r => r.title && r.id === targetId)?.title || relatedRows[0].title || targetId;
+        // 2. Extract Data
+        const title = relatedRows.find(r => r.disclosure || r.title)?.disclosure || relatedRows[0].title || targetId;
         const guidance = relatedRows.find(r => r.guidance)?.guidance || "";
 
-        return { title, guidance, questions: relatedRows };
+        // 3. Map out the questions/sub-questions perfectly
+        const questions = [];
+        relatedRows.forEach((row, idx) => {
+            // Avoid mapping purely category header rows into questions
+            if (!row.group || row.id !== targetId || relatedRows.length === 1) {
+                questions.push({
+                    uid: `${targetId}_${idx}`, 
+                    label: row.question || row.id,
+                    title: row.title || row.question || row.id,
+                    subQuestion: row.subQuestion || ""
+                });
+            }
+        });
+
+        // Safety fallback if grouping stripped everything
+        if (questions.length === 0) {
+            questions.push({ uid: `${targetId}_0`, label: targetId, title: title, subQuestion: "" });
+        }
+
+        return { title, guidance, questions };
     }, [requestData]);
 
     const handleSubmit = async () => {
         setSubmitting(true);
         try {
-            const combinedAnswer = Object.entries(answers)
-                .map(([id, text]) => `[${id}]: ${text}`)
+            // Combine all answers with their corresponding labels
+            const combinedAnswer = disclosureInfo.questions
+                .filter(q => answers[q.uid] && answers[q.uid].trim() !== "")
+                .map(q => `[${q.label}]:\n${answers[q.uid]}`)
                 .join("\n\n");
             
             const baseUrl = import.meta.env.VITE_API_URL.replace(/\/$/, "");
@@ -109,7 +125,6 @@ const ExternalResponsePage = () => {
         </div>
     );
 
-    // If API worked but we couldn't even find a title/fallback
     if (error || !requestData || !disclosureInfo) return (
         <div className="h-screen flex flex-col items-center justify-center bg-white p-6 text-center">
             <AlertTriangle className="h-12 w-12 text-red-500 mb-4" />
@@ -147,10 +162,12 @@ const ExternalResponsePage = () => {
                     </CardHeader>
 
                     <CardContent className="p-8 space-y-8">
-                        <div className="p-4 bg-slate-50 rounded-xl border border-slate-100">
-                             <h4 className="text-xs font-bold text-slate-400 uppercase mb-2">Message from Requester</h4>
-                             <p className="text-slate-700 italic">"{requestData.message || 'No message provided.'}"</p>
-                        </div>
+                        {requestData.message && (
+                            <div className="p-4 bg-slate-50 rounded-xl border border-slate-100">
+                                 <h4 className="text-xs font-bold text-slate-400 uppercase mb-2">Message from Requester</h4>
+                                 <p className="text-slate-700 italic">"{requestData.message}"</p>
+                            </div>
+                        )}
 
                         {disclosureInfo.guidance && (
                             <div className="flex gap-3 p-4 bg-amber-50 border border-amber-100 rounded-xl">
@@ -159,29 +176,43 @@ const ExternalResponsePage = () => {
                             </div>
                         )}
 
-                        <div className="space-y-8">
+                        {/* 🔥 FIX 3: Renders actual questions & sub-questions */}
+                        <div className="space-y-10 pt-4">
                             {disclosureInfo.questions.map((q) => (
-                                <div key={q.id} className="space-y-3">
-                                    <label className="font-bold text-slate-800">Requirement {q.id}</label>
-                                    <p className="text-sm text-slate-500">{q.title}</p>
+                                <div key={q.uid} className="space-y-3 relative">
+                                    <div className="mb-3">
+                                        <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block mb-1">
+                                            Requirement {q.label}
+                                        </span>
+                                        <label className="text-lg font-bold text-slate-800 leading-snug">
+                                            {q.title}
+                                        </label>
+                                        {q.subQuestion && (
+                                            <p className="text-sm font-medium text-blue-600 mt-1.5 whitespace-pre-wrap leading-relaxed">
+                                                {q.subQuestion}
+                                            </p>
+                                        )}
+                                    </div>
                                     <Textarea 
                                         rows={4} 
-                                        className="rounded-xl"
+                                        className="w-full bg-slate-50 border-slate-200 focus-visible:bg-white rounded-xl p-5 min-h-[160px] shadow-inner text-base mt-2"
                                         placeholder="Enter data here..."
-                                        value={answers[q.id] || ""}
-                                        onChange={(e) => setAnswers({...answers, [q.id]: e.target.value})}
+                                        value={answers[q.uid] || ""}
+                                        onChange={(e) => setAnswers({...answers, [q.uid]: e.target.value})}
                                     />
                                 </div>
                             ))}
                         </div>
 
-                        <Button 
-                            onClick={handleSubmit} 
-                            disabled={submitting || Object.values(answers).filter(v => v.trim()).length === 0}
-                            className="w-full h-12 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl"
-                        >
-                            {submitting ? <Loader2 className="animate-spin" /> : "Submit to Report"}
-                        </Button>
+                        <div className="pt-4 border-t border-slate-100">
+                            <Button 
+                                onClick={handleSubmit} 
+                                disabled={submitting || Object.values(answers).filter(v => v.trim()).length === 0}
+                                className="w-full h-14 bg-blue-600 hover:bg-blue-700 text-white font-bold text-lg rounded-xl shadow-lg shadow-blue-600/20"
+                            >
+                                {submitting ? <Loader2 className="animate-spin h-5 w-5" /> : "Submit to Report"}
+                            </Button>
+                        </div>
                     </CardContent>
                 </Card>
             </div>

@@ -35,7 +35,6 @@ import {
   Send,
   Upload,
   EyeOff,
-  MoreVertical,
   ChevronLeft,
   FileUp,
   Info,
@@ -44,10 +43,10 @@ import {
 import { cn } from "@/lib/utils";
 import axios from "axios";
 
-// Data Imports
+// 🔥 FIX 1: Corrected Data Imports to match your new filenames
 import universalRaw from "../data/universal.json";
-import topicRaw from "../data/topic.json";
-import sasbRaw from "../data/sasb.json"; 
+import topicRaw from "../data/new_topic.json"; 
+import sasbRaw from "../data/sasbTopics.json"; 
 
 const DataEntryPage = () => {
   const t = useTranslate();
@@ -75,42 +74,52 @@ const DataEntryPage = () => {
   const [evidenceFile, setEvidenceFile] = useState(null);
   const [isUploadingEvidence, setIsUploadingEvidence] = useState(false);
 
-  // --- New: Store Omissions fetched from DB ---
-  const [dbOmissions, setDbOmissions] = useState([]);
-
   // --- Omission Modal States ---
+  const [dbOmissions, setDbOmissions] = useState([]);
   const [isOmitModalOpen, setIsOmitModalOpen] = useState(false);
   const [omittedParts, setOmittedParts] = useState([]);
   const [omissionReason, setOmissionReason] = useState("");
   const [isSubmittingOmission, setIsSubmittingOmission] = useState(false);
 
-  // --- Data Formatting Logic ---
+  // 🔥 FIX 2: Updated Formatter to handle both Universal (group) and Topic (topic) JSONs seamlessly
   const formatEntries = (rawData, frameworkType) => {
     const groups = {};
     let lastGroup = "General Disclosures";
+    
     rawData.forEach((row) => {
-      if (row.group && row.group.trim() !== "") lastGroup = row.group;
+      // Handle the different column names between universal and new_topic
+      let currentGroup = (row.topic || row.group || lastGroup).trim();
+      if (currentGroup !== "") lastGroup = currentGroup;
+
       if (!groups[lastGroup]) groups[lastGroup] = { name: lastGroup, disclosures: {} };
+      
       let parentId = row.id;
       if (frameworkType === "sasb") {
-        const match = row.id.match(/^([^.]+\.\d+)/);
+        const match = String(row.id).match(/^([^.]+\.\d+)/);
         if (match) parentId = match[1];
-      } else {
-        const parts = row.id.split('-');
+      } else if (row.group !== undefined) {
+        // Universal logic
+        const parts = String(row.id).split('-');
         if (parts.length > 2) parentId = parts.slice(0, 2).join('-');
       }
+
       if (!groups[lastGroup].disclosures[parentId]) {
         groups[lastGroup].disclosures[parentId] = {
           id: parentId,
           groupName: lastGroup,
-          title: row.title || row.id,
+          title: row.disclosure || row.title || parentId,
           questions: [],
           guidance: row.guidance || ""
         };
       }
-      const isParentRow = row.id === parentId;
-      if (!isParentRow || rawData.filter(r => r.id.startsWith(parentId)).length === 1) {
-        groups[lastGroup].disclosures[parentId].questions.push({ id: row.id, title: row.title });
+
+      // Prevent adding a blank question if the row is just a category header
+      if (!row.group || row.id !== parentId || rawData.filter(r => r.id.startsWith(parentId)).length === 1) {
+        groups[lastGroup].disclosures[parentId].questions.push({ 
+          id: row.question || row.id, 
+          title: row.title || row.question || row.id,
+          subQuestion: row.subQuestion || ""
+        });
       }
     });
     return Object.values(groups).map(g => ({ ...g, disclosures: Object.values(g.disclosures) }));
@@ -121,14 +130,16 @@ const DataEntryPage = () => {
     return { universal: formatEntries(universalRaw, "gri"), topic: formatEntries(topicRaw, "gri") };
   }, [currentFramework]);
 
-  const selections = location.state?.selections || (currentFramework === 'sasb' ? [] : { universal: [], topic: [] });
+  const selections = location.state?.selections || { universal: [], topic: [], custom: [] };
 
-  // Load Existing Answers
+  // 🔥 FIX 3: Replaced fetch() with axios.get() to ensure Auth tokens are sent!
   useEffect(() => {
     const fetchExistingData = async () => {
       try {
-        const res = await fetch(`${import.meta.env.VITE_API_URL}/api/reports/${id}/full`);
-        const data = await res.json();
+        setIsFetching(true);
+        const res = await axios.get(`${import.meta.env.VITE_API_URL}/api/reports/${id}/full`);
+        const data = res.data;
+        
         if (data.responses && data.responses.length > 0) {
           const loadedAnswers = {};
           data.responses.forEach(resp => {
@@ -137,16 +148,20 @@ const DataEntryPage = () => {
           });
           setAnswers(loadedAnswers);
         }
-      } catch (err) { console.error(err); } finally { setIsFetching(false); }
+      } catch (err) { 
+        console.error("Failed to load existing data (Are you logged in?):", err); 
+      } finally { 
+        setIsFetching(false); 
+      }
     };
-    fetchExistingData();
+    if (id) fetchExistingData();
   }, [id]);
 
   const allFlattenedDisclosures = useMemo(() => {
     if (currentFramework === 'sasb') {
       const sasbList = DATABASE.sasb?.flatMap(g => g.disclosures) || [];
       const selArr = Array.isArray(selections) ? selections : [];
-      return sasbList.filter(d => selArr.some(s => d.id.startsWith(s.split(' ')[0])));
+      return sasbList.filter(d => selArr.some(s => String(d.id).startsWith(s.split(' ')[0])));
     } else {
       const uni = DATABASE.universal?.flatMap(g => g.disclosures) || [];
       const top = DATABASE.topic?.flatMap(g => g.disclosures) || [];
@@ -157,7 +172,9 @@ const DataEntryPage = () => {
   }, [DATABASE, selections, currentFramework]);
 
   const [activeSubId, setActiveSubId] = useState(() => allFlattenedDisclosures.length > 0 ? allFlattenedDisclosures[0].id : "");
-  const currentDisclosure = allFlattenedDisclosures.find(d => d.id === activeSubId) || allFlattenedDisclosures[0];
+  
+  // Safety fallback if no disclosures selected
+  const currentDisclosure = allFlattenedDisclosures.find(d => d.id === activeSubId) || allFlattenedDisclosures[0] || null;
   const currentIndex = allFlattenedDisclosures.findIndex(d => d.id === activeSubId);
   const isLastDisclosure = currentIndex === allFlattenedDisclosures.length - 1;
   const progressPercentage = allFlattenedDisclosures.length > 0 ? Math.round(((currentIndex) / allFlattenedDisclosures.length) * 100) : 0;
@@ -196,17 +213,10 @@ const DataEntryPage = () => {
     } catch (err) { alert("Upload failed."); } finally { setIsUploadingEvidence(false); }
   };
 
-  // Check if current requirement or disclosure is omitted
-  const getOmissionForPart = (partId) => {
-    return dbOmissions.find(o => o.disclosureId === activeSubId && o.parts.includes(partId));
-  };
-
   const handleConfirmOmission = async () => {
     if (omittedParts.length === 0 || !omissionReason) return;
     setIsSubmittingOmission(true);
-    
     try {
-        // We loop through omitted parts because DisclosureResponse is unique per ID
         const promises = omittedParts.map(partId => 
             axios.post(`${import.meta.env.VITE_API_URL}/api/reports/${id}/responses`, {
                 disclosureId: partId,
@@ -216,26 +226,25 @@ const DataEntryPage = () => {
                 isCompleted: true
             })
         );
-
         await Promise.all(promises);
-        
         alert("Omission saved successfully!");
         setIsOmitModalOpen(false);
-        window.location.reload(); // Refresh to show the "Omitted" UI boxes
     } catch (err) {
         alert("Error saving omission");
     } finally {
         setIsSubmittingOmission(false);
     }
-};
+  };
 
   const handleNext = async () => {
+    if (!currentDisclosure) return;
     setIsSaving(true);
     try {
       const relatedAnswers = Object.entries(answers)
         .filter(([key]) => key.startsWith(activeSubId + "_"))
         .map(([_, value]) => value)
         .filter(val => val && val.trim() !== "");
+        
       await axios.post(`${import.meta.env.VITE_API_URL}/api/reports/${id}/responses`, {
         disclosureId: activeSubId,
         answer: relatedAnswers.join("\n\n"),
@@ -256,7 +265,7 @@ const DataEntryPage = () => {
             const selArr = Array.isArray(selections) ? selections : [];
             return selArr.some(s => d.id.startsWith(s.split(' ')[0]));
         }
-        return selections[category]?.includes(d.id);
+        return (selections[category] || []).includes(d.id);
       }));
     if (relevantGroups.length === 0) return null;
     return (
@@ -269,7 +278,7 @@ const DataEntryPage = () => {
                 const selArr = Array.isArray(selections) ? selections : [];
                 return selArr.some(s => d.id.startsWith(s.split(' ')[0]));
               }
-              return selections[category]?.includes(d.id);
+              return (selections[category] || []).includes(d.id);
             });
             const groupCode = group.name.split(' ')[0];
             return (
@@ -300,13 +309,23 @@ const DataEntryPage = () => {
 
   if (isFetching) return <div className="h-screen w-full flex items-center justify-center bg-slate-50"><Loader2 className="h-8 w-8 animate-spin text-blue-600" /></div>;
 
+  if (!currentDisclosure) {
+    return (
+      <div className="h-screen w-full flex flex-col items-center justify-center bg-slate-50">
+        <h2 className="text-2xl font-bold text-slate-800 mb-2">No Disclosures Selected</h2>
+        <p className="text-slate-500 mb-6">You did not select any requirements to report on.</p>
+        <Button onClick={() => navigate(-1)}>Go Back and Select</Button>
+      </div>
+    );
+  }
+
   return (
     <div className="flex flex-col h-screen bg-slate-50 font-sans selection:bg-blue-100 selection:text-blue-900">
       <div className="h-1.5 w-full bg-slate-200 fixed top-0 left-0 z-50">
         <div className="h-full bg-blue-600 transition-all duration-500 ease-out" style={{ width: `${progressPercentage}%` }}></div>
       </div>
 
-      <ReportWorkflowHeader currentStep={1} />
+      <ReportWorkflowHeader currentStep={2} />
       
       <div className="flex flex-1 overflow-hidden mt-1.5 text-left">
         <aside className="w-[320px] bg-white border-r border-slate-200 flex flex-col shrink-0 z-10 shadow-sm">
@@ -329,71 +348,78 @@ const DataEntryPage = () => {
 
         <main id="scrollable-main" className="flex-1 overflow-y-auto bg-[#F8FAFC]">
           <div className="max-w-5xl mx-auto py-8 px-6 lg:px-10 pb-32">
-            {currentDisclosure && (
-              <div className="animate-in fade-in slide-in-from-bottom-8 duration-700">
-                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
-                  <div className="flex items-center gap-4">
-                    <div className="flex items-center justify-center bg-blue-50 border border-blue-100 text-blue-700 font-bold rounded-lg px-4 py-2 text-lg shadow-sm">{currentDisclosure.id}</div>
-                    <h1 className="text-2xl font-bold text-slate-800 tracking-tight">{currentDisclosure.title}</h1>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <Button variant="outline" onClick={() => { setRequestDisclosureId(currentDisclosure.id); setIsRequestModalOpen(true); }} className="bg-white border-slate-200 text-slate-600 hover:text-blue-600 rounded-lg h-10 px-4 font-semibold shadow-sm">
-                      <Send className="h-4 w-4 mr-2 text-blue-500" /> Request Data
-                    </Button>
-                    <Button variant="outline" onClick={() => { setSelectedEvidenceRequirement(currentDisclosure.questions[0]?.id); setIsEvidenceModalOpen(true); }} className="bg-white border-slate-200 text-slate-600 hover:text-emerald-600 rounded-lg h-10 px-4 font-semibold shadow-sm">
-                      <Upload className="h-4 w-4 mr-2 text-emerald-500" /> Upload Evidence
-                    </Button>
-                    <Button variant="outline" onClick={() => setIsOmitModalOpen(true)} className="bg-white border-slate-200 text-slate-600 hover:text-red-600 rounded-lg h-10 px-4 font-semibold shadow-sm">
-                      <EyeOff className="h-4 w-4 mr-2 text-slate-400" /> Omit
-                    </Button>
-                  </div>
+            <div className="animate-in fade-in slide-in-from-bottom-8 duration-700">
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+                <div className="flex items-center gap-4">
+                  <div className="flex items-center justify-center bg-blue-50 border border-blue-100 text-blue-700 font-bold rounded-lg px-4 py-2 text-lg shadow-sm">{currentDisclosure.id}</div>
+                  <h1 className="text-2xl font-bold text-slate-800 tracking-tight">{currentDisclosure.title}</h1>
                 </div>
+                <div className="flex items-center gap-2">
+                  <Button variant="outline" onClick={() => { setRequestDisclosureId(currentDisclosure.id); setIsRequestModalOpen(true); }} className="bg-white border-slate-200 text-slate-600 hover:text-blue-600 rounded-lg h-10 px-4 font-semibold shadow-sm">
+                    <Send className="h-4 w-4 mr-2 text-blue-500" /> Request Data
+                  </Button>
+                  <Button variant="outline" onClick={() => { setSelectedEvidenceRequirement(currentDisclosure.questions[0]?.id); setIsEvidenceModalOpen(true); }} className="bg-white border-slate-200 text-slate-600 hover:text-emerald-600 rounded-lg h-10 px-4 font-semibold shadow-sm">
+                    <Upload className="h-4 w-4 mr-2 text-emerald-500" /> Upload Evidence
+                  </Button>
+                  <Button variant="outline" onClick={() => setIsOmitModalOpen(true)} className="bg-white border-slate-200 text-slate-600 hover:text-red-600 rounded-lg h-10 px-4 font-semibold shadow-sm">
+                    <EyeOff className="h-4 w-4 mr-2 text-slate-400" /> Omit
+                  </Button>
+                </div>
+              </div>
 
-                <div className="bg-white rounded-2xl shadow-xl shadow-slate-200/40 border border-slate-200 overflow-hidden">
+              <div className="bg-white rounded-2xl shadow-xl shadow-slate-200/40 border border-slate-200 overflow-hidden">
+                {currentDisclosure.guidance && (
                   <div className="px-8 sm:px-12 py-6 bg-amber-50/50 border-b border-slate-100">
                     <div className="flex gap-4">
                       <BookOpen className="h-6 w-6 text-amber-600 shrink-0 mt-1" />
                       <div>
                         <h4 className="text-sm font-bold text-amber-800 uppercase tracking-wider mb-2">Official Guidance</h4>
-                        <p className="text-[15px] text-amber-900/80 leading-relaxed whitespace-pre-wrap">{currentDisclosure.guidance || "No guidance available."}</p>
+                        <p className="text-[15px] text-amber-900/80 leading-relaxed whitespace-pre-wrap">{currentDisclosure.guidance}</p>
                       </div>
                     </div>
                   </div>
+                )}
 
-                  <div className="px-8 sm:px-12 py-10 space-y-10">
-                    {currentDisclosure.questions.map((q, idx) => (
-                        <div key={idx} className="group relative">
-                          <div className={cn("absolute -left-6 top-1 transition-all duration-300", (answers[`${activeSubId}_${idx}`] || "").trim().length > 0 ? "opacity-100 scale-100" : "opacity-0 scale-50")}><CheckCircle2 className="h-4 w-4 text-emerald-500" /></div>
-                          <div className="mb-3">
-                            <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block mb-1">Requirement {q.id}</span>
-                            <label className="text-lg font-bold text-slate-800 leading-snug cursor-pointer" htmlFor={`${activeSubId}_${idx}`}>{q.title || q.id}</label>
-                          </div>
-                          <Textarea id={`${activeSubId}_${idx}`} className="w-full bg-slate-50 border-slate-200 focus-visible:bg-white rounded-xl p-5 min-h-[160px] shadow-inner text-base" placeholder="Draft your response here..." value={answers[`${activeSubId}_${idx}`] || ""} onChange={(e) => setAnswers({...answers, [`${activeSubId}_${idx}`]: e.target.value})} />
+                <div className="px-8 sm:px-12 py-10 space-y-10">
+                  {currentDisclosure.questions.map((q, idx) => (
+                      <div key={idx} className="group relative">
+                        <div className={cn("absolute -left-6 top-1 transition-all duration-300", (answers[`${activeSubId}_${idx}`] || "").trim().length > 0 ? "opacity-100 scale-100" : "opacity-0 scale-50")}><CheckCircle2 className="h-4 w-4 text-emerald-500" /></div>
+                        <div className="mb-3">
+                          <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block mb-1">Requirement {q.id}</span>
+                          <label className="text-lg font-bold text-slate-800 leading-snug cursor-pointer" htmlFor={`${activeSubId}_${idx}`}>
+                            {q.title}
+                          </label>
+                          {/* 🔥 NEW: Displays sub-questions if present in Excel */}
+                          {q.subQuestion && (
+                            <p className="text-sm font-medium text-blue-600 mt-1.5 whitespace-pre-wrap leading-relaxed">
+                              {q.subQuestion}
+                            </p>
+                          )}
                         </div>
-                    ))}
-                  </div>
+                        <Textarea id={`${activeSubId}_${idx}`} className="w-full bg-slate-50 border-slate-200 focus-visible:bg-white rounded-xl p-5 min-h-[160px] shadow-inner text-base mt-2" placeholder="Draft your response here..." value={answers[`${activeSubId}_${idx}`] || ""} onChange={(e) => setAnswers({...answers, [`${activeSubId}_${idx}`]: e.target.value})} />
+                      </div>
+                  ))}
+                </div>
 
-                  <div className="px-8 sm:px-12 py-6 bg-slate-50 border-t border-slate-100 flex items-center justify-between">
-                    <p className="text-sm font-medium text-slate-500 flex items-center gap-2"><Save className="h-4 w-4" /> Auto-saving enabled</p>
-                    <div className="flex gap-3">
-                      <Button variant="ghost" onClick={handlePrev} disabled={currentIndex === 0} className="rounded-xl px-6 font-semibold text-slate-500 hover:bg-white border border-transparent hover:border-slate-200">
-                        <ChevronLeft className="h-4 w-4 mr-1.5" /> Previous disclosure
-                      </Button>
-                      <Button onClick={handleNext} disabled={isSaving} className={cn("h-12 px-8 rounded-xl text-base font-bold shadow-md", isLastDisclosure ? "bg-emerald-600 hover:bg-emerald-700" : "bg-blue-600 hover:bg-blue-700")}>
-                        {isSaving ? "Saving..." : isLastDisclosure ? "Finish & Review" : "Next disclosure"}
-                        {!isSaving && <ArrowRight className="ml-2 h-5 w-5" />}
-                      </Button>
-                    </div>
+                <div className="px-8 sm:px-12 py-6 bg-slate-50 border-t border-slate-100 flex items-center justify-between">
+                  <p className="text-sm font-medium text-slate-500 flex items-center gap-2"><Save className="h-4 w-4" /> Auto-saving enabled</p>
+                  <div className="flex gap-3">
+                    <Button variant="ghost" onClick={handlePrev} disabled={currentIndex === 0} className="rounded-xl px-6 font-semibold text-slate-500 hover:bg-white border border-transparent hover:border-slate-200">
+                      <ChevronLeft className="h-4 w-4 mr-1.5" /> Previous disclosure
+                    </Button>
+                    <Button onClick={handleNext} disabled={isSaving} className={cn("h-12 px-8 rounded-xl text-base font-bold shadow-md", isLastDisclosure ? "bg-emerald-600 hover:bg-emerald-700" : "bg-blue-600 hover:bg-blue-700")}>
+                      {isSaving ? "Saving..." : isLastDisclosure ? "Finish & Review" : "Next disclosure"}
+                      {!isSaving && <ArrowRight className="ml-2 h-5 w-5" />}
+                    </Button>
                   </div>
                 </div>
               </div>
-            )}
+            </div>
           </div>
         </main>
       </div>
 
       {/* --- MODALS --- */}
-
       {/* 1. REQUEST DATA MODAL */}
       <Dialog open={isRequestModalOpen} onOpenChange={setIsRequestModalOpen}>
         <DialogContent className="sm:max-w-[550px] bg-white rounded-3xl p-0 overflow-hidden text-left border-none shadow-2xl">
@@ -466,7 +492,6 @@ const DataEntryPage = () => {
       </Dialog>
 
       {/* 3. OMISSION MODAL */}
-      {/* --- OMISSION MODAL --- */}
       <Dialog open={isOmitModalOpen} onOpenChange={setIsOmitModalOpen}>
         <DialogContent className="sm:max-w-[650px] bg-white rounded-2xl p-0 overflow-hidden text-left border-none shadow-2xl">
           <div className="p-8 max-h-[90vh] flex flex-col">
@@ -480,7 +505,6 @@ const DataEntryPage = () => {
               </div>
               <div className="space-y-5">
                 <h4 className="text-base font-bold text-slate-900">Part omitted</h4>
-                {/* Disclosure level omission */}
                 <div onClick={() => setOmittedParts(prev => prev.includes(activeSubId) ? prev.filter(p => p !== activeSubId) : [...prev, activeSubId])} className="flex items-start gap-3 cursor-pointer group">
                     <div className={cn("mt-1 h-5 w-5 rounded-full border-2 flex items-center justify-center shrink-0 transition-all", omittedParts.includes(activeSubId) ? "bg-blue-600 border-blue-600" : "border-slate-200")}>{omittedParts.includes(activeSubId) && <div className="h-2 w-2 bg-white rounded-full" />}</div>
                     <div className="flex gap-2">
@@ -488,7 +512,6 @@ const DataEntryPage = () => {
                         <span className="text-slate-800 font-bold text-base">{currentDisclosure.title}</span>
                     </div>
                 </div>
-                {/* Specific requirement level omission */}
                 <div className="pl-8 space-y-4">
                     {currentDisclosure?.questions.map((q) => (
                         <div key={q.id} onClick={() => setOmittedParts(prev => prev.includes(q.id) ? prev.filter(p => p !== q.id) : [...prev, q.id])} className="flex items-start gap-3 cursor-pointer group">
