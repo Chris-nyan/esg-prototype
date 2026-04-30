@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 import React, { useState } from 'react';
 import axios from 'axios';
 import { useNavigate, Link } from 'react-router-dom';
@@ -22,7 +23,7 @@ const LoginPage = () => {
     try {
       const response = await axios.post(`${import.meta.env.VITE_API_URL}/api/auth/login`, { email, password });
       localStorage.setItem('token', response.data.token);
-      navigate('/app');
+      navigate('/app/dashboard');
     } catch (err) {
       setError('Failed to log in. Please check your credentials.');
     } finally {

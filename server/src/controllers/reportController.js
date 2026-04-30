@@ -711,3 +711,73 @@ exports.saveOmission = async(req, res) => {
         res.status(500).json({ error: "Failed to save omission" });
     }
 };
+
+exports.generateAiAnswers = async(req, res) => {
+    try {
+        const { id } = req.params;
+        const { framework, disclosureId, disclosureTitle, questions } = req.body;
+
+        const qList = questions.map((q, i) => `${i + 1}. ${q.title} \n   Details: ${q.subQuestion || 'N/A'}`).join('\n\n');
+
+        const prompt = `You are an expert ESG Consultant. Please draft professional, high-quality responses for the following ESG Disclosure requirement. 
+
+            Framework: ${framework.toUpperCase()}
+            Disclosure ID: ${disclosureId}
+            Disclosure Topic: ${disclosureTitle}
+
+            Write exactly ${questions.length} distinct answers corresponding to the questions below. 
+            Each answer should be 2 to 4 sentences long. Do not include introductory text, just the raw answers.
+
+            Return ONLY a valid JSON array of exactly ${questions.length} strings. 
+            Example: ["Answer to Q1.", "Answer to Q2."]
+
+            QUESTIONS TO ANSWER:
+            ${qList}`;
+
+        // 🔥 FIX: Using your exact working fetch method with gemini-2.5-flash
+        const response = await fetch(
+            `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${process.env.GEMINI_API_KEY}`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    contents: [{ parts: [{ text: prompt }] }],
+                }),
+            }
+        );
+
+        const data = await response.json();
+
+        let rawText = null;
+
+        if (
+            data &&
+            data.candidates &&
+            data.candidates.length > 0 &&
+            data.candidates[0].content &&
+            data.candidates[0].content.parts &&
+            data.candidates[0].content.parts.length > 0
+        ) {
+            rawText = data.candidates[0].content.parts[0].text;
+        }
+
+        if (!rawText) {
+            return res.status(500).json({ error: "No AI response returned" });
+        }
+
+        // Parse the JSON array returned by the AI
+        let answers = [];
+        try {
+            const cleaned = rawText.replace(/```json\n?|\n?```/g, '').trim();
+            answers = JSON.parse(cleaned);
+            if (!Array.isArray(answers)) throw new Error('Not an array');
+        } catch (parseError) {
+            // Fallback if AI messes up the JSON formatting
+            answers = questions.map(() => rawText.trim());
+        }
+
+        res.status(200).json({ answers });
+    } catch (error) {
+        console.error("AI Auto-Fill Error:", error);
+        res.status(500).json({ error: "Failed to generate AI answers" });
+    }
+};

@@ -16,13 +16,13 @@ import { cn } from "@/lib/utils";
 // Data Imports
 import universalRaw from "../data/universal.json";
 import topicRaw from "../data/new_topic.json"; 
-import sasbRaw from "../data/sasbTopics.json";
+import sasbRaw from "../data/newsasbTopics.json"; 
 
 const getIndustryTheme = (industryName) => {
   const name = industryName?.toLowerCase() || "";
   if (name.includes("environment")) return { color: "emerald", icon: Leaf };
   if (name.includes("social")) return { color: "amber", icon: Globe2 };
-  if (name.includes("human")) return { color: "blue", icon: Users };
+  if (name.includes("human") || name.includes("employee")) return { color: "blue", icon: Users };
   if (name.includes("business") || name.includes("innovation")) return { color: "purple", icon: Lightbulb };
   if (name.includes("leadership") || name.includes("governance")) return { color: "slate", icon: Shield };
   return { color: "indigo", icon: Briefcase };
@@ -31,30 +31,34 @@ const getIndustryTheme = (industryName) => {
 const DisclosureSelection = () => {
   const t = useTranslate();
   const navigate = useNavigate();
-  const { id, framework } = useParams(); // 'id' is the Report ID
+  const { id, framework } = useParams();
   const currentFramework = framework?.toLowerCase();
 
   const [confirmedTopics, setConfirmedTopics] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
+  
   const [selectedDisclosures, setSelectedDisclosures] = useState({ 
     universal: [], 
     topic: [], 
+    sasb: [],
     custom: [] 
   });
 
-  // STEP 1: Fetch Confirmed Topics from the DB
   useEffect(() => {
     const fetchReportAndSurveyData = async () => {
       try {
         setIsLoading(true);
-        // Get the full report data to find the linked survey and confirmed topics
         const res = await axios.get(`${import.meta.env.VITE_API_URL}/api/reports/${id}/full`);
         const reportData = res.data;
 
+        let dbTopics = [];
         if (reportData.survey && reportData.survey.topics) {
-          const dbTopics = reportData.survey.topics.map(t => t.topic.title);
-          setConfirmedTopics(dbTopics);
+          dbTopics = reportData.survey.topics.map(t => t.topic?.title || t.title || t.name);
+        } else if (reportData.topics) {
+          dbTopics = reportData.topics.map(t => t.topic?.title || t.title || t.name);
         }
+        
+        setConfirmedTopics(dbTopics.filter(Boolean));
       } catch (error) {
         console.error("Failed to load report data:", error);
       } finally {
@@ -65,7 +69,19 @@ const DisclosureSelection = () => {
     if (id) fetchReportAndSurveyData();
   }, [id]);
 
-  // STEP 2: Filter and Group Logic
+  const isSmartMatch = (confirmedStr, jsonStr) => {
+    const conf = String(confirmedStr).toLowerCase().trim();
+    const json = String(jsonStr).toLowerCase().trim();
+    if (json.includes(conf) || conf.includes(json)) return true;
+
+    const stopWords = ['and', '&', 'in', 'of', 'the', 'for', 'management', 'impacts', 'practices', 'issues', 'capital'];
+    const getKeywords = (str) => str.replace(/[^a-z0-9\s]/g, ' ').split(/\s+/).filter(w => w.length > 2 && !stopWords.includes(w));
+
+    const confirmedWords = getKeywords(conf);
+    const jsonWords = getKeywords(json);
+    return confirmedWords.length > 0 && confirmedWords.some(w => jsonWords.includes(w));
+  };
+
   const availableGroups = useMemo(() => {
     
     const getUniversalGroups = (data) => {
@@ -85,51 +101,60 @@ const DisclosureSelection = () => {
 
     const getFilteredTopicGroups = (data) => {
       if (!data || !Array.isArray(data) || confirmedTopics.length === 0) return [];
-
-      const normalizedConfirmed = confirmedTopics.map(t => String(t).toLowerCase().trim());
-
       const filteredData = data.filter(row => {
-        const jsonTopic = String(row.topic || "").toLowerCase().trim();
-        return normalizedConfirmed.includes(jsonTopic);
+        const jsonTopic = row.topic || "";
+        return confirmedTopics.some(confirmed => isSmartMatch(confirmed, jsonTopic));
       });
 
       const groups = [];
       const seen = new Set();
-      
       filteredData.forEach(row => {
-        // 🔥 FIXED: Grouping by Standard Code (row.id) instead of Topic name
         const groupTitle = row.id; 
-        
         if (groupTitle && !seen.has(groupTitle)) {
           seen.add(groupTitle);
           const children = filteredData.filter(r => r.id === groupTitle).map(r => r.id);
           groups.push({ id: groupTitle, text: groupTitle, childIds: [...new Set(children)] });
         }
       });
-      
       return groups;
     };
 
+    // 🔥 NEW: Adjusted SASB Logic to only use "SASB Industry" and "Topic Standards"
     const getFilteredSASBGroups = () => {
       if (!sasbRaw || !Array.isArray(sasbRaw) || confirmedTopics.length === 0) return [];
-      const normalizedConfirmed = confirmedTopics.map(t => String(t).toLowerCase().trim());
-
+      
+      // 1. Smart filter checking either "Topic" or "Topic Standards"
       const filteredData = sasbRaw.filter(row => {
-        const jsonTopic = String(row.topic || "").toLowerCase().trim();
-        return normalizedConfirmed.includes(jsonTopic);
+        const jsonTopic = row.topic || row.topicStandard || "";
+        return confirmedTopics.some(confirmed => isSmartMatch(confirmed, jsonTopic));
       });
 
       const map = {};
+      
+      // 2. Group by SASB Industry
       filteredData.forEach(row => {
-        const industry = row.industry || "Other";
-        if (!map[industry]) map[industry] = new Set();
-        if (row.topic) map[industry].add(row.topic);
+        const sasbCategory = row.sasbIndustry || "Environment";
+        
+        // Grab the brand new Topic Standards column
+        const topicStandard = row.topicStandard || row.topic || "Unknown Standard";
+
+        if (!map[sasbCategory]) map[sasbCategory] = {};
+        
+        // Use the full string "CG-BF-130a (Energy Management)" as the unique ID for the checkbox
+        if (!map[sasbCategory][topicStandard]) {
+          map[sasbCategory][topicStandard] = {
+            id: topicStandard,
+            rawText: topicStandard
+          };
+        }
       });
 
-      return Object.keys(map).map(industry => ({
-        id: industry,
-        text: industry,
-        childIds: Array.from(map[industry])
+      // 3. Format for the UI
+      return Object.keys(map).map(category => ({
+        id: category,
+        text: category,
+        items: Object.values(map[category]),
+        childIds: Object.keys(map[category])
       }));
     };
 
@@ -144,7 +169,7 @@ const DisclosureSelection = () => {
     };
   }, [currentFramework, confirmedTopics]);
 
-  // --- EVENT HANDLERS ---
+
   const handleToggleGRIGroup = (category, group) => {
     const childIds = group.childIds;
     const allSelected = childIds.every(id => (selectedDisclosures[category] || []).includes(id));
@@ -156,28 +181,34 @@ const DisclosureSelection = () => {
     });
   };
 
-  const handleToggleSASBTopic = (topicString) => {
+  const handleToggleSASBTopic = (topicId) => {
     setSelectedDisclosures(prev => {
-      if (Array.isArray(prev)) return prev.includes(topicString) ? prev.filter(i => i !== topicString) : [...prev, topicString];
-      return [topicString];
+      const sasbList = prev.sasb || [];
+      const updated = sasbList.includes(topicId) 
+        ? sasbList.filter(i => i !== topicId) 
+        : [...sasbList, topicId];
+      return { ...prev, sasb: updated };
     });
   };
 
   const handleSelectAll = () => {
     if (currentFramework === "sasb") {
-      setSelectedDisclosures(availableGroups.groups?.flatMap(g => g.childIds) || []);
+      setSelectedDisclosures(prev => ({
+        ...prev, 
+        sasb: availableGroups.groups?.flatMap(g => g.childIds) || []
+      }));
     } else {
       setSelectedDisclosures({
         universal: availableGroups.universal?.flatMap(g => g.childIds) || [],
         topic: availableGroups.topic?.flatMap(g => g.childIds) || [],
+        sasb: [],
         custom: []
       });
     }
   };
 
   const handleUnselectAll = () => {
-    if (currentFramework === "sasb") setSelectedDisclosures([]);
-    else setSelectedDisclosures({ universal: [], topic: [], custom: [] });
+    setSelectedDisclosures({ universal: [], topic: [], sasb: [], custom: [] });
   };
 
   const handleContinue = () => {
@@ -187,8 +218,8 @@ const DisclosureSelection = () => {
   };
 
   const totalSelectedCount = currentFramework === "sasb" 
-    ? (Array.isArray(selectedDisclosures) ? selectedDisclosures.length : 0)
-    : (selectedDisclosures.universal.length + selectedDisclosures.topic.length);
+    ? (selectedDisclosures.sasb?.length || 0)
+    : ((selectedDisclosures.universal?.length || 0) + (selectedDisclosures.topic?.length || 0));
 
   const GRISelectionItem = ({ group, category }) => {
     const selected = group.childIds.every(id => (selectedDisclosures[category] || []).includes(id));
@@ -238,14 +269,42 @@ const DisclosureSelection = () => {
                 const Icon = theme.icon;
                 return (
                   <Card key={group.id} className={cn("border-t-4 shadow-sm rounded-xl bg-white overflow-hidden text-left", `border-t-${theme.color}-500`)}>
-                    <div className={cn("p-4 flex items-center gap-2 border-b border-slate-100", `bg-${theme.color}-50/50`)}><Icon className={cn("h-5 w-5", `text-${theme.color}-700`)} /><h2 className={cn("font-bold text-lg", `text-${theme.color}-700`)}>{group.text}</h2></div>
+                    <div className={cn("p-4 flex items-center gap-2 border-b border-slate-100", `bg-${theme.color}-50/50`)}>
+                      <Icon className={cn("h-5 w-5", `text-${theme.color}-700`)} />
+                      <h2 className={cn("font-bold text-lg", `text-${theme.color}-700`)}>{group.text}</h2>
+                    </div>
+                    
                     <div className="p-2 space-y-1">
-                      {group.childIds.map(topicString => {
-                        const isSelected = Array.isArray(selectedDisclosures) && selectedDisclosures.includes(topicString);
+                      {group.items.map(item => {
+                        const isSelected = (selectedDisclosures.sasb || []).includes(item.id);
+                        
+                        // Sleek UI formatting: Splitting "CG-BF-130a (Energy Management)" into code and title
+                        let badgeCode = item.rawText;
+                        let titleText = "";
+                        if (item.rawText.includes('(')) {
+                            badgeCode = item.rawText.split('(')[0].trim();
+                            titleText = item.rawText.substring(item.rawText.indexOf('(')).replace(/^\(|\)$/g, '').trim();
+                        }
+
                         return (
-                          <div key={topicString} onClick={() => handleToggleSASBTopic(topicString)} className={cn("flex items-center gap-3 p-3 rounded-lg cursor-pointer transition-all", isSelected ? "bg-slate-50/80" : "hover:bg-slate-50")}>
-                            <span className={cn("px-2 py-0.5 rounded border text-xs font-mono font-bold whitespace-nowrap shrink-0", isSelected ? "bg-emerald-50 text-emerald-700 border-emerald-200" : "bg-slate-100 text-slate-500 border-slate-200")}>{topicString.split(' ')[0]}</span>
-                            <span className={cn("text-sm font-medium leading-tight", isSelected ? "text-slate-800" : "text-slate-600")}>{topicString.split(' ').slice(1).join(' ').replace(/^\(|\)$/g, '')}</span>
+                          <div key={item.id} onClick={() => handleToggleSASBTopic(item.id)} className={cn("flex items-center gap-3 p-3 rounded-lg cursor-pointer transition-all", isSelected ? "bg-slate-50/80" : "hover:bg-slate-50")}>
+                            
+                            <div className="shrink-0 pt-0.5">
+                              {isSelected ? (
+                                <div className="h-5 w-5 rounded-md bg-emerald-500 border border-emerald-500 flex items-center justify-center shadow-sm">
+                                  <CheckSquare className="h-3.5 w-3.5 text-white" />
+                                </div>
+                              ) : (
+                                <div className="h-5 w-5 rounded-md bg-white border-2 border-slate-300"></div>
+                              )}
+                            </div>
+
+                            <span className={cn("px-2 py-0.5 rounded border text-xs font-mono font-bold whitespace-nowrap shrink-0", isSelected ? "bg-emerald-50 text-emerald-700 border-emerald-200" : "bg-slate-100 text-slate-500 border-slate-200")}>
+                              {badgeCode}
+                            </span>
+                            <span className={cn("text-sm font-medium leading-tight", isSelected ? "text-slate-800" : "text-slate-600")}>
+                              {titleText}
+                            </span>
                           </div>
                         );
                       })}
@@ -253,7 +312,7 @@ const DisclosureSelection = () => {
                   </Card>
                 );
               }) : (
-                <div className="col-span-full py-12 text-center border-2 border-dashed border-slate-200 rounded-xl">
+                <div className="col-span-full py-12 text-center border-2 border-dashed border-slate-200 rounded-xl bg-white">
                   <Shield className="h-10 w-10 text-slate-300 mx-auto mb-3" />
                   <p className="text-slate-500 font-medium">No matching SASB topics found for your confirmed materiality assessment.</p>
                 </div>
@@ -274,7 +333,7 @@ const DisclosureSelection = () => {
                 {availableGroups.topic.length > 0 ? (
                   availableGroups.topic.map(group => <GRISelectionItem key={group.id} group={group} category="topic" />)
                 ) : (
-                  <div className="py-12 text-center border-2 border-dashed border-slate-100 rounded-xl">
+                  <div className="py-12 text-center border-2 border-dashed border-slate-100 rounded-xl bg-white">
                     <Shield className="h-10 w-10 text-slate-200 mx-auto mb-3" />
                     <p className="text-slate-400 text-sm italic px-6 leading-relaxed">No matching topics found. Ensure the topic names in your assessment exactly match the standards.</p>
                   </div>

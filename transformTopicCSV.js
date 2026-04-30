@@ -22,22 +22,22 @@ const transformTopicCSV = (inputPath, outputPath) => {
     fs.createReadStream(inputPath)
         .pipe(csv())
         .on('data', (row) => {
-            const rawTopic = row['Topic']?.trim() || "";
+            const rawTopic = row['Topic'] ? .trim() || "";
             // Use the mapped name if it exists, otherwise use the original
             const finalTopicName = topicMapper[rawTopic] || rawTopic;
 
             results.push({
-                framework: row['Framework']?.trim() || "GRI",
-                industry: row['Industry']?.trim() || "",
+                framework: row['Framework'] ? .trim() || "GRI",
+                industry: row['Industry'] ? .trim() || "",
                 // CRITICAL: This 'topic' must match the title from materialityTopics.json
-                topic: finalTopicName, 
+                topic: finalTopicName,
                 // This is your Standard Code (GRI 401, etc.)
-                id: row['Standard Code']?.trim() || "", 
-                disclosure: row['Disclosure']?.trim() || "",
-                question: row['Question']?.trim() || "",
-                subQuestion: row['Sub-question']?.trim() || "",
+                id: row['Standard Code'] ? .trim() || "",
+                disclosure: row['Disclosure'] ? .trim() || "",
+                question: row['Question'] ? .trim() || "",
+                subQuestion: row['Sub-question'] ? .trim() || "",
                 // We use Disclosure/Question as the title for the specific list item UI
-                title: row['Disclosure']?.trim() || row['Question']?.trim() || ""
+                title: row['Disclosure'] ? .trim() || row['Question'] ? .trim() || ""
             });
         })
         .on('end', () => {

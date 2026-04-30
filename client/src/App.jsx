@@ -4,6 +4,7 @@ import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 // Import our new professional layout
 import AppLayout from './components/layout/AppLayout';
 import { LanguageProvider } from "./context/LanguageContext";
+import { ThemeProvider } from "@/context/ThemeContext"
 
 // Pages
 import LoginPage from './pages/LoginPage';
@@ -29,6 +30,7 @@ import ValidateReportPage from './pages/ValidateReportPage';
 import SasbIntroductionPage from "./pages/SasbIntroductionPage";
 import AllReportsPage from './pages/AllReportsPage';
 import ExternalResponsePage from './pages/ExternalResponsePage'; // Import the new external response page
+import DashboardPage from './pages/DashboardPage';
 
 // This is a simple protected route component
 const ProtectedRoute = ({ children }) => {
@@ -41,6 +43,7 @@ const ProtectedRoute = ({ children }) => {
 
 function App() {
   return (
+    <ThemeProvider>
     <LanguageProvider>
     <BrowserRouter>
       <Routes>
@@ -62,6 +65,7 @@ function App() {
           }
         >
           <Route index element={<Navigate to="/app/materiality-assessment" replace />} />
+          <Route path="dashboard" element={<DashboardPage />} />
           <Route path="materiality-assessment" element={<MaterialityAssessmentPage />} />
           <Route path="surveys" element={<SurveyDashboardPage />} />
           <Route path="surveys/all" element={<AllSurveysPage />} /> {/* Added route for all surveys */}
@@ -82,13 +86,14 @@ function App() {
           <Route path="report/:id/content" element={<ReportContentPage />} />
           <Route path="report/:id/preview" element={<ReportPreviewPage />} />
           <Route path="/app/report/:id/sasb" element={<SasbIntroductionPage />} />
-          
+            
         </Route>
 
         <Route path="*" element={<Navigate to="/login" />} />
       </Routes>
     </BrowserRouter>
     </LanguageProvider>
+    </ThemeProvider>
   );
 }
 

@@ -1,5 +1,6 @@
 const express = require("express");
 const router = express.Router();
+const dashboardController = require('../controllers/dashboardController');
 const reportController = require("../controllers/reportController");
 
 // ==========================================
@@ -21,6 +22,8 @@ router.get("/validate/:token", reportController.getReportByValidationAccess);
 // NEW: Collaboration Public Access
 router.get("/collab/:token", reportController.getCollaborationDetails);
 router.post("/collab/:token/respond", reportController.submitCollaborationResponse);
+
+router.get('/dashboard/summary', dashboardController.getDashboardSummary); // This is the new dashboard summary route, 
 
 // ==========================================
 // 2. DYNAMIC ID ROUTES (Must go LAST)
@@ -52,5 +55,8 @@ router.post("/:id/evidence", reportController.addEvidence);
 
 // Add this to your dynamic ID routes section
 router.post("/:id/omissions", reportController.saveOmission);
+
+// In reportRoutes.js
+router.post("/:id/generate-ai", reportController.generateAiAnswers);
 
 module.exports = router;

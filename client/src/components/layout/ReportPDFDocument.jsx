@@ -1,3 +1,4 @@
+/* eslint-disable react/prop-types */
 import React from 'react';
 import {
   Document,
@@ -94,7 +95,6 @@ const styles = StyleSheet.create({
     color: "#94a3b8",
     fontStyle: "italic"
   },
-  /* --- Omission Styles --- */
   omitBox: {
     marginTop: 10,
     padding: 12,
@@ -114,7 +114,6 @@ const styles = StyleSheet.create({
     color: "#7f1d1d",
     fontStyle: "italic"
   },
-  /* --- Evidence Styles --- */
   evidenceSection: {
     marginTop: 20,
     padding: 15,
@@ -162,14 +161,15 @@ const styles = StyleSheet.create({
 });
 
 /* ================= HELPERS ================= */
-// 🔥 FIX: Updated formatData to properly parse your new_topic.json framework
-const formatData = (rawData = [], frameworkType = 'gri') => {
+export const formatData = (rawData = [], frameworkType = 'gri') => {
   const map = {};
   if (!rawData || !Array.isArray(rawData)) return map;
 
   rawData.forEach((row) => {
-    if (!row?.id) return;
-    const rowId = String(row.id).trim();
+    const dId = row.id || row.standardCode || row["Standard Code"];
+    if (!dId) return;
+
+    const rowId = String(dId).trim();
     let parentId = rowId;
 
     if (frameworkType === "sasb") {
@@ -183,23 +183,30 @@ const formatData = (rawData = [], frameworkType = 'gri') => {
     if (!map[parentId]) {
       map[parentId] = {
         id: parentId,
-        title: row.disclosure || row.title || parentId,
+        title: row.disclosure || row.title || row.topic || parentId,
         questions: []
       };
     }
 
-    const childCount = rawData.filter(r => r.id && String(r.id).startsWith(parentId)).length;
-    const isParentRow = rowId === parentId;
-
-    // Push questions ensuring we get sub-questions perfectly
-    if (!row.group || !isParentRow || childCount === 1) {
-      map[parentId].questions.push({
-        label: row.question || row.id,
-        title: row.title || row.question || row.id,
-        subQuestion: row.subQuestion || ""
-      });
-    }
+    map[parentId].questions.push({
+      label: row.question || row.id || dId,
+      title: row.title || row.disclosure || row.question || dId,
+      subQuestion: row.subQuestion || row["Sub-question"] || ""
+    });
   });
+
+  Object.keys(map).forEach(key => {
+     const uniqueQs = [];
+     const seenLabels = new Set();
+     map[key].questions.forEach(q => {
+         if(!seenLabels.has(q.label)) {
+             seenLabels.add(q.label);
+             uniqueQs.push(q);
+         }
+     });
+     map[key].questions = uniqueQs;
+  });
+
   return map;
 };
 
@@ -216,12 +223,12 @@ const TocRow = ({ title, page }) => (
 /* ================= COMPONENT ================= */
 export default function ReportPDFDocument({
   report,
+  expectedDisclosures = [], 
   universalRaw = [],
   topicRaw = [],
   sasbRaw = []
 }) {
   
-  // Create mapping directories
   const disclosureMap = {
     ...formatData(universalRaw, 'gri'),
     ...formatData(topicRaw, 'gri'),
@@ -240,7 +247,6 @@ export default function ReportPDFDocument({
 
   return (
     <Document>
-      {/* 1. COVER PAGE */}
       <Page size="A4">
         <View style={{ position: "relative", height: "100%" }}>
           {report?.coverImage && (
@@ -258,17 +264,17 @@ export default function ReportPDFDocument({
         <Text style={styles.footer} render={({ pageNumber, totalPages }) => `Page ${pageNumber} of ${totalPages}`} fixed />
       </Page>
 
-      {/* 2. TABLE OF CONTENTS */}
-      <Page size="A4" style={styles.page}>
-        <Text style={styles.headerTitle}>Table of Contents</Text>
-        <View style={{ marginTop: 20 }}>
-          {report?.introduction && <TocRow title="Executive Introduction" page={pages.toc + 1} />}
-          <TocRow title="Material Disclosures & Metrics" page={pages.disclosuresStart} />
-        </View>
-        <Text style={styles.footer} render={({ pageNumber, totalPages }) => `Page ${pageNumber} of ${totalPages}`} fixed />
-      </Page>
+      {expectedDisclosures.length > 0 && (
+        <Page size="A4" style={styles.page}>
+          <Text style={styles.headerTitle}>Table of Contents</Text>
+          <View style={{ marginTop: 20 }}>
+            {report?.introduction && <TocRow title="Executive Introduction" page={pages.toc + 1} />}
+            <TocRow title="Material Disclosures & Metrics" page={pages.disclosuresStart} />
+          </View>
+          <Text style={styles.footer} render={({ pageNumber, totalPages }) => `Page ${pageNumber} of ${totalPages}`} fixed />
+        </Page>
+      )}
 
-      {/* 3. EXECUTIVE INTRODUCTION */}
       {report?.introduction && (
         <Page size="A4" style={styles.page}>
           <Text style={styles.headerTitle}>Executive Introduction</Text>
@@ -277,11 +283,10 @@ export default function ReportPDFDocument({
         </Page>
       )}
 
-      {/* 4. DISCLOSURES & EVIDENCE */}
-      {report?.responses?.map((r, i) => {
+      {expectedDisclosures.map((r, i) => {
         const disclosureId = String(r.disclosureId).trim();
         const disclosure = disclosureMap[disclosureId] || {
-          title: disclosureId,
+          title: "Standard Requirement",
           questions: [{ label: disclosureId, title: "Reported Metric", subQuestion: "" }]
         };
 
@@ -293,7 +298,6 @@ export default function ReportPDFDocument({
               {disclosureId}: {disclosure.title}
             </Text>
 
-            {/* Response Table */}
             <View style={styles.table}>
               <View style={[styles.tableRow, styles.tableHeader]}>
                 <Text style={styles.cellQuestion}>Reporting Requirement</Text>
@@ -303,11 +307,11 @@ export default function ReportPDFDocument({
               {disclosure.questions.map((q, idx) => {
                 const isOmitted = r.isOmitted;
                 const reason = r.omissionReason;
+                const ansText = answers[idx]?.trim();
 
                 return (
                   <View key={idx} style={styles.tableRow} wrap={false}>
                     <View style={styles.cellQuestion}>
-                       {/* FIX: Formats the Question nicely showing the sub-question */}
                        <Text style={styles.cellQuestionLabel}>Requirement {q.label}</Text>
                        <Text style={styles.cellQuestionTitle}>{q.title}</Text>
                        {q.subQuestion && (
@@ -324,8 +328,8 @@ export default function ReportPDFDocument({
                           <Text style={styles.omitReason}>Reason: {reason || "Not specified"}</Text>
                         </View>
                       ) : (
-                        <Text style={answers[idx] ? {} : styles.noResponse}>
-                          {answers[idx] || "No response provided."}
+                        <Text style={ansText ? {} : styles.noResponse}>
+                          {ansText ? ansText : "No response provided."}
                         </Text>
                       )}
                     </View>
@@ -334,7 +338,6 @@ export default function ReportPDFDocument({
               })}
             </View>
 
-            {/* Evidence Gallery Section */}
             {r.evidenceUrls && r.evidenceUrls.length > 0 && (
               <View style={styles.evidenceSection} wrap={false}>
                 <Text style={styles.evidenceTitle}>Supporting Evidence & Attachments</Text>
