@@ -726,5 +726,75 @@
             "Helps companies communicate ESG risks and growth opportunities clearly and effectively."
         ],
         "action_btn": "Begin SASB Setup"
+    },
+
+    "main-dashboard": {
+        "title": "ESG Dashboard",
+        "subtitle": "Track your reporting progress, compliance status, and data collection.",
+        "loading": "Loading ESG Command Center...",
+        "error": {
+            "title": "Connection Error",
+            "message": "We couldn't connect to the dashboard API. Please ensure your backend server is running.",
+            "try_again": "Try Again"
+        },
+        "buttons": {
+            "upload_data": "Upload Data",
+            "view_all": "View All"
+        },
+        "kpi": {
+            "active_reports": "Active Reports",
+            "avg_compliance": "Avg Compliance",
+            "data_extracted": "Data Extracted",
+            "pending_surveys": "Pending Surveys",
+            "action": "Action"
+        },
+        "promo": {
+            "welcome": "Welcome back,",
+            "name": "ESG Commander",
+            "description": "Glad to see you again! Track your sustainability metrics and compliance gaps.",
+            "tap_record": "Tap to record"
+        },
+        "compliance_gauge": {
+            "title": "Compliance Rate",
+            "subtitle": "From all active reports",
+            "footer": "Based on Frameworks"
+        },
+        "survey_tracking": {
+            "title": "Survey Tracking",
+            "subtitle": "Stakeholder Engagement",
+            "responded": "Responded",
+            "pending": "Pending",
+            "users": "users"
+        },
+        "metrics_overview": {
+            "title": "Metrics Overview",
+            "more": "more",
+            "in_year": "in 2024",
+            "empty": "No trend data available yet."
+        },
+        "frameworks": {
+            "title": "Frameworks",
+            "completion": "completion this week",
+            "gri": "GRI Standards",
+            "sasb": "SASB Standards",
+            "disclosures": "Disclosures",
+            "metrics": "Metrics"
+        },
+        "active_reports": {
+            "title": "Active Reports",
+            "subtitle": "Track compliance and completion status",
+            "empty": "No active reports found.",
+            "columns": {
+                "companies": "COMPANIES",
+                "framework": "FRAMEWORK",
+                "compliance": "COMPLIANCE",
+                "completion": "COMPLETION"
+            }
+        },
+        "audit_trail": {
+            "title": "Audit Trail",
+            "this_month": "this month",
+            "empty": "No recent activity found."
+        }
     }
 }

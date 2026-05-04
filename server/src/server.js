@@ -8,6 +8,8 @@ const surveyRoutes = require('./api/surveyRoutes'); // Survey line
 const extractionRoutes = require('./api/extractionRoutes'); // Extraction line
 const dataHubRoutes = require('./api/dataHubRoutes'); // Data Hub line
 const reportRoutes = require('./api/reportRoutes');
+// Import the new chat routes
+const chatRoutes = require('./api/chatRoutes'); // Adjust path if needed
 
 
 // THIS IS THE MOST IMPORTANT LINE THAT WAS MISSING
@@ -30,6 +32,8 @@ app.use('/api/surveys', surveyRoutes);
 app.use('/api/extract', extractionRoutes);
 app.use('/api/data-hub', dataHubRoutes);
 app.use('/api/reports', reportRoutes);
+// Tell the app to use these routes under the /api prefix
+app.use('/api', chatRoutes);
 
 
 

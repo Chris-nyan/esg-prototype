@@ -1,6 +1,6 @@
 import React from 'react';
 import { Outlet, Link, useLocation, useNavigate } from 'react-router-dom';
-// 🔥 Added Sun and Moon icons for the toggle
+// Added Sun and Moon icons for the toggle
 import { FileText, Users, Database, ClipboardList, LogOut, Bell, ChevronsUpDown, Search, Settings, HelpCircle, FolderOpen, LayoutDashboard, Sun, Moon } from 'lucide-react';
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -10,15 +10,18 @@ import { cn } from '@/lib/utils';
 import { useLanguage } from "@/context/LanguageContext";
 import { useTranslate } from "@/hooks/useTranslate";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-// 🔥 Import the new theme hook
+// Import the new theme hook
 import { useTheme } from "@/context/ThemeContext"; 
+
+// 🔥 IMPORT YOUR NEW CHAT WIDGET HERE (Adjust path if you saved it elsewhere)
+import AIChatWidget from "@/components/ui/AIChatWidget"; 
 
 const AppLayout = () => {
   const location = useLocation();
   const navigate = useNavigate();
   const { lang, setLang } = useLanguage();
   const t = useTranslate();
-  // 🔥 Pull the theme state
+  // Pull the theme state
   const { theme, setTheme } = useTheme();
 
   const handleLogout = () => {
@@ -28,11 +31,11 @@ const AppLayout = () => {
 
   const navLinks = [
     { title: t("layout.nav.dashboard") || "Dashboard", href: '/app/dashboard', icon: LayoutDashboard },
-    { title: t("layout.nav.materiality"), href: '/app/materiality-assessment', icon: FileText },
-    { title: t("layout.nav.surveys"), href: '/app/surveys', icon: Users },
-    { title: t("layout.nav.data_extraction"), href: '/app/data-extraction', icon: Database }, 
-    { title: t("layout.nav.data_hub"), href: '/app/data-hub', icon: ClipboardList },
-    { title: t("layout.nav.reports"), href: '/app/reports', icon: FolderOpen },
+    { title: t("layout.nav.materiality") || "Materiality Topics", href: '/app/materiality-assessment', icon: FileText },
+    { title: t("layout.nav.surveys") || "Surveys", href: '/app/surveys', icon: Users },
+    { title: t("layout.nav.data_extraction") || "Data Extraction", href: '/app/data-extraction', icon: Database }, 
+    { title: t("layout.nav.data_hub") || "Data Hub", href: '/app/data-hub', icon: ClipboardList },
+    { title: t("layout.nav.reports") || "Reports", href: '/app/reports', icon: FolderOpen },
   ];
 
   const user = {
@@ -41,18 +44,16 @@ const AppLayout = () => {
     name: 'Christopher'
   };
 
-  // 🔥 Toggle function
+  // Toggle function
   const toggleTheme = () => {
     setTheme(theme === "dark" ? "light" : "dark");
   };
 
   return (
-    // 🔥 Added dark:bg-slate-950 for the dark background
-    <div className="grid min-h-screen w-full md:grid-cols-[280px_1fr] bg-[#F8FAFC] dark:bg-slate-950 transition-colors duration-300">
+    <div className="grid min-h-screen w-full md:grid-cols-[280px_1fr] bg-[#F8FAFC] dark:bg-slate-950 transition-colors duration-300 relative">
 
       {/* SIDEBAR */}
-      {/* 🔥 Added dark:bg-slate-900, dark:border-slate-800 */}
-      <div className="hidden md:flex flex-col h-screen sticky top-0 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 transition-colors duration-300">
+      <div className="hidden md:flex flex-col h-screen sticky top-0 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 transition-colors duration-300 z-20">
 
         <div className="flex items-center px-6 pt-8 pb-6">
           <img 
@@ -64,7 +65,7 @@ const AppLayout = () => {
 
         <div className="flex-1 px-4 overflow-y-auto">
           <div className="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase mb-4 px-3 text-left">
-            {t("layout.menu")}
+            {t("layout.menu") || "Platform Menu"}
           </div>
 
           <nav className="space-y-1.5">
@@ -79,7 +80,6 @@ const AppLayout = () => {
                   to={link.href}
                   className={cn(
                     "flex items-center gap-3 rounded-xl px-3 py-3 font-medium transition-colors",
-                    // 🔥 Updated active and hover states for dark mode
                     isActive 
                       ? "bg-blue-600 text-white shadow-md shadow-blue-600/20" 
                       : "text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800"
@@ -112,35 +112,34 @@ const AppLayout = () => {
             <DropdownMenuContent align="end" className="w-56 dark:bg-slate-900 dark:border-slate-800">
               <DropdownMenuItem className="cursor-pointer dark:text-slate-200 dark:focus:bg-slate-800">
                 <Settings className="mr-2 h-4 w-4" />
-                {t("layout.account_settings")}
+                {t("layout.account_settings") || "Account Settings"}
               </DropdownMenuItem>
 
               <DropdownMenuItem className="cursor-pointer dark:text-slate-200 dark:focus:bg-slate-800">
                 <HelpCircle className="mr-2 h-4 w-4" />
-                {t("layout.help")}
+                {t("layout.help") || "Help & Support"}
               </DropdownMenuItem>
 
               <DropdownMenuSeparator className="dark:bg-slate-800" />
 
               <DropdownMenuItem onClick={handleLogout} className="text-red-600 focus:text-red-600 cursor-pointer dark:focus:bg-slate-800">
                 <LogOut className="mr-2 h-4 w-4" />
-                {t("layout.logout")}
+                {t("layout.logout") || "Sign Out"}
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
         </div>
       </div>
 
-      <div className="flex flex-col">
+      <div className="flex flex-col w-full overflow-hidden">
 
         {/* HEADER */}
-        {/* 🔥 Added dark mode classes to header */}
-        <header className="flex h-[72px] items-center justify-between px-8 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 sticky top-0 z-30 transition-colors duration-300">
+        <header className="flex h-[72px] items-center justify-between px-8 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 sticky top-0 z-10 transition-colors duration-300">
 
           <div className="relative w-full max-w-md">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
             <Input 
-              placeholder={t("layout.search")}
+              placeholder={t("layout.search") || "Search surveys, topics, or data..."}
               className="pl-9 bg-slate-50 dark:bg-slate-950 border-slate-200 dark:border-slate-800 dark:text-slate-200 focus-visible:ring-blue-600 rounded-xl"
             />
           </div>
@@ -162,7 +161,7 @@ const AppLayout = () => {
             </SelectContent>
           </Select>
 
-            {/* 🔥 NEW: THEME TOGGLE BUTTON */}
+            {/* THEME TOGGLE BUTTON */}
             <Button 
               variant="ghost" 
               size="icon" 
@@ -187,6 +186,10 @@ const AppLayout = () => {
         </main>
 
       </div>
+
+      {/* THE CHAT WIDGET LIVES HERE, OUTSIDE THE MAIN SCROLLABLE AREA */}
+      <AIChatWidget />
+
     </div>
   );
 };

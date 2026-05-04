@@ -685,5 +685,74 @@
             "기업이 ESG 리스크와 성장 기회를 명확하고 효과적으로 소통할 수 있도록 돕습니다."
         ],
         "action_btn": "SASB 설정 시작"
+    },
+    "main-dashboard": {
+        "title": "ESG 대시보드",
+        "subtitle": "보고 진행률, 규정 준수 상태 및 데이터 수집을 추적합니다.",
+        "loading": "ESG 커맨드 센터 로딩 중...",
+        "error": {
+            "title": "연결 오류",
+            "message": "대시보드 API에 연결할 수 없습니다. 백엔드 서버가 실행 중인지 확인하세요.",
+            "try_again": "다시 시도"
+        },
+        "buttons": {
+            "upload_data": "데이터 업로드",
+            "view_all": "모두 보기"
+        },
+        "kpi": {
+            "active_reports": "활성 보고서",
+            "avg_compliance": "평균 규정 준수",
+            "data_extracted": "추출된 데이터",
+            "pending_surveys": "대기 중인 설문조사",
+            "action": "작업"
+        },
+        "promo": {
+            "welcome": "다시 오신 것을 환영합니다,",
+            "name": "ESG 커맨더",
+            "description": "다시 뵙게 되어 반갑습니다! 지속가능성 지표 및 규정 준수 격차를 추적하세요.",
+            "tap_record": "탭하여 기록"
+        },
+        "compliance_gauge": {
+            "title": "규정 준수율",
+            "subtitle": "모든 활성 보고서 기준",
+            "footer": "프레임워크 기준"
+        },
+        "survey_tracking": {
+            "title": "설문조사 추적",
+            "subtitle": "이해관계자 참여",
+            "responded": "응답함",
+            "pending": "대기 중",
+            "users": "명의 사용자"
+        },
+        "metrics_overview": {
+            "title": "지표 개요",
+            "more": "추가",
+            "in_year": "2024년",
+            "empty": "아직 추세 데이터가 없습니다."
+        },
+        "frameworks": {
+            "title": "프레임워크",
+            "completion": "이번 주 완료",
+            "gri": "GRI 표준",
+            "sasb": "SASB 표준",
+            "disclosures": "공시",
+            "metrics": "지표"
+        },
+        "active_reports": {
+            "title": "활성 보고서",
+            "subtitle": "규정 준수 및 완료 상태 추적",
+            "empty": "활성 보고서를 찾을 수 없습니다.",
+            "columns": {
+                "companies": "회사",
+                "framework": "프레임워크",
+                "compliance": "규정 준수",
+                "completion": "완료"
+            }
+        },
+        "audit_trail": {
+            "title": "감사 추적",
+            "this_month": "이번 달",
+            "empty": "최근 활동을 찾을 수 없습니다."
+        }
     }
 }

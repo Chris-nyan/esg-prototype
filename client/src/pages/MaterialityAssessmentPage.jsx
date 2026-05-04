@@ -37,10 +37,10 @@ function SelectedTopicItem({ id, title, index, onRemove }) {
       <div {...attributes} {...listeners} className="cursor-grab p-1.5 mr-2 rounded hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-400 dark:text-slate-500 hover:text-slate-600 dark:hover:text-slate-300 transition-colors">
         <GripVertical className="h-5 w-5" />
       </div>
-      <span className="flex items-center justify-center h-6 w-6 rounded-full bg-slate-100 dark:bg-slate-900 text-xs font-bold text-slate-500 dark:text-slate-400 mr-4 shrink-0">
+      <span className="flex items-center justify-center h-6 w-6 rounded-full bg-slate-100 dark:bg-slate-900 text-xs font-bold text-slate-500 dark:text-slate-400 mr-4 shrink-0 transition-colors">
         {index + 1}
       </span>
-      <span className="flex-grow text-sm font-medium text-slate-700 dark:text-slate-200">{title}</span>
+      <span className="flex-grow text-sm font-medium text-slate-700 dark:text-slate-200 transition-colors">{title}</span>
       <button 
         onClick={() => onRemove(id)} 
         className="p-1.5 text-slate-400 dark:text-slate-500 hover:text-red-500 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/30 rounded transition-colors opacity-0 group-hover:opacity-100 focus:opacity-100"
@@ -64,6 +64,10 @@ const MaterialityAssessmentPage = () => {
   const [dbTopics, setDbTopics] = useState([]);
   const [aiTopics, setAiTopics] = useState([]);
   const [isAiModalOpen, setIsAiModalOpen] = useState(false);
+  
+  // 🔥 NEW: Search Query State
+  const [searchQuery, setSearchQuery] = useState('');
+  
   const t = useTranslate();
 
   const categoryCounts = useMemo(() => {
@@ -92,7 +96,6 @@ const MaterialityAssessmentPage = () => {
     }, {});
   }, [dbTopics]); 
 
-  // 🔥 UPDATED: Dynamic badges for Light/Dark mode compatibility
   const getBadgeStyle = (category) => {
     switch (category?.toLowerCase()) {
       case 'environmental': return "bg-emerald-50 dark:bg-emerald-900/20 text-emerald-700 dark:text-emerald-400 border-emerald-200 dark:border-emerald-800/50";
@@ -129,22 +132,30 @@ const MaterialityAssessmentPage = () => {
     setDbTopics(topicsWithIds);
   }, []);
 
+  // 🔥 UPDATED: Added searchQuery to dependency array and logic
   useEffect(() => {
     const filtered = topicsData.map((t, i) => ({...t, id: `db-${i}`})).filter((topic) => {
       const industryMatch =
         selectedIndustries.length === 0 ||
         selectedIndustries.some(i => i.name.toLowerCase() === topic.industry?.toLowerCase());
+      
       const frameworkMatch =
         selectedFramework === "all" ||
         topic.framework?.toLowerCase() === selectedFramework;
-      return industryMatch && frameworkMatch;
+        
+      // 🔥 NEW: Search match check
+      const searchMatch = searchQuery.trim() === '' || 
+        topic.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        topic.category?.toLowerCase().includes(searchQuery.toLowerCase());
+
+      return industryMatch && frameworkMatch && searchMatch;
     });
 
     const newAvailable = filtered.filter(
       topic => !selectedTopics.some(st => st.id === topic.id)
     );
     setDbTopics(newAvailable);
-  }, [selectedIndustries, selectedFramework, selectedTopics]);
+  }, [selectedIndustries, selectedFramework, selectedTopics, searchQuery]);
 
   const handleAiSuggest = async () => {
     if (selectedIndustries.length === 0) return alert(t("materiality.alerts.select_industry"));
@@ -230,7 +241,6 @@ const MaterialityAssessmentPage = () => {
   };
 
   return (
-    // 🔥 Main Container Theme
     <div className="bg-white dark:bg-slate-900 p-6 lg:p-8 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 font-sans transition-colors duration-300">
       
       <div className="mb-8">
@@ -265,6 +275,8 @@ const MaterialityAssessmentPage = () => {
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400 dark:text-slate-500" />
               <Input 
                 placeholder={t("materiality.search_topics")} 
+                value={searchQuery} // 🔥 LINKED STATE
+                onChange={(e) => setSearchQuery(e.target.value)} // 🔥 LINKED ONCHANGE
                 className="pl-9 bg-slate-50 dark:bg-slate-950 border-slate-200 dark:border-slate-800 dark:text-slate-200 focus-visible:ring-blue-600 transition-all" 
               />
             </div>
@@ -310,55 +322,63 @@ const MaterialityAssessmentPage = () => {
             </div>
           </div>
 
+          {/* Topics List with Custom Scrollbar styles */}
           <div className="flex-1 overflow-y-auto pr-2 space-y-6 min-h-[400px] max-h-[600px] scrollbar-thin scrollbar-thumb-slate-200 dark:scrollbar-thumb-slate-700 scrollbar-track-transparent">
-            {["Environmental", "Social", "Governance", "Economic", "Labour"].map(category => (
-              groupedTopics[category] && groupedTopics[category].length > 0 && (
-                <div key={category}>
-                  <div className="flex items-center justify-between mb-3 border-b border-slate-100 dark:border-slate-800 pb-2">
-                    <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                      {category}
-                    </h4>
-                    <span className={cn("px-2 py-0.5 rounded-md text-[10px] font-bold uppercase border", getBadgeStyle(category))}>
-                      {groupedTopics[category].length}
-                    </span>
-                  </div>
+            {Object.keys(groupedTopics).length === 0 ? (
+              <div className="flex flex-col items-center justify-center h-full text-slate-400 dark:text-slate-500 text-sm py-10">
+                <Search className="h-8 w-8 mb-3 opacity-20" />
+                No topics found matching "{searchQuery}"
+              </div>
+            ) : (
+              ["Environmental", "Social", "Governance", "Economic", "Labour"].map(category => (
+                groupedTopics[category] && groupedTopics[category].length > 0 && (
+                  <div key={category}>
+                    <div className="flex items-center justify-between mb-3 border-b border-slate-100 dark:border-slate-800 pb-2">
+                      <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                        {category}
+                      </h4>
+                      <span className={cn("px-2 py-0.5 rounded-md text-[10px] font-bold uppercase border", getBadgeStyle(category))}>
+                        {groupedTopics[category].length}
+                      </span>
+                    </div>
 
-                  <div className="space-y-2">
-                    {groupedTopics[category].map(topic => (
-                      <div 
-                        key={topic.id} 
-                        className={cn(
-                          "group flex items-center justify-between p-3 rounded-xl border transition-all hover:shadow-sm",
-                          topic.isAiGenerated 
-                            ? "bg-blue-50/30 dark:bg-blue-900/10 border-blue-100 dark:border-blue-900/50 hover:border-blue-300 dark:hover:border-blue-700" 
-                            : "bg-white dark:bg-slate-900 border-slate-100 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-600 hover:bg-slate-50 dark:hover:bg-slate-800/50"
-                        )}
-                      >
-                        <div className="flex items-start overflow-hidden pr-3">
-                          <span className={cn("h-2.5 w-2.5 rounded-full mt-1.5 mr-3 shrink-0", getBulletStyle(topic.category))}></span>
-                          <div className="flex flex-col">
-                            <span className="text-sm font-medium text-slate-700 dark:text-slate-200 leading-tight">{topic.title}</span>
-                            {topic.isAiGenerated && (
-                              <span className="text-[10px] text-blue-600 dark:text-blue-400 font-bold uppercase tracking-wider mt-1 flex items-center gap-1">
-                                <Sparkles className="h-3 w-3" /> {t("materiality.ai_suggestion_badge")}
-                              </span>
-                            )}
-                          </div>
-                        </div>
-                        <Button 
-                          variant="ghost" 
-                          size="icon" 
-                          onClick={() => handleAddTopic(topic)}
-                          className="h-8 w-8 shrink-0 text-slate-400 dark:text-slate-500 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-900/30 rounded-full opacity-0 group-hover:opacity-100 transition-all focus:opacity-100"
+                    <div className="space-y-2">
+                      {groupedTopics[category].map(topic => (
+                        <div 
+                          key={topic.id} 
+                          className={cn(
+                            "group flex items-center justify-between p-3 rounded-xl border transition-all hover:shadow-sm",
+                            topic.isAiGenerated 
+                              ? "bg-blue-50/30 dark:bg-blue-900/10 border-blue-100 dark:border-blue-900/50 hover:border-blue-300 dark:hover:border-blue-700" 
+                              : "bg-white dark:bg-slate-900 border-slate-100 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-600 hover:bg-slate-50 dark:hover:bg-slate-800/50"
+                          )}
                         >
-                          <Plus className="h-4 w-4" />
-                        </Button>
-                      </div>
-                    ))}
+                          <div className="flex items-start overflow-hidden pr-3">
+                            <span className={cn("h-2.5 w-2.5 rounded-full mt-1.5 mr-3 shrink-0", getBulletStyle(topic.category))}></span>
+                            <div className="flex flex-col">
+                              <span className="text-sm font-medium text-slate-700 dark:text-slate-200 leading-tight">{topic.title}</span>
+                              {topic.isAiGenerated && (
+                                <span className="text-[10px] text-blue-600 dark:text-blue-400 font-bold uppercase tracking-wider mt-1 flex items-center gap-1">
+                                  <Sparkles className="h-3 w-3" /> {t("materiality.ai_suggestion_badge")}
+                                </span>
+                              )}
+                            </div>
+                          </div>
+                          <Button 
+                            variant="ghost" 
+                            size="icon" 
+                            onClick={() => handleAddTopic(topic)}
+                            className="h-8 w-8 shrink-0 text-slate-400 dark:text-slate-500 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-900/30 rounded-full opacity-0 group-hover:opacity-100 transition-all focus:opacity-100"
+                          >
+                            <Plus className="h-4 w-4" />
+                          </Button>
+                        </div>
+                      ))}
+                    </div>
                   </div>
-                </div>
-              )
-            ))}
+                )
+              ))
+            )}
           </div>
         </div>
 

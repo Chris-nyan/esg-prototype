@@ -663,5 +663,74 @@
             "Membantu syarikat menyampaikan risiko ESG và peluang pertumbuhan dengan jelas và berkesan."
         ],
         "action_btn": "Mulakan Persediaan SASB"
+    },
+    "main-dashboard": {
+        "title": "Papan Pemuka ESG",
+        "subtitle": "Jejaki kemajuan laporan, status pematuhan, dan pengumpulan data anda.",
+        "loading": "Memuatkan Pusat Arahan ESG...",
+        "error": {
+            "title": "Ralat Sambungan",
+            "message": "Kami tidak dapat menyambung kepada API papan pemuka. Sila pastikan pelayan bahagian belakang anda sedang berjalan.",
+            "try_again": "Cuba Lagi"
+        },
+        "buttons": {
+            "upload_data": "Muat Naik Data",
+            "view_all": "Lihat Semua"
+        },
+        "kpi": {
+            "active_reports": "Laporan Aktif",
+            "avg_compliance": "Purata Pematuhan",
+            "data_extracted": "Data Diekstrak",
+            "pending_surveys": "Tinjauan Tertunda",
+            "action": "Tindakan"
+        },
+        "promo": {
+            "welcome": "Selamat kembali,",
+            "name": "Komander ESG",
+            "description": "Gembira berjumpa anda lagi! Jejaki metrik kemampanan dan jurang pematuhan anda.",
+            "tap_record": "Ketik untuk merekod"
+        },
+        "compliance_gauge": {
+            "title": "Kadar Pematuhan",
+            "subtitle": "Daripada semua laporan aktif",
+            "footer": "Berdasarkan Rangka Kerja"
+        },
+        "survey_tracking": {
+            "title": "Penjejakan Tinjauan",
+            "subtitle": "Penglibatan Pihak Berkepentingan",
+            "responded": "Telah Beri Maklum Balas",
+            "pending": "Tertunda",
+            "users": "pengguna"
+        },
+        "metrics_overview": {
+            "title": "Gambaran Keseluruhan Metrik",
+            "more": "lebih",
+            "in_year": "pada 2024",
+            "empty": "Tiada data trend tersedia setakat ini."
+        },
+        "frameworks": {
+            "title": "Rangka Kerja",
+            "completion": "penyiapan minggu ini",
+            "gri": "Piawaian GRI",
+            "sasb": "Piawaian SASB",
+            "disclosures": "Pendedahan",
+            "metrics": "Metrik"
+        },
+        "active_reports": {
+            "title": "Laporan Aktif",
+            "subtitle": "Jejaki status pematuhan dan penyiapan",
+            "empty": "Tiada laporan aktif ditemui.",
+            "columns": {
+                "companies": "SYARIKAT",
+                "framework": "RANGKA KERJA",
+                "compliance": "PEMATUHAN",
+                "completion": "PENYIAPAN"
+            }
+        },
+        "audit_trail": {
+            "title": "Jejak Audit",
+            "this_month": "bulan ini",
+            "empty": "Tiada aktiviti terkini ditemui."
+        }
     }
 }

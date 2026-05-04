@@ -704,5 +704,74 @@
             "Giúp các công ty truyền đạt các rủi ro ESG và các cơ hội tăng trưởng một cách rõ ràng và hiệu quả."
         ],
         "action_btn": "Bắt đầu thiết lập SASB"
+    },
+    "main-dashboard": {
+        "title": "Bảng điều khiển ESG",
+        "subtitle": "Theo dõi tiến độ báo cáo, tình trạng tuân thủ và thu thập dữ liệu của bạn.",
+        "loading": "Đang tải Trung tâm Điều hành ESG...",
+        "error": {
+            "title": "Lỗi kết nối",
+            "message": "Chúng tôi không thể kết nối với API bảng điều khiển. Vui lòng đảm bảo máy chủ backend của bạn đang hoạt động.",
+            "try_again": "Thử lại"
+        },
+        "buttons": {
+            "upload_data": "Tải dữ liệu lên",
+            "view_all": "Xem tất cả"
+        },
+        "kpi": {
+            "active_reports": "Báo cáo đang hoạt động",
+            "avg_compliance": "Tuân thủ trung bình",
+            "data_extracted": "Dữ liệu đã trích xuất",
+            "pending_surveys": "Khảo sát đang chờ",
+            "action": "Hành động"
+        },
+        "promo": {
+            "welcome": "Chào mừng trở lại,",
+            "name": "Chỉ huy ESG",
+            "description": "Rất vui được gặp lại bạn! Theo dõi các số liệu bền vững và lỗ hổng tuân thủ của bạn.",
+            "tap_record": "Chạm để ghi"
+        },
+        "compliance_gauge": {
+            "title": "Tỷ lệ tuân thủ",
+            "subtitle": "Từ tất cả các báo cáo đang hoạt động",
+            "footer": "Dựa trên các Khuôn khổ"
+        },
+        "survey_tracking": {
+            "title": "Theo dõi khảo sát",
+            "subtitle": "Sự tham gia của các bên liên quan",
+            "responded": "Đã phản hồi",
+            "pending": "Đang chờ",
+            "users": "người dùng"
+        },
+        "metrics_overview": {
+            "title": "Tổng quan số liệu",
+            "more": "thêm",
+            "in_year": "trong năm 2024",
+            "empty": "Chưa có dữ liệu xu hướng."
+        },
+        "frameworks": {
+            "title": "Khuôn khổ",
+            "completion": "hoàn thành trong tuần này",
+            "gri": "Tiêu chuẩn GRI",
+            "sasb": "Tiêu chuẩn SASB",
+            "disclosures": "Tiết lộ",
+            "metrics": "Số liệu"
+        },
+        "active_reports": {
+            "title": "Báo cáo đang hoạt động",
+            "subtitle": "Theo dõi tình trạng tuân thủ và hoàn thành",
+            "empty": "Không tìm thấy báo cáo nào đang hoạt động.",
+            "columns": {
+                "companies": "CÔNG TY",
+                "framework": "KHUÔN KHỔ",
+                "compliance": "TUÂN THỦ",
+                "completion": "HOÀN THÀNH"
+            }
+        },
+        "audit_trail": {
+            "title": "Dấu vết kiểm toán",
+            "this_month": "tháng này",
+            "empty": "Không tìm thấy hoạt động gần đây."
+        }
     }
 }
