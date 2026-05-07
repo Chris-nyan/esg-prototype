@@ -10,11 +10,41 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
+// --- NEW: ROLE ENUM FOR ACCESS CONTROL ---
+enum Role {
+  SUPER_ADMIN    // RecyGlo staff (Access to Admin Dashboard)
+  COMPANY_ADMIN  // Client Manager (Access to User Dashboard, manages their company)
+  USER           // Client Staff (Access to User Dashboard, data entry only)
+}
+
+// --- NEW: COMPANY MODEL FOR TENANT ISOLATION ---
+model Company {
+  id        String   @id @default(cuid())
+  name      String
+  plan      String   @default("standard") // e.g., "standard", "multi-entity"
+  
+  // Relationships
+  users     User[]
+  surveys   Survey[] 
+  reports   Report[]
+  metrics   EsgMetric[]
+  
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 // Stores admin user credentials
 model User {
   id           String   @id @default(cuid())
   email        String   @unique
   passwordHash String
+  
+  // --- NEW: RBAC & COMPANY LINK ---
+  role         Role     @default(USER)
+  companyId    String?  // Nullable because SUPER_ADMINs might not belong to a client company
+  company      Company? @relation(fields: [companyId], references: [id])
+  // --------------------------------
+  
   surveys      Survey[] // Relation: A user can create many surveys
   createdAt    DateTime @default(now())
 }
@@ -29,16 +59,16 @@ model Industry {
 
 // All possible ESG topics, linked to an industry
 model Topic {
-  id          String   @id @default(cuid())
-  title       String
-  description String?
-  framework   String?
-  category    String? // <-- ADD THIS LINE
-  industry    Industry @relation(fields: [industryId], references: [id])
-  industryId  String
+  id               String   @id @default(cuid())
+  title            String
+  description      String?
+  framework        String?
+  category         String? // <-- ADD THIS LINE
+  industry         Industry @relation(fields: [industryId], references: [id])
+  industryId       String
 
   // --- NEW FIELD FOR THE CHEAT SHEET ---
-  dataRequirements String? @db.Text
+  dataRequirements String?  @db.Text
 
   surveyTopics       SurveyTopic[]
   recipientResponses RecipientResponse[]
@@ -51,6 +81,12 @@ model Survey {
   id            String            @id @default(cuid())
   userId        String
   user          User              @relation(fields: [userId], references: [id])
+  
+  // --- NEW: LINK TO COMPANY FOR ISOLATION ---
+  companyId     String?
+  company       Company?          @relation(fields: [companyId], references: [id])
+  // ------------------------------------------
+
   industry      Industry          @relation(fields: [industryId], references: [id])
   industryId    String
   title         String? // For the survey's internal name
@@ -107,6 +143,12 @@ model RecipientResponse {
 model EsgMetric {
   id        String   @id @default(cuid())
   userId    String // In the future, this would link to a specific user
+  
+  // --- NEW: LINK TO COMPANY FOR ISOLATION ---
+  companyId String?
+  company   Company? @relation(fields: [companyId], references: [id])
+  // ------------------------------------------
+
   metricKey String // e.g., "Scope 1 Emissions"
   value     String // The extracted value, stored as a string for flexibility
   unit      String? // e.g., "tonnes", "kWh"
@@ -121,6 +163,11 @@ model Report {
 
   survey   Survey @relation(fields: [surveyId], references: [id])
   surveyId String
+
+  // --- NEW: LINK TO COMPANY FOR ISOLATION ---
+  companyId String?
+  company   Company? @relation(fields: [companyId], references: [id])
+  // ------------------------------------------
 
   framework String // "gri", "sasb"
   type      String // "standard", "entity"
@@ -137,17 +184,17 @@ model Report {
   coverLayout  String? // "centered", "full", etc.
   // --------------------------
 
-  introduction   String?  @db.Text
-  blockchainLog  Boolean  @default(false)
-  evidenceDocs   Boolean  @default(false)
-  contentIndex   Boolean  @default(false)
+  introduction  String?  @db.Text
+  blockchainLog Boolean  @default(false)
+  evidenceDocs  Boolean  @default(false)
+  contentIndex  Boolean  @default(false)
 
 
   status String @default("draft")
-  validationStatus   String?  // approved / rejected
-  validationComment  String?
-  validationSentAt   DateTime?
-  validatedAt        DateTime?
+  validationStatus  String?  // approved / rejected
+  validationComment String?
+  validationSentAt  DateTime?
+  validatedAt       DateTime?
   validationToken String? @unique
 
   createdAt DateTime @default(now())

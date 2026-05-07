@@ -29,7 +29,9 @@ exports.createReport = async(req, res) => {
                 type,
                 name,
                 periodFrom: new Date(periodFrom),
-                periodTo: new Date(periodTo)
+                periodTo: new Date(periodTo),
+                // 🔥 ISOLATION: Stamp this new report with the logged-in user's company!
+                companyId: req.user.companyId
             }
         });
         res.json({ reportId: report.id });
@@ -502,11 +504,12 @@ exports.getReportByValidationAccess = async(req, res) => {
 exports.getAllReports = async(req, res) => {
     try {
         const reports = await prisma.report.findMany({
+            // 🔥 ISOLATION: Only fetch reports that belong to this company!
+            where: { companyId: req.user.companyId },
             orderBy: {
                 createdAt: 'desc'
             },
             include: {
-                // ADD THIS: This ensures evidence data is sent to the table
                 responses: {
                     select: {
                         evidenceUrls: true

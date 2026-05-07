@@ -35,12 +35,19 @@ const ReportContentPage = () => {
     setIsExportModalOpen(true);
   };
 
+  // Inside ReportContentPage.jsx
+
   const handleNext = async () => {
     setIsSaving(true);
     try {
+      const token = localStorage.getItem('token'); // 👈 Grab token
+      
       await fetch(`${import.meta.env.VITE_API_URL}/api/reports/${id}/content`, {
         method: "PATCH",
-        headers: { "Content-Type": "application/json" },
+        headers: { 
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${token}` // 👈 Manually add it here
+        },
         body: JSON.stringify({
           introductionEnabled: enableIntro,
           introduction: introText,

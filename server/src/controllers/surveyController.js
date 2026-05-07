@@ -145,75 +145,62 @@ exports.getAiSuggestions = async(req, res) => {
 // Function: Create survey ensuring AI topics are saved to DB first
 // Function: Create survey ensuring AI topics are saved to DB first
 exports.createSurveyFromTopics = async(req, res) => {
-    // 🔥 ADD 'status' TO THE DESTRUCTURING HERE
     const { selectedTopics, industryName, framework, status } = req.body;
 
     if (!industryName || !selectedTopics) {
         return res.status(400).json({ error: "Missing required fields" });
     }
 
-    // Ensure you use the logged-in user's ID if available, otherwise fallback
-    const adminId = (req.user && req.user.id) ? req.user.id : "cmmtzforw0000ko9qk1nv5fem";
+    // 🔥 ISOLATION: Get the user and their company!
+    const adminId = req.user.userId;
+    const companyId = req.user.companyId;
 
     try {
         const newSurvey = await prisma.$transaction(async(tx) => {
-                const industry = await tx.industry.upsert({
-                    where: { name: industryName },
+            const industry = await tx.industry.upsert({
+                where: { name: industryName },
+                update: {},
+                create: { name: industryName }
+            });
+
+            const upsertPromises = selectedTopics.map(item => {
+                return tx.topic.upsert({
+                    where: {
+                        title_industryId: { title: item.title, industryId: industry.id }
+                    },
                     update: {},
-                    create: { name: industryName }
-                });
-
-                // 🔥 FIX 1: Run all upserts concurrently using Promise.all
-                const upsertPromises = selectedTopics.map(item => {
-                    return tx.topic.upsert({
-                        where: {
-                            title_industryId: {
-                                title: item.title,
-                                industryId: industry.id
-                            }
-                        },
-                        update: {},
-                        create: {
-                            title: item.title,
-                            framework: (framework || 'gri').toLowerCase(),
-                            category: item.category || "Social",
-                            industryId: industry.id
-                        }
-                    });
-                });
-
-                // Wait for all to finish at once
-                const topics = await Promise.all(upsertPromises);
-
-                // Extract the IDs
-                const topicLinks = topics.map(topic => topic.id);
-
-                return await tx.survey.create({
-                    data: {
-                        title: `Self-Assessed Materiality ${new Date().getFullYear()}`,
-                        // 🔥 USE THE STATUS FROM REQ.BODY OR DEFAULT TO DRAFT
-                        status: status || "draft",
-                        framework: framework,
-                        userId: adminId,
-                        industryId: industry.id,
-                        topics: {
-                            create: topicLinks.map((id, index) => ({
-                                topicId: id,
-                                adminPriority: index + 1,
-                            })),
-                        },
+                    create: {
+                        title: item.title,
+                        framework: (framework || 'gri').toLowerCase(),
+                        category: item.category || "Social",
+                        industryId: industry.id
                     }
                 });
-            },
-            // 🔥 FIX 2: Add timeout options as the second argument to $transaction
-            {
-                maxWait: 5000, // 5 seconds max wait to connect to the DB
-                timeout: 30000 // 30 seconds for the transaction to complete
             });
+
+            const topics = await Promise.all(upsertPromises);
+            const topicLinks = topics.map(topic => topic.id);
+
+            return await tx.survey.create({
+                data: {
+                    title: `Self-Assessed Materiality ${new Date().getFullYear()}`,
+                    status: status || "draft",
+                    framework: framework,
+                    userId: adminId,
+                    companyId: companyId, // 🔥 TENANT ISOLATION: Stamping the survey!
+                    industryId: industry.id,
+                    topics: {
+                        create: topicLinks.map((id, index) => ({
+                            topicId: id,
+                            adminPriority: index + 1,
+                        })),
+                    },
+                }
+            });
+        }, { maxWait: 5000, timeout: 30000 });
 
         res.status(201).json(newSurvey);
     } catch (error) {
-        console.error(error);
         res.status(500).json({ error: error.message });
     }
 };
@@ -353,23 +340,30 @@ exports.submitSurveyResponse = async(req, res) => {
 exports.getLatestSurveyResults = async(req, res) => {
     try {
         const latestSurvey = await prisma.survey.findFirst({
-            where: { status: 'sent' },
+            where: {
+                status: 'sent',
+                companyId: req.user.companyId // 🔥 TENANT ISOLATION
+            },
             orderBy: { createdAt: 'desc' },
             include: { recipients: true },
         });
+
         if (!latestSurvey) {
             return res.status(200).json({ surveyDetails: null, chartData: [] });
         }
+
         const allRespondedTopics = await prisma.recipientResponse.findMany({
             where: { recipient: { surveyId: latestSurvey.id } },
             distinct: ['topicId'],
             include: { topic: true }
         });
+
         const topicResults = await prisma.recipientResponse.groupBy({
             by: ['topicId'],
             where: { recipient: { surveyId: latestSurvey.id } },
             _avg: { recipientPriority: true },
         });
+
         const chartData = allRespondedTopics.map(response => {
             const result = topicResults.find(r => r.topicId === response.topicId);
             return {
@@ -377,6 +371,7 @@ exports.getLatestSurveyResults = async(req, res) => {
                 value: result ? result._avg.recipientPriority : 0,
             };
         }).sort((a, b) => b.value - a.value);
+
         const surveyDetails = {
             id: latestSurvey.id,
             title: latestSurvey.title,
@@ -389,9 +384,11 @@ exports.getLatestSurveyResults = async(req, res) => {
         res.status(500).json({ error: 'Failed to fetch survey results', details: error.message });
     }
 };
+
 exports.getAllSurveys = async(req, res) => {
     try {
         const surveys = await prisma.survey.findMany({
+            where: { companyId: req.user.companyId }, // 🔥 TENANT ISOLATION
             orderBy: { createdAt: 'desc' },
             include: {
                 recipients: true,
@@ -402,19 +399,22 @@ exports.getAllSurveys = async(req, res) => {
         res.status(500).json({ error: 'Failed to fetch surveys' });
     }
 };
+
 exports.getSurveyDetails = async(req, res) => {
     const { surveyId } = req.params;
     try {
-        const survey = await prisma.survey.findUnique({
-            where: { id: surveyId },
+        // We use findFirst instead of findUnique so we can securely check companyId
+        const survey = await prisma.survey.findFirst({
+            where: {
+                id: surveyId,
+                companyId: req.user.companyId // 🔥 TENANT ISOLATION
+            },
             include: {
                 recipients: {
                     include: {
                         responses: {
                             orderBy: { recipientPriority: 'asc' },
-                            include: {
-                                topic: true
-                            }
+                            include: { topic: true }
                         }
                     }
                 }

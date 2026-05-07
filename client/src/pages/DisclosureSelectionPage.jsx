@@ -18,7 +18,6 @@ import universalRaw from "../data/universal.json";
 import topicRaw from "../data/new_topic.json"; 
 import sasbRaw from "../data/newsasbTopics.json"; 
 
-// 🔥 FIXED: Explicitly defined Tailwind classes to ensure they compile correctly in both light & dark modes
 const getIndustryTheme = (industryName) => {
   const name = industryName?.toLowerCase() || "";
   if (name.includes("environment")) return { 
@@ -61,7 +60,10 @@ const DisclosureSelection = () => {
     const fetchReportAndSurveyData = async () => {
       try {
         setIsLoading(true);
-        const res = await axios.get(`${import.meta.env.VITE_API_URL}/api/reports/${id}/full`);
+        const token = localStorage.getItem('token');
+        const res = await axios.get(`${import.meta.env.VITE_API_URL}/api/reports/${id}/full`, {
+            headers: { Authorization: `Bearer ${token}` } // Always attach token!
+        });
         const reportData = res.data;
 
         let dbTopics = [];
@@ -82,7 +84,9 @@ const DisclosureSelection = () => {
     if (id) fetchReportAndSurveyData();
   }, [id]);
 
+  // 🔥 FIX 1: Make SmartMatch safer so it doesn't crash on undefined strings
   const isSmartMatch = (confirmedStr, jsonStr) => {
+    if (!confirmedStr || !jsonStr) return false;
     const conf = String(confirmedStr).toLowerCase().trim();
     const json = String(jsonStr).toLowerCase().trim();
     if (json.includes(conf) || conf.includes(json)) return true;
@@ -113,19 +117,27 @@ const DisclosureSelection = () => {
     };
 
     const getFilteredTopicGroups = (data) => {
-      if (!data || !Array.isArray(data) || confirmedTopics.length === 0) return [];
-      const filteredData = data.filter(row => {
-        const jsonTopic = row.topic || "";
-        return confirmedTopics.some(confirmed => isSmartMatch(confirmed, jsonTopic));
-      });
+      if (!data || !Array.isArray(data)) return [];
+      
+      let filteredData = data;
+
+      // 🔥 FIX 2: If confirmedTopics is empty, show ALL topics so the user isn't stuck!
+      if (confirmedTopics.length > 0) {
+          filteredData = data.filter(row => {
+            // 🔥 FIX 3: Check all possible title variations in the JSON
+            const jsonTopic = row.topic || row.group || row.title || row.id || "";
+            return confirmedTopics.some(confirmed => isSmartMatch(confirmed, jsonTopic));
+          });
+      }
 
       const groups = [];
       const seen = new Set();
       filteredData.forEach(row => {
-        const groupTitle = row.id; 
+        // 🔥 FIX 4: Group safely
+        const groupTitle = row.group || row.id; 
         if (groupTitle && !seen.has(groupTitle)) {
           seen.add(groupTitle);
-          const children = filteredData.filter(r => r.id === groupTitle).map(r => r.id);
+          const children = filteredData.filter(r => (r.group || r.id) === groupTitle).map(r => r.id);
           groups.push({ id: groupTitle, text: groupTitle, childIds: [...new Set(children)] });
         }
       });
@@ -133,12 +145,17 @@ const DisclosureSelection = () => {
     };
 
     const getFilteredSASBGroups = () => {
-      if (!sasbRaw || !Array.isArray(sasbRaw) || confirmedTopics.length === 0) return [];
+      if (!sasbRaw || !Array.isArray(sasbRaw)) return [];
       
-      const filteredData = sasbRaw.filter(row => {
-        const jsonTopic = row.topic || row.topicStandard || "";
-        return confirmedTopics.some(confirmed => isSmartMatch(confirmed, jsonTopic));
-      });
+      let filteredData = sasbRaw;
+
+      // 🔥 FIX 5: Same empty-state fallback for SASB
+      if (confirmedTopics.length > 0) {
+          filteredData = sasbRaw.filter(row => {
+            const jsonTopic = row.topicStandard || row.topic || row.title || "";
+            return confirmedTopics.some(confirmed => isSmartMatch(confirmed, jsonTopic));
+          });
+      }
 
       const map = {};
       
@@ -352,7 +369,7 @@ const DisclosureSelection = () => {
         <Button variant="ghost" onClick={() => navigate(-1)} className="font-semibold text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"><ArrowLeft className="h-4 w-4 mr-2" /> Back</Button>
         <div className="flex items-center gap-6">
           <div className="hidden sm:block text-sm font-semibold text-slate-500 dark:text-slate-400 transition-colors"><span className="text-blue-600 dark:text-blue-400 font-bold transition-colors">{totalSelectedCount}</span> items selected</div>
-          <Button onClick={handleContinue} className="bg-blue-600 dark:bg-blue-600 hover:bg-blue-700 dark:hover:bg-blue-500 text-white px-8 h-12 rounded-xl font-bold shadow-lg shadow-blue-600/20 transition-all">Next Step <ArrowRight className="ml-2 h-5 w-5" /></Button>
+          <Button onClick={handleContinue} className="bg-blue-600 dark:bg-blue-600 hover:bg-blue-700 dark:bg-blue-500 text-white px-8 h-12 rounded-xl font-bold shadow-lg shadow-blue-600/20 transition-all">Next Step <ArrowRight className="ml-2 h-5 w-5" /></Button>
         </div>
       </div>
     </div>

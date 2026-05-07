@@ -52,19 +52,25 @@ const PublicSurveyPage = () => {
     const fetchInitialData = async () => {
       if (!accessToken) return;
       try {
-        const apiUrl = import.meta.env.VITE_API_URL;
+        // 🔥 FIX 1: Clean the URL so we never get broken "double slash" paths
+        const apiUrl = (import.meta.env.VITE_API_URL || "").replace(/\/$/, "");
 
+        // Fetch Survey
         const surveyResponse = await axios.get(`${apiUrl}/api/surveys/public/${accessToken}`);
         setSurvey(surveyResponse.data);
-        setUserTopics(surveyResponse.data.topics.map(t => t.topic));
+        
+        if (surveyResponse.data && surveyResponse.data.topics) {
+          setUserTopics(surveyResponse.data.topics.map(t => t.topic));
+        }
 
-        // --- THIS IS THE FIX ---
-        // Fetch topics only for the survey's industry
+        // Fetch Industry Topics
         const industryTopicsResponse = await axios.get(`${apiUrl}/api/surveys/public/${accessToken}/industry-topics`);
         setIndustryTopics(industryTopicsResponse.data);
 
       } catch (err) {
-        setError('Survey not found or has already been completed.');
+        // 🔥 FIX 2: Stop guessing the error! Log the EXACT error from the backend.
+        console.error("PUBLIC SURVEY ERROR:", err.response || err);
+        setError(err.response?.data?.error || 'Failed to load. Press F12 and check the Console tab for the exact error!');
       } finally {
         setIsLoading(false);
       }
@@ -131,10 +137,12 @@ const PublicSurveyPage = () => {
           {/* Left Side: Topic List */}
           <div>
             <ul className="space-y-2">
-              {survey.topics.map((surveyTopic) => (
+              {/* 🔥 FIX: Added a ? after topics so it won't crash if it's empty */}
+              {survey.topics?.map((surveyTopic) => (
                 <li key={surveyTopic.id} className="p-3 bg-gray-100 rounded-md flex items-center">
                   <span className="font-bold text-gray-600 mr-4">{surveyTopic.adminPriority}</span>
-                  <span>{surveyTopic.topic.title}</span>
+                  {/* Added a ? here too just in case! */}
+                  <span>{surveyTopic.topic?.title}</span> 
                 </li>
               ))}
             </ul>
@@ -171,7 +179,8 @@ const PublicSurveyPage = () => {
                 <Textarea placeholder="Add any comments here..." value={comment} onChange={(e) => setComment(e.target.value)} />
               </div>
               <div className="flex justify-end gap-2">
-                <Button variant="outline" onClick={() => setUserTopics(survey.topics.map(t => t.topic))}>Clear all</Button>
+                {/* 🔥 FIX: Added ? and fallback array */}
+                <Button variant="outline" onClick={() => setUserTopics(survey.topics?.map(t => t.topic) || [])}>Clear all</Button>
                 <Button onClick={handleSubmit} disabled={isSubmitting}>{isSubmitting ? 'Submitting...' : 'Submit'}</Button>
               </div>
             </div>

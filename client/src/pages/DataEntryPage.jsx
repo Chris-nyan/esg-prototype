@@ -103,6 +103,9 @@ const DataEntryPage = () => {
   const [isFetching, setIsFetching] = useState(true);
   const [isGeneratingAI, setIsGeneratingAI] = useState(false);
   
+  // 🔥 Tracking Compliance Level
+  const [complianceLevel, setComplianceLevel] = useState("none");
+  
   const [isRequestModalOpen, setIsRequestModalOpen] = useState(false);
   const [requestEmail, setRequestEmail] = useState("");
   const [requestMessage, setRequestMessage] = useState("");
@@ -142,6 +145,12 @@ const DataEntryPage = () => {
         setIsFetching(true);
         const res = await axios.get(`${import.meta.env.VITE_API_URL}/api/reports/${id}/full`);
         const data = res.data;
+        
+        // 🔥 LOAD COMPLIANCE LEVEL AND NORMALIZE IT TO LOWERCASE FOR BULLETPROOF CHECKING
+        if (data.compliance) {
+          setComplianceLevel(data.compliance.toLowerCase().replace(/ /g, '_'));
+        }
+
         if (data.responses && data.responses.length > 0) {
           const loadedAnswers = {};
           data.responses.forEach(resp => {
@@ -175,6 +184,9 @@ const DataEntryPage = () => {
   const currentIndex = allFlattenedDisclosures.findIndex(d => d.id === activeSubId);
   const isLastDisclosure = currentIndex === allFlattenedDisclosures.length - 1;
   const progressPercentage = allFlattenedDisclosures.length > 0 ? Math.round(((currentIndex) / allFlattenedDisclosures.length) * 100) : 0;
+
+  // 🔥 THE LOGIC RULE: Determine if we should completely block omissions
+  const isStrictCompliance = currentFramework === 'gri' && complianceLevel === 'in_accordance';
 
   const handleSendRequest = async () => {
     if (!requestEmail) return;
@@ -264,12 +276,16 @@ const DataEntryPage = () => {
   };
 
   const handleConfirmOmission = async () => {
-    if (omittedParts.length === 0 || !omissionReason) return;
+    if (omittedParts.length === 0) return;
     setIsSubmittingOmission(true);
+
+    // Provide a fallback if they chose not to type a reason
+    const finalReason = omissionReason.trim() === "" ? "Omitted without providing a reason." : omissionReason;
+
     try {
         const promises = omittedParts.map(partId => 
             axios.post(`${import.meta.env.VITE_API_URL}/api/reports/${id}/responses`, {
-                disclosureId: partId, reason: omissionReason, isOmitted: true, answer: null, isCompleted: true
+                disclosureId: partId, reason: finalReason, isOmitted: true, answer: null, isCompleted: true
             })
         );
         await Promise.all(promises);
@@ -407,9 +423,13 @@ const DataEntryPage = () => {
                   <Button variant="outline" onClick={() => { setSelectedEvidenceRequirement(currentDisclosure.questions[0]?.id); setIsEvidenceModalOpen(true); }} className="bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 hover:bg-slate-50 dark:hover:bg-slate-800/50 rounded-lg h-10 px-4 font-semibold shadow-sm transition-colors">
                     <Upload className="h-4 w-4 mr-2 text-emerald-500 dark:text-emerald-400" /> Upload Evidence
                   </Button>
-                  <Button variant="outline" onClick={() => setIsOmitModalOpen(true)} className="bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:text-red-600 dark:hover:text-red-400 hover:bg-slate-50 dark:hover:bg-slate-800/50 rounded-lg h-10 px-4 font-semibold shadow-sm transition-colors">
-                    <EyeOff className="h-4 w-4 mr-2 text-slate-400 dark:text-slate-500" /> Omit
-                  </Button>
+                  
+                  {/* 🔥 If NOT strict compliance, show the Omit button */}
+                  {!isStrictCompliance && (
+                    <Button variant="outline" onClick={() => setIsOmitModalOpen(true)} className="bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:text-red-600 dark:hover:text-red-400 hover:bg-slate-50 dark:hover:bg-slate-800/50 rounded-lg h-10 px-4 font-semibold shadow-sm transition-colors">
+                      <EyeOff className="h-4 w-4 mr-2 text-slate-400 dark:text-slate-500" /> Omit
+                    </Button>
+                  )}
                 </div>
               </div>
 
@@ -525,30 +545,63 @@ const DataEntryPage = () => {
         </DialogContent>
       </Dialog>
 
+      {/* 🔥 FIX: COMPLETELY REDESIGNED OMISSION MODAL FOR BETTER LAYOUT */}
       <Dialog open={isOmitModalOpen} onOpenChange={setIsOmitModalOpen}>
         <DialogContent className="sm:max-w-[650px] bg-white dark:bg-slate-900 rounded-2xl p-0 overflow-hidden text-left border border-slate-200 dark:border-slate-800 shadow-2xl transition-colors duration-300">
           <div className="p-8 max-h-[90vh] flex flex-col">
-            <DialogHeader className="mb-6 shrink-0"><DialogTitle className="text-2xl font-bold text-slate-900 dark:text-slate-100 transition-colors">Omission</DialogTitle></DialogHeader>
-            <div className="space-y-8 overflow-y-auto flex-1 pr-2 scrollbar-thin">
-              <div className="border-y border-slate-100 dark:border-slate-800 py-3 text-left transition-colors"><button className="flex items-center gap-2 text-slate-800 dark:text-slate-200 font-bold text-base hover:text-blue-600 dark:hover:text-blue-400 transition-colors"><ChevronDown className="h-4 w-4 text-slate-400 dark:text-slate-500" /> Reason of Omission</button></div>
-              <div className="space-y-5">
-                <h4 className="text-base font-bold text-slate-900 dark:text-slate-100 transition-colors">Part omitted</h4>
-                <div onClick={() => setOmittedParts(prev => prev.includes(activeSubId) ? prev.filter(p => p !== activeSubId) : [...prev, activeSubId])} className="flex items-start gap-3 cursor-pointer group">
-                    <div className={cn("mt-1 h-5 w-5 rounded-full border-2 flex items-center justify-center shrink-0 transition-all", omittedParts.includes(activeSubId) ? "bg-blue-600 border-blue-600" : "border-slate-200 dark:border-slate-700")}>{omittedParts.includes(activeSubId) && <div className="h-2 w-2 bg-white rounded-full" />}</div>
-                    <div className="flex gap-2"><span className="bg-slate-50 dark:bg-slate-800 text-slate-400 dark:text-slate-500 font-bold px-2 py-0.5 rounded border border-slate-100 dark:border-slate-700 text-sm h-fit shrink-0 transition-colors">{currentDisclosure.id}</span><span className="text-slate-800 dark:text-slate-200 font-bold text-base transition-colors">{currentDisclosure.title}</span></div>
+            <DialogHeader className="mb-6 shrink-0">
+              <DialogTitle className="text-2xl font-bold text-slate-900 dark:text-slate-100 transition-colors">Omission</DialogTitle>
+            </DialogHeader>
+            
+            <div className="space-y-6 overflow-y-auto flex-1 pr-2 scrollbar-thin">
+              
+              <div className="space-y-4">
+                <h4 className="text-base font-bold text-slate-900 dark:text-slate-100 transition-colors">Select parts to omit</h4>
+                
+                {/* Parent Disclosure */}
+                <div onClick={() => setOmittedParts(prev => prev.includes(activeSubId) ? prev.filter(p => p !== activeSubId) : [...prev, activeSubId])} className="flex items-start gap-3 cursor-pointer group p-3 hover:bg-slate-50 dark:hover:bg-slate-800/50 rounded-xl transition-colors border border-slate-100 dark:border-slate-800">
+                    <div className={cn("mt-0.5 h-5 w-5 rounded-full border-2 flex items-center justify-center shrink-0 transition-all", omittedParts.includes(activeSubId) ? "bg-blue-600 border-blue-600" : "border-slate-300 dark:border-slate-600")}>
+                        {omittedParts.includes(activeSubId) && <div className="h-2 w-2 bg-white rounded-full" />}
+                    </div>
+                    <div className="flex flex-col min-w-0">
+                       <span className="text-slate-900 dark:text-slate-100 font-bold text-base leading-snug">{currentDisclosure.id}</span>
+                       <span className="text-slate-600 dark:text-slate-400 text-sm mt-0.5">{currentDisclosure.title}</span>
+                    </div>
                 </div>
-                <div className="pl-8 space-y-4">
+
+                {/* Child Questions (FIXED LAYOUT) */}
+                <div className="pl-4 sm:pl-8 space-y-2">
                     {currentDisclosure?.questions.map((q) => (
-                        <div key={q.id} onClick={() => setOmittedParts(prev => prev.includes(q.id) ? prev.filter(p => p !== q.id) : [...prev, q.id])} className="flex items-start gap-3 cursor-pointer group">
-                            <div className={cn("mt-1 h-5 w-5 rounded-full border-2 flex items-center justify-center shrink-0 transition-all", omittedParts.includes(q.id) ? "bg-blue-600 border-blue-600" : "border-slate-200 dark:border-slate-700")}>{omittedParts.includes(q.id) && <div className="h-2 w-2 bg-white rounded-full" />}</div>
-                            <div className="flex gap-2 min-w-0"><span className="bg-white dark:bg-slate-900 text-slate-400 dark:text-slate-500 font-medium px-2 py-0.5 rounded border border-slate-200 dark:border-slate-700 text-xs h-fit shrink-0 transition-colors">{q.label}</span><span className="text-slate-700 dark:text-slate-300 font-bold text-base leading-tight break-words transition-colors">{q.title}</span></div>
+                        <div key={q.id} onClick={() => setOmittedParts(prev => prev.includes(q.id) ? prev.filter(p => p !== q.id) : [...prev, q.id])} className="flex items-start gap-3 cursor-pointer group p-3 hover:bg-slate-50 dark:hover:bg-slate-800/50 rounded-xl transition-colors border border-transparent hover:border-slate-200 dark:hover:border-slate-700">
+                            <div className={cn("mt-0.5 h-5 w-5 rounded-full border-2 flex items-center justify-center shrink-0 transition-all", omittedParts.includes(q.id) ? "bg-blue-600 border-blue-600" : "border-slate-300 dark:border-slate-600")}>
+                                {omittedParts.includes(q.id) && <div className="h-2 w-2 bg-white rounded-full" />}
+                            </div>
+                            
+                            {/* 🔥 FIXED: Stacking text to prevent overlapping and broken badges */}
+                            <div className="flex flex-col min-w-0 gap-1">
+                                <span className="text-slate-700 dark:text-slate-200 font-semibold text-sm leading-snug">{q.title}</span>
+                                {q.label && q.label !== q.title && (
+                                    <span className="text-xs text-slate-500 dark:text-slate-400 line-clamp-2">{q.label}</span>
+                                )}
+                            </div>
                         </div>
                     ))}
                 </div>
               </div>
-              <div className="space-y-3 pt-4 border-t border-slate-100 dark:border-slate-800 transition-colors"><h4 className="text-base font-bold text-slate-900 dark:text-slate-100 transition-colors">Reason for omission</h4><Textarea placeholder="Provide a reason for omitting these sections..." className="w-full bg-slate-50 dark:bg-slate-950 border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 rounded-xl p-4 min-h-[100px] transition-colors" value={omissionReason} onChange={(e) => setOmissionReason(e.target.value)} /></div>
+              
+              {/* Optional Reason Input */}
+              <div className="space-y-3 pt-6 border-t border-slate-100 dark:border-slate-800 transition-colors mt-6">
+                <h4 className="text-base font-bold text-slate-900 dark:text-slate-100 transition-colors flex items-center justify-between">
+                  Reason for omission <span className="text-xs font-normal text-slate-400 bg-slate-100 dark:bg-slate-800 px-2 py-1 rounded-md">Optional</span>
+                </h4>
+                <Textarea placeholder="Provide a reason for omitting these sections (optional)..." className="w-full bg-slate-50 dark:bg-slate-950 border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 rounded-xl p-4 min-h-[100px] transition-colors" value={omissionReason} onChange={(e) => setOmissionReason(e.target.value)} />
+              </div>
             </div>
-            <div className="flex justify-end gap-3 mt-10 shrink-0"><Button variant="ghost" onClick={() => setIsOmitModalOpen(false)} className="bg-emerald-50 dark:bg-slate-800 text-emerald-700 dark:text-slate-300 hover:bg-emerald-100 dark:hover:bg-slate-700 rounded-xl px-8 h-12 font-bold transition-colors">Cancel</Button><Button disabled={omittedParts.length === 0 || !omissionReason || isSubmittingOmission} onClick={handleConfirmOmission} className="bg-[#D1D5DB] dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-blue-600 dark:hover:bg-blue-600 hover:text-white dark:hover:text-white rounded-xl px-10 h-12 font-bold transition-all">{isSubmittingOmission ? "Saving..." : "Confirm"}</Button></div>
+            
+            <div className="flex justify-end gap-3 mt-8 pt-6 border-t border-slate-100 dark:border-slate-800 shrink-0">
+              <Button variant="ghost" onClick={() => setIsOmitModalOpen(false)} className="bg-emerald-50 dark:bg-slate-800 text-emerald-700 dark:text-slate-300 hover:bg-emerald-100 dark:hover:bg-slate-700 rounded-xl px-8 h-12 font-bold transition-colors">Cancel</Button>
+              <Button disabled={omittedParts.length === 0 || isSubmittingOmission} onClick={handleConfirmOmission} className="bg-blue-600 dark:bg-blue-600 text-white hover:bg-blue-700 dark:hover:bg-blue-500 rounded-xl px-10 h-12 font-bold transition-all">{isSubmittingOmission ? "Saving..." : "Confirm"}</Button>
+            </div>
           </div>
         </DialogContent>
       </Dialog>

@@ -1,8 +1,24 @@
 import React from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import axios from 'axios'; //  1. IMPORT AXIOS HERE
 
-// Import our new professional layout
+// This automatically attaches the token to EVERY axios request in your entire app!
+axios.interceptors.request.use(
+  (config) => {
+    const token = localStorage.getItem('token');
+    if (token) {
+      config.headers['Authorization'] = `Bearer ${token}`;
+    }
+    return config;
+  },
+  (error) => {
+    return Promise.reject(error);
+  }
+);
+
+// Import Layouts
 import AppLayout from './components/layout/AppLayout';
+import AdminLayout from './components/layout/AdminLayout'; // NEW: Import your Admin Layout
 import { LanguageProvider } from "./context/LanguageContext";
 import { ThemeProvider } from "@/context/ThemeContext"
 
@@ -10,16 +26,16 @@ import { ThemeProvider } from "@/context/ThemeContext"
 import LoginPage from './pages/LoginPage';
 import MaterialityAssessmentPage from './pages/MaterialityAssessmentPage';
 import SurveyDashboardPage from './pages/SurveyDashboardPage';
-import AllSurveysPage from './pages/AllSurveysPage'; // Import the new page
-import SurveyRepositoryPage from './pages/SurveyRepositoryPage'; // Import the new page
+import AllSurveysPage from './pages/AllSurveysPage'; 
+import SurveyRepositoryPage from './pages/SurveyRepositoryPage'; 
 import CreateSurveyPage from './pages/CreateSurveyPage';
 import ScheduleSurveyPage from './pages/ScheduleSurveyPage';
-import PublicSurveyPage from './pages/PublicSurveyPage'; // Import the new public page
-import DataExtractionPage from './pages/DataExtractionPage'; // Import the new data extraction page
-import DataHubPage from './pages/DataHubPage'; // Import the new data hub page
-import ReportFrameworkPage from "./pages/ReportFrameworkPage"; // Import the new report framework page
-import GriIntroductionPage from "./pages/GriIntroductionPage"; // Import the new GRI introduction page
-import ReportSetupPage from "./pages/ReportSetupPage"; // Import the new GRI setup page
+import PublicSurveyPage from './pages/PublicSurveyPage'; 
+import DataExtractionPage from './pages/DataExtractionPage'; 
+import DataHubPage from './pages/DataHubPage'; 
+import ReportFrameworkPage from "./pages/ReportFrameworkPage"; 
+import GriIntroductionPage from "./pages/GriIntroductionPage"; 
+import ReportSetupPage from "./pages/ReportSetupPage"; 
 import ReportInfoPage from "./pages/ReportInfoPage";
 import DataEntryPage from "./pages/DataEntryPage";
 import DisclosureSelectionPage from './pages/DisclosureSelectionPage';
@@ -29,15 +45,34 @@ import ReportPreviewPage from './pages/ReportPreviewPage';
 import ValidateReportPage from './pages/ValidateReportPage';
 import SasbIntroductionPage from "./pages/SasbIntroductionPage";
 import AllReportsPage from './pages/AllReportsPage';
-import ExternalResponsePage from './pages/ExternalResponsePage'; // Import the new external response page
+import ExternalResponsePage from './pages/ExternalResponsePage'; 
 import DashboardPage from './pages/DashboardPage';
 
-// This is a simple protected route component
-const ProtectedRoute = ({ children }) => {
+// (Create these files later) ---
+import AdminDashboardPage from './pages/admin/AdminDashboardPage';
+import ManageCompaniesPage from './pages/admin/ManageCompaniesPage';
+import ManageUsersPage from './pages/admin/ManageUsersPage';
+import CompanyDetailsPage from './pages/admin/CompanyDetailsPage';
+
+//  UPGRADED: Smart Protected Route with Role Checking
+const ProtectedRoute = ({ children, allowedRoles }) => {
   const token = localStorage.getItem('token');
+  const userRole = localStorage.getItem('userRole'); // We save this during login
+
   if (!token) {
     return <Navigate to="/login" replace />;
   }
+
+  // If this route requires specific roles, and the user doesn't have it, kick them out!
+  if (allowedRoles && !allowedRoles.includes(userRole)) {
+    // Send them to their correct dashboard based on who they actually are
+    if (userRole === 'SUPER_ADMIN') {
+      return <Navigate to="/admin/dashboard" replace />;
+    } else {
+      return <Navigate to="/app/dashboard" replace />;
+    }
+  }
+
   return children;
 };
 
@@ -50,43 +85,64 @@ function App() {
         {/* --- Public Routes --- */}
         <Route path="/" element={<Navigate to="/login" replace />} />
         <Route path="/login" element={<LoginPage />} />
-        <Route path="/survey/:accessToken" element={<PublicSurveyPage />} /> {/* This is the new public route */}
+        <Route path="/survey/:accessToken" element={<PublicSurveyPage />} />
         <Route path="/validate-report/:token" element={<ValidateReportPage />} />
-        // Public route (Recipient clicks link in email)
+        {/* Public route (Recipient clicks link in email) */}
         <Route path="/public/respond/:token" element={<ExternalResponsePage />} />
 
-        {/* --- Protected Routes (for admins) --- */}
+        {/* --- 🔥 CLIENT ROUTES (Protected for COMPANY_ADMIN & USER) --- */}
         <Route
           path="/app"
           element={
-            <ProtectedRoute>
+            <ProtectedRoute allowedRoles={['COMPANY_ADMIN', 'USER']}>
               <AppLayout />
             </ProtectedRoute>
           }
         >
-          <Route index element={<Navigate to="/app/materiality-assessment" replace />} />
+          <Route index element={<Navigate to="/app/dashboard" replace />} />
           <Route path="dashboard" element={<DashboardPage />} />
           <Route path="materiality-assessment" element={<MaterialityAssessmentPage />} />
           <Route path="surveys" element={<SurveyDashboardPage />} />
-          <Route path="surveys/all" element={<AllSurveysPage />} /> {/* Added route for all surveys */}
+          <Route path="surveys/all" element={<AllSurveysPage />} /> 
           <Route path="reports" element={<AllReportsPage />} />
-          <Route path="surveys/:surveyId" element={<SurveyRepositoryPage />} /> {/* Added route for survey details */}
+          <Route path="surveys/:surveyId" element={<SurveyRepositoryPage />} /> 
           <Route path="create-survey/:surveyId" element={<CreateSurveyPage />} />
           <Route path="schedule-survey/:surveyId" element={<ScheduleSurveyPage />} />
-          <Route path="data-extraction" element={<DataExtractionPage />} /> {/* Added data extraction page */}
-          <Route path="data-hub" element={<DataHubPage />} />{/* Added data hub page */}
-          <Route path="/app/report/:id" element={<ReportFrameworkPage />} />
-          <Route path="/app/report/:id/gri" element={<GriIntroductionPage />} />
-          <Route path="/app/report/:id/:framework/setup" element={<ReportSetupPage />} />
-          <Route path="/app/report/:id/:framework/setup/info" element={<ReportInfoPage />} />
-         <Route path="/app/report/:id/:framework/setup/select-disclosures" element={<DisclosureSelectionPage />} />
-          <Route path="/app/report/:id/:framework/setup/data-entry" element={<DataEntryPage />} />
-          // Inside your App.js or Routes file
-          <Route path="/app/report/:id/design" element={<ReportDesignPage />} />
+          <Route path="data-extraction" element={<DataExtractionPage />} /> 
+          <Route path="data-hub" element={<DataHubPage />} />
+          
+          {/* Note: I cleaned up the absolute paths to relative paths here so routing doesn't break */}
+          <Route path="report/:id" element={<ReportFrameworkPage />} />
+          <Route path="report/:id/gri" element={<GriIntroductionPage />} />
+          <Route path="report/:id/:framework/setup" element={<ReportSetupPage />} />
+          <Route path="report/:id/:framework/setup/info" element={<ReportInfoPage />} />
+          <Route path="report/:id/:framework/setup/select-disclosures" element={<DisclosureSelectionPage />} />
+          <Route path="report/:id/:framework/setup/data-entry" element={<DataEntryPage />} />
+          <Route path="report/:id/design" element={<ReportDesignPage />} />
           <Route path="report/:id/content" element={<ReportContentPage />} />
           <Route path="report/:id/preview" element={<ReportPreviewPage />} />
-          <Route path="/app/report/:id/sasb" element={<SasbIntroductionPage />} />
-            
+          <Route path="report/:id/sasb" element={<SasbIntroductionPage />} />
+        </Route>
+
+        {/* --- 🔥 NEW: SUPER ADMIN ROUTES (Protected ONLY for SUPER_ADMIN) --- */}
+        <Route
+          path="/admin"
+          element={
+            <ProtectedRoute allowedRoles={['SUPER_ADMIN']}>
+              <AdminLayout />
+            </ProtectedRoute>
+          }
+        >
+          <Route index element={<Navigate to="/admin/dashboard" replace />} />
+          
+          {/* I am using placeholder divs here until you actually build these pages! */}
+          <Route path="dashboard" element={<AdminDashboardPage />} />
+          <Route path="companies" element={<ManageCompaniesPage />} />
+          <Route path="users" element={<ManageUsersPage />} />
+          <Route path="settings" element={<div className="p-8 text-2xl font-bold text-slate-900 dark:text-white">Platform Settings Coming Soon...</div>} />
+          <Route path="companies/:id" element={<CompanyDetailsPage />} />
+          {/* 🔥 ADD THIS NEW LINE: Allows Admins to view the report! */}
+          <Route path="report/:id/preview" element={<ReportPreviewPage />} />
         </Route>
 
         <Route path="*" element={<Navigate to="/login" />} />

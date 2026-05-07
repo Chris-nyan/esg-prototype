@@ -7,7 +7,7 @@ import { useNavigate, Link } from 'react-router-dom';
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Phone, ArrowRight } from 'lucide-react'; // Removed ShieldCheck since you are using the image now
+import { Phone, ArrowRight } from 'lucide-react'; 
 
 const LoginPage = () => {
   const [email, setEmail] = useState('');
@@ -22,8 +22,19 @@ const LoginPage = () => {
     setError('');
     try {
       const response = await axios.post(`${import.meta.env.VITE_API_URL}/api/auth/login`, { email, password });
+      
+      // 1. Save the token and the role to local storage
       localStorage.setItem('token', response.data.token);
-      navigate('/app/dashboard');
+      localStorage.setItem('userRole', response.data.role); // Save role so other parts of the app know who is logged in
+      localStorage.setItem('userEmail', email);
+
+      // 2. SMART ROUTING: Check the role and send them to the correct dashboard
+      if (response.data.role === 'SUPER_ADMIN') {
+        navigate('/admin/dashboard'); // RecyGlo Staff goes here
+      } else {
+        navigate('/app/dashboard');   // Regular Clients go here
+      }
+
     } catch (err) {
       setError('Failed to log in. Please check your credentials.');
     } finally {

@@ -38,10 +38,20 @@ const AppLayout = () => {
     { title: t("layout.nav.reports") || "Reports", href: '/app/reports', icon: FolderOpen },
   ];
 
+  // const user = {
+  //   email: 'chris@recyglo.com',
+  //   initials: 'C',
+  //   name: 'Christopher'
+  // };
+
+  // 🔥 Delete the hardcoded 'chris@recyglo.com' block and paste this:
+  const savedEmail = localStorage.getItem('userEmail') || 'user@company.com';
+  
   const user = {
-    email: 'chris@recyglo.com',
-    initials: 'C',
-    name: 'Christopher'
+    email: savedEmail,
+    initials: savedEmail.charAt(0).toUpperCase(),
+    // Grabs the part before the '@' symbol to use as a display name
+    name: savedEmail.split('@')[0] 
   };
 
   // Toggle function

@@ -34,7 +34,6 @@ const ReportSetupPage = () => {
   const [selectedCompliance, setSelectedCompliance] = useState("");
   const [loading, setLoading] = useState(false);
 
-  // Moved inside to access t()
   const complianceInfo = [
     { 
       id: "in_accordance",
@@ -75,9 +74,16 @@ const ReportSetupPage = () => {
     setLoading(true);
 
     try {
+      // 🔥 FIX 1: Grab the user's secure token
+      const token = localStorage.getItem('token');
+
+      // 🔥 FIX 2: Send the token in the Headers so the backend doesn't block us!
       const createRes = await fetch(`${import.meta.env.VITE_API_URL}/api/reports`, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { 
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${token}` 
+        },
         body: JSON.stringify({
           surveyId: id,
           framework: normalizedFramework,
@@ -89,27 +95,33 @@ const ReportSetupPage = () => {
       });
 
       const data = await createRes.json();
+      
+      // Safety check: Did the backend throw an error?
+      if (!createRes.ok) {
+          throw new Error(data.error || "Failed to create report");
+      }
+
       const newReportId = data.reportId;
 
       if (isGRI) {
+        // 🔥 FIX 3: Send the token for the compliance update too!
         await fetch(`${import.meta.env.VITE_API_URL}/api/reports/${newReportId}/compliance`, {
           method: "PATCH",
-          headers: { "Content-Type": "application/json" },
+          headers: { 
+              "Content-Type": "application/json",
+              "Authorization": `Bearer ${token}` 
+          },
           body: JSON.stringify({ complianceLevel: selectedCompliance }),
         });
 
-        if (selectedCompliance === "in_accordance") {
-          navigate(`/app/report/${newReportId}/gri/setup/info`);
-        } else {
-          navigate(`/app/report/${newReportId}/materiality`);
-        }
+        navigate(`/app/report/${newReportId}/gri/setup/info`);
       } else {
         navigate(`/app/report/${newReportId}/${normalizedFramework}/setup/info`);
       }
 
     } catch (error) {
       console.error(error);
-      alert(t('report_setup.alerts.failed') || "Failed to create report.");
+      alert(t('report_setup.alerts.failed') || "Failed to create report. Please check the console.");
     } finally {
       setLoading(false);
     }

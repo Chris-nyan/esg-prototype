@@ -39,7 +39,14 @@ const DashboardPage = () => {
         setError(false);
         const baseUrl = import.meta.env.VITE_API_URL.replace(/\/$/, "");
         
-        const res = await axios.get(`${baseUrl}/api/reports/dashboard/summary`);
+        // 🔥 GRAB THE VIP BADGE (TOKEN)
+        const token = localStorage.getItem('token');
+        
+        // 🔥 SHOW THE BADGE TO THE BACKEND IN THE HEADERS
+        const res = await axios.get(`${baseUrl}/api/reports/dashboard/summary`, {
+          headers: { Authorization: `Bearer ${token}` }
+        });
+        
         if (res.data) {
            setData(res.data);
         }

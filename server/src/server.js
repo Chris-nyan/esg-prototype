@@ -10,6 +10,7 @@ const dataHubRoutes = require('./api/dataHubRoutes'); // Data Hub line
 const reportRoutes = require('./api/reportRoutes');
 // Import the new chat routes
 const chatRoutes = require('./api/chatRoutes'); // Adjust path if needed
+const adminRoutes = require('./api/adminRoutes');
 
 
 // THIS IS THE MOST IMPORTANT LINE THAT WAS MISSING
@@ -34,6 +35,7 @@ app.use('/api/data-hub', dataHubRoutes);
 app.use('/api/reports', reportRoutes);
 // Tell the app to use these routes under the /api prefix
 app.use('/api', chatRoutes);
+app.use('/api/admin', adminRoutes);
 
 
 

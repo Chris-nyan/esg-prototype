@@ -30,7 +30,11 @@ const AllSurveysPage = () => {
   useEffect(() => {
     const fetchSurveys = async () => {
       try {
-        const response = await axios.get(`${import.meta.env.VITE_API_URL}/api/surveys`);
+        // 🔥 ADD THIS:
+        const token = localStorage.getItem('token');
+        const response = await axios.get(`${import.meta.env.VITE_API_URL}/api/surveys`, {
+            headers: { Authorization: `Bearer ${token}` }
+        });
         setSurveys(response.data);
       } catch (error) {
         console.error("Failed to fetch surveys:", error);
