@@ -105,10 +105,13 @@ const AdminLayout = () => {
             </DropdownMenuTrigger>
 
             <DropdownMenuContent align="end" className="w-56 dark:bg-slate-900 dark:border-slate-800">
-              <DropdownMenuItem className="cursor-pointer dark:text-slate-200 dark:focus:bg-slate-800">
+              <DropdownMenuItem 
+                onClick={() => navigate('/admin/settings')} // 🔥 Update this navigate path
+                className="cursor-pointer dark:text-slate-200 dark:focus:bg-slate-800"
+                >
                 <Settings className="mr-2 h-4 w-4" />
                 {t("layout.account_settings") || "Account Settings"}
-              </DropdownMenuItem>
+                </DropdownMenuItem>
 
               <DropdownMenuSeparator className="dark:bg-slate-800" />
 

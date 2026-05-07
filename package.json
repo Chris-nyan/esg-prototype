@@ -1,14 +1,14 @@
 {
-  "devDependencies": {
-    "prisma": "^6.13.0"
-  },
-  "dependencies": {
-    "@prisma/client": "^6.13.0",
-    "@react-pdf/renderer": "^4.3.2",
-    "bcryptjs": "^3.0.2",
-    "csv-parser": "^3.2.0",
-    "jsonwebtoken": "^9.0.2",
-    "pg": "^8.16.3",
-    "react-router-dom": "^7.7.1"
-  }
+    "devDependencies": {
+        "prisma": "^6.13.0"
+    },
+    "dependencies": {
+        "@prisma/client": "^6.13.0",
+        "@react-pdf/renderer": "^4.3.2",
+        "bcryptjs": "^3.0.2",
+        "csv-parser": "^3.2.0",
+        "jsonwebtoken": "^9.0.2",
+        "pg": "^8.16.3",
+        "react-router-dom": "^7.7.1"
+    }
 }

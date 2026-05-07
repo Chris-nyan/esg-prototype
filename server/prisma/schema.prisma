@@ -22,6 +22,9 @@ model Company {
   id        String   @id @default(cuid())
   name      String
   plan      String   @default("standard") // e.g., "standard", "multi-entity"
+  aiUsageCount  Int       @default(0) // 🔥 ADD THIS LINE
+  aiUsageLimit  Int       @default(20)
+  logoUrl       String?   // 🔥 ADD THIS LINE
   
   // Relationships
   users     User[]

@@ -47,12 +47,15 @@ import SasbIntroductionPage from "./pages/SasbIntroductionPage";
 import AllReportsPage from './pages/AllReportsPage';
 import ExternalResponsePage from './pages/ExternalResponsePage'; 
 import DashboardPage from './pages/DashboardPage';
+import TeamManagementPage from './pages/TeamManagementPage';
+import AccountSettingsPage from './pages/AccountSettingsPage';
 
 // (Create these files later) ---
 import AdminDashboardPage from './pages/admin/AdminDashboardPage';
 import ManageCompaniesPage from './pages/admin/ManageCompaniesPage';
 import ManageUsersPage from './pages/admin/ManageUsersPage';
 import CompanyDetailsPage from './pages/admin/CompanyDetailsPage';
+import AdminSettingsPage from './pages/admin/AdminSettingsPage';
 
 //  UPGRADED: Smart Protected Route with Role Checking
 const ProtectedRoute = ({ children, allowedRoles }) => {
@@ -110,6 +113,8 @@ function App() {
           <Route path="schedule-survey/:surveyId" element={<ScheduleSurveyPage />} />
           <Route path="data-extraction" element={<DataExtractionPage />} /> 
           <Route path="data-hub" element={<DataHubPage />} />
+          <Route path="team" element={<TeamManagementPage />} />
+          <Route path="settings" element={<AccountSettingsPage />} />
           
           {/* Note: I cleaned up the absolute paths to relative paths here so routing doesn't break */}
           <Route path="report/:id" element={<ReportFrameworkPage />} />
@@ -139,7 +144,7 @@ function App() {
           <Route path="dashboard" element={<AdminDashboardPage />} />
           <Route path="companies" element={<ManageCompaniesPage />} />
           <Route path="users" element={<ManageUsersPage />} />
-          <Route path="settings" element={<div className="p-8 text-2xl font-bold text-slate-900 dark:text-white">Platform Settings Coming Soon...</div>} />
+          <Route path="settings" element={<AdminSettingsPage />} />
           <Route path="companies/:id" element={<CompanyDetailsPage />} />
           {/* 🔥 ADD THIS NEW LINE: Allows Admins to view the report! */}
           <Route path="report/:id/preview" element={<ReportPreviewPage />} />

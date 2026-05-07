@@ -40,9 +40,9 @@ const ManageUsersPage = () => {
           <h1 className="text-3xl font-bold text-slate-900 dark:text-slate-100">Manage Users</h1>
           <p className="text-slate-500 dark:text-slate-400 mt-1">Control access roles and permissions across all clients.</p>
         </div>
-        <Button className="bg-blue-600 hover:bg-blue-700 text-white font-bold h-11 px-6 rounded-xl shadow-md">
+        {/* <Button className="bg-blue-600 hover:bg-blue-700 text-white font-bold h-11 px-6 rounded-xl shadow-md">
           <Plus className="h-5 w-5 mr-2" /> Invite User
-        </Button>
+        </Button> */}
       </div>
 
       <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 overflow-hidden transition-colors">

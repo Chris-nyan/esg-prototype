@@ -223,7 +223,7 @@ exports.getCompanyDetails = async (req, res) => {
             ...company,
             frameworksUsed,
             totalSurveys: company.surveys.length,
-            aiUsage: "Active (Standard)" // Placeholder for future AI tracking!
+            aiUsage: `${company.aiUsageCount || 0} Generations`
         });
     } catch (error) {
         console.error("Company Details Error:", error);

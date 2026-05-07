@@ -53,3 +53,78 @@ exports.login = async(req, res) => {
         res.status(500).json({ message: 'Something went wrong.', error: error.message });
     }
 };
+
+// GET /api/company/usage
+exports.getMyCompanyUsage = async(req, res) => {
+    try {
+        // req.user.companyId comes from your verifyToken middleware!
+        const company = await prisma.company.findUnique({
+            where: { id: req.user.companyId },
+            select: { aiUsageCount: true, aiUsageLimit: true }
+        });
+
+        if (!company) return res.status(404).json({ error: "Company not found" });
+
+        res.status(200).json(company);
+    } catch (error) {
+        console.error("Fetch Usage Error:", error);
+        res.status(500).json({ error: "Failed to fetch AI usage" });
+    }
+};
+
+// PUT /api/auth/update-profile
+exports.updateProfile = async(req, res) => {
+    const { email, currentPassword, newPassword } = req.body;
+    const userId = req.user.userId; // Provided by your verifyToken middleware
+
+    try {
+        // 1. Fetch the user from DB
+        const user = await prisma.user.findUnique({ where: { id: userId } });
+        if (!user) return res.status(404).json({ error: "User not found" });
+
+        const updateData = {};
+
+        // 2. Handle Email Update
+        if (email && email !== user.email) {
+            // Check if new email is already taken by someone else
+            const emailExists = await prisma.user.findUnique({ where: { email } });
+            if (emailExists) {
+                return res.status(400).json({ error: "This email is already registered to another account." });
+            }
+            updateData.email = email;
+        }
+
+        // 3. Handle Password Update
+        if (newPassword) {
+            if (!currentPassword) {
+                return res.status(400).json({ error: "You must provide your current password to set a new one." });
+            }
+
+            // Verify current password is correct
+            const isMatch = await bcrypt.compare(currentPassword, user.passwordHash);
+            if (!isMatch) {
+                return res.status(401).json({ error: "The current password you entered is incorrect." });
+            }
+
+            // Hash the new password
+            updateData.passwordHash = await bcrypt.hash(newPassword, 12);
+        }
+
+        // 4. If nothing to update, just return
+        if (Object.keys(updateData).length === 0) {
+            return res.status(400).json({ error: "No changes provided." });
+        }
+
+        // 5. Save changes to Database
+        await prisma.user.update({
+            where: { id: userId },
+            data: updateData
+        });
+
+        res.status(200).json({ message: "Account settings updated successfully!" });
+
+    } catch (error) {
+        console.error("Update Profile Error:", error);
+        res.status(500).json({ error: "Internal server error. Please try again later." });
+    }
+};

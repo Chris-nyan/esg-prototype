@@ -1,7 +1,11 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Outlet, Link, useLocation, useNavigate } from 'react-router-dom';
-// Added Sun and Moon icons for the toggle
-import { FileText, Users, Database, ClipboardList, LogOut, Bell, ChevronsUpDown, Search, Settings, HelpCircle, FolderOpen, LayoutDashboard, Sun, Moon } from 'lucide-react';
+import axios from 'axios';
+import { 
+  FileText, Users, Database, ClipboardList, LogOut, Bell, 
+  ChevronsUpDown, Search, Settings, HelpCircle, FolderOpen, 
+  LayoutDashboard, Sun, Moon, Sparkles
+} from 'lucide-react';
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
@@ -10,10 +14,7 @@ import { cn } from '@/lib/utils';
 import { useLanguage } from "@/context/LanguageContext";
 import { useTranslate } from "@/hooks/useTranslate";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-// Import the new theme hook
 import { useTheme } from "@/context/ThemeContext"; 
-
-// 🔥 IMPORT YOUR NEW CHAT WIDGET HERE (Adjust path if you saved it elsewhere)
 import AIChatWidget from "@/components/ui/AIChatWidget"; 
 
 const AppLayout = () => {
@@ -21,11 +22,15 @@ const AppLayout = () => {
   const navigate = useNavigate();
   const { lang, setLang } = useLanguage();
   const t = useTranslate();
-  // Pull the theme state
   const { theme, setTheme } = useTheme();
+
+  const [setAiQuota] = useState({ aiUsageCount: 0, aiUsageLimit: 20 });
 
   const handleLogout = () => {
     localStorage.removeItem('token');
+    localStorage.removeItem('userRole'); // Also clear role if you set it
+    localStorage.removeItem('userEmail');
+    localStorage.removeItem('companyLogo'); // Clean up the logo on logout
     navigate('/login');
   };
 
@@ -33,31 +38,56 @@ const AppLayout = () => {
     { title: t("layout.nav.dashboard") || "Dashboard", href: '/app/dashboard', icon: LayoutDashboard },
     { title: t("layout.nav.materiality") || "Materiality Topics", href: '/app/materiality-assessment', icon: FileText },
     { title: t("layout.nav.surveys") || "Surveys", href: '/app/surveys', icon: Users },
+    { title: t("layout.nav.team") || "Team", href: '/app/team', icon: Users }, // 
     { title: t("layout.nav.data_extraction") || "Data Extraction", href: '/app/data-extraction', icon: Database }, 
     { title: t("layout.nav.data_hub") || "Data Hub", href: '/app/data-hub', icon: ClipboardList },
     { title: t("layout.nav.reports") || "Reports", href: '/app/reports', icon: FolderOpen },
   ];
 
-  // const user = {
-  //   email: 'chris@recyglo.com',
-  //   initials: 'C',
-  //   name: 'Christopher'
-  // };
-
-  // 🔥 Delete the hardcoded 'chris@recyglo.com' block and paste this:
   const savedEmail = localStorage.getItem('userEmail') || 'user@company.com';
   
   const user = {
     email: savedEmail,
     initials: savedEmail.charAt(0).toUpperCase(),
-    // Grabs the part before the '@' symbol to use as a display name
     name: savedEmail.split('@')[0] 
   };
 
-  // Toggle function
+  // 🔥 WHITE-LABEL LOGO LOGIC
+  // Grabs the logo from local storage if the backend sent it during login
+  const companyLogo = localStorage.getItem('companyLogo');
+  const fallbackLogo = "https://www.recyglo.com/_next/image?url=%2Flogo%2Frecyglo.png&w=384&q=75";
+
   const toggleTheme = () => {
     setTheme(theme === "dark" ? "light" : "dark");
   };
+
+  const fetchAiUsage = async () => {
+    try {
+      const token = localStorage.getItem('token');
+      if (!token) return;
+      const res = await axios.get(`${import.meta.env.VITE_API_URL}/api/company/usage`, {
+        headers: { Authorization: `Bearer ${token}` }
+      });
+      setAiQuota(res.data);
+    } catch (err) {
+      console.error("Failed to fetch AI usage:", err);
+    }
+  };
+
+  useEffect(() => {
+    fetchAiUsage();
+
+    const handleUsageUpdate = (event) => {
+      if (event.detail && typeof event.detail.newCount === 'number') {
+         setAiQuota(prev => ({ ...prev, aiUsageCount: event.detail.newCount }));
+      } else {
+         fetchAiUsage();
+      }
+    };
+
+    window.addEventListener('ai-usage-updated', handleUsageUpdate);
+    return () => window.removeEventListener('ai-usage-updated', handleUsageUpdate);
+  }, []);
 
   return (
     <div className="grid min-h-screen w-full md:grid-cols-[280px_1fr] bg-[#F8FAFC] dark:bg-slate-950 transition-colors duration-300 relative">
@@ -65,11 +95,12 @@ const AppLayout = () => {
       {/* SIDEBAR */}
       <div className="hidden md:flex flex-col h-screen sticky top-0 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 transition-colors duration-300 z-20">
 
+        {/* 🔥 DYNAMIC SIDEBAR LOGO */}
         <div className="flex items-center px-6 pt-8 pb-6">
           <img 
-            src="https://www.recyglo.com/_next/image?url=%2Flogo%2Frecyglo.png&w=384&q=75" 
-            alt="logo" 
-            className="h-14"
+            src={companyLogo && companyLogo !== 'null' ? companyLogo : fallbackLogo} 
+            alt="Company Logo" 
+            className="h-14 max-w-full object-contain" 
           />
         </div>
 
@@ -120,15 +151,18 @@ const AppLayout = () => {
             </DropdownMenuTrigger>
 
             <DropdownMenuContent align="end" className="w-56 dark:bg-slate-900 dark:border-slate-800">
-              <DropdownMenuItem className="cursor-pointer dark:text-slate-200 dark:focus:bg-slate-800">
-                <Settings className="mr-2 h-4 w-4" />
-                {t("layout.account_settings") || "Account Settings"}
-              </DropdownMenuItem>
+              <DropdownMenuItem 
+                  onClick={() => navigate('/app/settings')} // 🔥 Change this line
+                  className="cursor-pointer dark:text-slate-200 dark:focus:bg-slate-800"
+                >
+                  <Settings className="mr-2 h-4 w-4" />
+                  {t("layout.account_settings") || "Account Settings"}
+                </DropdownMenuItem>
 
-              <DropdownMenuItem className="cursor-pointer dark:text-slate-200 dark:focus:bg-slate-800">
+              {/* <DropdownMenuItem className="cursor-pointer dark:text-slate-200 dark:focus:bg-slate-800">
                 <HelpCircle className="mr-2 h-4 w-4" />
                 {t("layout.help") || "Help & Support"}
-              </DropdownMenuItem>
+              </DropdownMenuItem> */}
 
               <DropdownMenuSeparator className="dark:bg-slate-800" />
 
@@ -155,6 +189,21 @@ const AppLayout = () => {
           </div>
 
           <div className="flex items-center gap-4">
+            
+            {/* <div 
+              className={cn(
+                "hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-lg border shadow-sm transition-colors",
+                aiQuota.aiUsageCount >= aiQuota.aiUsageLimit 
+                  ? "bg-red-50 border-red-200 dark:bg-red-900/20 dark:border-red-800/50" 
+                  : "bg-indigo-50 border-indigo-200 dark:bg-indigo-900/30 dark:border-indigo-800/50"
+              )}
+              title="Monthly AI Tokens Used"
+            >
+              <Sparkles className={cn("h-4 w-4", aiQuota.aiUsageCount >= aiQuota.aiUsageLimit ? "text-red-500 dark:text-red-400" : "text-indigo-600 dark:text-indigo-400")} />
+              <span className={cn("text-xs font-bold uppercase tracking-wider", aiQuota.aiUsageCount >= aiQuota.aiUsageLimit ? "text-red-600 dark:text-red-400" : "text-indigo-700 dark:text-indigo-300")}>
+                AI: {aiQuota.aiUsageCount} / {aiQuota.aiUsageLimit}
+              </span>
+            </div> */}
 
             {/* LANGUAGE SELECTOR */}
             <Select value={lang} onValueChange={setLang}>
@@ -169,7 +218,7 @@ const AppLayout = () => {
               <SelectItem value="my" className="dark:text-slate-200 dark:focus:bg-slate-800">🇲🇲 Myanmar</SelectItem>
               <SelectItem value="ms" className="dark:text-slate-200 dark:focus:bg-slate-800">🇲🇾 Malay</SelectItem>
             </SelectContent>
-          </Select>
+            </Select>
 
             {/* THEME TOGGLE BUTTON */}
             <Button 
@@ -197,7 +246,6 @@ const AppLayout = () => {
 
       </div>
 
-      {/* THE CHAT WIDGET LIVES HERE, OUTSIDE THE MAIN SCROLLABLE AREA */}
       <AIChatWidget />
 
     </div>

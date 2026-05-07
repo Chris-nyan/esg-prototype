@@ -69,6 +69,7 @@
             "dashboard": "Dashboard",
             "materiality": "Materiality Topics",
             "surveys": "Surveys",
+            "team": "Team",
             "data_extraction": "Data Extraction",
             "data_hub": "Data Hub",
             "reports": "Reports"

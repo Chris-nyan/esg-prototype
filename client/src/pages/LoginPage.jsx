@@ -7,7 +7,8 @@ import { useNavigate, Link } from 'react-router-dom';
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Phone, ArrowRight } from 'lucide-react'; 
+import { Phone, ArrowRight, ShieldCheck, Mail, Lock, Loader2, Database } from 'lucide-react'; 
+import { cn } from "@/lib/utils";
 
 const LoginPage = () => {
   const [email, setEmail] = useState('');
@@ -23,146 +24,141 @@ const LoginPage = () => {
     try {
       const response = await axios.post(`${import.meta.env.VITE_API_URL}/api/auth/login`, { email, password });
       
-      // 1. Save the token and the role to local storage
       localStorage.setItem('token', response.data.token);
-      localStorage.setItem('userRole', response.data.role); // Save role so other parts of the app know who is logged in
+      localStorage.setItem('userRole', response.data.role); 
       localStorage.setItem('userEmail', email);
 
-      // 2. SMART ROUTING: Check the role and send them to the correct dashboard
       if (response.data.role === 'SUPER_ADMIN') {
-        navigate('/admin/dashboard'); // RecyGlo Staff goes here
+        navigate('/admin/dashboard'); 
       } else {
-        navigate('/app/dashboard');   // Regular Clients go here
+        navigate('/app/dashboard');   
       }
 
     } catch (err) {
-      setError('Failed to log in. Please check your credentials.');
+      setError('Invalid credentials. Please verify your email and password.');
     } finally {
       setIsLoading(false);
     }
   };
 
   return (
-    <div className="min-h-screen w-full flex bg-white font-sans selection:bg-blue-100 selection:text-blue-900">
+    <div className="min-h-screen w-full flex items-center justify-center bg-[#020617] relative overflow-hidden font-sans selection:bg-blue-500/30">
       
-      {/* Left Side: Advanced Blue Branding Panel (Hidden on mobile) */}
-      <div className="hidden lg:flex lg:w-1/2 bg-gradient-to-br from-blue-500 via-blue-600 to-slate-900 text-white p-12 flex-col justify-between relative overflow-hidden">
-        
-        {/* Decorative background glow */}
-        <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
-          <div className="absolute -top-[20%] -left-[10%] w-[500px] h-[500px] rounded-full bg-blue-400 mix-blend-screen filter blur-[100px] opacity-40"></div>
-          <div className="absolute top-[60%] -right-[10%] w-[400px] h-[400px] rounded-full bg-blue-300 mix-blend-screen filter blur-[100px] opacity-20"></div>
-        </div>
-
-        <div className="relative z-10">
-          <div className="flex items-center gap-2 mb-16">
-            {/* Added sizing classes to the desktop logo */}
-            <img 
-              src="https://www.recyglo.com/_next/image?url=%2Flogo%2Frecyglo.png&w=384&q=75" 
-              alt="RecyGlo Logo" 
-              className="h-10 w-auto" 
-            />
-          </div>
-          
-          <div className="max-w-md">
-            <h2 className="text-4xl font-bold leading-tight mb-6 text-transparent bg-clip-text bg-gradient-to-r from-white to-blue-200">
-              Future-proof your business model today.
-            </h2>
-            <p className="text-lg text-blue-100 mb-10 leading-relaxed font-light">
-              Enabling modern companies to securely collect, evaluate, and share sustainability data through our industry-leading platform.
-            </p>
-          </div>
-        </div>
-
-        <div className="relative z-10">
-          <img 
-            src="https://accounts.esg.recyglo.com/assets/assets.DPN6YpUl.png" 
-            alt="Sustainability Illustration"
-            className="h-auto w-full max-w-md drop-shadow-2xl opacity-90 transition-transform duration-500 hover:scale-105"
-          />
-        </div>
+      {/* --- ADVANCED BACKGROUND DECORATION --- */}
+      <div className="absolute inset-0 z-0">
+        <div className="absolute top-[-5%] left-[-5%] w-[50%] h-[50%] rounded-full bg-blue-600/10 blur-[120px]" />
+        <div className="absolute bottom-[-5%] right-[-5%] w-[50%] h-[50%] rounded-full bg-indigo-900/20 blur-[120px]" />
+        {/* Subtle Grid Pattern */}
+        <div className="absolute inset-0 opacity-[0.05] pointer-events-none" 
+             style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0h40v40H0V0zm1 1v38h38V1H1z' fill='%23ffffff' fill-opacity='1' fill-rule='evenodd'/%3E%3C/svg%3E")` }} 
+        />
       </div>
 
-      {/* Right Side: Clean Login Form */}
-      <div className="w-full lg:w-1/2 flex flex-col justify-center items-center p-8 sm:p-12 lg:p-24 bg-slate-50">
+      <div className="relative z-10 w-full max-w-6xl px-6 grid lg:grid-cols-2 gap-16 items-center">
         
-        {/* Mobile Header (Only shows on small screens) */}
-        <div className="flex lg:hidden items-center gap-2 mb-12 w-full max-w-sm">
-          {/* Added sizing classes to the mobile logo */}
-          <img 
-            src="https://www.recyglo.com/_next/image?url=%2Flogo%2Frecyglo.png&w=384&q=75" 
-            alt="RecyGlo Logo" 
-            className="h-10 w-auto" 
-          />
-        </div>
-
-        <div className="w-full max-w-sm space-y-8">
-          
-          <div className="text-left space-y-2">
-            <h1 className="text-3xl font-bold text-slate-900">Welcome back</h1>
-            <p className="text-slate-500">
-              Don't have an account yet?{" "}
-              <Link to="#" className="text-blue-600 font-semibold hover:text-blue-700 transition-colors hover:underline">
-                Sign up
-              </Link>
+        {/* --- LEFT SIDE: THE MISSION --- */}
+        <div className="hidden lg:block text-left space-y-10 animate-in fade-in slide-in-from-left-10 duration-1000">
+          <div className="space-y-6">
+            <div className="h-12 w-12 bg-blue-600/20 rounded-2xl flex items-center justify-center border border-blue-500/30">
+                <Database className="h-6 w-6 text-blue-500" />
+            </div>
+            <h1 className="text-5xl xl:text-6xl font-black text-white tracking-tighter leading-[1.1]">
+              INTELLIGENT <br />
+              <span className="text-blue-500">ESG DATA</span> <br />
+              SOLUTIONS.
+            </h1>
+            <p className="text-slate-400 text-xl max-w-md font-medium leading-relaxed border-l-2 border-slate-800 pl-6 italic">
+              "The future of corporate sustainability is built on precision and transparency."
             </p>
           </div>
 
-          <form onSubmit={handleSubmit} className="space-y-6">
-            <div className="space-y-2">
-              <Label htmlFor="email" className="text-sm font-medium text-slate-700">Email Address</Label>
-              <Input
-                id="email"
-                type="email"
-                placeholder="name@company.com"
-                required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                className={`h-12 bg-white border-slate-200 focus-visible:ring-blue-600 focus-visible:border-blue-600 transition-all ${error ? "border-red-500 focus-visible:ring-red-500" : ""}`}
-              />
-            </div>
-
-            <div className="space-y-2">
-              <div className="flex items-center justify-between">
-                <Label htmlFor="password" className="text-sm font-medium text-slate-700">Password</Label>
-                <Link to="#" className="text-sm font-medium text-blue-600 hover:text-blue-700 hover:underline transition-colors">
-                  Forgot Password?
-                </Link>
-              </div>
-              <Input
-                id="password"
-                type="password"
-                placeholder="••••••••"
-                required
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                className="h-12 bg-white border-slate-200 focus-visible:ring-blue-600 focus-visible:border-blue-600 transition-all"
-              />
-            </div>
-
-            {error && (
-              <div className="p-3 rounded-lg bg-red-50 border border-red-200">
-                <p className="text-red-600 text-sm font-medium text-center">{error}</p>
-              </div>
-            )}
-
-            <Button 
-              type="submit" 
-              className="w-full h-12 text-base font-semibold bg-blue-600 hover:bg-blue-700 text-white shadow-lg shadow-blue-600/20 transition-all group"
-              disabled={isLoading}
-            >
-              {isLoading ? 'Authenticating...' : 'Sign In'}
-              {!isLoading && <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />}
-            </Button>
-          </form>
-
-          {/* Footer Contact */}
-          <div className="pt-8 mt-8 border-t border-slate-200 flex justify-center">
-            <Button variant="ghost" className="text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition-colors">
-              <Phone className="mr-2 h-4 w-4" /> Need help logging in?
-            </Button>
+          <div className="flex items-center gap-4 text-slate-500 font-bold text-xs uppercase tracking-[0.3em]">
+            <ShieldCheck className="h-4 w-4 text-blue-500" /> Secure Protocol v4.2
           </div>
+        </div>
 
+        {/* --- RIGHT SIDE: REFINED GLASS CARD --- */}
+        <div className="flex justify-center lg:justify-end animate-in fade-in zoom-in duration-700">
+          <div className="w-full max-w-[450px] bg-slate-900/40 backdrop-blur-2xl border border-slate-800 rounded-[2.5rem] p-10 shadow-2xl relative">
+            
+            {/* Logo */}
+            <div className="mb-10 flex justify-center lg:justify-start">
+              <img 
+                src="https://www.recyglo.com/_next/image?url=%2Flogo%2Frecyglo.png&w=384&q=75" 
+                alt="RecyGlo" 
+                className="h-10 w-auto brightness-0 invert opacity-90" 
+              />
+            </div>
+
+            <div className="space-y-2 mb-8">
+              <h2 className="text-2xl font-bold text-white tracking-tight">Access Portal</h2>
+              <p className="text-slate-500 text-sm font-medium">Verify your credentials to enter the workspace.</p>
+            </div>
+
+            <form onSubmit={handleSubmit} className="space-y-6">
+              <div className="space-y-2">
+                <Label htmlFor="email" className="text-[10px] font-black uppercase tracking-widest text-slate-500 ml-1">Account Email</Label>
+                <div className="relative group">
+                  <Mail className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-slate-600 group-focus-within:text-blue-500 transition-colors" />
+                  <Input
+                    id="email"
+                    type="email"
+                    placeholder="name@recyglo.com"
+                    required
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    className="h-14 pl-12 bg-slate-950/50 border-slate-800 rounded-2xl text-white placeholder:text-slate-700 focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:border-transparent transition-all"
+                  />
+                </div>
+              </div>
+
+              <div className="space-y-2">
+                <div className="flex items-center justify-between px-1">
+                  <Label htmlFor="password" title="Password" className="text-[10px] font-black uppercase tracking-widest text-slate-500">Security Key</Label>
+                  <Link to="#" className="text-[10px] font-black text-blue-500 hover:text-blue-400">Recovery</Link>
+                </div>
+                <div className="relative group">
+                  <Lock className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-slate-600 group-focus-within:text-blue-500 transition-colors" />
+                  <Input
+                    id="password"
+                    type="password"
+                    placeholder="••••••••••••"
+                    required
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    className="h-14 pl-12 bg-slate-950/50 border-slate-800 rounded-2xl text-white placeholder:text-slate-700 focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:border-transparent transition-all"
+                  />
+                </div>
+              </div>
+
+              {error && (
+                <div className="p-4 rounded-2xl bg-red-500/10 border border-red-500/20 text-red-500 text-xs font-bold text-center italic animate-in shake duration-300">
+                  {error}
+                </div>
+              )}
+
+              <Button 
+                type="submit" 
+                disabled={isLoading}
+                className="w-full h-16 bg-blue-600 hover:bg-blue-700 text-white rounded-2xl font-black text-lg shadow-xl shadow-blue-500/20 transition-all active:scale-95 flex items-center justify-center gap-3"
+              >
+                {isLoading ? (
+                  <Loader2 className="h-6 w-6 animate-spin" />
+                ) : (
+                  <>
+                    ENTER WORKSPACE
+                    <ArrowRight className="h-5 w-5" />
+                  </>
+                )}
+              </Button>
+            </form>
+
+            <div className="mt-10 pt-6 border-t border-slate-800 flex justify-center">
+              <div className="flex items-center gap-2 text-[9px] font-black text-slate-600 uppercase tracking-[0.3em]">
+                <ShieldCheck className="h-3 w-3" /> End-to-End Encrypted
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>

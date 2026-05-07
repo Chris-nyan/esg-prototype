@@ -778,6 +778,27 @@ exports.generateAiAnswers = async(req, res) => {
             answers = questions.map(() => rawText.trim());
         }
 
+        // 🔥 ADDED AI TRACKING LOGIC HERE 🔥
+        try {
+            // 1. Find which company owns this report
+            const report = await prisma.report.findUnique({
+                where: { id: id },
+                select: { companyId: true }
+            });
+
+            // 2. Add +1 to that company's AI usage counter
+            if (report && report.companyId) {
+                await prisma.company.update({
+                    where: { id: report.companyId },
+                    data: { aiUsageCount: { increment: 1 } }
+                });
+            }
+        } catch (trackingError) {
+            console.error("Failed to track AI usage, but continuing with response:", trackingError);
+            // We wrap this in a try/catch so if the tracking fails, the user still gets their AI answers!
+        }
+        // 🔥 END OF TRACKING LOGIC 🔥
+
         res.status(200).json({ answers });
     } catch (error) {
         console.error("AI Auto-Fill Error:", error);

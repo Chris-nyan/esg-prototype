@@ -8,6 +8,7 @@ const surveyRoutes = require('./api/surveyRoutes'); // Survey line
 const extractionRoutes = require('./api/extractionRoutes'); // Extraction line
 const dataHubRoutes = require('./api/dataHubRoutes'); // Data Hub line
 const reportRoutes = require('./api/reportRoutes');
+const teamRoutes = require('./api/teamRoutes');
 // Import the new chat routes
 const chatRoutes = require('./api/chatRoutes'); // Adjust path if needed
 const adminRoutes = require('./api/adminRoutes');
@@ -17,7 +18,7 @@ const adminRoutes = require('./api/adminRoutes');
 // It creates your application object.
 const app = express();
 
-const PORT = process.env.PORT || 3001;
+const PORT = process.env.PORT || 8080;
 
 // --- Middlewares ---
 // You must configure middlewares before defining routes
@@ -33,6 +34,7 @@ app.use('/api/surveys', surveyRoutes);
 app.use('/api/extract', extractionRoutes);
 app.use('/api/data-hub', dataHubRoutes);
 app.use('/api/reports', reportRoutes);
+app.use('/api/team', teamRoutes);
 // Tell the app to use these routes under the /api prefix
 app.use('/api', chatRoutes);
 app.use('/api/admin', adminRoutes);

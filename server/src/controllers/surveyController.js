@@ -131,6 +131,18 @@ exports.getAiSuggestions = async(req, res) => {
                 });
             }
         });
+        // 🔥 ADDED THIS: PERMANENTLY SAVE USAGE TO THE DATABASE 🔥
+        try {
+            if (req.user && req.user.companyId) {
+                await prisma.company.update({
+                    where: { id: req.user.companyId },
+                    data: { aiUsageCount: { increment: 1 } }
+                });
+            }
+        } catch (dbError) {
+            console.error("Failed to save AI usage to database:", dbError);
+        }
+        // 🔥 END OF DATABASE SAVE 🔥
 
         return res.status(200).json(formattedTopics);
 
@@ -142,7 +154,7 @@ exports.getAiSuggestions = async(req, res) => {
         });
     }
 };
-// Function: Create survey ensuring AI topics are saved to DB first
+
 // Function: Create survey ensuring AI topics are saved to DB first
 exports.createSurveyFromTopics = async(req, res) => {
     const { selectedTopics, industryName, framework, status } = req.body;
