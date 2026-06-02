@@ -40,27 +40,43 @@ const ReportDesignPage = () => {
   ];
 
   const uploadToGCS = async (file, type) => {
-    try {
-      setIsUploading(true);
-      const res = await fetch(
-        `${import.meta.env.VITE_API_URL}/api/reports/upload-url?fileName=${file.name}&fileType=${file.type}&reportId=${id}&type=${type}`
-      );
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "Failed to get upload URL");
+  try {
+    setIsUploading(true);
 
-      const { uploadUrl, publicUrl } = data;
-      await fetch(uploadUrl, {
-        method: "PUT",
-        body: file,
-        headers: { "Content-Type": file.type },
-      });
-      return publicUrl;
-    } catch (err) {
-      console.error("Upload failed", err);
-    } finally {
-      setIsUploading(false);
-    }
-  };
+    // Get the token you stored during login
+    const token = localStorage.getItem("token"); 
+
+    const res = await fetch(
+      `${import.meta.env.VITE_API_URL}/api/reports/upload-url?fileName=${file.name}&fileType=${file.type}&reportId=${id}&type=${type}`,
+      {
+        method: "GET",
+        headers: {
+          // ADD THIS LINE
+          "Authorization": `Bearer ${token}`, 
+        },
+      }
+    );
+
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || "Failed to get upload URL");
+
+    const { uploadUrl, publicUrl } = data;
+    
+    // This second fetch (the actual upload to Google) 
+    // does NOT need the Bearer token, it uses the Signed URL.
+    await fetch(uploadUrl, {
+      method: "PUT",
+      body: file,
+      headers: { "Content-Type": file.type },
+    });
+    
+    return publicUrl;
+  } catch (err) {
+    console.error("Upload failed", err);
+  } finally {
+    setIsUploading(false);
+  }
+};
 
   const onLogoChange = async (e) => {
     if (e.target.files?.[0]) {
@@ -83,23 +99,28 @@ const ReportDesignPage = () => {
     }
 
     try {
-      setIsUploading(true);
-      await fetch(`${import.meta.env.VITE_API_URL}/api/reports/${id}/design`, {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          logoUrl: logo,
-          coverImage: selectedCover,
-          coverLayout: layout,
-        }),
-      });
-      navigate(`/app/report/${id}/content`);
-    } catch (err) {
-      console.error("Save failed", err);
-    } finally {
-      setIsUploading(false);
-    }
-  };
+    setIsUploading(true);
+    const token = localStorage.getItem("token"); // Get token
+
+    await fetch(`${import.meta.env.VITE_API_URL}/api/reports/${id}/design`, {
+      method: "PATCH",
+      headers: { 
+        "Content-Type": "application/json",
+        "Authorization": `Bearer ${token}` // ADD THIS LINE
+      },
+      body: JSON.stringify({
+        logoUrl: logo,
+        coverImage: selectedCover,
+        coverLayout: layout,
+      }),
+    });
+    navigate(`/app/report/${id}/content`);
+  } catch (err) {
+    console.error("Save failed", err);
+  } finally {
+    setIsUploading(false);
+  }
+};
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-950 font-sans pb-24 selection:bg-blue-100 selection:text-blue-900 transition-colors duration-300">

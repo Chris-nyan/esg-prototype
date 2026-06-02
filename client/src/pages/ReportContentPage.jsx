@@ -10,7 +10,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } f
 import { 
   AlignLeft, LayoutTemplate, ArrowRight, ArrowLeft,
   Loader2, Type, Users, FileText, Presentation, ShieldCheck,
-  Building, Globe, Palette
+  Building, Globe, Palette, Languages
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -25,42 +25,42 @@ const ReportContentPage = () => {
 
   // --- Export Preferences State ---
   const [isExportModalOpen, setIsExportModalOpen] = useState(false);
-  const [audience, setAudience] = useState("compliance"); // internal, external, compliance
-  const [exportFormat, setExportFormat] = useState("both"); // pdf, pptx, both
+  const [audience, setAudience] = useState("compliance");
+  const [exportFormat, setExportFormat] = useState("both");
+  const [pptxLayout, setPptxLayout] = useState("corporate");
   
-  // 🔥 NEW: Presentation Layout State
-  const [pptxLayout, setPptxLayout] = useState("corporate"); // corporate, modern, minimalist
+  // 🔥 NEW: Language State
+  const [language, setLanguage] = useState("en"); // en, th, vi, my
 
   const handleOpenExportModal = () => {
     setIsExportModalOpen(true);
   };
 
-  // Inside ReportContentPage.jsx
-
   const handleNext = async () => {
     setIsSaving(true);
     try {
-      const token = localStorage.getItem('token'); // 👈 Grab token
+      const token = localStorage.getItem('token');
       
       await fetch(`${import.meta.env.VITE_API_URL}/api/reports/${id}/content`, {
         method: "PATCH",
         headers: { 
           "Content-Type": "application/json",
-          "Authorization": `Bearer ${token}` // 👈 Manually add it here
+          "Authorization": `Bearer ${token}`
         },
         body: JSON.stringify({
           introductionEnabled: enableIntro,
           introduction: introText,
+          language: language // 👈 Pass the selected language to the backend
         }),
       });
 
-      // Pass ALL preferences to the Preview Page
+      // Pass ALL preferences (including language) to the Preview Page
       navigate(`/app/report/${id}/preview`, { 
-        state: { audience, exportFormat, pptxLayout } 
+        state: { audience, exportFormat, pptxLayout, language } 
       });
     } catch (err) {
       console.error(err);
-      alert(t('report_content.alerts.save_failed') || "Failed to save introduction.");
+      alert(t('report_content.alerts.save_failed') || "Failed to save preferences.");
     } finally {
       setIsSaving(false);
       setIsExportModalOpen(false);
@@ -147,16 +147,41 @@ const ReportContentPage = () => {
       </div>
 
       <Dialog open={isExportModalOpen} onOpenChange={setIsExportModalOpen}>
-        <DialogContent className="sm:max-w-[600px] bg-white dark:bg-slate-900 rounded-3xl p-8 border border-slate-200 dark:border-slate-800 shadow-2xl transition-colors duration-300">
-          <DialogHeader className="mb-6 text-left">
+        <DialogContent className="sm:max-w-[650px] bg-white dark:bg-slate-900 rounded-3xl p-8 border border-slate-200 dark:border-slate-800 shadow-2xl transition-colors duration-300 max-h-[90vh] overflow-y-auto scrollbar-thin">
+          <DialogHeader className="mb-6 text-left shrink-0">
             <DialogTitle className="text-2xl font-bold text-slate-900 dark:text-slate-100 transition-colors">Export Preferences</DialogTitle>
-            <DialogDescription className="text-slate-500 dark:text-slate-400 mt-2 transition-colors">Tailor the final output format and narrative tone before generating the report.</DialogDescription>
+            <DialogDescription className="text-slate-500 dark:text-slate-400 mt-2 transition-colors">Tailor the final output format, language, and narrative tone before generating the report.</DialogDescription>
           </DialogHeader>
 
-          <div className="space-y-6">
+          <div className="space-y-8">
+            
+            {/* 🔥 NEW: Report Language Selection */}
+            {/* 🔥 UPDATED: Report Language Selection */}
+            <div>
+              <label className="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider mb-3 block text-left flex items-center gap-2 transition-colors">
+                <Languages className="h-4 w-4" /> 1. Report Language
+              </label>
+              {/* Changed grid-cols-4 to grid-cols-3 or 6 to fit them better, using grid-cols-3 sm:grid-cols-6 */}
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+                {[
+                  { id: 'en', label: 'English', icon: '🇬🇧' },
+                  { id: 'th', label: 'Thai', icon: '🇹🇭' },
+                  { id: 'vi', label: 'Vietnamese', icon: '🇻🇳' },
+                  { id: 'my', label: 'Myanmar', icon: '🇲🇲' },
+                  { id: 'ms', label: 'Malay', icon: '🇲🇾' },    // <-- ADDED MALAY
+                  { id: 'ko', label: 'Korean', icon: '🇰🇷' }     // <-- ADDED KOREAN
+                ].map((lang) => (
+                  <div key={lang.id} onClick={() => setLanguage(lang.id)} className={cn("cursor-pointer border-2 rounded-xl p-3 flex flex-col items-center text-center transition-all", language === lang.id ? "border-blue-600 dark:border-blue-500 bg-blue-50/50 dark:bg-blue-900/20 shadow-sm" : "border-slate-100 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700")}>
+                    <span className="text-2xl mb-1">{lang.icon}</span>
+                    <span className={cn("text-xs font-bold transition-colors", language === lang.id ? "text-blue-900 dark:text-blue-100" : "text-slate-600 dark:text-slate-400")}>{lang.label}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
             {/* Target Audience */}
             <div>
-              <label className="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider mb-3 block text-left transition-colors">1. Target Audience</label>
+              <label className="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider mb-3 block text-left transition-colors">2. Target Audience</label>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div onClick={() => setAudience('internal')} className={cn("cursor-pointer border-2 rounded-xl p-4 flex flex-col items-center text-center transition-all", audience === 'internal' ? "border-blue-600 dark:border-blue-500 bg-blue-50/50 dark:bg-blue-900/20" : "border-slate-100 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700")}>
                   <Building className={cn("h-6 w-6 mb-2 transition-colors", audience === 'internal' ? "text-blue-600 dark:text-blue-400" : "text-slate-400 dark:text-slate-500")} />
@@ -175,7 +200,7 @@ const ReportContentPage = () => {
 
             {/* Output Format */}
             <div>
-              <label className="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider mb-3 block text-left transition-colors">2. Output Format</label>
+              <label className="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider mb-3 block text-left transition-colors">3. Output Format</label>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div onClick={() => setExportFormat('pdf')} className={cn("cursor-pointer border-2 rounded-xl p-4 flex flex-col items-center text-center transition-all", exportFormat === 'pdf' ? "border-rose-500 dark:border-rose-500 bg-rose-50/50 dark:bg-rose-900/20" : "border-slate-100 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700")}>
                   <FileText className={cn("h-6 w-6 mb-2 transition-colors", exportFormat === 'pdf' ? "text-rose-600 dark:text-rose-400" : "text-slate-400 dark:text-slate-500")} />
@@ -195,11 +220,11 @@ const ReportContentPage = () => {
               </div>
             </div>
 
-            {/* 🔥 NEW: PowerPoint Layout (Only shows if PPTX or Both is selected) */}
+            {/* PowerPoint Layout */}
             {(exportFormat === 'pptx' || exportFormat === 'both') && (
               <div className="animate-in slide-in-from-top-2 fade-in duration-300">
                 <label className="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider mb-3 block text-left flex items-center gap-2 transition-colors">
-                  <Palette className="h-4 w-4" /> 3. Presentation Theme
+                  <Palette className="h-4 w-4" /> 4. Presentation Theme
                 </label>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   <div onClick={() => setPptxLayout('corporate')} className={cn("cursor-pointer border-2 rounded-xl p-3 flex flex-col items-center text-center transition-all", pptxLayout === 'corporate' ? "border-blue-600 dark:border-blue-500 bg-blue-50/50 dark:bg-blue-900/20" : "border-slate-100 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700")}>
@@ -219,7 +244,7 @@ const ReportContentPage = () => {
             )}
           </div>
 
-          <div className="flex justify-end gap-3 mt-8">
+          <div className="flex justify-end gap-3 mt-8 pt-6 border-t border-slate-100 dark:border-slate-800 shrink-0">
             <Button variant="ghost" onClick={() => setIsExportModalOpen(false)} className="rounded-xl h-12 px-6 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">Cancel</Button>
             <Button onClick={handleNext} disabled={isSaving} className="bg-slate-900 dark:bg-blue-600 hover:bg-slate-800 dark:hover:bg-blue-500 text-white rounded-xl h-12 px-8 font-bold shadow-lg transition-colors">
               {isSaving ? <Loader2 className="h-5 w-5 animate-spin" /> : "Confirm & Generate"}

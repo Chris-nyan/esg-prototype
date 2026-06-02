@@ -186,8 +186,9 @@ model Report {
   coverImage   String? // The selected image path/URL
   coverLayout  String? // "centered", "full", etc.
   // --------------------------
-
+  introductionEnabled Boolean? @default(true)
   introduction  String?  @db.Text
+  language            String?  @default("en")
   blockchainLog Boolean  @default(false)
   evidenceDocs  Boolean  @default(false)
   contentIndex  Boolean  @default(false)

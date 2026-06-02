@@ -224,17 +224,23 @@ exports.updateReportContent = async(req, res) => {
     try {
         const { id } = req.params;
 
+        // Extract the new fields from the frontend request
         const {
+            introductionEnabled,
             introduction,
+            language,
             blockchainLog,
             evidenceDocs,
             contentIndex
         } = req.body;
 
+        // Save the initial settings to the database
         const updated = await prisma.report.update({
             where: { id },
             data: {
+                introductionEnabled,
                 introduction,
+                language,
                 blockchainLog,
                 evidenceDocs,
                 contentIndex,
@@ -242,10 +248,87 @@ exports.updateReportContent = async(req, res) => {
             }
         });
 
-        res.json(updated);
+        // If English (or none) is selected, skip AI to save time!
+        if (!language || language === 'en') {
+            return res.json(updated);
+        }
+
+        // ==========================================
+        // 🔥 AI TRANSLATION LOGIC STARTS HERE
+        // ==========================================
+        const languageMap = {
+            'en': 'English',
+            'th': 'Thai',
+            'vi': 'Vietnamese',
+            'my': 'Burmese (Myanmar)',
+            'ms': 'Malay', // <-- ADDED
+            'ko': 'Korean' // <-- ADDED
+        };
+        const targetLang = languageMap[language];
+
+        // Helper function to call Gemini
+        const translateWithGemini = async(textToTranslate) => {
+            const prompt = `Translate the following corporate ESG reporting text into ${targetLang}. Maintain a highly professional, formal corporate tone. Do not add conversational text or markdown formatting outside of the translation:\n\n${textToTranslate}`;
+
+            const response = await fetch(
+                `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${process.env.GEMINI_API_KEY}`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        contents: [{ parts: [{ text: prompt }] }],
+                    }),
+                }
+            );
+
+            const data = await response.json();
+
+            // 🔥 BULLETPROOF EXTRACTION: No question marks used here!
+            let translatedText = null;
+            try {
+                translatedText = data.candidates[0].content.parts[0].text;
+            } catch (err) {
+                // If the AI response is weirdly formatted, it will silently fail here
+                console.warn("AI didn't return expected format, falling back to original.");
+            }
+
+            if (translatedText) {
+                return translatedText.trim();
+            }
+
+            return textToTranslate; // Fallback to original text if AI fails
+        };
+
+        // A. Translate the Introduction (If enabled)
+        if (introductionEnabled && introduction && introduction.trim() !== "") {
+            const translatedIntro = await translateWithGemini(introduction);
+            await prisma.report.update({
+                where: { id },
+                data: { introduction: translatedIntro }
+            });
+        }
+
+        // B. Translate all the ESG Responses
+        const responses = await prisma.disclosureResponse.findMany({
+            where: { reportId: id }
+        });
+
+        // Use Promise.all for speed (translates all answers at the same time)
+        await Promise.all(responses.map(async(resp) => {
+            if (resp.answer && resp.answer.trim() !== "") {
+                const translatedText = await translateWithGemini(resp.answer);
+
+                await prisma.disclosureResponse.update({
+                    where: { id: resp.id },
+                    data: { answer: translatedText }
+                });
+            }
+        }));
+
+        res.json({...updated, message: `Report translated to ${targetLang}` });
+
     } catch (error) {
-        console.error(error);
-        res.status(500).json({ error: "Failed to update content" });
+        console.error("Update Content / Translation Error:", error);
+        res.status(500).json({ error: "Failed to update content or translate" });
     }
 };
 

@@ -238,17 +238,34 @@ const DataEntryPage = () => {
   const handleUploadEvidence = async () => {
     if (!evidenceFile || !selectedEvidenceRequirement) return;
     setIsUploadingEvidence(true);
+
+    // 1. Grab the token from local storage!
+    const token = localStorage.getItem("token");
+
+    // Helper for headers
+    const authHeaders = {
+      Authorization: `Bearer ${token}`
+    };
+
     try {
         if (extractWithAI) {
             const reqIndex = currentDisclosure.questions.findIndex(q => q.id === selectedEvidenceRequirement);
             const targetQuestion = currentDisclosure.questions[reqIndex];
             const extractionPrompt = `Please review this document and extract data specifically related to: "${targetQuestion.title}". Details: "${targetQuestion.subQuestion}". Summarize the findings clearly to be used in an ESG report.`;
+            
             const formData = new FormData();
             formData.append('document', evidenceFile);
             formData.append('prompt', extractionPrompt);
 
             try {
-                const extractRes = await axios.post(`${import.meta.env.VITE_API_URL}/api/extract`, formData, { headers: { 'Content-Type': 'multipart/form-data' } });
+                // ADDED AUTH HEADER HERE
+                const extractRes = await axios.post(`${import.meta.env.VITE_API_URL}/api/extract`, formData, { 
+                  headers: { 
+                    'Content-Type': 'multipart/form-data',
+                    ...authHeaders
+                  } 
+                });
+                
                 let extractedText = "";
                 if (extractRes.data && typeof extractRes.data === 'object') {
                     extractedText = Object.entries(extractRes.data).map(([k, v]) => `${k.replace(/_/g, ' ')}: ${v}`).join('\n');
@@ -261,18 +278,31 @@ const DataEntryPage = () => {
             }
         }
 
+        // ADDED AUTH HEADER HERE
         const { data: { uploadUrl, publicUrl } } = await axios.get(`${import.meta.env.VITE_API_URL}/api/reports/upload-url`, {
-            params: { fileName: evidenceFile.name, fileType: evidenceFile.type, reportId: id }
+            params: { fileName: evidenceFile.name, fileType: evidenceFile.type, reportId: id },
+            headers: authHeaders
         });
+        
+        // This goes directly to Google Cloud Storage (no token needed here)
         await axios.put(uploadUrl, evidenceFile, { headers: { "Content-Type": evidenceFile.type } });
+        
+        // ADDED AUTH HEADER HERE
         await axios.post(`${import.meta.env.VITE_API_URL}/api/reports/${id}/evidence`, {
             disclosureId: activeSubId, requirementId: selectedEvidenceRequirement, evidenceUrl: publicUrl
+        }, {
+            headers: authHeaders
         });
 
         alert(extractWithAI ? "Evidence uploaded and data automatically extracted!" : "Evidence uploaded successfully!");
         setIsEvidenceModalOpen(false);
         setEvidenceFile(null);
-    } catch (err) { alert("Upload failed."); } finally { setIsUploadingEvidence(false); }
+    } catch (err) { 
+        console.error(err);
+        alert("Upload failed. Check console for details."); 
+    } finally { 
+        setIsUploadingEvidence(false); 
+    }
   };
 
   const handleConfirmOmission = async () => {
