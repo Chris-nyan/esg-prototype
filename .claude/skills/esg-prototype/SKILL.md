@@ -58,6 +58,18 @@ Root `package.json` is a stray dependency list (Prisma 6). The real apps are `cl
 - **Migrations**: `npx prisma migrate deploy` against the **direct** Neon host (remove `-pooler` from the host). Prisma migrate doesn't work through the pooler.
 - gcloud account `IT@recyglo.com`. Smoke test after a deploy: `GET /api/materiality/industries` should return 200, and a bad login to `/api/auth/login` should return 401.
 
+## Accounts, signup and trials (two flows, both live)
+
+- **Admin-created (original)**: a SUPER_ADMIN creates the company and its COMPANY_ADMIN with a password (`POST /api/admin/companies`). A company admin can add users with a password (`POST /api/team`). These users are `emailVerifiedAt`-stamped at creation, and their companies only go read-only when `BILLING_ENFORCED=true`.
+- **Self-serve**: `/pricing`, then `/signup` (`POST /api/auth/signup` creates Company with `signupSource:'self_serve'`, `trialEndsAt = now + TRIAL_DAYS` (14), `aiUsageLimit` 10, plus a COMPANY_ADMIN). It sends a verification email; login returns 403 `EMAIL_NOT_VERIFIED` until `/verify-email/:token` (`POST /api/auth/verify-email` returns a session). Then `/onboarding` (profile and logo, invites, first action; `POST /api/company/onboarding/complete`). Session field `needsOnboarding` routes them (`client/src/lib/session.js`).
+- **Access rule** (`server/src/utils/access.js`): `hasAccess` = active/trialing Stripe subscription OR (never subscribed AND trial unexpired). `isEnforced` = `BILLING_ENFORCED` OR self-serve. Used by `subscriptionMiddleware` and `/api/billing/status` (`onTrial`, `trialDaysLeft`, `trialExpired`, `hasAccess`, `enforced`). The client shows a trial banner and a read-only banner.
+- **Password reset**: `/forgot-password`, then the email link `/reset-password/:token` (1h). **Invites**: `POST /api/team/invitations` (COMPANY_ADMIN, role USER|COMPANY_ADMIN, 7 days), accepted at `/accept-invite/:token`. Seat limit `seatLimitFor()`: plan seats (5/20) or 5 on trial, counting pending invites.
+- Tokens: `AuthToken` / `Invitation` store only the sha256 of the emailed token (`utils/tokens.js`). Emails go through `utils/mailer.js` (EMAIL_* SMTP, English templates).
+- **Trial reminders**: Cloud Scheduler job `esg-trial-reminders` (project recyglo-website, asia-southeast1, daily 09:00 Asia/Bangkok) calls `POST /api/internal/trial-reminders` with header `x-cron-secret: $CRON_SECRET`. Stages are stored in `Company.trialReminderStage` (1 = 7 days, 2 = 2 days, 3 = ended).
+- Rate limits: `middleware/rateLimits.js`. They're factories, so each route gets its own counter; Express has `trust proxy` set.
+- Auth/onboarding/pricing pages use `components/auth/AuthLayout` (brand landscape `AuthScene`, Plus Jakarta Sans via the `.auth-shell` class), with strings under `auth.*`, `onboarding.*`, `pricing.*`, `team.*` in all 6 locales.
+- **Test locally without touching prod**: start a throwaway Postgres (`initdb` + `pg_ctl` on a free port; 55432 is taken on this machine) and run a local SMTP sink, then start the server with `DATABASE_URL`, `EMAIL_HOST=127.0.0.1`, `EMAIL_PORT=<sink>` and `JWT_SECRET` overridden on the command line (dotenv doesn't override existing env vars).
+
 ## Auth and multi-tenancy (RBAC)
 
 - Roles (enum): `SUPER_ADMIN` (RecyGlo staff, `companyId` null), `COMPANY_ADMIN`, `USER`.
@@ -120,7 +132,7 @@ EsgMetric (metricKey, value as string, unit, year, source): the Data Hub
 
 | Prefix | Auth | Notes |
 |---|---|---|
-| `/api/auth` | none | register, login, update-profile |
+| `/api/auth` | none (rate-limited); update-profile needs verifyToken | signup, verify-email, resend-verification, forgot/reset-password, login. The old public `register` was removed (it accepted any role) |
 | `/api/materiality` | none | industries, topics, all-topics (DB Topic table) |
 | `/api/surveys` | `public/*` open, rest verifyToken | see flow above |
 | `/api/extract` | verifyToken + subscription | multer memory upload field `document` |
@@ -129,7 +141,10 @@ EsgMetric (metricKey, value as string, unit, year, source): the Data Hub
 | `/api/team` | verifyToken | |
 | `/api` (chat) | **none** | `POST /api/chat` |
 | `/api/admin` | isSuperAdmin | |
-| `/api/billing` | verifyToken (webhook: Stripe signature) | see Billing |
+| `/api/billing` | verifyToken; `GET /plans` public; webhook uses Stripe signature | see Billing |
+| `/api/company` | verifyToken | usage, profile, onboarding/complete, logo-upload-url, logo |
+| `/api/invitations/:token` | public (token) | GET details, POST accept |
+| `/api/internal` | `x-cron-secret` | trial-reminders |
 
 ## AI integration
 
@@ -138,8 +153,7 @@ Gemini everywhere, model `gemini-2.5-flash`. The integration styles are mixed: t
 ## Known issues and pitfalls (verify before fixing; don't fix unasked)
 
 - **Secrets**: `server/gcp-key.json` (GCP service account) is **committed to git**. `server.js` does `console.log("Gemini key:", ...)`, and `launchSurvey` logs the email env.
-- `authController.getMyCompanyUsage` is unrouted; the client now reads AI usage from `GET /api/billing/status`.
-- `PUT /api/auth/update-profile` has **no verifyToken**, yet it reads `req.user.userId`, so it always 500s.
+- AI usage: `GET /api/billing/status` (also `GET /api/company/usage`).
 - Dead code: `api/aiRoutes.js` (requires a nonexistent `aiController`), `api/dashboardRoutes.js` (unmounted), `aitopicController.js`, `services/aiService.js` (`gemini-pro`), `translateController.js`, `models/userModel.js`, `utils/storage.js`, `AiUsageContext` (provider never mounted), empty `services/api.js`.
 - **Tenant leaks**: most `/api/reports/:id*` handlers (and several survey ones) look up by id without checking `companyId`. `/api/chat` is unauthenticated and can burn the Gemini quota.
 - **Static-JSON inconsistency**: most pages use `new_topic.json` + `newsasbTopics.json`. `ValidateReportPage` uses the older `topic.json`, and `ExternalResponsePage` uses `sasbTopics.json`. Keep pages in sync when editing disclosure data.
