@@ -487,7 +487,7 @@
             "none_desc": "Semak và lapor terhadap metrik GRI secara dalaman tanpa mematuhi keperluan pematuhan rasmi secara ketat."
         },
         "floating_bar": {
-            "incomplete": "Lengkapkan semua ruangan untuk meneruskan.",
+            "incomplete": "Menunggu pembayaran",
             "ready": "Sedia untuk mencipta laporan.",
             "create_btn": "Cipta Laporan",
             "loading": "Mencipta Laporan..."
@@ -766,6 +766,13 @@
         "admin_only": "Hanya pentadbir syarikat boleh menukar pelan atau butiran pembayaran.",
         "plan_ai_limit": "{n} penjanaan AI bagi setiap tempoh pengebilan",
         "subscribe": "Langgan",
+        "pay_by_invoice": "Bayar melalui invois (PromptPay)",
+        "pay_by_invoice_hint": "Dapatkan invois yang boleh dibayar dengan QR PromptPay atau kad. Akses bermula selepas dibayar.",
+        "awaiting_payment": "Invois menunggu pembayaran",
+        "awaiting_payment_hint": "Langganan anda bermula sebaik sahaja invois ini dibayar. Bayar dengan QR PromptPay atau kad di halaman invois.",
+        "open_invoice": "Buka invois",
+        "cancel_pending": "Batalkan invois",
+        "cancel_pending_confirm": "Batalkan invois yang belum dibayar ini supaya anda boleh memilih cara pembayaran lain?",
         "unavailable": "Belum tersedia",
         "read_only_alert": "Langganan syarikat anda tidak aktif, jadi perubahan tidak dapat disimpan. Sila minta pentadbir syarikat anda menyediakan pengebilan.",
         "banner": "Syarikat anda tiada langganan aktif. Platform adalah baca sahaja sehingga pengebilan disediakan.",

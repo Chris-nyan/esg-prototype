@@ -38,8 +38,25 @@ Root `package.json` is a stray dependency list (Prisma 6). The real apps are `cl
 - Server: `cd server && npm install && npx prisma generate && npm start`. Needs `server/.env` with `DATABASE_URL`, `JWT_SECRET`, `GEMINI_API_KEY`, `EMAIL_HOST/PORT/USER/PASS/FROM`, `CLIENT_URL` (used to build emailed links). It also needs `gcp-key.json` in the cwd for signed upload URLs.
 - DB: `npx prisma migrate dev` / `migrate deploy`; `node prisma/seed.js` creates `admin@recyglo.com` (SUPER_ADMIN), company "EcoCorp LLC", a client user, password `password123`.
 - Client: `cd client && npm install && npm run dev` (Vite, ngrok hosts allowed). `.env.development` points at `http://localhost:8080`.
-- Prod: client is on **Firebase Hosting** (`firebase.json`, SPA rewrite, `npm run build` -> `dist`). Server is on **Google Cloud Run** (asia-southeast1, URL in `client/.env.production`; `gcp-build` runs `prisma generate`). Uploads go to GCS bucket `esg-report-uploads-2026` (`cors.json` only allows localhost:5173).
+- Prod: see **Deployment** below.
 - No tests and no CI. `npm run lint` in client is the only check.
+
+## Deployment (production)
+
+| Piece | Where |
+|---|---|
+| Frontend | Firebase Hosting, project **`recyglo-esg-platform`** -> https://recyglo-esg-platform.web.app |
+| Backend | Cloud Run service **`recyglo-backend`**, project **`recyglo-website`** (project number 216170276797), region **asia-southeast1** -> https://recyglo-backend-216170276797.asia-southeast1.run.app. A second, unconfigured `recyglo-backend` in us-central1 is probably unused. |
+| Database | **Neon** Postgres (not GCP): db `neondb`, host `ep-raspy-wildflower-a18ahuvl-pooler.ap-southeast-1.aws.neon.tech` (pooled, used at runtime). |
+| File uploads | GCS bucket `esg-report-uploads-2026`, using `server/gcp-key.json`, which is still uploaded with the source (`cors.json` only allows localhost:5173). |
+| Payments | Stripe account in Thailand, **test mode**; webhook endpoint `we_1UkagwCF8sNPS4wDjAumUrP8` -> `/api/billing/webhook` |
+
+- **Secrets live in the Cloud Run service's environment variables**: `JWT_SECRET, DATABASE_URL, EMAIL_*, CLIENT_URL (= Firebase URL), GEMINI_API_KEY, STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, STRIPE_PRICE_*, BILLING_ENFORCED`. `server/.gcloudignore` keeps `.env` out of uploads. Before 2026-12 the secrets were baked into the image via an uploaded `.env`; the old upload is still in `gs://run-sources-recyglo-website-asia-southeast1`.
+- Local `server/.env` (gitignored) is a full copy of the prod values plus a local `stripe listen` webhook secret. Locally it points at the **production** Neon DB, so be careful.
+- **Deploy backend**: `cd server && gcloud run deploy recyglo-backend --source . --project recyglo-website --region asia-southeast1`. Existing env vars persist; add or change them with `--update-env-vars`, and never use `--env-vars-file` unless it lists all of them (it replaces the whole set).
+- **Deploy frontend**: `cd client && npm run build && firebase deploy --only hosting --project recyglo-esg-platform`. If the Firebase CLI login is expired and can't re-auth non-interactively, use ADC: run `gcloud auth application-default login`, then `XDG_CONFIG_HOME=<empty dir> GOOGLE_APPLICATION_CREDENTIALS=~/.config/gcloud/application_default_credentials.json firebase deploy ...`.
+- **Migrations**: `npx prisma migrate deploy` against the **direct** Neon host (remove `-pooler` from the host). Prisma migrate doesn't work through the pooler.
+- gcloud account `IT@recyglo.com`. Smoke test after a deploy: `GET /api/materiality/industries` should return 200, and a bad login to `/api/auth/login` should return 401.
 
 ## Auth and multi-tenancy (RBAC)
 
@@ -91,7 +108,10 @@ EsgMetric (metricKey, value as string, unit, year, source): the Data Hub
 - Read-only enforcement: `middleware/subscriptionMiddleware.requireActiveSubscription` runs after `verifyToken` on surveys, reports, data-hub, team writes and `/api/extract`. Non-GET requests return **402 `SUBSCRIPTION_REQUIRED`** unless the status is `active` or `trialing` or the user is SUPER_ADMIN. **Only active when `BILLING_ENFORCED=true`.**
 - Client: `/app/billing` (`BillingPage.jsx`). AppLayout fetches `/api/billing/status` (also the AI quota source) and shows a read-only banner. The App.jsx response interceptor turns a 402 into a `subscription-required` window event. The admin companies table shows the subscription status.
 - Stripe account: **Thailand, THB**. Test-mode products are "RecyGlo ESG Platform — Standard" (฿2,900/mo, lookup `esg_standard_monthly_thb`) and "— Multi-Entity" (฿9,900/mo, `esg_multi_entity_monthly_thb`); these are placeholder prices. The default Customer Portal config allows switching between them and cancelling at period end.
-- Enterprise invoicing: `POST /api/admin/companies/:id/invoice-subscription` (SUPER_ADMIN; UI is `pages/admin/CompanyBillingCard.jsx` on the company details page) creates a `collection_method: 'send_invoice'` subscription. The client pays the emailed invoice by card or PromptPay; payment methods come from the Dashboard, so never pass `payment_method_types`.
+- **PromptPay**: it's enabled in the account, but Stripe's **subscription Checkout only offers cards**. PromptPay appears on **invoices** (hosted invoice page: card + promptpay; verified in test mode). So:
+  - Self-serve "Pay by invoice (PromptPay)" on `/app/billing`: `POST /api/billing/invoice-checkout {planKey}` creates a `send_invoice` subscription (7 days, metadata `selfServe: 'true'`), finalizes and emails the first invoice immediately, and returns `hosted_invoice_url`. `POST /api/billing/cancel-pending` voids it and cancels. `GET /status` returns `pendingInvoiceUrl`.
+  - Stripe marks send_invoice subscriptions `active` before payment. `syncSubscription` stores **`incomplete`** for self-serve ones until the first (`subscription_create`) invoice is paid, and `invoice.paid` re-syncs. Renewal invoices get normal grace (active until past_due).
+- Enterprise invoicing: `POST /api/admin/companies/:id/invoice-subscription` (SUPER_ADMIN; UI is `pages/admin/CompanyBillingCard.jsx` on the company details page) creates a `collection_method: 'send_invoice'` subscription (active immediately, since staff vouch for the client; the invoice is finalized and emailed at once via the shared `createSendInvoiceSubscription` helper). The client pays the emailed invoice by card or PromptPay; payment methods come from the Dashboard, so never pass `payment_method_types`.
 - Webhooks resolve Company by `stripeCustomerId` first (metadata is a fallback). They also handle `checkout.session.async_payment_*` and `invoice.payment_failed`. Checkout passes `integration_identifier`.
 - The Stripe plugin (`stripe@anthropic-plugin-directory`) and Stripe CLI are installed. CLI calls use `--api-key`/`STRIPE_API_KEY` from `server/.env`; `stripe tools plan` needs a `stripe login` session.
 - Env: `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `STRIPE_PRICE_STANDARD`, `STRIPE_PRICE_MULTI_ENTITY`, `BILLING_ENFORCED`, plus `CLIENT_URL` for the redirect URLs.

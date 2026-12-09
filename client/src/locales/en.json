@@ -523,7 +523,7 @@
             "none_desc": "Browse and report against GRI metrics internally without strictly adhering to their official compliance requirements."
         },
         "floating_bar": {
-            "incomplete": "Complete all fields to proceed.",
+            "incomplete": "Awaiting payment",
             "ready": "Ready to create report.",
             "create_btn": "Create Report",
             "loading": "Creating Report..."
@@ -831,6 +831,13 @@
         "admin_only": "Only your company admin can change the plan or payment details.",
         "plan_ai_limit": "{n} AI generations per billing period",
         "subscribe": "Subscribe",
+        "pay_by_invoice": "Pay by invoice (PromptPay)",
+        "pay_by_invoice_hint": "Get an invoice you can pay by PromptPay QR or card. Access starts once it's paid.",
+        "awaiting_payment": "Invoice awaiting payment",
+        "awaiting_payment_hint": "Your subscription starts as soon as this invoice is paid. Pay by PromptPay QR or card on the invoice page.",
+        "open_invoice": "Open invoice",
+        "cancel_pending": "Cancel invoice",
+        "cancel_pending_confirm": "Cancel this unpaid invoice so you can choose another payment option?",
         "unavailable": "Not available yet",
         "read_only_alert": "Your company's subscription is not active, so changes can't be saved. Please ask your company admin to set up billing.",
         "banner": "Your company has no active subscription. The platform is read-only until billing is set up.",

@@ -10,5 +10,7 @@ router.use(verifyToken);
 router.get('/status', billingController.getBillingStatus);
 router.post('/checkout', billingController.createCheckoutSession);
 router.post('/portal', billingController.createPortalSession);
+router.post('/invoice-checkout', billingController.createInvoiceCheckout); // pay by invoice (PromptPay / card)
+router.post('/cancel-pending', billingController.cancelPendingInvoice);
 
 module.exports = router;

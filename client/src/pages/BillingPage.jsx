@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import axios from 'axios';
-import { CreditCard, CheckCircle2, AlertTriangle, Loader2, ExternalLink, Sparkles } from 'lucide-react';
+import { CreditCard, CheckCircle2, AlertTriangle, Loader2, ExternalLink, Sparkles, QrCode, Clock } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { useTranslate } from '@/hooks/useTranslate';
@@ -56,6 +56,20 @@ const BillingPage = () => {
       window.location.href = res.data.url;
     } catch (err) {
       setError(err.response?.data?.error || t('billing.redirect_error'));
+      setBusy(null);
+    }
+  };
+
+  const cancelPending = async () => {
+    if (!window.confirm(t('billing.cancel_pending_confirm'))) return;
+    setBusy('cancel');
+    setError('');
+    try {
+      await axios.post(`${API}/api/billing/cancel-pending`);
+      await fetchStatus();
+    } catch (err) {
+      setError(err.response?.data?.error || t('billing.redirect_error'));
+    } finally {
       setBusy(null);
     }
   };
@@ -150,12 +164,36 @@ const BillingPage = () => {
         </CardContent>
       </Card>
 
+      {/* PENDING INVOICE (self-serve pay-by-invoice awaiting first payment) */}
+      {billing?.pendingInvoiceUrl && (
+        <Card className="rounded-2xl border-amber-200 dark:border-amber-800/50 bg-amber-50/50 dark:bg-amber-900/10">
+          <CardContent className="p-6 flex flex-col sm:flex-row sm:items-center gap-4">
+            <Clock className="h-6 w-6 text-amber-600 shrink-0" />
+            <div className="flex-1">
+              <p className="font-semibold text-slate-900 dark:text-slate-100">{t('billing.awaiting_payment')}</p>
+              <p className="text-sm text-slate-600 dark:text-slate-400">{t('billing.awaiting_payment_hint')}</p>
+            </div>
+            <div className="flex gap-2">
+              <Button asChild className="rounded-xl bg-blue-600 hover:bg-blue-700 text-white">
+                <a href={billing.pendingInvoiceUrl}><QrCode className="h-4 w-4 mr-2" />{t('billing.open_invoice')}</a>
+              </Button>
+              {billing.canManage && (
+                <Button variant="outline" className="rounded-xl" disabled={busy !== null} onClick={cancelPending}>
+                  {busy === 'cancel' && <Loader2 className="h-4 w-4 animate-spin mr-2" />}
+                  {t('billing.cancel_pending')}
+                </Button>
+              )}
+            </div>
+          </CardContent>
+        </Card>
+      )}
+
       {!billing?.canManage && (
         <p className="text-sm text-slate-500 dark:text-slate-400">{t('billing.admin_only')}</p>
       )}
 
       {/* PLANS — only when there's no active subscription (changes go through the Stripe portal) */}
-      {!isActive && (
+      {!isActive && !billing?.pendingInvoiceUrl && (
         <div className="grid gap-4 md:grid-cols-2">
           {billing?.plans?.map((plan) => (
             <Card key={plan.key} className="rounded-2xl dark:bg-slate-900 dark:border-slate-800 flex flex-col">
@@ -179,6 +217,20 @@ const BillingPage = () => {
                   {busy === plan.key && <Loader2 className="h-4 w-4 animate-spin mr-2" />}
                   {plan.available ? t('billing.subscribe') : t('billing.unavailable')}
                 </Button>
+                {plan.available && (
+                  <>
+                    <Button
+                      variant="outline"
+                      className="rounded-xl"
+                      disabled={!billing.canManage || !billing.billingConfigured || busy !== null}
+                      onClick={() => redirectTo('invoice-checkout', { planKey: plan.key }, `invoice-${plan.key}`)}
+                    >
+                      {busy === `invoice-${plan.key}` ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : <QrCode className="h-4 w-4 mr-2" />}
+                      {t('billing.pay_by_invoice')}
+                    </Button>
+                    <p className="text-xs text-slate-500 dark:text-slate-400 text-center -mt-2">{t('billing.pay_by_invoice_hint')}</p>
+                  </>
+                )}
               </CardContent>
             </Card>
           ))}

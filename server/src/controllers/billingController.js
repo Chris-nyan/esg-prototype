@@ -48,15 +48,29 @@ exports.getBillingStatus = async(req, res) => {
                 currentPeriodEnd: true,
                 cancelAtPeriodEnd: true,
                 stripeCustomerId: true,
+                stripeSubscriptionId: true,
                 aiUsageCount: true,
                 aiUsageLimit: true,
             },
         });
         if (!company) return res.status(404).json({ error: 'Company not found.' });
 
-        const { stripeCustomerId, ...rest } = company;
+        const { stripeCustomerId, stripeSubscriptionId, ...rest } = company;
+
+        // Self-serve invoice subscription awaiting its first payment: hand back the invoice link.
+        let pendingInvoiceUrl = null;
+        if (stripe && company.subscriptionStatus === 'incomplete' && stripeSubscriptionId) {
+            try {
+                const sub = await stripe.subscriptions.retrieve(stripeSubscriptionId, { expand: ['latest_invoice'] });
+                if (sub.latest_invoice && sub.latest_invoice.status === 'open') pendingInvoiceUrl = sub.latest_invoice.hosted_invoice_url;
+            } catch (err) {
+                console.warn('Could not load pending invoice:', err.message);
+            }
+        }
+
         res.json({
             ...rest,
+            pendingInvoiceUrl,
             isActive: ACTIVE_STATUSES.includes(company.subscriptionStatus),
             hasBillingAccount: Boolean(stripeCustomerId),
             enforced: process.env.BILLING_ENFORCED === 'true',
@@ -90,6 +104,9 @@ exports.createCheckoutSession = async(req, res) => {
         // Already subscribed: plan changes and cancellation go through the Customer Portal.
         if (ACTIVE_STATUSES.includes(company.subscriptionStatus)) {
             return res.status(409).json({ error: 'Your company already has an active subscription. Use "Manage billing" to change plans.' });
+        }
+        if (company.subscriptionStatus === 'incomplete' && company.stripeSubscriptionId) {
+            return res.status(409).json({ error: 'An invoice is already awaiting payment. Pay it, or cancel it to choose another option.' });
         }
 
         const customerId = await getOrCreateCustomer(company, req.user.email);
@@ -145,6 +162,92 @@ const invoiceSubscriptionId = (invoice) => {
     return typeof sub === 'string' ? sub : sub.id;
 };
 
+// Create an invoice-billed subscription and finalize + email its first invoice right away
+// (Stripe otherwise leaves it as a draft for ~1 hour). The hosted invoice page offers card and
+// PromptPay. selfServe=true keeps the company "incomplete" until that first invoice is paid.
+const createSendInvoiceSubscription = async({ company, plan, email, daysUntilDue, selfServe }) => {
+    const customerId = await getOrCreateCustomer(company, email);
+    await stripe.customers.update(customerId, { email });
+
+    const subscription = await stripe.subscriptions.create({
+        customer: customerId,
+        items: [{ price: plan.priceId }],
+        collection_method: 'send_invoice',
+        days_until_due: daysUntilDue,
+        metadata: { companyId: company.id, planKey: plan.key, selfServe: selfServe ? 'true' : 'false' },
+    });
+
+    const latestId = typeof subscription.latest_invoice === 'string' ? subscription.latest_invoice : subscription.latest_invoice.id;
+    let invoice = await stripe.invoices.retrieve(latestId);
+    if (invoice.status === 'draft') invoice = await stripe.invoices.finalizeInvoice(invoice.id);
+    if (invoice.status === 'open') {
+        try {
+            invoice = await stripe.invoices.sendInvoice(invoice.id);
+        } catch (err) {
+            console.warn('Invoice finalized but email not sent:', err.message);
+        }
+    }
+
+    // Webhooks will also deliver this, but sync now so the UI updates immediately.
+    await syncSubscription(subscription);
+    return { subscription, invoice };
+};
+
+// POST /api/billing/invoice-checkout  { planKey }  (COMPANY_ADMIN)
+// Self-serve "pay by invoice": returns the hosted invoice URL, where the customer can pay by PromptPay or card.
+exports.createInvoiceCheckout = async(req, res) => {
+    if (!requireStripe(res) || !requireCompanyAdmin(req, res)) return;
+
+    const plan = PLANS[req.body.planKey];
+    if (!plan || !plan.priceId) return res.status(400).json({ error: 'Unknown or unavailable plan.' });
+
+    try {
+        const company = await prisma.company.findUnique({ where: { id: req.user.companyId } });
+        if (!company) return res.status(404).json({ error: 'Company not found.' });
+        if (ACTIVE_STATUSES.includes(company.subscriptionStatus)) {
+            return res.status(409).json({ error: 'Your company already has an active subscription. Use "Manage billing" to change plans.' });
+        }
+
+        // Already waiting on an invoice: send them back to it instead of creating another.
+        if (company.subscriptionStatus === 'incomplete' && company.stripeSubscriptionId) {
+            const existing = await stripe.subscriptions.retrieve(company.stripeSubscriptionId, { expand: ['latest_invoice'] });
+            if (existing.status !== 'canceled' && existing.latest_invoice && existing.latest_invoice.status === 'open') {
+                return res.json({ url: existing.latest_invoice.hosted_invoice_url });
+            }
+        }
+
+        const { invoice } = await createSendInvoiceSubscription({ company, plan, email: req.user.email, daysUntilDue: 7, selfServe: true });
+        if (!invoice.hosted_invoice_url) return res.status(500).json({ error: 'Invoice was created but has no payment page yet.' });
+
+        res.json({ url: invoice.hosted_invoice_url });
+    } catch (error) {
+        console.error('Invoice checkout error:', error);
+        res.status(500).json({ error: 'Failed to create invoice.' });
+    }
+};
+
+// POST /api/billing/cancel-pending  (COMPANY_ADMIN) — drop an unpaid self-serve invoice subscription.
+exports.cancelPendingInvoice = async(req, res) => {
+    if (!requireStripe(res) || !requireCompanyAdmin(req, res)) return;
+
+    try {
+        const company = await prisma.company.findUnique({ where: { id: req.user.companyId } });
+        if (!company || company.subscriptionStatus !== 'incomplete' || !company.stripeSubscriptionId) {
+            return res.status(400).json({ error: 'There is no pending invoice to cancel.' });
+        }
+
+        const sub = await stripe.subscriptions.retrieve(company.stripeSubscriptionId, { expand: ['latest_invoice'] });
+        if (sub.metadata.selfServe !== 'true') return res.status(400).json({ error: 'This subscription is managed by RecyGlo. Please contact support.' });
+        if (sub.latest_invoice && sub.latest_invoice.status === 'open') await stripe.invoices.voidInvoice(sub.latest_invoice.id);
+        if (sub.status !== 'canceled') await syncSubscription(await stripe.subscriptions.cancel(sub.id));
+
+        res.json({ ok: true });
+    } catch (error) {
+        console.error('Cancel pending invoice error:', error);
+        res.status(500).json({ error: 'Failed to cancel the pending invoice.' });
+    }
+};
+
 // POST /api/admin/companies/:id/invoice-subscription  { planKey, billingEmail, daysUntilDue }
 // SUPER_ADMIN only (mounted under adminRoutes). For enterprise clients who pay by emailed invoice
 // (hosted invoice page: card / PromptPay, as enabled in Dashboard > Settings > Billing > Invoices).
@@ -165,19 +268,7 @@ exports.createInvoicedSubscription = async(req, res) => {
             return res.status(409).json({ error: 'This company already has an active subscription.' });
         }
 
-        const customerId = await getOrCreateCustomer(company, billingEmail);
-        await stripe.customers.update(customerId, { email: billingEmail });
-
-        const subscription = await stripe.subscriptions.create({
-            customer: customerId,
-            items: [{ price: plan.priceId }],
-            collection_method: 'send_invoice',
-            days_until_due: daysUntilDue,
-            metadata: { companyId: company.id, planKey: plan.key },
-        });
-
-        // Webhooks will also deliver this, but sync now so the admin sees it immediately.
-        await syncSubscription(subscription);
+        const { subscription } = await createSendInvoiceSubscription({ company, plan, email: billingEmail, daysUntilDue, selfServe: false });
 
         res.status(201).json({ subscriptionId: subscription.id, status: subscription.status });
     } catch (error) {
@@ -207,10 +298,20 @@ const syncSubscription = async(subscription) => {
     // Newer Stripe API versions put current_period_end on the subscription item.
     const periodEnd = (item && item.current_period_end) || subscription.current_period_end;
 
+    // Stripe marks invoice-billed subscriptions "active" before anything is paid. For self-serve
+    // ones, hold access ("incomplete") until the first invoice is paid; renewals get normal grace.
+    let status = subscription.status;
+    if (status === 'active' && subscription.metadata && subscription.metadata.selfServe === 'true' && subscription.latest_invoice) {
+        const invoice = typeof subscription.latest_invoice === 'string' ?
+            await stripe.invoices.retrieve(subscription.latest_invoice) :
+            subscription.latest_invoice;
+        if (invoice.billing_reason === 'subscription_create' && invoice.status !== 'paid') status = 'incomplete';
+    }
+
     const data = {
         stripeCustomerId: customerId,
         stripeSubscriptionId: subscription.id,
-        subscriptionStatus: subscription.status,
+        subscriptionStatus: status,
         currentPeriodEnd: periodEnd ? new Date(periodEnd * 1000) : null,
         cancelAtPeriodEnd: Boolean(subscription.cancel_at_period_end),
     };
@@ -264,8 +365,11 @@ exports.handleWebhook = async(req, res) => {
                 break;
             }
             case 'invoice.paid': {
-                // New billing period: reset the AI counter.
                 const invoice = event.data.object;
+                // Paid invoice can activate a self-serve invoice subscription.
+                const paidSubId = invoiceSubscriptionId(invoice);
+                if (paidSubId) await syncSubscription(await stripe.subscriptions.retrieve(paidSubId));
+                // New billing period: reset the AI counter.
                 if (invoice.billing_reason === 'subscription_cycle') {
                     const customerId = typeof invoice.customer === 'string' ? invoice.customer : invoice.customer.id;
                     await prisma.company.updateMany({ where: { stripeCustomerId: customerId }, data: { aiUsageCount: 0 } });

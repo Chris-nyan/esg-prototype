@@ -499,7 +499,7 @@
             "none_desc": "Duyệt và báo cáo theo các chỉ số GRI nội bộ mà không tuân thủ nghiêm ngặt các yêu cầu chính thức."
         },
         "floating_bar": {
-            "incomplete": "Hoàn thành tất cả các trường để tiếp tục.",
+            "incomplete": "Chờ thanh toán",
             "ready": "Sẵn sàng tạo báo cáo.",
             "create_btn": "Tạo báo cáo",
             "loading": "Đang tạo báo cáo..."
@@ -807,6 +807,13 @@
         "admin_only": "Chỉ quản trị viên công ty mới có thể thay đổi gói hoặc thông tin thanh toán.",
         "plan_ai_limit": "{n} lượt tạo bằng AI mỗi kỳ thanh toán",
         "subscribe": "Đăng ký",
+        "pay_by_invoice": "Thanh toán qua hóa đơn (PromptPay)",
+        "pay_by_invoice_hint": "Nhận hóa đơn có thể thanh toán bằng mã QR PromptPay hoặc thẻ. Quyền truy cập bắt đầu khi đã thanh toán.",
+        "awaiting_payment": "Hóa đơn đang chờ thanh toán",
+        "awaiting_payment_hint": "Gói đăng ký bắt đầu ngay khi hóa đơn này được thanh toán. Thanh toán bằng mã QR PromptPay hoặc thẻ trên trang hóa đơn.",
+        "open_invoice": "Mở hóa đơn",
+        "cancel_pending": "Hủy hóa đơn",
+        "cancel_pending_confirm": "Hủy hóa đơn chưa thanh toán này để chọn phương thức thanh toán khác?",
         "unavailable": "Chưa khả dụng",
         "read_only_alert": "Gói đăng ký của công ty bạn không hoạt động nên không thể lưu thay đổi. Vui lòng nhờ quản trị viên công ty thiết lập thanh toán.",
         "banner": "Công ty của bạn chưa có gói đăng ký hoạt động. Nền tảng ở chế độ chỉ đọc cho đến khi thiết lập thanh toán.",
