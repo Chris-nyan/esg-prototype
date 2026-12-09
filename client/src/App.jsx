@@ -68,6 +68,7 @@ import ManageCompaniesPage from './pages/admin/ManageCompaniesPage';
 import ManageUsersPage from './pages/admin/ManageUsersPage';
 import CompanyDetailsPage from './pages/admin/CompanyDetailsPage';
 import AdminSettingsPage from './pages/admin/AdminSettingsPage';
+import AdminBillingPage from './pages/admin/AdminBillingPage';
 
 //  UPGRADED: Smart Protected Route with Role Checking
 const ProtectedRoute = ({ children, allowedRoles }) => {
@@ -159,6 +160,7 @@ function App() {
           <Route path="users" element={<ManageUsersPage />} />
           <Route path="settings" element={<AdminSettingsPage />} />
           <Route path="companies/:id" element={<CompanyDetailsPage />} />
+          <Route path="billing" element={<AdminBillingPage />} />
           {/* 🔥 ADD THIS NEW LINE: Allows Admins to view the report! */}
           <Route path="report/:id/preview" element={<ReportPreviewPage />} />
         </Route>

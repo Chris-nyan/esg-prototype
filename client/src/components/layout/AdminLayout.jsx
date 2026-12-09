@@ -1,7 +1,8 @@
 /* eslint-disable no-unused-vars */
 import React from 'react';
 import { Outlet, Link, useLocation, useNavigate } from 'react-router-dom';
-import { Users, Building2, LogOut, Bell, ChevronsUpDown, Search, Settings, HelpCircle, LayoutDashboard, Sun, Moon } from 'lucide-react';
+import { Users, Building2, LogOut, Bell, ChevronsUpDown, Search, Settings, HelpCircle, LayoutDashboard, Sun, Moon, CreditCard
+} from 'lucide-react';
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
@@ -31,6 +32,7 @@ const AdminLayout = () => {
     { title: "Admin Dashboard", href: '/admin/dashboard', icon: LayoutDashboard },
     { title: "Manage Companies", href: '/admin/companies', icon: Building2 },
     { title: "Manage Users", href: '/admin/users', icon: Users },
+    { title: "Billing", href: '/admin/billing', icon: CreditCard },
     { title: "Platform Settings", href: '/admin/settings', icon: Settings },
   ];
 

@@ -3,11 +3,7 @@ import axios from 'axios';
 import { CreditCard, Loader2 } from 'lucide-react';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-
-const STATUS_LABELS = {
-  active: 'Active', trialing: 'Trial', past_due: 'Past due', canceled: 'Cancelled',
-  unpaid: 'Unpaid', incomplete: 'Incomplete', incomplete_expired: 'Expired', paused: 'Paused', none: 'No subscription',
-};
+import StatusBadge from "@/components/common/StatusBadge";
 
 const PLAN_OPTIONS = [
   { key: 'standard', label: 'Standard' },
@@ -50,9 +46,7 @@ const CompanyBillingCard = ({ company, onChanged }) => {
       </CardHeader>
       <CardContent className="p-6 space-y-4">
         <div className="flex flex-wrap items-center gap-3 text-sm">
-          <span className={`px-2.5 py-1 text-xs font-bold rounded-full ${isActive ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400' : 'bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400'}`}>
-            {STATUS_LABELS[status] || status}
-          </span>
+          <StatusBadge status={status} />
           <span className="text-slate-600 dark:text-slate-400">Plan: <b>{company.plan || '—'}</b></span>
           {company.currentPeriodEnd && (
             <span className="text-slate-500">

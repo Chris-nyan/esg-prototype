@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { 
   Users, Building2, FileText, Activity, 
-  ArrowUpRight, Loader2, MoreVertical, ShieldCheck
+  ArrowUpRight, Loader2, MoreVertical, ShieldCheck, Wallet
 } from 'lucide-react';
 import { 
   AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer 
@@ -10,6 +10,9 @@ import {
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
+import { Link } from 'react-router-dom';
+import StatusBadge from "@/components/common/StatusBadge";
+import { formatMoney } from "@/lib/billing";
 
 // --- Custom Tooltip for the Chart ---
 const CustomTooltip = ({ active, payload, label }) => {
@@ -30,6 +33,7 @@ const CustomTooltip = ({ active, payload, label }) => {
 const AdminDashboardPage = () => {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [billing, setBilling] = useState(null);
 
   // 🔥 Placeholder data for the chart until your backend sends historical time-series data!
   const mockChartData = [
@@ -50,6 +54,10 @@ const AdminDashboardPage = () => {
           headers: { Authorization: `Bearer ${token}` }
         });
         setData(res.data);
+        // Billing summary is optional: the dashboard still renders if Stripe/billing is unavailable.
+        axios.get(`${import.meta.env.VITE_API_URL}/api/admin/billing/overview`)
+          .then(r => setBilling(r.data))
+          .catch(e => console.error("Failed to fetch billing overview", e));
       } catch (err) {
         console.error("Failed to fetch admin stats", err);
       } finally {
@@ -62,10 +70,10 @@ const AdminDashboardPage = () => {
   if (loading) return <div className="flex h-[60vh] items-center justify-center"><Loader2 className="h-8 w-8 animate-spin text-blue-600" /></div>;
 
   const stats = [
-    { title: "Total Workspaces", value: data?.stats.companies || 0, change: "+12% this month", icon: Building2, color: "text-blue-600 dark:text-blue-400", bg: "bg-blue-50 dark:bg-blue-900/20" },
-    { title: "Registered Users", value: data?.stats.users || 0, change: "+8% this month", icon: Users, color: "text-emerald-600 dark:text-emerald-400", bg: "bg-emerald-50 dark:bg-emerald-900/20" },
-    { title: "Reports Generated", value: data?.stats.reports || 0, change: "+24% this month", icon: FileText, color: "text-purple-600 dark:text-purple-400", bg: "bg-purple-50 dark:bg-purple-900/20" },
-    { title: "System Status", value: data?.stats.usage || "Operational", change: "99.9% Uptime", icon: Activity, color: "text-amber-600 dark:text-amber-400", bg: "bg-amber-50 dark:bg-amber-900/20" },
+    { title: "Total Workspaces", value: data?.stats.companies || 0, change: "Client companies on the platform", icon: Building2, color: "text-blue-600 dark:text-blue-400", bg: "bg-blue-50 dark:bg-blue-900/20" },
+    { title: "Registered Users", value: data?.stats.users || 0, change: "Across all companies", icon: Users, color: "text-emerald-600 dark:text-emerald-400", bg: "bg-emerald-50 dark:bg-emerald-900/20" },
+    { title: "Reports Generated", value: data?.stats.reports || 0, change: "GRI and SASB reports", icon: FileText, color: "text-purple-600 dark:text-purple-400", bg: "bg-purple-50 dark:bg-purple-900/20" },
+    { title: "Monthly Recurring Revenue", value: billing?.totals?.mrr != null ? formatMoney(billing.totals.mrr, billing.totals.currency, { compact: true }) : "—", change: billing ? `${billing.totals.active} active subscription${billing.totals.active === 1 ? '' : 's'}${billing.testMode ? ' · Stripe test mode' : ''}` : "Billing data unavailable", icon: Wallet, color: "text-amber-600 dark:text-amber-400", bg: "bg-amber-50 dark:bg-amber-900/20" },
   ];
 
   return (
@@ -93,9 +101,7 @@ const AdminDashboardPage = () => {
                 <div className={cn("p-3 rounded-xl", stat.bg)}>
                   <stat.icon className={cn("h-6 w-6", stat.color)} />
                 </div>
-                <span className="flex items-center text-[10px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-900/20 px-2.5 py-1 rounded-md border border-emerald-100 dark:border-emerald-800/50">
-                  <ArrowUpRight className="h-3 w-3 mr-1" /> Live
-                </span>
+
               </div>
               <div>
                 <h3 className="text-3xl font-extrabold text-slate-900 dark:text-slate-100 mb-1">{stat.value}</h3>
@@ -106,6 +112,28 @@ const AdminDashboardPage = () => {
           </Card>
         ))}
       </div>
+
+      {/* --- BILLING: NEEDS ATTENTION --- */}
+      {billing?.attention?.length > 0 && (
+        <Card className="border-slate-200 dark:border-slate-800 shadow-sm bg-white dark:bg-[#0B1120]">
+          <CardHeader className="pb-3 flex flex-row items-center justify-between">
+            <div>
+              <CardTitle className="text-lg dark:text-slate-100">Billing needs attention</CardTitle>
+              <CardDescription>{billing.attention.length} compan{billing.attention.length === 1 ? 'y' : 'ies'} awaiting payment, past due or unpaid.</CardDescription>
+            </div>
+            <Link to="/admin/billing" className="text-sm font-semibold text-blue-600 hover:underline">View billing</Link>
+          </CardHeader>
+          <CardContent className="pt-0 divide-y divide-slate-100 dark:divide-slate-800">
+            {billing.attention.slice(0, 5).map(r => (
+              <div key={r.id} className="flex flex-wrap items-center gap-3 py-2.5">
+                <StatusBadge status={r.status} />
+                <Link to={`/admin/companies/${r.id}`} className="font-medium text-slate-900 dark:text-slate-100 hover:text-blue-600">{r.name}</Link>
+                {r.amount != null && <span className="text-sm text-slate-500 dark:text-slate-400">{formatMoney(r.amount, r.currency)}/{r.interval === 'year' ? 'yr' : 'mo'}</span>}
+              </div>
+            ))}
+          </CardContent>
+        </Card>
+      )}
 
       {/* --- CHART & OVERVIEW SECTION --- */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
