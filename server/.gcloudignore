@@ -1,0 +1,7 @@
+# Files NOT uploaded by `gcloud run deploy --source .`
+# Secrets live in the Cloud Run service's environment variables, not in the image.
+.env
+.env.*
+.gcloudignore
+.git
+.gitignore
