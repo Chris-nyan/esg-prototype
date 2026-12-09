@@ -12,19 +12,19 @@ datasource db {
 
 // --- NEW: ROLE ENUM FOR ACCESS CONTROL ---
 enum Role {
-  SUPER_ADMIN    // RecyGlo staff (Access to Admin Dashboard)
-  COMPANY_ADMIN  // Client Manager (Access to User Dashboard, manages their company)
-  USER           // Client Staff (Access to User Dashboard, data entry only)
+  SUPER_ADMIN // RecyGlo staff (Access to Admin Dashboard)
+  COMPANY_ADMIN // Client Manager (Access to User Dashboard, manages their company)
+  USER // Client Staff (Access to User Dashboard, data entry only)
 }
 
 // --- NEW: COMPANY MODEL FOR TENANT ISOLATION ---
 model Company {
-  id        String   @id @default(cuid())
-  name      String
-  plan      String   @default("standard") // e.g., "standard", "multi-entity"
-  aiUsageCount  Int       @default(0) // 🔥 ADD THIS LINE
-  aiUsageLimit  Int       @default(20)
-  logoUrl       String?   // 🔥 ADD THIS LINE
+  id           String  @id @default(cuid())
+  name         String
+  plan         String  @default("standard") // e.g., "standard", "multi-entity"
+  aiUsageCount Int     @default(0) // 🔥 ADD THIS LINE
+  aiUsageLimit Int     @default(20)
+  logoUrl      String? // 🔥 ADD THIS LINE
 
   // --- STRIPE BILLING ---
   stripeCustomerId     String?   @unique
@@ -33,30 +33,73 @@ model Company {
   currentPeriodEnd     DateTime?
   cancelAtPeriodEnd    Boolean   @default(false)
 
+  // --- SELF-SERVE SIGNUP / TRIAL ---
+  trialEndsAt        DateTime? // app-managed free trial (no Stripe objects until they pay)
+  trialReminderStage Int          @default(0) // last trial reminder email sent (0 = none)
+  industry           String?
+  country            String?
+  onboardedAt        DateTime?
+  signupSource       String       @default("admin") // "admin" (created by RecyGlo) or "self_serve"
+  invitations        Invitation[]
+
   // Relationships
-  users     User[]
-  surveys   Survey[] 
-  reports   Report[]
-  metrics   EsgMetric[]
-  
+  users   User[]
+  surveys Survey[]
+  reports Report[]
+  metrics EsgMetric[]
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 }
 
 // Stores admin user credentials
 model User {
-  id           String   @id @default(cuid())
-  email        String   @unique
+  id           String @id @default(cuid())
+  email        String @unique
   passwordHash String
-  
+
   // --- NEW: RBAC & COMPANY LINK ---
-  role         Role     @default(USER)
-  companyId    String?  // Nullable because SUPER_ADMINs might not belong to a client company
-  company      Company? @relation(fields: [companyId], references: [id])
+  role      Role     @default(USER)
+  companyId String? // Nullable because SUPER_ADMINs might not belong to a client company
+  company   Company? @relation(fields: [companyId], references: [id])
   // --------------------------------
-  
-  surveys      Survey[] // Relation: A user can create many surveys
-  createdAt    DateTime @default(now())
+
+  surveys         Survey[] // Relation: A user can create many surveys
+  name            String?
+  emailVerifiedAt DateTime? // null = must verify before logging in (self-serve signups)
+  authTokens      AuthToken[]
+  createdAt       DateTime    @default(now())
+}
+
+// Email invitation to join a company (invitee sets their own password)
+model Invitation {
+  id          String    @id @default(cuid())
+  companyId   String
+  company     Company   @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  email       String
+  role        Role      @default(USER)
+  tokenHash   String    @unique // sha256 of the emailed token; the raw token is never stored
+  invitedById String?
+  expiresAt   DateTime
+  acceptedAt  DateTime?
+  createdAt   DateTime  @default(now())
+
+  @@index([companyId])
+  @@index([email])
+}
+
+// One-time tokens for email verification and password reset (hashed, expiring)
+model AuthToken {
+  id        String    @id @default(cuid())
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  type      String // "verify_email" | "reset_password"
+  tokenHash String    @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([userId, type])
 }
 
 // A list of all possible industries
@@ -69,16 +112,16 @@ model Industry {
 
 // All possible ESG topics, linked to an industry
 model Topic {
-  id               String   @id @default(cuid())
-  title            String
-  description      String?
-  framework        String?
-  category         String? // <-- ADD THIS LINE
-  industry         Industry @relation(fields: [industryId], references: [id])
-  industryId       String
+  id          String   @id @default(cuid())
+  title       String
+  description String?
+  framework   String?
+  category    String? // <-- ADD THIS LINE
+  industry    Industry @relation(fields: [industryId], references: [id])
+  industryId  String
 
   // --- NEW FIELD FOR THE CHEAT SHEET ---
-  dataRequirements String?  @db.Text
+  dataRequirements String? @db.Text
 
   surveyTopics       SurveyTopic[]
   recipientResponses RecipientResponse[]
@@ -88,13 +131,13 @@ model Topic {
 
 // Represents a survey created by an admin
 model Survey {
-  id            String            @id @default(cuid())
-  userId        String
-  user          User              @relation(fields: [userId], references: [id])
-  
+  id     String @id @default(cuid())
+  userId String
+  user   User   @relation(fields: [userId], references: [id])
+
   // --- NEW: LINK TO COMPANY FOR ISOLATION ---
-  companyId     String?
-  company       Company?          @relation(fields: [companyId], references: [id])
+  companyId String?
+  company   Company? @relation(fields: [companyId], references: [id])
   // ------------------------------------------
 
   industry      Industry          @relation(fields: [industryId], references: [id])
@@ -151,9 +194,9 @@ model RecipientResponse {
 
 // A data hub for storing extracted ESG metrics
 model EsgMetric {
-  id        String   @id @default(cuid())
-  userId    String // In the future, this would link to a specific user
-  
+  id     String @id @default(cuid())
+  userId String // In the future, this would link to a specific user
+
   // --- NEW: LINK TO COMPANY FOR ISOLATION ---
   companyId String?
   company   Company? @relation(fields: [companyId], references: [id])
@@ -186,27 +229,26 @@ model Report {
   periodFrom DateTime
   periodTo   DateTime
 
-  complianceLevel String? 
+  complianceLevel String?
 
   // --- NEW STYLING FIELDS ---
-  logoUrl      String? // URL from your file upload
-  coverImage   String? // The selected image path/URL
-  coverLayout  String? // "centered", "full", etc.
+  logoUrl             String? // URL from your file upload
+  coverImage          String? // The selected image path/URL
+  coverLayout         String? // "centered", "full", etc.
   // --------------------------
   introductionEnabled Boolean? @default(true)
-  introduction  String?  @db.Text
+  introduction        String?  @db.Text
   language            String?  @default("en")
-  blockchainLog Boolean  @default(false)
-  evidenceDocs  Boolean  @default(false)
-  contentIndex  Boolean  @default(false)
+  blockchainLog       Boolean  @default(false)
+  evidenceDocs        Boolean  @default(false)
+  contentIndex        Boolean  @default(false)
 
-
-  status String @default("draft")
-  validationStatus  String?  // approved / rejected
+  status            String    @default("draft")
+  validationStatus  String? // approved / rejected
   validationComment String?
   validationSentAt  DateTime?
   validatedAt       DateTime?
-  validationToken String? @unique
+  validationToken   String?   @unique
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -216,31 +258,30 @@ model Report {
   collaborationRequests CollaborationRequest[] // Add for collaboration
 }
 
-
 model DisclosureResponse {
-  id           String   @id @default(cuid())
-  report       Report   @relation(fields: [reportId], references: [id])
-  reportId     String
-  
+  id       String @id @default(cuid())
+  report   Report @relation(fields: [reportId], references: [id])
+  reportId String
+
   // The GRI code (e.g., "2-1-a", "306-1")
-  disclosureId String   
-  
+  disclosureId String
+
   // The user's actual text answer
-  answer       String?  @db.Text
-  
+  answer String? @db.Text
+
   // Status of this specific question
-  isCompleted  Boolean  @default(false)
-  
+  isCompleted Boolean @default(false)
+
   // Links to uploaded files (Evidence)
-  evidenceUrls String[] 
+  evidenceUrls String[]
 
-  isOmitted      Boolean  @default(false)
-  omissionReason String?  @db.Text
-  
+  isOmitted      Boolean @default(false)
+  omissionReason String? @db.Text
+
   // For internal collaboration/comments
-  comments     String?  @db.Text
+  comments String? @db.Text
 
-  updatedAt    DateTime @updatedAt
+  updatedAt DateTime @updatedAt
 
   @@unique([reportId, disclosureId])
 }

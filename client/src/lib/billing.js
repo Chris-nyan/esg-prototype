@@ -5,6 +5,8 @@ import { CheckCircle2, Clock, AlertTriangle, XCircle, MinusCircle, Circle, Hourg
 export const BILLING_STATUS = {
   active: { label: 'Active', icon: CheckCircle2, tone: 'good' },
   trialing: { label: 'Trial', icon: Hourglass, tone: 'good' },
+  free_trial: { label: 'Free trial', icon: Hourglass, tone: 'good' },
+  trial_expired: { label: 'Trial ended', icon: MinusCircle, tone: 'neutral' },
   incomplete: { label: 'Awaiting payment', icon: Clock, tone: 'warning' },
   past_due: { label: 'Past due', icon: AlertTriangle, tone: 'serious' },
   unpaid: { label: 'Unpaid', icon: XCircle, tone: 'critical' },

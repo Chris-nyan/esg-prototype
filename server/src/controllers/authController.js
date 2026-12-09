@@ -2,35 +2,166 @@ const { PrismaClient } = require('@prisma/client');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 
+const { TRIAL } = require('../config/plans');
+const { newToken, hashToken } = require('../utils/tokens');
+const { emails } = require('../utils/mailer');
+
 const prisma = new PrismaClient();
 
-exports.register = async(req, res) => {
-    const { email, password, role, companyId } = req.body;
-    if (!password || password.length < 6) return res.status(400).json({ message: 'Password must be at least 6 characters long.' });
+const VERIFY_TTL_MS = 24 * 60 * 60 * 1000;
+const RESET_TTL_MS = 60 * 60 * 1000;
+const normalizeEmail = (e) => String(e || '').trim().toLowerCase();
+const isEmail = (e) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
+const passwordProblem = (pw) => (!pw || pw.length < 8 ? 'Password must be at least 8 characters long.' : null);
+
+// Session JWT + the fields the client stores after login.
+const sessionFor = (user, company) => ({
+    token: jwt.sign({ userId: user.id, email: user.email, role: user.role, companyId: user.companyId }, process.env.JWT_SECRET, { expiresIn: '1d' }),
+    userId: user.id,
+    role: user.role,
+    companyId: user.companyId,
+    name: user.name || null,
+    // Self-serve company admins see onboarding until they finish or skip it.
+    needsOnboarding: Boolean(company && company.signupSource === 'self_serve' && !company.onboardedAt && user.role === 'COMPANY_ADMIN'),
+});
+
+// Case-insensitive lookup (older accounts may have mixed-case emails).
+const findUserByEmail = (email) => prisma.user.findFirst({ where: { email: { equals: email, mode: 'insensitive' } } });
+
+const issueToken = async(userId, type, ttlMs) => {
+    const token = newToken();
+    await prisma.authToken.updateMany({ where: { userId, type, usedAt: null }, data: { usedAt: new Date() } }); // one live token per type
+    await prisma.authToken.create({ data: { userId, type, tokenHash: hashToken(token), expiresAt: new Date(Date.now() + ttlMs) } });
+    return token;
+};
+
+const consumeToken = async(token, type) => {
+    const record = await prisma.authToken.findUnique({ where: { tokenHash: hashToken(token) }, include: { user: true } });
+    if (!record || record.type !== type || record.usedAt || record.expiresAt < new Date()) return null;
+    await prisma.authToken.update({ where: { id: record.id }, data: { usedAt: new Date() } });
+    return record.user;
+};
+
+// POST /api/auth/signup  { name, email, password, companyName, industry?, country? }
+// Self-serve: creates the company (on a free trial) and its first COMPANY_ADMIN, then emails a verification link.
+exports.signup = async(req, res) => {
+    const name = String(req.body.name || '').trim();
+    const email = normalizeEmail(req.body.email);
+    const companyName = String(req.body.companyName || '').trim();
+    const { password, industry, country } = req.body;
+
+    if (!name || !companyName) return res.status(400).json({ error: 'Your name and company name are required.' });
+    if (!isEmail(email)) return res.status(400).json({ error: 'Please enter a valid work email.' });
+    const pwErr = passwordProblem(password);
+    if (pwErr) return res.status(400).json({ error: pwErr });
 
     try {
-        const existingUser = await prisma.user.findUnique({ where: { email } });
-        if (existingUser) return res.status(400).json({ message: 'User with this email already exists.' });
+        if (await findUserByEmail(email)) {
+            return res.status(409).json({ code: 'EMAIL_TAKEN', error: 'An account with this email already exists. Sign in or reset your password.' });
+        }
 
         const passwordHash = await bcrypt.hash(password, 12);
-        const user = await prisma.user.create({
-            data: { email, passwordHash, role: role || 'USER', companyId: companyId || null },
+        const company = await prisma.company.create({
+            data: {
+                name: companyName,
+                industry: industry ? String(industry).slice(0, 120) : null,
+                country: country ? String(country).slice(0, 80) : null,
+                signupSource: 'self_serve',
+                trialEndsAt: new Date(Date.now() + TRIAL.days * 86400000),
+                aiUsageLimit: TRIAL.aiUsageLimit,
+                users: { create: { email, name, passwordHash, role: 'COMPANY_ADMIN' } },
+            },
+            include: { users: true },
         });
+        const user = company.users[0];
 
-        res.status(201).json({ message: 'User created successfully!', userId: user.id });
+        let emailSent = true;
+        try {
+            await emails.verifyEmail({ to: email, name, token: await issueToken(user.id, 'verify_email', VERIFY_TTL_MS) });
+        } catch (err) {
+            emailSent = false;
+            console.error('Signup: verification email failed:', err.message);
+        }
+
+        res.status(201).json({ ok: true, email, emailSent });
     } catch (error) {
-        res.status(500).json({ message: 'Something went wrong.', error: error.message });
+        console.error('Signup error:', error);
+        res.status(500).json({ error: 'Something went wrong. Please try again.' });
+    }
+};
+
+// POST /api/auth/verify-email  { token }  -> logs the user in
+exports.verifyEmail = async(req, res) => {
+    try {
+        const user = await consumeToken(req.body.token, 'verify_email');
+        if (!user) return res.status(400).json({ code: 'INVALID_TOKEN', error: 'This link is invalid or has expired. Request a new one.' });
+
+        const verified = user.emailVerifiedAt ? user : await prisma.user.update({ where: { id: user.id }, data: { emailVerifiedAt: new Date() } });
+        const company = verified.companyId ? await prisma.company.findUnique({ where: { id: verified.companyId } }) : null;
+        res.json(sessionFor(verified, company));
+    } catch (error) {
+        console.error('Verify email error:', error);
+        res.status(500).json({ error: 'Something went wrong. Please try again.' });
+    }
+};
+
+// POST /api/auth/resend-verification  { email }  (always 200: doesn't reveal whether an account exists)
+exports.resendVerification = async(req, res) => {
+    try {
+        const user = await findUserByEmail(normalizeEmail(req.body.email));
+        if (user && !user.emailVerifiedAt) {
+            await emails.verifyEmail({ to: user.email, name: user.name, token: await issueToken(user.id, 'verify_email', VERIFY_TTL_MS) });
+        }
+    } catch (error) {
+        console.error('Resend verification error:', error.message);
+    }
+    res.json({ ok: true });
+};
+
+// POST /api/auth/forgot-password  { email }  (always 200)
+exports.forgotPassword = async(req, res) => {
+    try {
+        const user = await findUserByEmail(normalizeEmail(req.body.email));
+        if (user) await emails.resetPassword({ to: user.email, token: await issueToken(user.id, 'reset_password', RESET_TTL_MS) });
+    } catch (error) {
+        console.error('Forgot password error:', error.message);
+    }
+    res.json({ ok: true });
+};
+
+// POST /api/auth/reset-password  { token, password }  -> logs the user in
+exports.resetPassword = async(req, res) => {
+    const pwErr = passwordProblem(req.body.password);
+    if (pwErr) return res.status(400).json({ error: pwErr });
+    try {
+        const user = await consumeToken(req.body.token, 'reset_password');
+        if (!user) return res.status(400).json({ code: 'INVALID_TOKEN', error: 'This link is invalid or has expired. Request a new one.' });
+
+        // Following the emailed link also proves they own the address.
+        const updated = await prisma.user.update({
+            where: { id: user.id },
+            data: { passwordHash: await bcrypt.hash(req.body.password, 12), emailVerifiedAt: user.emailVerifiedAt || new Date() },
+        });
+        const company = updated.companyId ? await prisma.company.findUnique({ where: { id: updated.companyId } }) : null;
+        res.json(sessionFor(updated, company));
+    } catch (error) {
+        console.error('Reset password error:', error);
+        res.status(500).json({ error: 'Something went wrong. Please try again.' });
     }
 };
 
 exports.login = async(req, res) => {
     const { email, password } = req.body;
     try {
-        const user = await prisma.user.findUnique({ where: { email } });
+        const user = await findUserByEmail(normalizeEmail(email));
         if (!user) return res.status(401).json({ message: 'Invalid credentials.' });
 
-        const isPasswordCorrect = await bcrypt.compare(password, user.passwordHash);
+        const isPasswordCorrect = await bcrypt.compare(String(password || ''), user.passwordHash);
         if (!isPasswordCorrect) return res.status(401).json({ message: 'Invalid credentials.' });
+
+        if (!user.emailVerifiedAt) {
+            return res.status(403).json({ code: 'EMAIL_NOT_VERIFIED', email: user.email, message: 'Please confirm your email first. Check your inbox for the link.' });
+        }
 
         // 🔥 CHRIS'S DATA RECOVERY 🔥
         if (user.companyId) {
@@ -44,13 +175,11 @@ exports.login = async(req, res) => {
             }
         }
 
-        const token = jwt.sign({ userId: user.id, email: user.email, role: user.role, companyId: user.companyId },
-            process.env.JWT_SECRET, { expiresIn: '1d' }
-        );
-
-        res.status(200).json({ token, userId: user.id, role: user.role, companyId: user.companyId });
+        const company = user.companyId ? await prisma.company.findUnique({ where: { id: user.companyId } }) : null;
+        res.status(200).json(sessionFor(user, company));
     } catch (error) {
-        res.status(500).json({ message: 'Something went wrong.', error: error.message });
+        console.error('Login error:', error);
+        res.status(500).json({ message: 'Something went wrong.' });
     }
 };
 

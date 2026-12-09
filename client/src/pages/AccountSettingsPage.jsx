@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { 
   User, Shield, Lock, Mail, Loader2, Save, 
@@ -9,9 +9,19 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
+import CompanyLogoUploader from "@/components/common/CompanyLogoUploader";
 
 const AccountSettingsPage = () => {
   const [activeTab, setActiveTab] = useState('profile');
+  const isCompanyAdmin = localStorage.getItem('userRole') === 'COMPANY_ADMIN';
+  const [companyLogo, setCompanyLogo] = useState(null);
+
+  useEffect(() => {
+    if (!isCompanyAdmin) return;
+    axios.get(`${import.meta.env.VITE_API_URL}/api/billing/status`)
+      .then(res => setCompanyLogo(res.data.logoUrl || null))
+      .catch(() => {});
+  }, [isCompanyAdmin]);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [message, setMessage] = useState({ type: '', text: '' });
 
@@ -228,6 +238,18 @@ const AccountSettingsPage = () => {
               </div>
             </form>
           </Card>
+
+          {isCompanyAdmin && (
+            <Card className="mt-8 border-none outline outline-1 outline-slate-100 dark:outline-slate-800 bg-white dark:bg-[#0B1120] rounded-[2rem] shadow-xl shadow-slate-200/40 dark:shadow-none">
+              <CardContent className="p-8">
+                <CompanyLogoUploader
+                  basePath="/api/company"
+                  logoUrl={companyLogo}
+                  onChange={(url) => { setCompanyLogo(url); window.dispatchEvent(new Event('billing-updated')); }}
+                />
+              </CardContent>
+            </Card>
+          )}
         </div>
       </div>
     </div>

@@ -1,6 +1,7 @@
 const { PrismaClient } = require('@prisma/client');
 const stripe = require('../config/stripe');
-const { PLANS, ACTIVE_STATUSES, getPlanByPriceId } = require('../config/plans');
+const { PLANS, ACTIVE_STATUSES, TRIAL, getPlanByPriceId } = require('../config/plans');
+const { hasAccess, trialInfo, isEnforced } = require('../utils/access');
 
 const prisma = new PrismaClient();
 
@@ -34,6 +35,40 @@ const getOrCreateCustomer = async(company, email) => {
     return customer.id;
 };
 
+// GET /api/billing/plans  (public; for the pricing page) — amounts from Stripe, cached 10 min
+let plansCache = { at: 0, data: null };
+exports.getPublicPlans = async(req, res) => {
+    try {
+        if (!plansCache.data || Date.now() - plansCache.at > 10 * 60 * 1000) {
+            const plans = await Promise.all(Object.values(PLANS).map(async(p) => {
+                let price = null;
+                if (stripe && p.priceId) {
+                    try {
+                        price = await stripe.prices.retrieve(p.priceId);
+                    } catch (err) {
+                        console.warn('Plans: price lookup failed:', err.message);
+                    }
+                }
+                return {
+                    key: p.key,
+                    name: p.name,
+                    features: p.features,
+                    aiUsageLimit: p.aiUsageLimit,
+                    seats: p.seats,
+                    amount: price && price.unit_amount != null ? price.unit_amount / 100 : null,
+                    currency: price ? price.currency.toUpperCase() : null,
+                    interval: price && price.recurring ? price.recurring.interval : null,
+                };
+            }));
+            plansCache = { at: Date.now(), data: { plans, trialDays: TRIAL.days } };
+        }
+        res.json(plansCache.data);
+    } catch (error) {
+        console.error('Public plans error:', error);
+        res.status(500).json({ error: 'Failed to load plans.' });
+    }
+};
+
 // GET /api/billing/status
 exports.getBillingStatus = async(req, res) => {
     try {
@@ -49,6 +84,9 @@ exports.getBillingStatus = async(req, res) => {
                 cancelAtPeriodEnd: true,
                 stripeCustomerId: true,
                 stripeSubscriptionId: true,
+                logoUrl: true,
+                trialEndsAt: true,
+                signupSource: true,
                 aiUsageCount: true,
                 aiUsageLimit: true,
             },
@@ -72,8 +110,10 @@ exports.getBillingStatus = async(req, res) => {
             ...rest,
             pendingInvoiceUrl,
             isActive: ACTIVE_STATUSES.includes(company.subscriptionStatus),
+            hasAccess: hasAccess(company),
+            ...(() => { const t = trialInfo(company); return { onTrial: t.onTrial, trialDaysLeft: t.daysLeft, trialExpired: t.trialExpired }; })(),
             hasBillingAccount: Boolean(stripeCustomerId),
-            enforced: process.env.BILLING_ENFORCED === 'true',
+            enforced: isEnforced(company),
             billingConfigured: Boolean(stripe),
             canManage: req.user.role === 'COMPANY_ADMIN',
             plans: Object.values(PLANS).map(({ key, name, features, aiUsageLimit, priceId }) => ({

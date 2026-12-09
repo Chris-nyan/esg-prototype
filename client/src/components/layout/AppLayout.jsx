@@ -16,6 +16,7 @@ import { useTranslate } from "@/hooks/useTranslate";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useTheme } from "@/context/ThemeContext"; 
 import AIChatWidget from "@/components/ui/AIChatWidget"; 
+import BrandLogo from "@/components/common/BrandLogo";
 
 const AppLayout = () => {
   const location = useLocation();
@@ -31,7 +32,7 @@ const AppLayout = () => {
     localStorage.removeItem('token');
     localStorage.removeItem('userRole'); // Also clear role if you set it
     localStorage.removeItem('userEmail');
-    localStorage.removeItem('companyLogo'); // Clean up the logo on logout
+    localStorage.removeItem('userName');
     navigate('/login');
   };
 
@@ -54,10 +55,8 @@ const AppLayout = () => {
     name: savedEmail.split('@')[0] 
   };
 
-  // 🔥 WHITE-LABEL LOGO LOGIC
-  // Grabs the logo from local storage if the backend sent it during login
-  const companyLogo = localStorage.getItem('companyLogo');
-  const fallbackLogo = "https://www.recyglo.com/_next/image?url=%2Flogo%2Frecyglo.png&w=384&q=75";
+  // White-label logo: the company's own logo (Company.logoUrl, from /api/billing/status), else RecyGlo's.
+  const companyLogo = billing?.logoUrl;
 
   const toggleTheme = () => {
     setTheme(theme === "dark" ? "light" : "dark");
@@ -89,7 +88,7 @@ const AppLayout = () => {
     };
 
     const handleSubscriptionRequired = () => {
-      setBilling(prev => ({ ...(prev || {}), isActive: false, enforced: true }));
+      setBilling(prev => ({ ...(prev || {}), hasAccess: false, enforced: true }));
       window.alert(t("billing.read_only_alert"));
     };
 
@@ -111,11 +110,11 @@ const AppLayout = () => {
 
         {/* 🔥 DYNAMIC SIDEBAR LOGO */}
         <div className="flex items-center px-6 pt-8 pb-6">
-          <img 
-            src={companyLogo && companyLogo !== 'null' ? companyLogo : fallbackLogo} 
-            alt="Company Logo" 
-            className="h-14 max-w-full object-contain" 
-          />
+          {companyLogo ? (
+            <img src={companyLogo} alt="Company logo" className="h-14 max-w-full object-contain" />
+          ) : (
+            <BrandLogo variant="horizontal" className="h-11 max-w-full" />
+          )}
         </div>
 
         <div className="flex-1 px-4 overflow-y-auto">
@@ -255,10 +254,21 @@ const AppLayout = () => {
 
         {/* CONTENT */}
         <main className="flex-1 p-6 overflow-y-auto">
-          {billing && billing.enforced && !billing.isActive && location.pathname !== '/app/billing' && (
+          {billing && billing.onTrial && location.pathname !== '/app/billing' && (
+            <div className="mb-6 flex flex-col sm:flex-row sm:items-center gap-3 p-3.5 rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-900 dark:bg-emerald-900/20 dark:border-emerald-800/50 dark:text-emerald-200">
+              <Sparkles className="h-5 w-5 shrink-0" />
+              <p className="text-sm flex-1">
+                {(billing.trialDaysLeft === 1 ? t("billing.trial_banner_one") : t("billing.trial_banner")).replace('{days}', billing.trialDaysLeft)}
+              </p>
+              <Button size="sm" className="rounded-lg bg-[#1F4335] hover:bg-[#1F4335]/90 text-white" onClick={() => navigate('/app/billing')}>
+                {t("billing.choose_plan")}
+              </Button>
+            </div>
+          )}
+          {billing && billing.enforced && !billing.hasAccess && location.pathname !== '/app/billing' && (
             <div className="mb-6 flex flex-col sm:flex-row sm:items-center gap-3 p-4 rounded-xl border border-amber-200 bg-amber-50 text-amber-800 dark:bg-amber-900/20 dark:border-amber-800/50 dark:text-amber-300">
               <AlertTriangle className="h-5 w-5 shrink-0" />
-              <p className="text-sm flex-1">{t("billing.banner")}</p>
+              <p className="text-sm flex-1">{billing.trialExpired ? t("billing.trial_ended_banner") : t("billing.banner")}</p>
               <Button size="sm" className="rounded-lg bg-amber-600 hover:bg-amber-700 text-white" onClick={() => navigate('/app/billing')}>
                 {t("billing.banner_cta")}
               </Button>

@@ -5,6 +5,8 @@ const { verifyToken } = require('../middleware/authMiddleware');
 
 // NOTE: POST /api/billing/webhook is mounted separately in server.js (needs the raw body).
 
+router.get('/plans', billingController.getPublicPlans); // public (pricing page)
+
 router.use(verifyToken);
 
 router.get('/status', billingController.getBillingStatus);

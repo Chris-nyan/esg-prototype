@@ -35,6 +35,13 @@ import { ThemeProvider } from "@/context/ThemeContext"
 
 // Pages
 import LoginPage from './pages/LoginPage';
+import SignupPage from './pages/auth/SignupPage';
+import VerifyEmailPage from './pages/auth/VerifyEmailPage';
+import ForgotPasswordPage from './pages/auth/ForgotPasswordPage';
+import ResetPasswordPage from './pages/auth/ResetPasswordPage';
+import AcceptInvitePage from './pages/auth/AcceptInvitePage';
+import OnboardingPage from './pages/auth/OnboardingPage';
+import PricingPage from './pages/auth/PricingPage';
 import MaterialityAssessmentPage from './pages/MaterialityAssessmentPage';
 import SurveyDashboardPage from './pages/SurveyDashboardPage';
 import AllSurveysPage from './pages/AllSurveysPage'; 
@@ -101,6 +108,20 @@ function App() {
         {/* --- Public Routes --- */}
         <Route path="/" element={<Navigate to="/login" replace />} />
         <Route path="/login" element={<LoginPage />} />
+        <Route path="/signup" element={<SignupPage />} />
+        <Route path="/pricing" element={<PricingPage />} />
+        <Route path="/verify-email/:token" element={<VerifyEmailPage />} />
+        <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+        <Route path="/reset-password/:token" element={<ResetPasswordPage />} />
+        <Route path="/accept-invite/:token" element={<AcceptInvitePage />} />
+        <Route
+          path="/onboarding"
+          element={
+            <ProtectedRoute allowedRoles={['COMPANY_ADMIN']}>
+              <OnboardingPage />
+            </ProtectedRoute>
+          }
+        />
         <Route path="/survey/:accessToken" element={<PublicSurveyPage />} />
         <Route path="/validate-report/:token" element={<ValidateReportPage />} />
         {/* Public route (Recipient clicks link in email) */}

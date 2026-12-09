@@ -1,6 +1,18 @@
 const { PrismaClient } = require('@prisma/client');
 const bcrypt = require('bcryptjs');
+const { seatLimitFor } = require('../config/plans');
 const prisma = new PrismaClient();
+
+// Only company admins manage the team, and they can only hand out company-level roles
+// (never SUPER_ADMIN). Returns false after sending the error response.
+const ASSIGNABLE_ROLES = ['USER', 'COMPANY_ADMIN'];
+const requireCompanyAdmin = (req, res) => {
+    if (req.user.role === 'COMPANY_ADMIN' && req.user.companyId) return true;
+    res.status(403).json({ error: 'Forbidden', message: 'Only company admins can manage team members.' });
+    return false;
+};
+const validRole = (role) => role === undefined || role === null || role === '' || ASSIGNABLE_ROLES.includes(role);
+exports.ASSIGNABLE_ROLES = ASSIGNABLE_ROLES;
 
 // GET /api/team
 exports.getTeamMembers = async(req, res) => {
@@ -22,16 +34,21 @@ exports.addTeamMember = async(req, res) => {
     const { email, password, role } = req.body;
     const companyId = req.user.companyId;
 
+    if (!requireCompanyAdmin(req, res)) return;
+    if (!validRole(role)) return res.status(400).json({ error: 'Invalid role', message: 'Role must be USER or COMPANY_ADMIN.' });
     if (!email || !password) {
         return res.status(400).json({ error: "Email and password are required" });
     }
 
     try {
+        const company = await prisma.company.findUnique({ where: { id: companyId } });
+        const limit = seatLimitFor(company);
+        const pendingInvites = await prisma.invitation.count({ where: { companyId, acceptedAt: null, expiresAt: { gt: new Date() } } });
         const userCount = await prisma.user.count({ where: { companyId } });
-        if (userCount >= 5) {
+        if (userCount + pendingInvites >= limit) {
             return res.status(403).json({
                 error: "Limit Reached",
-                message: "Your company has reached the maximum limit of 5 users. Please upgrade your plan to add more."
+                message: `Your company has reached its limit of ${limit} users. Please upgrade your plan to add more.`
             });
         }
 
@@ -46,7 +63,8 @@ exports.addTeamMember = async(req, res) => {
                 email,
                 passwordHash,
                 role: role || 'USER',
-                companyId: companyId
+                companyId: companyId,
+                emailVerifiedAt: new Date() // added directly by their company admin
             },
             select: { id: true, email: true, role: true, createdAt: true }
         });
@@ -64,6 +82,9 @@ exports.updateTeamMember = async(req, res) => {
     const { email, role, password } = req.body;
     const companyId = req.user.companyId;
 
+    if (!requireCompanyAdmin(req, res)) return;
+    if (!validRole(role)) return res.status(400).json({ error: 'Invalid role', message: 'Role must be USER or COMPANY_ADMIN.' });
+
     try {
         // Ensure the user being edited belongs to the requester's company
         const targetUser = await prisma.user.findFirst({
@@ -74,7 +95,8 @@ exports.updateTeamMember = async(req, res) => {
             return res.status(404).json({ error: "User not found in your company" });
         }
 
-        const updateData = { email, role };
+        const updateData = { email };
+        if (role) updateData.role = role;
 
         // If a new password was provided, hash it
         if (password && password.trim() !== "") {
@@ -99,6 +121,8 @@ exports.deleteTeamMember = async(req, res) => {
     const { id } = req.params;
     const companyId = req.user.companyId;
     const requesterId = req.user.userId; // From verifyToken middleware
+
+    if (!requireCompanyAdmin(req, res)) return;
 
     try {
         // 1. Prevent self-deletion

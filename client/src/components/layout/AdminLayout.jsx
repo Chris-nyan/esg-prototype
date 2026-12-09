@@ -1,4 +1,5 @@
 /* eslint-disable no-unused-vars */
+import BrandLogo from "@/components/common/BrandLogo";
 import React from 'react';
 import { Outlet, Link, useLocation, useNavigate } from 'react-router-dom';
 import { Users, Building2, LogOut, Bell, ChevronsUpDown, Search, Settings, HelpCircle, LayoutDashboard, Sun, Moon, CreditCard
@@ -53,11 +54,7 @@ const AdminLayout = () => {
       <div className="hidden md:flex flex-col h-screen sticky top-0 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 transition-colors duration-300 z-20">
 
         <div className="flex items-center px-6 pt-8 pb-6">
-          <img 
-            src="https://www.recyglo.com/_next/image?url=%2Flogo%2Frecyglo.png&w=384&q=75" 
-            alt="logo" 
-            className="h-14"
-          />
+          <BrandLogo variant="horizontal" className="h-11" />
         </div>
 
         <div className="flex-1 px-4 overflow-y-auto">

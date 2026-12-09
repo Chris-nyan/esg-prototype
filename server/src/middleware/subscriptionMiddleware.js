@@ -1,15 +1,13 @@
 const { PrismaClient } = require('@prisma/client');
-const { ACTIVE_STATUSES } = require('../config/plans');
+const { hasAccess, isEnforced } = require('../utils/access');
 
 const prisma = new PrismaClient();
 
 // Read-only mode for companies without an active subscription.
 // GET/HEAD/OPTIONS always pass; writes (POST/PUT/PATCH/DELETE) return 402.
 // Must run AFTER verifyToken. SUPER_ADMIN always passes.
-// Disabled unless BILLING_ENFORCED=true, so deploying this doesn't lock out existing companies
-// before plans are set up in Stripe.
+// Always enforced for self-serve companies; for companies RecyGlo created, only when BILLING_ENFORCED=true.
 exports.requireActiveSubscription = async(req, res, next) => {
-    if (process.env.BILLING_ENFORCED !== 'true') return next();
     if (['GET', 'HEAD', 'OPTIONS'].includes(req.method)) return next();
     if (!req.user) return res.status(401).json({ error: 'Access denied. No token provided.' });
     if (req.user.role === 'SUPER_ADMIN') return next();
@@ -18,14 +16,15 @@ exports.requireActiveSubscription = async(req, res, next) => {
     try {
         const company = await prisma.company.findUnique({
             where: { id: req.user.companyId },
-            select: { subscriptionStatus: true },
+            select: { subscriptionStatus: true, trialEndsAt: true, signupSource: true },
         });
 
-        if (company && ACTIVE_STATUSES.includes(company.subscriptionStatus)) return next();
+        // Paid-up subscription or an unexpired free trial (or enforcement off for this company).
+        if (!isEnforced(company) || hasAccess(company)) return next();
 
         return res.status(402).json({
             code: 'SUBSCRIPTION_REQUIRED',
-            error: 'Your company does not have an active subscription. The account is read-only until billing is set up.',
+            error: 'Your company does not have an active subscription or trial. The account is read-only until a plan is chosen.',
         });
     } catch (error) {
         console.error('Subscription check failed:', error);

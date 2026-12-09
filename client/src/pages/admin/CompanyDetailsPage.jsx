@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import CompanyBillingCard from "./CompanyBillingCard";
+import CompanyLogoUploader from "@/components/common/CompanyLogoUploader";
 
 const CompanyDetailsPage = () => {
   const { id } = useParams();
@@ -112,6 +113,16 @@ const CompanyDetailsPage = () => {
       </div>
 
       {/* Two Column Layout */}
+      <Card className="border-slate-200 dark:border-slate-800 shadow-sm bg-white dark:bg-[#0B1120]">
+        <CardContent className="p-6">
+          <CompanyLogoUploader
+            basePath={`/api/admin/companies/${company.id}`}
+            logoUrl={company.logoUrl}
+            onChange={(url) => setCompany(prev => ({ ...prev, logoUrl: url }))}
+          />
+        </CardContent>
+      </Card>
+
       <CompanyBillingCard company={company} onChanged={() => setReloadKey(k => k + 1)} />
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">

@@ -14,8 +14,9 @@ const API = import.meta.env.VITE_API_URL;
 const FILTERS = [
   { key: 'all', label: 'All' },
   { key: 'active', label: 'Active', match: (s) => s === 'active' || s === 'trialing' },
+  { key: 'trial', label: 'Free trials', match: (s) => s === 'free_trial' },
   { key: 'attention', label: 'Needs attention', match: (s) => ['incomplete', 'past_due', 'unpaid'].includes(s) },
-  { key: 'none', label: 'No subscription', match: (s) => ['none', 'canceled', 'incomplete_expired'].includes(s) },
+  { key: 'none', label: 'No subscription', match: (s) => ['none', 'canceled', 'incomplete_expired', 'trial_expired'].includes(s) },
 ];
 
 const StatTile = ({ label, value, sub }) => (
@@ -73,6 +74,8 @@ const AdminBillingPage = () => {
       'Renews / ends': r.currentPeriodEnd ? new Date(r.currentPeriodEnd).toLocaleDateString() : '',
       'Cancels at period end': r.cancelAtPeriodEnd ? 'Yes' : '',
       Users: r.users,
+      'Trial ends': r.trialEndsAt ? new Date(r.trialEndsAt).toLocaleDateString() : '',
+      Source: r.signupSource === 'self_serve' ? 'Self sign-up' : 'Created by RecyGlo',
       'Stripe customer': r.stripeCustomerId || '',
     })));
     const book = XLSX.utils.book_new();
@@ -121,7 +124,7 @@ const AdminBillingPage = () => {
         />
         <StatTile label="Active subscriptions" value={t.active} sub={t.cancelling ? `${t.cancelling} cancelling at period end` : `of ${t.companies} companies`} />
         <StatTile label="Needs attention" value={t.attention} sub="Awaiting payment, past due or unpaid" />
-        <StatTile label="No subscription" value={t.noSubscription} sub="Never subscribed or cancelled" />
+        <StatTile label="Free trials" value={t.trials ?? 0} sub={`${t.noSubscription} with no plan or trial`} />
       </div>
 
       {/* Needs attention */}
@@ -197,7 +200,11 @@ const AdminBillingPage = () => {
                     <p className="text-xs text-slate-500 dark:text-slate-400">{r.users} user{r.users === 1 ? '' : 's'}</p>
                   </td>
                   <td className="px-4 py-3 text-slate-700 dark:text-slate-300">{r.plan || '—'}</td>
-                  <td className="px-4 py-3"><StatusBadge status={r.status} /></td>
+                  <td className="px-4 py-3">
+                    <StatusBadge status={r.status} />
+                    {r.status === 'free_trial' && <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">{r.trialDaysLeft} day{r.trialDaysLeft === 1 ? '' : 's'} left</p>}
+                    {r.signupSource === 'self_serve' && <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">Self sign-up</p>}
+                  </td>
                   <td className="px-4 py-3 text-slate-700 dark:text-slate-300">
                     {r.method === 'invoice' && <span className="inline-flex items-center gap-1.5"><FileText className="h-4 w-4 text-slate-400" />Invoice</span>}
                     {r.method === 'card' && <span className="inline-flex items-center gap-1.5"><CreditCard className="h-4 w-4 text-slate-400" />Card</span>}

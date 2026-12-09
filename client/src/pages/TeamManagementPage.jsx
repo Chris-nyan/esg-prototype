@@ -8,6 +8,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "@/components/ui/dialog";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { cn } from "@/lib/utils";
+import TeamInvitations from "@/components/common/TeamInvitations";
 
 const TeamManagementPage = () => {
   const [team, setTeam] = useState([]);
@@ -187,6 +188,8 @@ const TeamManagementPage = () => {
       )}
 
       {/* MAIN DATA CARD */}
+      {localStorage.getItem('userRole') === 'COMPANY_ADMIN' && <TeamInvitations />}
+
       <Card className="border-slate-200 dark:border-slate-800 shadow-sm bg-white dark:bg-[#0B1120] overflow-hidden rounded-2xl">
         
         {/* INNER CARD HEADER WITH SEARCH */}

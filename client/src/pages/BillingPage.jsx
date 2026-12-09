@@ -12,6 +12,7 @@ const API = import.meta.env.VITE_API_URL;
 const statusStyles = {
   active: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400',
   trialing: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400',
+  free_trial: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400',
   past_due: 'bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400',
   incomplete: 'bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400',
 };
@@ -83,7 +84,11 @@ const BillingPage = () => {
   }
 
   const isActive = billing?.isActive;
-  const status = billing?.subscriptionStatus || 'none';
+  const onTrial = Boolean(billing?.onTrial);
+  // App-managed trial has no Stripe status: show it as its own state.
+  const status = onTrial ? 'free_trial' : billing?.trialExpired ? 'trial_expired' : (billing?.subscriptionStatus || 'none');
+  let preferredPlan = null;
+  try { preferredPlan = localStorage.getItem('signupPlan'); } catch { /* ignore */ }
 
   return (
     <div className="max-w-5xl mx-auto space-y-6">
@@ -129,13 +134,18 @@ const BillingPage = () => {
           <div className="space-y-1">
             <div className="flex items-center gap-3">
               <span className="text-lg font-bold text-slate-900 dark:text-slate-100">
-                {isActive ? billing.plan : t('billing.no_plan')}
+                {isActive ? billing.plan : onTrial ? t('billing.free_trial') : t('billing.no_plan')}
               </span>
               <span className={cn('px-2.5 py-1 text-xs font-bold rounded-full uppercase',
                 statusStyles[status] || 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400')}>
                 {t(`billing.status.${status}`) === `billing.status.${status}` ? status : t(`billing.status.${status}`)}
               </span>
             </div>
+            {onTrial && (
+              <p className="text-sm text-slate-500 dark:text-slate-400">
+                {(billing.trialDaysLeft === 1 ? t('billing.trial_banner_one') : t('billing.trial_banner')).replace('{days}', billing.trialDaysLeft)}
+              </p>
+            )}
             {billing?.currentPeriodEnd && (
               <p className="text-sm text-slate-500 dark:text-slate-400">
                 {billing.cancelAtPeriodEnd ? t('billing.ends_on') : t('billing.renews_on')}{' '}
@@ -145,7 +155,7 @@ const BillingPage = () => {
             <p className="text-sm text-slate-500 dark:text-slate-400 flex items-center gap-1">
               <Sparkles className="h-4 w-4" /> {t('billing.ai_usage')}: {billing?.aiUsageCount} / {billing?.aiUsageLimit}
             </p>
-            {!isActive && billing?.enforced && (
+            {!billing?.hasAccess && billing?.enforced && (
               <p className="text-sm text-amber-700 dark:text-amber-400">{t('billing.read_only_notice')}</p>
             )}
           </div>
@@ -196,7 +206,7 @@ const BillingPage = () => {
       {!isActive && !billing?.pendingInvoiceUrl && (
         <div className="grid gap-4 md:grid-cols-2">
           {billing?.plans?.map((plan) => (
-            <Card key={plan.key} className="rounded-2xl dark:bg-slate-900 dark:border-slate-800 flex flex-col">
+            <Card key={plan.key} className={cn("rounded-2xl dark:bg-slate-900 dark:border-slate-800 flex flex-col", preferredPlan === plan.key && "ring-2 ring-[#5EA36A]")}>
               <CardHeader>
                 <CardTitle className="text-slate-900 dark:text-slate-100">{plan.name}</CardTitle>
                 <CardDescription>{t('billing.plan_ai_limit').replace('{n}', plan.aiUsageLimit)}</CardDescription>

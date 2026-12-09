@@ -116,7 +116,8 @@ exports.createCompany = async (req, res) => {
                     create: {
                         email: adminEmail,
                         passwordHash: hashedPassword,
-                        role: 'COMPANY_ADMIN' // They are the boss of their own company
+                        role: 'COMPANY_ADMIN', // They are the boss of their own company
+                        emailVerifiedAt: new Date() // created by RecyGlo staff: no email verification step
                     }
                 }
             },

@@ -1,6 +1,7 @@
 const { PrismaClient } = require('@prisma/client');
 const stripe = require('../config/stripe');
 const { ACTIVE_STATUSES } = require('../config/plans');
+const { trialInfo } = require('../utils/access');
 
 const prisma = new PrismaClient();
 
@@ -41,6 +42,7 @@ exports.getBillingOverview = async(req, res) => {
             select: {
                 id: true, name: true, plan: true, subscriptionStatus: true, stripeCustomerId: true,
                 stripeSubscriptionId: true, currentPeriodEnd: true, cancelAtPeriodEnd: true, createdAt: true,
+                trialEndsAt: true, signupSource: true,
                 _count: { select: { users: true } },
             },
         });
@@ -58,12 +60,18 @@ exports.getBillingOverview = async(req, res) => {
         const rows = companies.map((c) => {
             const sub = c.stripeSubscriptionId ? subsById.get(c.stripeSubscriptionId) : null;
             const price = sub && sub.items.data[0] && sub.items.data[0].price;
+            // App-managed free trials have no Stripe subscription: show them as their own statuses.
+            const trial = trialInfo(c);
+            const status = trial.onTrial ? 'free_trial' : trial.trialExpired ? 'trial_expired' : (c.subscriptionStatus || 'none');
             return {
                 id: c.id,
                 name: c.name,
                 users: c._count.users,
                 plan: c.subscriptionStatus === 'none' ? null : c.plan,
-                status: c.subscriptionStatus || 'none',
+                status,
+                trialEndsAt: c.trialEndsAt,
+                trialDaysLeft: trial.daysLeft,
+                signupSource: c.signupSource,
                 method: sub ? (sub.collection_method === 'send_invoice' ? 'invoice' : 'card') : null,
                 amount: price && price.unit_amount != null ? price.unit_amount / 100 : null,
                 currency: price ? price.currency.toUpperCase() : null,
@@ -89,7 +97,8 @@ exports.getBillingOverview = async(req, res) => {
                 companies: rows.length,
                 active: rows.filter((r) => ACTIVE_STATUSES.includes(r.status)).length,
                 attention: rows.filter((r) => ATTENTION_STATUSES.includes(r.status)).length,
-                noSubscription: (counts.none || 0) + (counts.canceled || 0) + (counts.incomplete_expired || 0),
+                noSubscription: (counts.none || 0) + (counts.canceled || 0) + (counts.incomplete_expired || 0) + (counts.trial_expired || 0),
+                trials: counts.free_trial || 0,
                 // Single-currency today (THB); if that ever changes, mrr is per currency.
                 mrr: currencies.length <= 1 ? mrrRows.reduce((sum, r) => sum + r.monthly, 0) : null,
                 mrrByCurrency: currencies.map((cur) => ({ currency: cur, amount: mrrRows.filter((r) => r.currency === cur).reduce((s, r) => s + r.monthly, 0) })),

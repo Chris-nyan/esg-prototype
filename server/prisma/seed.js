@@ -14,6 +14,7 @@ async function main() {
         create: {
             email: 'admin@recyglo.com',
             passwordHash: hashedPassword,
+            emailVerifiedAt: new Date(),
             role: 'SUPER_ADMIN', // Gives admin powers
         },
     });
@@ -37,6 +38,7 @@ async function main() {
         create: {
             email: 'chris@recyglo.com',
             passwordHash: hashedPassword,
+            emailVerifiedAt: new Date(),
             role: 'COMPANY_ADMIN',
             companyId: testCompany.id // Attach them to the company
         },

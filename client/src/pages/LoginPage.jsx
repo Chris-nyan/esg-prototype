@@ -1,167 +1,83 @@
-/* eslint-disable no-unused-vars */
 import React, { useState } from 'react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import axios from 'axios';
-import { useNavigate, Link } from 'react-router-dom';
+import AuthLayout, { AuthTitle, Field, PrimaryButton, Notice } from '@/components/auth/AuthLayout';
+import { inputClass, authLink } from '@/components/auth/authStyles';
+import { useTranslate } from '@/hooks/useTranslate';
+import { saveSession, landingPath } from '@/lib/session';
 
-// Import the UI components from shadcn/ui
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Phone, ArrowRight, ShieldCheck, Mail, Lock, Loader2, Database } from 'lucide-react'; 
-import { cn } from "@/lib/utils";
+const API = import.meta.env.VITE_API_URL;
 
 const LoginPage = () => {
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
-  const [error, setError] = useState('');
-  const [isLoading, setIsLoading] = useState(false);
+  const t = useTranslate();
   const navigate = useNavigate();
+  const location = useLocation();
+  const [email, setEmail] = useState(location.state?.email || '');
+  const [password, setPassword] = useState('');
+  const [showPw, setShowPw] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+  const [unverified, setUnverified] = useState(null); // email awaiting verification
+  const [resent, setResent] = useState(false);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setIsLoading(true);
     setError('');
+    setUnverified(null);
+    if (!email.trim() || !password) return setError(t('auth.need_credentials'));
+    setBusy(true);
     try {
-      const response = await axios.post(`${import.meta.env.VITE_API_URL}/api/auth/login`, { email, password });
-      
-      localStorage.setItem('token', response.data.token);
-      localStorage.setItem('userRole', response.data.role); 
-      localStorage.setItem('userEmail', email);
-
-      if (response.data.role === 'SUPER_ADMIN') {
-        navigate('/admin/dashboard'); 
-      } else {
-        navigate('/app/dashboard');   
-      }
-
+      const { data } = await axios.post(`${API}/api/auth/login`, { email, password });
+      saveSession(data, email.trim().toLowerCase());
+      navigate(landingPath(data));
     } catch (err) {
-      setError('Invalid credentials. Please verify your email and password.');
+      const res = err.response;
+      if (res?.status === 403 && res.data?.code === 'EMAIL_NOT_VERIFIED') setUnverified(res.data.email || email);
+      else if (res?.status === 429) setError(res.data?.error || t('auth.too_many'));
+      else if (res?.status === 401) setError(t('auth.invalid_credentials'));
+      else setError(t('auth.generic_error'));
     } finally {
-      setIsLoading(false);
+      setBusy(false);
     }
   };
 
+  const resend = async () => {
+    try { await axios.post(`${API}/api/auth/resend-verification`, { email: unverified }); } catch { /* always generic */ }
+    setResent(true);
+  };
+
   return (
-    <div className="min-h-screen w-full flex items-center justify-center bg-[#020617] relative overflow-hidden font-sans selection:bg-blue-500/30">
-      
-      {/* --- ADVANCED BACKGROUND DECORATION --- */}
-      <div className="absolute inset-0 z-0">
-        <div className="absolute top-[-5%] left-[-5%] w-[50%] h-[50%] rounded-full bg-blue-600/10 blur-[120px]" />
-        <div className="absolute bottom-[-5%] right-[-5%] w-[50%] h-[50%] rounded-full bg-indigo-900/20 blur-[120px]" />
-        {/* Subtle Grid Pattern */}
-        <div className="absolute inset-0 opacity-[0.05] pointer-events-none" 
-             style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0h40v40H0V0zm1 1v38h38V1H1z' fill='%23ffffff' fill-opacity='1' fill-rule='evenodd'/%3E%3C/svg%3E")` }} 
-        />
-      </div>
-
-      <div className="relative z-10 w-full max-w-6xl px-6 grid lg:grid-cols-2 gap-16 items-center">
-        
-        {/* --- LEFT SIDE: THE MISSION --- */}
-        <div className="hidden lg:block text-left space-y-10 animate-in fade-in slide-in-from-left-10 duration-1000">
-          <div className="space-y-6">
-            <div className="h-12 w-12 bg-blue-600/20 rounded-2xl flex items-center justify-center border border-blue-500/30">
-                <Database className="h-6 w-6 text-blue-500" />
-            </div>
-            <h1 className="text-5xl xl:text-6xl font-black text-white tracking-tighter leading-[1.1]">
-              INTELLIGENT <br />
-              <span className="text-blue-500">ESG DATA</span> <br />
-              SOLUTIONS.
-            </h1>
-            <p className="text-slate-400 text-xl max-w-md font-medium leading-relaxed border-l-2 border-slate-800 pl-6 italic">
-              "The future of corporate sustainability is built on precision and transparency."
-            </p>
+    <AuthLayout>
+      <AuthTitle title={t('auth.signin_title')} sub={t('auth.signin_sub')} />
+      <form onSubmit={handleSubmit} noValidate>
+        <Field id="email" label={t('auth.email')}>
+          <input id="email" type="email" autoComplete="email" placeholder="you@company.com" className={inputClass} value={email} onChange={(e) => setEmail(e.target.value)} />
+        </Field>
+        <Field id="password" label={t('auth.password')}>
+          <div className="relative">
+            <input id="password" type={showPw ? 'text' : 'password'} autoComplete="current-password" className={`${inputClass} pr-16`} value={password} onChange={(e) => setPassword(e.target.value)} />
+            <button type="button" onClick={() => setShowPw((v) => !v)} className="absolute right-1.5 bottom-1.5 h-[38px] px-3 rounded-[9px] text-sm font-semibold text-[#55665e] dark:text-[#9db3a8] hover:bg-black/5 dark:hover:bg-white/5">
+              {showPw ? t('auth.hide') : t('auth.show')}
+            </button>
           </div>
-
-          <div className="flex items-center gap-4 text-slate-500 font-bold text-xs uppercase tracking-[0.3em]">
-            <ShieldCheck className="h-4 w-4 text-blue-500" /> Secure Protocol v4.2
-          </div>
+        </Field>
+        <div className="flex justify-end -mt-1 mb-6 text-sm">
+          <Link to="/forgot-password" state={{ email }} className={authLink}>{t('auth.forgot')}</Link>
         </div>
-
-        {/* --- RIGHT SIDE: REFINED GLASS CARD --- */}
-        <div className="flex justify-center lg:justify-end animate-in fade-in zoom-in duration-700">
-          <div className="w-full max-w-[450px] bg-slate-900/40 backdrop-blur-2xl border border-slate-800 rounded-[2.5rem] p-10 shadow-2xl relative">
-            
-            {/* Logo */}
-            <div className="mb-10 flex justify-center lg:justify-start">
-              <img 
-                src="https://www.recyglo.com/_next/image?url=%2Flogo%2Frecyglo.png&w=384&q=75" 
-                alt="RecyGlo" 
-                className="h-10 w-auto brightness-0 invert opacity-90" 
-              />
-            </div>
-
-            <div className="space-y-2 mb-8">
-              <h2 className="text-2xl font-bold text-white tracking-tight">Access Portal</h2>
-              <p className="text-slate-500 text-sm font-medium">Verify your credentials to enter the workspace.</p>
-            </div>
-
-            <form onSubmit={handleSubmit} className="space-y-6">
-              <div className="space-y-2">
-                <Label htmlFor="email" className="text-[10px] font-black uppercase tracking-widest text-slate-500 ml-1">Account Email</Label>
-                <div className="relative group">
-                  <Mail className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-slate-600 group-focus-within:text-blue-500 transition-colors" />
-                  <Input
-                    id="email"
-                    type="email"
-                    placeholder="name@recyglo.com"
-                    required
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    className="h-14 pl-12 bg-slate-950/50 border-slate-800 rounded-2xl text-white placeholder:text-slate-700 focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:border-transparent transition-all"
-                  />
-                </div>
-              </div>
-
-              <div className="space-y-2">
-                <div className="flex items-center justify-between px-1">
-                  <Label htmlFor="password" title="Password" className="text-[10px] font-black uppercase tracking-widest text-slate-500">Security Key</Label>
-                  <Link to="#" className="text-[10px] font-black text-blue-500 hover:text-blue-400">Recovery</Link>
-                </div>
-                <div className="relative group">
-                  <Lock className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-slate-600 group-focus-within:text-blue-500 transition-colors" />
-                  <Input
-                    id="password"
-                    type="password"
-                    placeholder="••••••••••••"
-                    required
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    className="h-14 pl-12 bg-slate-950/50 border-slate-800 rounded-2xl text-white placeholder:text-slate-700 focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:border-transparent transition-all"
-                  />
-                </div>
-              </div>
-
-              {error && (
-                <div className="p-4 rounded-2xl bg-red-500/10 border border-red-500/20 text-red-500 text-xs font-bold text-center italic animate-in shake duration-300">
-                  {error}
-                </div>
-              )}
-
-              <Button 
-                type="submit" 
-                disabled={isLoading}
-                className="w-full h-16 bg-blue-600 hover:bg-blue-700 text-white rounded-2xl font-black text-lg shadow-xl shadow-blue-500/20 transition-all active:scale-95 flex items-center justify-center gap-3"
-              >
-                {isLoading ? (
-                  <Loader2 className="h-6 w-6 animate-spin" />
-                ) : (
-                  <>
-                    ENTER WORKSPACE
-                    <ArrowRight className="h-5 w-5" />
-                  </>
-                )}
-              </Button>
-            </form>
-
-            <div className="mt-10 pt-6 border-t border-slate-800 flex justify-center">
-              <div className="flex items-center gap-2 text-[9px] font-black text-slate-600 uppercase tracking-[0.3em]">
-                <ShieldCheck className="h-3 w-3" /> End-to-End Encrypted
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+        <PrimaryButton type="submit" disabled={busy}>{busy ? t('auth.signing_in') : t('auth.signin')}</PrimaryButton>
+        {error && <Notice tone="err">{error}</Notice>}
+        {unverified && (
+          <Notice tone="err">
+            {t('auth.not_verified')}{' '}
+            {resent ? <span className="font-semibold">{t('auth.verification_resent')}</span>
+              : <button type="button" onClick={resend} className={authLink}>{t('auth.resend_link')}</button>}
+          </Notice>
+        )}
+      </form>
+      <p className="mt-6 text-sm text-[#55665e] dark:text-[#9db3a8]">
+        {t('auth.no_account')} <Link to="/signup" className={authLink}>{t('auth.start_trial')}</Link>
+      </p>
+    </AuthLayout>
   );
 };
 

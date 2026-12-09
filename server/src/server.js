@@ -13,12 +13,16 @@ const teamRoutes = require('./api/teamRoutes');
 const chatRoutes = require('./api/chatRoutes'); // Adjust path if needed
 const adminRoutes = require('./api/adminRoutes');
 const billingRoutes = require('./api/billingRoutes');
+const companyRoutes = require('./api/companyRoutes');
+const invitationRoutes = require('./api/invitationRoutes');
+const internalRoutes = require('./api/internalRoutes');
 const billingController = require('./controllers/billingController');
 
 
 // THIS IS THE MOST IMPORTANT LINE THAT WAS MISSING
 // It creates your application object.
 const app = express();
+app.set('trust proxy', 1); // Cloud Run sits behind Google's proxy: use the real client IP for rate limits
 
 const PORT = process.env.PORT || 8080;
 
@@ -43,6 +47,9 @@ app.use('/api/team', teamRoutes);
 app.use('/api', chatRoutes);
 app.use('/api/admin', adminRoutes);
 app.use('/api/billing', billingRoutes);
+app.use('/api/company', companyRoutes);
+app.use('/api/invitations', invitationRoutes);
+app.use('/api/internal', internalRoutes);
 
 
 
