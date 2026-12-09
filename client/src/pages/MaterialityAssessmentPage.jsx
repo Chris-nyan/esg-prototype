@@ -77,7 +77,7 @@ const MaterialityAssessmentPage = () => {
     const fetchQuota = async () => {
       try {
         const token = localStorage.getItem('token');
-        const res = await axios.get(`${import.meta.env.VITE_API_URL}/api/company/usage`, {
+        const res = await axios.get(`${import.meta.env.VITE_API_URL}/api/billing/status`, {
           headers: { Authorization: `Bearer ${token}` }
         });
         setAiQuota(res.data);

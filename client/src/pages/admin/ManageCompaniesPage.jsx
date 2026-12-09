@@ -186,8 +186,8 @@ const ManageCompaniesPage = () => {
                     <td className="p-4 text-sm font-semibold text-slate-600 dark:text-slate-400">{company.plan || 'Standard'}</td>
                     <td className="p-4 text-sm font-medium text-slate-600 dark:text-slate-400">{company.users || 1}</td>
                     <td className="p-4">
-                      <span className={`px-2.5 py-1 text-xs font-bold rounded-full ${company.status === 'Active' ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400' : 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400'}`}>
-                        {company.status || 'Active'}
+                      <span className={`px-2.5 py-1 text-xs font-bold rounded-full ${['active', 'trialing'].includes(company.status) ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400' : 'bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400'}`}>
+                        {{ active: 'Active', trialing: 'Trial', past_due: 'Past due', canceled: 'Cancelled', unpaid: 'Unpaid', incomplete: 'Incomplete', none: 'No subscription' }[company.status] || company.status}
                       </span>
                     </td>
                     <td className="p-4 text-sm font-medium text-slate-500">{company.joined || new Date().toLocaleDateString()}</td>

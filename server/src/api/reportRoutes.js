@@ -5,6 +5,7 @@ const reportController = require("../controllers/reportController");
 
 //  1. IMPORT THE SECURITY GUARD
 const { verifyToken } = require('../middleware/authMiddleware');
+const { requireActiveSubscription } = require('../middleware/subscriptionMiddleware');
 
 // ==========================================
 //  PUBLIC ROUTES (No login required)
@@ -19,6 +20,7 @@ router.post("/collab/:token/respond", reportController.submitCollaborationRespon
 // Everything below this line will have req.user.companyId attached
 // ==========================================
 router.use(verifyToken);
+router.use(requireActiveSubscription); // read-only (GET only) without an active subscription
 
 // 1. STATIC & SPECIFIC ROUTES 
 router.get("/", reportController.getAllReports);

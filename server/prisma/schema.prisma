@@ -25,7 +25,14 @@ model Company {
   aiUsageCount  Int       @default(0) // 🔥 ADD THIS LINE
   aiUsageLimit  Int       @default(20)
   logoUrl       String?   // 🔥 ADD THIS LINE
-  
+
+  // --- STRIPE BILLING ---
+  stripeCustomerId     String?   @unique
+  stripeSubscriptionId String?   @unique
+  subscriptionStatus   String    @default("none") // Stripe status: active, trialing, past_due, canceled, unpaid, incomplete... or "none"
+  currentPeriodEnd     DateTime?
+  cancelAtPeriodEnd    Boolean   @default(false)
+
   // Relationships
   users     User[]
   surveys   Survey[] 

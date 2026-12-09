@@ -4,7 +4,7 @@ import axios from 'axios';
 import { 
   FileText, Users, Database, ClipboardList, LogOut, Bell, 
   ChevronsUpDown, Search, Settings, HelpCircle, FolderOpen, 
-  LayoutDashboard, Sun, Moon, Sparkles
+  LayoutDashboard, Sun, Moon, Sparkles, CreditCard, AlertTriangle
 } from 'lucide-react';
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -24,7 +24,8 @@ const AppLayout = () => {
   const t = useTranslate();
   const { theme, setTheme } = useTheme();
 
-  const [setAiQuota] = useState({ aiUsageCount: 0, aiUsageLimit: 20 });
+  const [, setAiQuota] = useState({ aiUsageCount: 0, aiUsageLimit: 20 }); // badge UI currently commented out below
+  const [billing, setBilling] = useState(null);
 
   const handleLogout = () => {
     localStorage.removeItem('token');
@@ -42,6 +43,7 @@ const AppLayout = () => {
     { title: t("layout.nav.data_extraction") || "Data Extraction", href: '/app/data-extraction', icon: Database }, 
     { title: t("layout.nav.data_hub") || "Data Hub", href: '/app/data-hub', icon: ClipboardList },
     { title: t("layout.nav.reports") || "Reports", href: '/app/reports', icon: FolderOpen },
+    { title: t("layout.nav.billing") || "Billing", href: '/app/billing', icon: CreditCard },
   ];
 
   const savedEmail = localStorage.getItem('userEmail') || 'user@company.com';
@@ -65,12 +67,13 @@ const AppLayout = () => {
     try {
       const token = localStorage.getItem('token');
       if (!token) return;
-      const res = await axios.get(`${import.meta.env.VITE_API_URL}/api/company/usage`, {
+      const res = await axios.get(`${import.meta.env.VITE_API_URL}/api/billing/status`, {
         headers: { Authorization: `Bearer ${token}` }
       });
-      setAiQuota(res.data);
+      setAiQuota({ aiUsageCount: res.data.aiUsageCount, aiUsageLimit: res.data.aiUsageLimit });
+      setBilling(res.data);
     } catch (err) {
-      console.error("Failed to fetch AI usage:", err);
+      console.error("Failed to fetch billing / AI usage:", err);
     }
   };
 
@@ -85,8 +88,19 @@ const AppLayout = () => {
       }
     };
 
+    const handleSubscriptionRequired = () => {
+      setBilling(prev => ({ ...(prev || {}), isActive: false, enforced: true }));
+      window.alert(t("billing.read_only_alert"));
+    };
+
     window.addEventListener('ai-usage-updated', handleUsageUpdate);
-    return () => window.removeEventListener('ai-usage-updated', handleUsageUpdate);
+    window.addEventListener('billing-updated', fetchAiUsage);
+    window.addEventListener('subscription-required', handleSubscriptionRequired);
+    return () => {
+      window.removeEventListener('ai-usage-updated', handleUsageUpdate);
+      window.removeEventListener('billing-updated', fetchAiUsage);
+      window.removeEventListener('subscription-required', handleSubscriptionRequired);
+    };
   }, []);
 
   return (
@@ -241,6 +255,15 @@ const AppLayout = () => {
 
         {/* CONTENT */}
         <main className="flex-1 p-6 overflow-y-auto">
+          {billing && billing.enforced && !billing.isActive && location.pathname !== '/app/billing' && (
+            <div className="mb-6 flex flex-col sm:flex-row sm:items-center gap-3 p-4 rounded-xl border border-amber-200 bg-amber-50 text-amber-800 dark:bg-amber-900/20 dark:border-amber-800/50 dark:text-amber-300">
+              <AlertTriangle className="h-5 w-5 shrink-0" />
+              <p className="text-sm flex-1">{t("billing.banner")}</p>
+              <Button size="sm" className="rounded-lg bg-amber-600 hover:bg-amber-700 text-white" onClick={() => navigate('/app/billing')}>
+                {t("billing.banner_cta")}
+              </Button>
+            </div>
+          )}
           <Outlet />
         </main>
 

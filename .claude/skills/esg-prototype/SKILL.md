@@ -83,6 +83,19 @@ EsgMetric (metricKey, value as string, unit, year, source): the Data Hub
 9. **AI chat widget**: `POST /api/chat` (Gemini 2.5 Flash, platform-guide system prompt, history sent from the client).
 10. **Admin portal** `/admin/*`: dashboard stats, companies CRUD and details, users list, settings. It can open `/admin/report/:id/preview`.
 
+## Billing (Stripe subscriptions)
+
+- One Stripe customer and subscription per **Company**. `Company` has `stripeCustomerId`, `stripeSubscriptionId`, `subscriptionStatus` (Stripe status or `none`), `currentPeriodEnd`, `cancelAtPeriodEnd`. `plan` holds the plan *name*.
+- Plans live in `server/src/config/plans.js` (`standard`, `multi_entity` mapped to Price IDs from env and an `aiUsageLimit`). The Stripe client is in `config/stripe.js` (null if no key).
+- `/api/billing`: `GET /status`, `POST /checkout {planKey}` (Stripe Checkout, COMPANY_ADMIN only, blocked if already active), `POST /portal` (Customer Portal handles plan changes and cancellation). `POST /api/billing/webhook` is registered in `server.js` **before `express.json()`** (raw body for signature verification). It syncs `checkout.session.completed` and `customer.subscription.*` into Company, and `invoice.paid` (subscription_cycle) resets `aiUsageCount`.
+- Read-only enforcement: `middleware/subscriptionMiddleware.requireActiveSubscription` runs after `verifyToken` on surveys, reports, data-hub, team writes and `/api/extract`. Non-GET requests return **402 `SUBSCRIPTION_REQUIRED`** unless the status is `active` or `trialing` or the user is SUPER_ADMIN. **Only active when `BILLING_ENFORCED=true`.**
+- Client: `/app/billing` (`BillingPage.jsx`). AppLayout fetches `/api/billing/status` (also the AI quota source) and shows a read-only banner. The App.jsx response interceptor turns a 402 into a `subscription-required` window event. The admin companies table shows the subscription status.
+- Stripe account: **Thailand, THB**. Test-mode products are "RecyGlo ESG Platform — Standard" (฿2,900/mo, lookup `esg_standard_monthly_thb`) and "— Multi-Entity" (฿9,900/mo, `esg_multi_entity_monthly_thb`); these are placeholder prices. The default Customer Portal config allows switching between them and cancelling at period end.
+- Enterprise invoicing: `POST /api/admin/companies/:id/invoice-subscription` (SUPER_ADMIN; UI is `pages/admin/CompanyBillingCard.jsx` on the company details page) creates a `collection_method: 'send_invoice'` subscription. The client pays the emailed invoice by card or PromptPay; payment methods come from the Dashboard, so never pass `payment_method_types`.
+- Webhooks resolve Company by `stripeCustomerId` first (metadata is a fallback). They also handle `checkout.session.async_payment_*` and `invoice.payment_failed`. Checkout passes `integration_identifier`.
+- The Stripe plugin (`stripe@anthropic-plugin-directory`) and Stripe CLI are installed. CLI calls use `--api-key`/`STRIPE_API_KEY` from `server/.env`; `stripe tools plan` needs a `stripe login` session.
+- Env: `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `STRIPE_PRICE_STANDARD`, `STRIPE_PRICE_MULTI_ENTITY`, `BILLING_ENFORCED`, plus `CLIENT_URL` for the redirect URLs.
+
 ## API map (server/src/server.js)
 
 | Prefix | Auth | Notes |
@@ -90,12 +103,13 @@ EsgMetric (metricKey, value as string, unit, year, source): the Data Hub
 | `/api/auth` | none | register, login, update-profile |
 | `/api/materiality` | none | industries, topics, all-topics (DB Topic table) |
 | `/api/surveys` | `public/*` open, rest verifyToken | see flow above |
-| `/api/extract` | **none** | multer memory upload field `document` |
+| `/api/extract` | verifyToken + subscription | multer memory upload field `document` |
 | `/api/data-hub` | verifyToken | `/metrics` CRUD |
 | `/api/reports` | `validate/:token`, `collab/:token*` open, rest verifyToken | `/upload-url` and `/dashboard/summary` must stay **above** `/:id` |
 | `/api/team` | verifyToken | |
 | `/api` (chat) | **none** | `POST /api/chat` |
 | `/api/admin` | isSuperAdmin | |
+| `/api/billing` | verifyToken (webhook: Stripe signature) | see Billing |
 
 ## AI integration
 
@@ -104,11 +118,10 @@ Gemini everywhere, model `gemini-2.5-flash`. The integration styles are mixed: t
 ## Known issues and pitfalls (verify before fixing; don't fix unasked)
 
 - **Secrets**: `server/gcp-key.json` (GCP service account) is **committed to git**. `server.js` does `console.log("Gemini key:", ...)`, and `launchSurvey` logs the email env.
-- `GET /api/company/usage` is called by AppLayout, MaterialityAssessmentPage and AiUsageContext, but **no route is mounted**. `authController.getMyCompanyUsage` exists unrouted, so the AI quota badge 404s.
+- `authController.getMyCompanyUsage` is unrouted; the client now reads AI usage from `GET /api/billing/status`.
 - `PUT /api/auth/update-profile` has **no verifyToken**, yet it reads `req.user.userId`, so it always 500s.
-- `AppLayout.jsx:27` `const [setAiQuota] = useState(...)` mis-destructures (`setAiQuota` is the state object).
 - Dead code: `api/aiRoutes.js` (requires a nonexistent `aiController`), `api/dashboardRoutes.js` (unmounted), `aitopicController.js`, `services/aiService.js` (`gemini-pro`), `translateController.js`, `models/userModel.js`, `utils/storage.js`, `AiUsageContext` (provider never mounted), empty `services/api.js`.
-- **Tenant leaks**: most `/api/reports/:id*` handlers (and several survey ones) look up by id without checking `companyId`. `/api/extract` and `/api/chat` are unauthenticated and can burn the Gemini quota.
+- **Tenant leaks**: most `/api/reports/:id*` handlers (and several survey ones) look up by id without checking `companyId`. `/api/chat` is unauthenticated and can burn the Gemini quota.
 - **Static-JSON inconsistency**: most pages use `new_topic.json` + `newsasbTopics.json`. `ValidateReportPage` uses the older `topic.json`, and `ExternalResponsePage` uses `sasbTopics.json`. Keep pages in sync when editing disclosure data.
 - Translation is destructive (overwrites the English answers in the DB). Re-running with another language translates the already-translated text.
 - `transformTopicCSV.js` and similar contain `row['X'] ? .trim()` (formatter-broken optional chaining). Fix to `?.` before running.

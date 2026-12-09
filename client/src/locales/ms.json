@@ -57,7 +57,8 @@
             "surveys": "Tinjauan",
             "data_extraction": "Pengekstrakan Data",
             "data_hub": "Hab Data",
-            "reports": "Laporan"
+            "reports": "Laporan",
+            "billing": "Pengebilan"
         },
         "search": "Cari tinjauan, topik, atau data...",
         "invite": "Jemput Pasukan",
@@ -732,5 +733,42 @@
             "this_month": "bulan ini",
             "empty": "Tiada aktiviti terkini ditemui."
         }
+    },
+
+    "billing": {
+        "title": "Pengebilan & Langganan",
+        "subtitle": "Urus pelan dan butiran pembayaran syarikat anda.",
+        "load_error": "Gagal memuatkan maklumat pengebilan.",
+        "redirect_error": "Tidak dapat membuka halaman pembayaran. Sila cuba lagi.",
+        "success_active": "Pembayaran berjaya — langganan anda kini aktif.",
+        "success_pending": "Pembayaran diterima. Mengaktifkan langganan anda, ini mungkin mengambil masa beberapa saat...",
+        "cancelled": "Pembayaran dibatalkan. Tiada caj dikenakan.",
+        "dismiss": "Tutup",
+        "not_configured": "Pembayaran dalam talian belum disediakan. Sila hubungi sokongan RecyGlo.",
+        "current_plan": "Pelan semasa",
+        "no_plan": "Tiada pelan aktif",
+        "status": {
+            "none": "Belum melanggan",
+            "active": "Aktif",
+            "trialing": "Percubaan",
+            "past_due": "Tertunggak",
+            "canceled": "Dibatalkan",
+            "unpaid": "Belum dibayar",
+            "incomplete": "Tidak lengkap",
+            "incomplete_expired": "Tamat tempoh",
+            "paused": "Dijeda"
+        },
+        "renews_on": "Diperbaharui pada",
+        "ends_on": "Tamat pada",
+        "ai_usage": "Penggunaan AI",
+        "read_only_notice": "Akaun anda adalah baca sahaja sehingga langganan aktif.",
+        "manage": "Urus pengebilan",
+        "admin_only": "Hanya pentadbir syarikat boleh menukar pelan atau butiran pembayaran.",
+        "plan_ai_limit": "{n} penjanaan AI bagi setiap tempoh pengebilan",
+        "subscribe": "Langgan",
+        "unavailable": "Belum tersedia",
+        "read_only_alert": "Langganan syarikat anda tidak aktif, jadi perubahan tidak dapat disimpan. Sila minta pentadbir syarikat anda menyediakan pengebilan.",
+        "banner": "Syarikat anda tiada langganan aktif. Platform adalah baca sahaja sehingga pengebilan disediakan.",
+        "banner_cta": "Pergi ke Pengebilan"
     }
 }

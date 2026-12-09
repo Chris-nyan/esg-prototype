@@ -10,7 +10,7 @@ export const AiUsageProvider = ({ children }) => {
     try {
       const token = localStorage.getItem('token');
       if (!token) return;
-      const res = await axios.get(`${import.meta.env.VITE_API_URL}/api/company/usage`, {
+      const res = await axios.get(`${import.meta.env.VITE_API_URL}/api/billing/status`, {
         headers: { Authorization: `Bearer ${token}` }
       });
       setAiQuota(res.data);

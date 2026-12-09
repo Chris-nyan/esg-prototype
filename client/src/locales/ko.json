@@ -57,7 +57,8 @@
             "surveys": "설문조사",
             "data_extraction": "데이터 추출",
             "data_hub": "데이터 허브",
-            "reports": "보고서"
+            "reports": "보고서",
+            "billing": "결제"
         },
         "search": "설문, 주제 또는 데이터 검색...",
         "invite": "팀 초대",
@@ -754,5 +755,42 @@
             "this_month": "이번 달",
             "empty": "최근 활동을 찾을 수 없습니다."
         }
+    },
+
+    "billing": {
+        "title": "결제 및 구독",
+        "subtitle": "회사의 요금제와 결제 정보를 관리합니다.",
+        "load_error": "결제 정보를 불러오지 못했습니다.",
+        "redirect_error": "결제 페이지를 열 수 없습니다. 다시 시도해 주세요.",
+        "success_active": "결제가 완료되었습니다 — 구독이 활성화되었습니다.",
+        "success_pending": "결제가 접수되었습니다. 구독을 활성화하는 중이며 몇 초 정도 걸릴 수 있습니다...",
+        "cancelled": "결제가 취소되었습니다. 요금이 청구되지 않았습니다.",
+        "dismiss": "닫기",
+        "not_configured": "온라인 결제가 아직 설정되지 않았습니다. RecyGlo 지원팀에 문의해 주세요.",
+        "current_plan": "현재 요금제",
+        "no_plan": "활성 요금제 없음",
+        "status": {
+            "none": "미구독",
+            "active": "활성",
+            "trialing": "체험 중",
+            "past_due": "결제 연체",
+            "canceled": "취소됨",
+            "unpaid": "미결제",
+            "incomplete": "미완료",
+            "incomplete_expired": "만료됨",
+            "paused": "일시 중지"
+        },
+        "renews_on": "갱신일",
+        "ends_on": "종료일",
+        "ai_usage": "AI 사용량",
+        "read_only_notice": "구독이 활성화될 때까지 계정은 읽기 전용입니다.",
+        "manage": "결제 관리",
+        "admin_only": "회사 관리자만 요금제나 결제 정보를 변경할 수 있습니다.",
+        "plan_ai_limit": "결제 주기당 AI 생성 {n}회",
+        "subscribe": "구독하기",
+        "unavailable": "아직 이용 불가",
+        "read_only_alert": "회사 구독이 활성 상태가 아니므로 변경 사항을 저장할 수 없습니다. 회사 관리자에게 결제 설정을 요청해 주세요.",
+        "banner": "회사에 활성 구독이 없습니다. 결제가 설정될 때까지 플랫폼은 읽기 전용입니다.",
+        "banner_cta": "결제로 이동"
     }
 }

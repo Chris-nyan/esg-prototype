@@ -16,6 +16,17 @@ axios.interceptors.request.use(
   }
 );
 
+// Server returns 402 SUBSCRIPTION_REQUIRED when a company without an active subscription tries to change data
+axios.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    if (error.response?.status === 402 && error.response?.data?.code === 'SUBSCRIPTION_REQUIRED') {
+      window.dispatchEvent(new CustomEvent('subscription-required', { detail: error.response.data }));
+    }
+    return Promise.reject(error);
+  }
+);
+
 // Import Layouts
 import AppLayout from './components/layout/AppLayout';
 import AdminLayout from './components/layout/AdminLayout'; // NEW: Import your Admin Layout
@@ -49,6 +60,7 @@ import ExternalResponsePage from './pages/ExternalResponsePage';
 import DashboardPage from './pages/DashboardPage';
 import TeamManagementPage from './pages/TeamManagementPage';
 import AccountSettingsPage from './pages/AccountSettingsPage';
+import BillingPage from './pages/BillingPage';
 
 // (Create these files later) ---
 import AdminDashboardPage from './pages/admin/AdminDashboardPage';
@@ -115,6 +127,7 @@ function App() {
           <Route path="data-hub" element={<DataHubPage />} />
           <Route path="team" element={<TeamManagementPage />} />
           <Route path="settings" element={<AccountSettingsPage />} />
+          <Route path="billing" element={<BillingPage />} />
           
           {/* Note: I cleaned up the absolute paths to relative paths here so routing doesn't break */}
           <Route path="report/:id" element={<ReportFrameworkPage />} />

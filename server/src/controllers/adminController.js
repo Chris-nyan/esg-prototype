@@ -55,7 +55,8 @@ exports.getCompanies = async (req, res) => {
             name: c.name,
             plan: c.plan || 'Standard',
             users: c._count.users,
-            status: "Active", 
+            status: c.subscriptionStatus || 'none', // Stripe subscription status
+            currentPeriodEnd: c.currentPeriodEnd,
             joined: new Date(c.createdAt).toLocaleDateString()
         }));
 

@@ -4,6 +4,7 @@ const surveyController = require('../controllers/surveyController');
 
 //  1. IMPORT THE SECURITY GUARD
 const { verifyToken } = require('../middleware/authMiddleware');
+const { requireActiveSubscription } = require('../middleware/subscriptionMiddleware');
 
 // ==========================================
 //  PUBLIC ROUTES (No login required)
@@ -19,6 +20,7 @@ router.get('/public/:accessToken/industry-topics', surveyController.getIndustryT
 // Everything below this line will have req.user.companyId securely attached!
 // ==========================================
 router.use(verifyToken);
+router.use(requireActiveSubscription); // read-only (GET only) without an active subscription
 
 // --- Admin Routes ---
 router.post('/', surveyController.createSurveyFromTopics);

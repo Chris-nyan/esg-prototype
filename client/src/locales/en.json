@@ -72,7 +72,8 @@
             "team": "Team",
             "data_extraction": "Data Extraction",
             "data_hub": "Data Hub",
-            "reports": "Reports"
+            "reports": "Reports",
+            "billing": "Billing"
         },
         "search": "Search surveys, topics, or data...",
         "invite": "Invite Team",
@@ -797,5 +798,42 @@
             "this_month": "this month",
             "empty": "No recent activity found."
         }
+    },
+
+    "billing": {
+        "title": "Billing & Subscription",
+        "subtitle": "Manage your company's plan and payment details.",
+        "load_error": "Failed to load billing information.",
+        "redirect_error": "Could not open the payment page. Please try again.",
+        "success_active": "Payment successful — your subscription is now active.",
+        "success_pending": "Payment received. Activating your subscription, this can take a few seconds...",
+        "cancelled": "Checkout was cancelled. No payment was taken.",
+        "dismiss": "Dismiss",
+        "not_configured": "Online payments are not set up yet. Please contact RecyGlo support.",
+        "current_plan": "Current plan",
+        "no_plan": "No active plan",
+        "status": {
+            "none": "Not subscribed",
+            "active": "Active",
+            "trialing": "Trial",
+            "past_due": "Payment overdue",
+            "canceled": "Cancelled",
+            "unpaid": "Unpaid",
+            "incomplete": "Incomplete",
+            "incomplete_expired": "Expired",
+            "paused": "Paused"
+        },
+        "renews_on": "Renews on",
+        "ends_on": "Ends on",
+        "ai_usage": "AI usage",
+        "read_only_notice": "Your account is read-only until a subscription is active.",
+        "manage": "Manage billing",
+        "admin_only": "Only your company admin can change the plan or payment details.",
+        "plan_ai_limit": "{n} AI generations per billing period",
+        "subscribe": "Subscribe",
+        "unavailable": "Not available yet",
+        "read_only_alert": "Your company's subscription is not active, so changes can't be saved. Please ask your company admin to set up billing.",
+        "banner": "Your company has no active subscription. The platform is read-only until billing is set up.",
+        "banner_cta": "Go to Billing"
     }
 }

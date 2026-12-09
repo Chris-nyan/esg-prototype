@@ -4,7 +4,9 @@ const dataHubController = require('../controllers/dataHubController');
 
 // 🔥 IMPORT AND APPLY THE SECURITY GUARD
 const { verifyToken } = require('../middleware/authMiddleware');
+const { requireActiveSubscription } = require('../middleware/subscriptionMiddleware');
 router.use(verifyToken);
+router.use(requireActiveSubscription); // read-only (GET only) without an active subscription
 
 // Route to get all saved metrics
 router.get('/metrics', dataHubController.getMetrics);

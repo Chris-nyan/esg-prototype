@@ -2,6 +2,7 @@
 const express = require('express');
 const router = express.Router();
 const adminController = require('../controllers/adminController');
+const billingController = require('../controllers/billingController');
 const { isSuperAdmin } = require('../middleware/authMiddleware');
 
 // Apply the isSuperAdmin middleware to ALL routes in this file
@@ -19,5 +20,6 @@ router.put('/companies/:id', adminController.updateCompany);
 router.delete('/companies/:id', adminController.deleteCompany);
 // Add this right next to your PUT and DELETE routes!
 router.get('/companies/:id', adminController.getCompanyDetails);
+router.post('/companies/:id/invoice-subscription', billingController.createInvoicedSubscription); // Stripe: invoice-billed subscription
 
 module.exports = router;

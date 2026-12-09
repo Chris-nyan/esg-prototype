@@ -12,6 +12,8 @@ const teamRoutes = require('./api/teamRoutes');
 // Import the new chat routes
 const chatRoutes = require('./api/chatRoutes'); // Adjust path if needed
 const adminRoutes = require('./api/adminRoutes');
+const billingRoutes = require('./api/billingRoutes');
+const billingController = require('./controllers/billingController');
 
 
 // THIS IS THE MOST IMPORTANT LINE THAT WAS MISSING
@@ -23,6 +25,8 @@ const PORT = process.env.PORT || 8080;
 // --- Middlewares ---
 // You must configure middlewares before defining routes
 app.use(cors());
+// Stripe webhook needs the raw request body for signature verification, so it must be registered BEFORE express.json()
+app.post('/api/billing/webhook', express.raw({ type: 'application/json' }), billingController.handleWebhook);
 app.use(express.json());
 
 
@@ -38,6 +42,7 @@ app.use('/api/team', teamRoutes);
 // Tell the app to use these routes under the /api prefix
 app.use('/api', chatRoutes);
 app.use('/api/admin', adminRoutes);
+app.use('/api/billing', billingRoutes);
 
 
 

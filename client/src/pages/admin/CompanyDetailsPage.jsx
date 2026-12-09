@@ -9,12 +9,14 @@ import {
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import CompanyBillingCard from "./CompanyBillingCard";
 
 const CompanyDetailsPage = () => {
   const { id } = useParams();
   const navigate = useNavigate();
   const [company, setCompany] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [reloadKey, setReloadKey] = useState(0);
 
   useEffect(() => {
     const fetchDetails = async () => {
@@ -32,7 +34,7 @@ const CompanyDetailsPage = () => {
       }
     };
     fetchDetails();
-  }, [id]);
+  }, [id, reloadKey]);
 
   // 🔥 Navigate to the report preview page
   const handleViewReport = (reportId) => {
@@ -110,6 +112,8 @@ const CompanyDetailsPage = () => {
       </div>
 
       {/* Two Column Layout */}
+      <CompanyBillingCard company={company} onChanged={() => setReloadKey(k => k + 1)} />
+
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
         
         {/* Reports Table */}
