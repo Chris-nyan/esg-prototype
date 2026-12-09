@@ -855,6 +855,8 @@
         "resend_link": "Gửi lại liên kết",
         "no_account": "Mới dùng RecyGlo?",
         "start_trial": "Dùng thử miễn phí",
+        "view_plans": "Xem các gói và bảng giá",
+        "view_plans_sub": "Gói Standard và Multi-Entity, có dùng thử miễn phí",
         "fill_required": "Vui lòng nhập tên, công ty và email.",
         "password_rule": "Dùng ít nhất 8 ký tự.",
         "email_taken": "Email này đã có tài khoản. Hãy đăng nhập hoặc đặt lại mật khẩu.",

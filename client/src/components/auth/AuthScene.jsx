@@ -2,7 +2,8 @@ import React, { useEffect, useRef } from 'react';
 
 // Decorative ESG landscape (hills, wind turbines, solar rows, river, trees) drawn at the
 // panel's real pixel size. Purely visual: aria-hidden, no text inside.
-const AuthScene = () => {
+// avoidRef: element (the hero text) that turbines must not overlap; overlapping ones are skipped.
+const AuthScene = ({ avoidRef }) => {
   const ref = useRef(null);
 
   useEffect(() => {
@@ -38,8 +39,40 @@ const AuthScene = () => {
         <path d="M${x} ${y - 36 * k} C${x + 14 * k} ${y - 30 * k} ${x + 13 * k} ${y - 10 * k} ${x} ${y - 9 * k} C${x - 13 * k} ${y - 10 * k} ${x - 14 * k} ${y - 30 * k} ${x} ${y - 36 * k} Z" fill="#3f7f50"/>
         <path d="M${x} ${y - 36 * k} C${x + 14 * k} ${y - 30 * k} ${x + 13 * k} ${y - 10 * k} ${x} ${y - 9 * k} Z" fill="#2f6a41"/></g>`;
 
+      // Area covered by the hero text (relative to the scene), padded a little.
+      let avoid = null;
+      const av = avoidRef && avoidRef.current;
+      if (av && av.offsetParent !== null) {
+        // Union of the actual text blocks (headline, paragraph, list) — not the full-width wrapper.
+        const sr = el.getBoundingClientRect();
+        const rects = [...av.children].map((c) => c.getBoundingClientRect()).filter((r) => r.width && r.height);
+        if (rects.length) {
+          const pad = 16;
+          avoid = {
+            l: Math.min(...rects.map((r) => r.left)) - sr.left - pad,
+            t: Math.min(...rects.map((r) => r.top)) - sr.top - pad,
+            r: Math.max(...rects.map((r) => r.right)) - sr.left + pad,
+            b: Math.max(...rects.map((r) => r.bottom)) - sr.top + pad,
+          };
+        }
+      }
       const turbines = [[0.58, 0.9, 'b1'], [0.72, 0.7, 'b2'], [0.86, 0.8, 'b3'], [0.46, 0.55, 'b2']]
-        .map(([fx, k, c]) => { const x = W * fx; return turbine(x, yAt(farY, H * 0.03, 1.6, 0.6, x) + 4, H * 0.2 * k, c); }).join('');
+        .map(([fx, k, c]) => {
+          const x = W * fx;
+          const y = yAt(farY, H * 0.03, 1.6, 0.6, x) + 4;
+          let h = H * 0.2 * k;
+          const reach = 1.42; // tower height + blade radius (0.42 h) above the base
+          if (avoid) {
+            const r0 = h * 0.42;
+            const overlapsX = x - r0 < avoid.r && x + r0 > avoid.l;
+            if (overlapsX && y - h * reach < avoid.b && y > avoid.t) {
+              // Shrink it so the blades clear the text; drop it if it would get too small.
+              h = (y - avoid.b) / reach;
+              if (h < 45) return '';
+            }
+          }
+          return turbine(x, y, h, c);
+        }).join('');
       const sx = W * 0.08;
       const sy = yAt(midY, H * 0.025, 1.2, 2.1, W * 0.2) + 6;
       let solar = '';
@@ -53,7 +86,6 @@ const AuthScene = () => {
           <linearGradient id="auth-fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1F4335" stop-opacity=".92"/><stop offset=".75" stop-color="#1F4335" stop-opacity=".35"/><stop offset="1" stop-color="#1F4335" stop-opacity="0"/></linearGradient>
         </defs>
         <rect width="${W}" height="${H}" fill="url(#auth-sky)"/>
-        <circle cx="${W * 0.78}" cy="${H * 0.3}" r="${Math.min(W, H) * 0.09}" fill="#f4e8b8" opacity=".9"/>
         <path d="${hill(farY, H * 0.03, 1.6, 0.6)}" fill="#3a7552"/>
         ${turbines}
         <path d="${hill(midY, H * 0.025, 1.2, 2.1)}" fill="#4d9160"/>
@@ -65,10 +97,12 @@ const AuthScene = () => {
       </svg>`;
     };
 
+    // Redraw when the panel resizes or the text block changes size (e.g. language switch).
     const sceneObserver = new ResizeObserver(draw);
     sceneObserver.observe(el);
+    if (avoidRef && avoidRef.current) sceneObserver.observe(avoidRef.current);
     return () => sceneObserver.disconnect();
-  }, []);
+  }, [avoidRef]);
 
   return <div ref={ref} className="absolute inset-0" aria-hidden="true" />;
 };

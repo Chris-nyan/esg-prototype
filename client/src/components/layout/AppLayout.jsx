@@ -11,17 +11,15 @@ import { Input } from "@/components/ui/input";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { cn } from '@/lib/utils';
-import { useLanguage } from "@/context/LanguageContext";
 import { useTranslate } from "@/hooks/useTranslate";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useTheme } from "@/context/ThemeContext"; 
 import AIChatWidget from "@/components/ui/AIChatWidget"; 
 import BrandLogo from "@/components/common/BrandLogo";
+import LanguageSelect from "@/components/common/LanguageSelect";
 
 const AppLayout = () => {
   const location = useLocation();
   const navigate = useNavigate();
-  const { lang, setLang } = useLanguage();
   const t = useTranslate();
   const { theme, setTheme } = useTheme();
 
@@ -219,19 +217,7 @@ const AppLayout = () => {
             </div> */}
 
             {/* LANGUAGE SELECTOR */}
-            <Select value={lang} onValueChange={setLang}>
-            <SelectTrigger className="w-[160px] bg-white dark:bg-slate-950 border-slate-200 dark:border-slate-800 dark:text-slate-200 rounded-xl font-medium">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent className="rounded-xl shadow-xl dark:bg-slate-900 dark:border-slate-800">
-              <SelectItem value="en" className="dark:text-slate-200 dark:focus:bg-slate-800">🇺🇸 English</SelectItem>
-              <SelectItem value="th" className="dark:text-slate-200 dark:focus:bg-slate-800">🇹🇭 Thailand</SelectItem>
-              <SelectItem value="vi" className="dark:text-slate-200 dark:focus:bg-slate-800">🇻🇳 Vietnam</SelectItem>
-              <SelectItem value="ko" className="dark:text-slate-200 dark:focus:bg-slate-800">🇰🇷 Korean</SelectItem>
-              <SelectItem value="my" className="dark:text-slate-200 dark:focus:bg-slate-800">🇲🇲 Myanmar</SelectItem>
-              <SelectItem value="ms" className="dark:text-slate-200 dark:focus:bg-slate-800">🇲🇾 Malay</SelectItem>
-            </SelectContent>
-            </Select>
+            <LanguageSelect />
 
             {/* THEME TOGGLE BUTTON */}
             <Button 

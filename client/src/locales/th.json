@@ -880,6 +880,8 @@
         "resend_link": "ส่งลิงก์อีกครั้ง",
         "no_account": "ใหม่กับ RecyGlo?",
         "start_trial": "เริ่มทดลองใช้ฟรี",
+        "view_plans": "ดูแผนและราคา",
+        "view_plans_sub": "แผน Standard และ Multi-Entity พร้อมทดลองใช้ฟรี",
         "fill_required": "โปรดกรอกชื่อ บริษัท และอีเมล",
         "password_rule": "ใช้อย่างน้อย 8 ตัวอักษร",
         "email_taken": "มีบัญชีที่ใช้อีเมลนี้แล้ว เข้าสู่ระบบหรือรีเซ็ตรหัสผ่าน",

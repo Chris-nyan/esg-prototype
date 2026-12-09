@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import axios from 'axios';
+import { ArrowRight } from 'lucide-react';
 import AuthLayout, { AuthTitle, Field, PrimaryButton, Notice } from '@/components/auth/AuthLayout';
 import { inputClass, authLink } from '@/components/auth/authStyles';
 import { useTranslate } from '@/hooks/useTranslate';
@@ -77,6 +78,16 @@ const LoginPage = () => {
       <p className="mt-6 text-sm text-[#55665e] dark:text-[#9db3a8]">
         {t('auth.no_account')} <Link to="/signup" className={authLink}>{t('auth.start_trial')}</Link>
       </p>
+      <Link
+        to="/pricing"
+        className="mt-4 flex items-center justify-between gap-3 rounded-xl border border-[#d5e0da] dark:border-[#26392f] px-4 py-3.5 hover:border-[#5EA36A] hover:bg-[#5EA36A]/5 transition-colors"
+      >
+        <span>
+          <span className="block text-sm font-bold">{t('auth.view_plans')}</span>
+          <span className="block text-xs text-[#55665e] dark:text-[#9db3a8]">{t('auth.view_plans_sub')}</span>
+        </span>
+        <ArrowRight className="h-5 w-5 flex-none text-[#2f7a45] dark:text-[#7cc489]" />
+      </Link>
     </AuthLayout>
   );
 };

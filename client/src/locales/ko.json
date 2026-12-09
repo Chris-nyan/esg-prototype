@@ -836,6 +836,8 @@
         "resend_link": "링크 다시 보내기",
         "no_account": "RecyGlo가 처음이신가요?",
         "start_trial": "무료 체험 시작",
+        "view_plans": "요금제 및 가격 보기",
+        "view_plans_sub": "Standard 및 Multi-Entity, 무료 체험 제공",
         "fill_required": "이름, 회사, 이메일을 입력해 주세요.",
         "password_rule": "8자 이상 사용하세요.",
         "email_taken": "이 이메일로 가입된 계정이 있습니다. 로그인하거나 비밀번호를 재설정하세요.",

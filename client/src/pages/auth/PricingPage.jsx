@@ -3,8 +3,8 @@ import { Link } from 'react-router-dom';
 import axios from 'axios';
 import { Check, Loader2, QrCode, CreditCard } from 'lucide-react';
 import BrandLogo from '@/components/common/BrandLogo';
-import { LANGUAGES, authLink } from '@/components/auth/authStyles';
-import { useLanguage } from '@/context/LanguageContext';
+import LanguageSelect from '@/components/common/LanguageSelect';
+import { authLink } from '@/components/auth/authStyles';
 import { useTranslate } from '@/hooks/useTranslate';
 import { formatMoney } from '@/lib/billing';
 
@@ -13,7 +13,6 @@ const API = import.meta.env.VITE_API_URL;
 // Public pricing page: plans + amounts from /api/billing/plans, CTA into the free-trial signup.
 const PricingPage = () => {
   const t = useTranslate();
-  const { lang, setLang } = useLanguage();
   const [data, setData] = useState(null);
   const [failed, setFailed] = useState(false);
 
@@ -26,9 +25,7 @@ const PricingPage = () => {
       <header className="flex items-center justify-between gap-3 px-[max(5vw,16px)] py-5 border-b border-[#e3ebe6] dark:border-[#26392f]">
         <Link to="/pricing"><BrandLogo variant="horizontal" className="h-9 w-auto" /></Link>
         <div className="flex items-center gap-3">
-          <select value={lang} onChange={(e) => setLang(e.target.value)} aria-label="Language" className="min-h-10 rounded-[10px] border border-[#d5e0da] dark:border-[#26392f] bg-[#f6faf7] dark:bg-[#13231c] px-2.5 text-sm">
-            {LANGUAGES.map(([code, label]) => <option key={code} value={code}>{label}</option>)}
-          </select>
+          <LanguageSelect />
           <Link to="/login" className={`${authLink} text-sm whitespace-nowrap`}>{t('auth.signin')}</Link>
         </div>
       </header>

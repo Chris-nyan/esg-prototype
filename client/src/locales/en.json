@@ -879,6 +879,8 @@
         "resend_link": "Resend link",
         "no_account": "New to RecyGlo?",
         "start_trial": "Start a free trial",
+        "view_plans": "See plans and pricing",
+        "view_plans_sub": "Standard and Multi-Entity, with a free trial",
         "fill_required": "Please fill in your name, company and email.",
         "password_rule": "Use at least 8 characters.",
         "email_taken": "An account with this email already exists. Sign in or reset your password.",

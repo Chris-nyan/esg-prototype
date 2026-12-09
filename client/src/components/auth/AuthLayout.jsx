@@ -1,11 +1,9 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import AuthScene from './AuthScene';
 import BrandLogo from '@/components/common/BrandLogo';
-import { useLanguage } from '@/context/LanguageContext';
+import LanguageSelect from '@/components/common/LanguageSelect';
 import { useTranslate } from '@/hooks/useTranslate';
-import { LANGUAGES } from './authStyles';
-
 
 const Check = () => (
   <svg viewBox="0 0 24 24" className="h-[22px] w-[22px] flex-none mt-px" fill="none" stroke="#9fd7a8" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -16,17 +14,17 @@ const Check = () => (
 // Shared shell for login, signup, password reset, email verification and invitations:
 // brand landscape panel on the left (a slim band on phones) and the form on the right.
 const AuthLayout = ({ children }) => {
-  const { lang, setLang } = useLanguage();
   const t = useTranslate();
+  const heroRef = useRef(null);
 
   return (
     <div className="auth-shell min-h-screen grid lg:grid-cols-[55fr_45fr] bg-white dark:bg-[#0e1a15] text-[#13261e] dark:text-[#e8f1ec]">
       <section className="relative overflow-hidden bg-[#1F4335] text-white flex flex-col justify-between px-[max(4vw,20px)] py-5 lg:py-10 min-h-[200px] lg:min-h-screen" aria-label="RecyGlo ESG Platform">
-        <AuthScene />
+        <AuthScene avoidRef={heroRef} />
         <div className="relative z-10">
           <Link to="/login"><BrandLogo variant="horizontal" onDark className="h-9 lg:h-10 w-auto" /></Link>
-          <div className="hidden lg:block">
-            <h1 className="mt-11 mb-3.5 max-w-[13em] text-[clamp(32px,3.6vw,48px)] font-extrabold leading-[1.08] tracking-[-0.02em]">{t('auth.hero')}</h1>
+          <div ref={heroRef} className="hidden lg:block mt-[clamp(64px,14vh,160px)]">
+            <h1 className="mb-3.5 max-w-[13em] text-[clamp(32px,3.6vw,48px)] font-extrabold leading-[1.08] tracking-[-0.02em]">{t('auth.hero')}</h1>
             <p className="max-w-[30em] text-[17px] text-[#d9eadf]">{t('auth.lead')}</p>
             <ul className="mt-7 grid max-w-[30em] gap-3">
               {['p1', 'p2', 'p3'].map((k) => (
@@ -46,14 +44,7 @@ const AuthLayout = ({ children }) => {
         <div className="w-full max-w-[400px] mx-auto">
           <div className="flex items-center justify-between gap-3 mb-7 lg:mb-12">
             <span className="hidden lg:block"><BrandLogo variant="horizontal" className="h-[34px] w-auto" /></span>
-            <select
-              value={lang}
-              onChange={(e) => setLang(e.target.value)}
-              aria-label="Language"
-              className="ml-auto min-h-10 rounded-[10px] border border-[#d5e0da] dark:border-[#26392f] bg-[#f6faf7] dark:bg-[#13231c] px-2.5 text-sm"
-            >
-              {LANGUAGES.map(([code, label]) => <option key={code} value={code}>{label}</option>)}
-            </select>
+            <LanguageSelect className="ml-auto" />
           </div>
           {children}
           <p className="mt-8 pt-5 border-t border-[#d5e0da] dark:border-[#26392f] text-sm text-[#55665e] dark:text-[#9db3a8]">
