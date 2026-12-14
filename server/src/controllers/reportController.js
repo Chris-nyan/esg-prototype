@@ -2,6 +2,7 @@ const { PrismaClient } = require("@prisma/client");
 const prisma = new PrismaClient();
 const nodemailer = require("nodemailer");
 const crypto = require("crypto");
+const { userOwnsReport, userOwnsSurvey } = require("../middleware/ownership");
 
 // ================= EMAIL SETUP =================
 const transporter = nodemailer.createTransport({
@@ -21,6 +22,9 @@ exports.createReport = async(req, res) => {
         const { surveyId, framework, type, name, periodFrom, periodTo } = req.body;
         if (!name || !periodFrom || !periodTo) {
             return res.status(400).json({ error: "Missing required fields" });
+        }
+        if (!(await userOwnsSurvey(req.user, surveyId))) {
+            return res.status(404).json({ error: "Survey not found" });
         }
         const report = await prisma.report.create({
             data: {
@@ -185,7 +189,10 @@ exports.getUploadUrl = async(req, res) => {
     try {
         const { fileName, fileType, reportId } = req.query;
 
-        // ✅ CHECK report exists
+        // Report must exist AND belong to the caller's company.
+        if (!(await userOwnsReport(req.user, reportId))) {
+            return res.status(404).json({ error: "Report not found" });
+        }
         const report = await prisma.report.findUnique({
             where: { id: reportId }
         });
@@ -202,7 +209,9 @@ exports.getUploadUrl = async(req, res) => {
 
         const bucket = storage.bucket("esg-report-uploads-2026");
 
-        const file = bucket.file(`reports/${reportId}/${Date.now()}-${fileName}`);
+        // Keep the object name inside this report's folder (no "../" or odd characters).
+        const safeName = String(fileName || 'file').replace(/[^A-Za-z0-9._-]+/g, '_').replace(/^\.+/, '').slice(0, 120) || 'file';
+        const file = bucket.file(`reports/${reportId}/${Date.now()}-${safeName}`);
 
         const [uploadUrl] = await file.getSignedUrl({
             version: "v4",
@@ -410,6 +419,10 @@ exports.sendReportForValidation = async(req, res) => {
                 validationToken: token,
                 status: "in_review",
                 validationSentAt: new Date(),
+                // New review round: clear the previous verdict so the new link can be used.
+                validationStatus: null,
+                validationComment: null,
+                validatedAt: null,
             },
         });
 
@@ -547,6 +560,36 @@ exports.submitReportValidation = async(req, res) => {
             error: "Failed to submit validation",
             details: error.message,
         });
+    }
+};
+
+// POST /api/reports/validate/:token/submit  { status, comment }
+// External reviewer (opened the emailed review link; has no platform account).
+exports.submitValidationByToken = async(req, res) => {
+    try {
+        const { token } = req.params;
+        const { status, comment } = req.body;
+        if (!['approved', 'rejected'].includes(status)) {
+            return res.status(400).json({ error: "Status must be 'approved' or 'rejected'" });
+        }
+        const report = await prisma.report.findUnique({ where: { validationToken: token }, select: { id: true, validatedAt: true } });
+        if (!report) return res.status(404).json({ error: "This review link is invalid or has expired" });
+        if (report.validatedAt) return res.status(409).json({ error: "This report has already been reviewed" });
+
+        const updated = await prisma.report.update({
+            where: { id: report.id },
+            data: {
+                validationStatus: status,
+                validationComment: comment ? String(comment).slice(0, 5000) : null,
+                validatedAt: new Date(),
+                status: status === "approved" ? "completed" : "rejected",
+            },
+            select: { id: true, validationStatus: true, validatedAt: true, status: true },
+        });
+        res.status(200).json(updated);
+    } catch (error) {
+        console.error("VALIDATION SUBMIT (TOKEN) ERROR:", error);
+        res.status(500).json({ error: "Failed to submit validation" });
     }
 };
 

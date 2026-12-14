@@ -4,6 +4,7 @@ const surveyController = require('../controllers/surveyController');
 
 //  1. IMPORT THE SECURITY GUARD
 const { verifyToken } = require('../middleware/authMiddleware');
+const { ownSurveyParam, ownRecipientParam } = require('../middleware/ownership');
 const { requireActiveSubscription } = require('../middleware/subscriptionMiddleware');
 
 // ==========================================
@@ -21,6 +22,9 @@ router.get('/public/:accessToken/industry-topics', surveyController.getIndustryT
 // ==========================================
 router.use(verifyToken);
 router.use(requireActiveSubscription); // read-only (GET only) without an active subscription
+// Tenant isolation for every route with :surveyId / :recipientId.
+router.param('surveyId', ownSurveyParam);
+router.param('recipientId', ownRecipientParam);
 
 // --- Admin Routes ---
 router.post('/', surveyController.createSurveyFromTopics);

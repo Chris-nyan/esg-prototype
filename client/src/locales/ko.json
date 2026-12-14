@@ -53,13 +53,18 @@
     "layout": {
         "menu": "플랫폼 메뉴",
         "nav": {
-            "materiality": "중대성 주제",
-            "surveys": "설문조사",
-            "data_extraction": "데이터 추출",
-            "data_hub": "데이터 허브",
+            "dashboard": "대시보드",
+            "team": "팀",
+            "materiality": "중대성",
+            "surveys": "이해관계자 설문",
+            "data_extraction": "업로드 및 추출 (AI)",
+            "data_hub": "ESG 데이터",
             "reports": "보고서",
             "billing": "결제"
         },
+        "sections": {"assess": "평가", "collect": "수집", "report": "보고", "workspace": "워크스페이스"},
+        "open_menu": "메뉴 열기",
+        "close_menu": "메뉴 닫기",
         "search": "설문, 주제 또는 데이터 검색...",
         "invite": "팀 초대",
         "account_settings": "계정 설정",
@@ -243,6 +248,15 @@
         }
     },
     "reports": {
+        "new_title": "새 보고서 시작",
+        "new_sub": "보고서는 중대성 평가와 이해관계자 설문을 기반으로 작성됩니다.",
+        "from_survey": "기존 평가 사용",
+        "from_survey_sub": "이 보고서의 기반이 될 설문을 선택하세요.",
+        "start_new": "새 중대성 평가 시작",
+        "start_new_sub": "먼저 주제를 고르고 이해관계자 설문을 진행하세요.",
+        "no_surveys": "아직 평가가 없습니다. 먼저 새 평가를 시작하세요.",
+        "continue_btn": "계속",
+        "responses": "응답",
         "title": "보고서 라이브러리",
         "subtitle": "생성된 모든 지속가능성 보고서의 검증 상태를 확인하고 다운로드 및 추적하십시오.",
         "create_button": "새 보고서 생성",

@@ -4,12 +4,14 @@ import axios from 'axios';
 import AuthLayout, { AuthTitle, Field, PrimaryButton, Notice } from '@/components/auth/AuthLayout';
 import { inputClass, authLink } from '@/components/auth/authStyles';
 import { useTranslate } from '@/hooks/useTranslate';
+import { useLanguage } from '@/context/LanguageContext';
 import { saveSession, landingPath } from '@/lib/session';
 
 const API = import.meta.env.VITE_API_URL;
 
 const AcceptInvitePage = () => {
   const t = useTranslate();
+  const { lang } = useLanguage();
   const { token } = useParams();
   const navigate = useNavigate();
   const [invite, setInvite] = useState(null);
@@ -32,7 +34,7 @@ const AcceptInvitePage = () => {
     if (password.length < 8) return setError(t('auth.password_rule'));
     setBusy(true);
     try {
-      const { data } = await axios.post(`${API}/api/invitations/${token}/accept`, { name, password });
+      const { data } = await axios.post(`${API}/api/invitations/${token}/accept`, { name, password, lang });
       saveSession(data, invite.email);
       navigate(landingPath(data), { replace: true });
     } catch (err) {

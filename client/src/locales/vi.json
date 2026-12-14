@@ -54,13 +54,18 @@
     "layout": {
         "menu": "Danh mục nền tảng",
         "nav": {
-            "materiality": "Chủ đề trọng yếu",
-            "surveys": "Khảo sát",
-            "data_extraction": "Trích xuất dữ liệu",
-            "data_hub": "Trung tâm dữ liệu",
+            "dashboard": "Bảng điều khiển",
+            "team": "Nhóm",
+            "materiality": "Tính trọng yếu",
+            "surveys": "Khảo sát các bên liên quan",
+            "data_extraction": "Tải lên & trích xuất (AI)",
+            "data_hub": "Dữ liệu ESG",
             "reports": "Báo cáo",
             "billing": "Thanh toán"
         },
+        "sections": {"assess": "Đánh giá", "collect": "Thu thập", "report": "Báo cáo", "workspace": "Không gian làm việc"},
+        "open_menu": "Mở menu",
+        "close_menu": "Đóng menu",
         "search": "Tìm kiếm khảo sát, chủ đề hoặc dữ liệu...",
         "invite": "Mời nhóm",
         "account_settings": "Cài đặt tài khoản",
@@ -248,6 +253,15 @@
     },
 
     "reports": {
+        "new_title": "Tạo báo cáo mới",
+        "new_sub": "Báo cáo được xây dựng từ đánh giá trọng yếu và khảo sát các bên liên quan.",
+        "from_survey": "Dùng đánh giá có sẵn",
+        "from_survey_sub": "Chọn khảo sát làm cơ sở cho báo cáo này.",
+        "start_new": "Bắt đầu đánh giá trọng yếu mới",
+        "start_new_sub": "Chọn chủ đề và khảo sát các bên liên quan trước.",
+        "no_surveys": "Chưa có đánh giá nào. Hãy bắt đầu một đánh giá mới.",
+        "continue_btn": "Tiếp tục",
+        "responses": "phản hồi",
         "title": "Thư viện báo cáo",
         "subtitle": "Xem, tải xuống và theo dõi trạng thái xác thực của tất cả các báo cáo bền vững đã tạo.",
         "create_button": "Tạo báo cáo mới",

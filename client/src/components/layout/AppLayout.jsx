@@ -1,21 +1,19 @@
 import React, { useState, useEffect } from 'react';
 import { Outlet, Link, useLocation, useNavigate } from 'react-router-dom';
 import axios from 'axios';
-import { 
-  FileText, Users, Database, ClipboardList, LogOut, Bell, 
-  ChevronsUpDown, Search, Settings, HelpCircle, FolderOpen, 
-  LayoutDashboard, Sun, Moon, Sparkles, CreditCard, AlertTriangle
+import {
+  LogOut, Bell, ChevronsUpDown, Search, Settings, Sun, Moon, Sparkles, AlertTriangle, Menu, X
 } from 'lucide-react';
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { cn } from '@/lib/utils';
 import { useTranslate } from "@/hooks/useTranslate";
 import { useTheme } from "@/context/ThemeContext"; 
 import AIChatWidget from "@/components/ui/AIChatWidget"; 
 import BrandLogo from "@/components/common/BrandLogo";
 import LanguageSelect from "@/components/common/LanguageSelect";
+import SidebarNav from "./SidebarNav";
 
 const AppLayout = () => {
   const location = useLocation();
@@ -25,6 +23,7 @@ const AppLayout = () => {
 
   const [, setAiQuota] = useState({ aiUsageCount: 0, aiUsageLimit: 20 }); // badge UI currently commented out below
   const [billing, setBilling] = useState(null);
+  const [menuOpen, setMenuOpen] = useState(false); // phone navigation drawer
 
   const handleLogout = () => {
     localStorage.removeItem('token');
@@ -34,16 +33,6 @@ const AppLayout = () => {
     navigate('/login');
   };
 
-  const navLinks = [
-    { title: t("layout.nav.dashboard") || "Dashboard", href: '/app/dashboard', icon: LayoutDashboard },
-    { title: t("layout.nav.materiality") || "Materiality Topics", href: '/app/materiality-assessment', icon: FileText },
-    { title: t("layout.nav.surveys") || "Surveys", href: '/app/surveys', icon: Users },
-    { title: t("layout.nav.team") || "Team", href: '/app/team', icon: Users }, // 
-    { title: t("layout.nav.data_extraction") || "Data Extraction", href: '/app/data-extraction', icon: Database }, 
-    { title: t("layout.nav.data_hub") || "Data Hub", href: '/app/data-hub', icon: ClipboardList },
-    { title: t("layout.nav.reports") || "Reports", href: '/app/reports', icon: FolderOpen },
-    { title: t("layout.nav.billing") || "Billing", href: '/app/billing', icon: CreditCard },
-  ];
 
   const savedEmail = localStorage.getItem('userEmail') || 'user@company.com';
   
@@ -100,8 +89,37 @@ const AppLayout = () => {
     };
   }, []);
 
+  useEffect(() => {
+    if (!menuOpen) return undefined;
+    const onKey = (e) => { if (e.key === 'Escape') setMenuOpen(false); };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [menuOpen]);
+
   return (
-    <div className="grid min-h-screen w-full md:grid-cols-[280px_1fr] bg-[#F8FAFC] dark:bg-slate-950 transition-colors duration-300 relative">
+    <div className="grid min-h-screen w-full grid-cols-[minmax(0,1fr)] md:grid-cols-[280px_minmax(0,1fr)] bg-[#F8FAFC] dark:bg-slate-950 transition-colors duration-300 relative">
+
+      {/* PHONE NAV DRAWER */}
+      {menuOpen && (
+        <div className="fixed inset-0 z-50 md:hidden" role="dialog" aria-modal="true" aria-label={t("layout.menu")}>
+          <div className="absolute inset-0 bg-slate-900/50" onClick={() => setMenuOpen(false)} />
+          <div className="absolute inset-y-0 left-0 w-[min(300px,85vw)] bg-white dark:bg-slate-900 shadow-xl flex flex-col">
+            <div className="flex items-center justify-between px-5 pt-5 pb-4">
+              {companyLogo ? <img src={companyLogo} alt="Company logo" className="h-10 max-w-[180px] object-contain" /> : <BrandLogo variant="horizontal" className="h-9" />}
+              <Button variant="ghost" size="icon" aria-label={t("layout.close_menu")} onClick={() => setMenuOpen(false)} className="rounded-xl"><X className="h-5 w-5" /></Button>
+            </div>
+            <div className="flex-1 overflow-y-auto px-4 pb-4"><SidebarNav billing={billing} onNavigate={() => setMenuOpen(false)} /></div>
+            <div className="border-t border-slate-200 dark:border-slate-800 p-4 space-y-1">
+              <button type="button" onClick={() => { setMenuOpen(false); navigate('/app/settings'); }} className="w-full flex items-center gap-3 rounded-xl px-3 py-2.5 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800">
+                <Settings className="h-5 w-5" />{t("layout.account_settings")}
+              </button>
+              <button type="button" onClick={handleLogout} className="w-full flex items-center gap-3 rounded-xl px-3 py-2.5 text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20">
+                <LogOut className="h-5 w-5" />{t("layout.logout")}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* SIDEBAR */}
       <div className="hidden md:flex flex-col h-screen sticky top-0 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 transition-colors duration-300 z-20">
@@ -115,34 +133,8 @@ const AppLayout = () => {
           )}
         </div>
 
-        <div className="flex-1 px-4 overflow-y-auto">
-          <div className="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase mb-4 px-3 text-left">
-            {t("layout.menu") || "Platform Menu"}
-          </div>
-
-          <nav className="space-y-1.5">
-            {navLinks.map((link) => {
-              const isActive = link.href === '/app/dashboard' 
-                ? location.pathname === link.href 
-                : location.pathname.startsWith(link.href);
-                
-              return (
-                <Link
-                  key={link.href}
-                  to={link.href}
-                  className={cn(
-                    "flex items-center gap-3 rounded-xl px-3 py-3 font-medium transition-colors",
-                    isActive 
-                      ? "bg-blue-600 text-white shadow-md shadow-blue-600/20" 
-                      : "text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800"
-                  )}
-                >
-                  <link.icon className="h-5 w-5" />
-                  {link.title}
-                </Link>
-              );
-            })}
-          </nav>
+        <div className="flex-1 px-4 pb-4 overflow-y-auto">
+          <SidebarNav billing={billing} />
         </div>
 
         <div className="p-4 border-t border-slate-200 dark:border-slate-800">
@@ -186,12 +178,20 @@ const AppLayout = () => {
         </div>
       </div>
 
-      <div className="flex flex-col w-full overflow-hidden">
+      <div className="flex flex-col w-full min-w-0 overflow-hidden">
 
         {/* HEADER */}
-        <header className="flex h-[72px] items-center justify-between px-8 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 sticky top-0 z-10 transition-colors duration-300">
+        <header className="flex h-[72px] items-center justify-between gap-3 px-4 md:px-8 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 sticky top-0 z-10 transition-colors duration-300">
 
-          <div className="relative w-full max-w-md">
+          {/* Phone: menu button + logo (the sidebar is hidden below md) */}
+          <div className="flex items-center gap-2 md:hidden">
+            <Button variant="ghost" size="icon" aria-label={t("layout.open_menu")} aria-expanded={menuOpen} onClick={() => setMenuOpen(true)} className="rounded-xl text-slate-600 dark:text-slate-300">
+              <Menu className="h-6 w-6" />
+            </Button>
+            {companyLogo ? <img src={companyLogo} alt="Company logo" className="h-8 max-w-[120px] object-contain" /> : <BrandLogo variant="horizontal" className="h-8" />}
+          </div>
+
+          <div className="relative w-full max-w-md hidden sm:block">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
             <Input 
               placeholder={t("layout.search") || "Search surveys, topics, or data..."}
@@ -199,7 +199,7 @@ const AppLayout = () => {
             />
           </div>
 
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-2 md:gap-4">
             
             {/* <div 
               className={cn(
@@ -217,7 +217,7 @@ const AppLayout = () => {
             </div> */}
 
             {/* LANGUAGE SELECTOR */}
-            <LanguageSelect />
+            <LanguageSelect className="w-[118px] sm:w-[160px]" />
 
             {/* THEME TOGGLE BUTTON */}
             <Button 
@@ -230,7 +230,7 @@ const AppLayout = () => {
             </Button>
 
             {/* NOTIFICATION */}
-            <Button variant="ghost" size="icon" className="rounded-xl text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-slate-800 relative">
+            <Button variant="ghost" size="icon" className="hidden sm:inline-flex rounded-xl text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-slate-800 relative">
               <Bell className="h-5 w-5" />
               <span className="absolute top-2.5 right-2.5 w-2 h-2 bg-red-500 rounded-full border-2 border-white dark:border-slate-900"></span>
             </Button>
@@ -239,7 +239,7 @@ const AppLayout = () => {
         </header>
 
         {/* CONTENT */}
-        <main className="flex-1 p-6 overflow-y-auto">
+        <main className="flex-1 p-4 md:p-6 overflow-y-auto">
           {billing && billing.onTrial && location.pathname !== '/app/billing' && (
             <div className="mb-6 flex flex-col sm:flex-row sm:items-center gap-3 p-3.5 rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-900 dark:bg-emerald-900/20 dark:border-emerald-800/50 dark:text-emerald-200">
               <Sparkles className="h-5 w-5 shrink-0" />

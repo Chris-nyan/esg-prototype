@@ -50,6 +50,7 @@ app.use('/api/billing', billingRoutes);
 app.use('/api/company', companyRoutes);
 app.use('/api/invitations', invitationRoutes);
 app.use('/api/internal', internalRoutes);
+app.use('/api/carbon', require('./modules/carbon')); // carbon footprint module (self-contained)
 
 
 

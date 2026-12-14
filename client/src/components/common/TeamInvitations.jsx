@@ -4,6 +4,7 @@ import { Mail, Loader2, X, Send } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { useTranslate } from '@/hooks/useTranslate';
+import { useLanguage } from '@/context/LanguageContext';
 
 const API = import.meta.env.VITE_API_URL;
 
@@ -11,6 +12,7 @@ const API = import.meta.env.VITE_API_URL;
 // Sits beside the existing "add member with password" flow on the Team page.
 const TeamInvitations = () => {
   const t = useTranslate();
+  const { lang } = useLanguage();
   const [pending, setPending] = useState([]);
   const [email, setEmail] = useState('');
   const [role, setRole] = useState('USER');
@@ -26,7 +28,7 @@ const TeamInvitations = () => {
     setBusy(true);
     setMessage({ type: '', text: '' });
     try {
-      await axios.post(`${API}/api/team/invitations`, { email, role });
+      await axios.post(`${API}/api/team/invitations`, { email, role, lang });
       setMessage({ type: 'ok', text: t('team.invite_sent').replace('{email}', email) });
       setEmail('');
       load();

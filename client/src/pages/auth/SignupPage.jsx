@@ -4,12 +4,14 @@ import axios from 'axios';
 import AuthLayout, { AuthTitle, Field, PrimaryButton, Notice } from '@/components/auth/AuthLayout';
 import { inputClass, authLink } from '@/components/auth/authStyles';
 import { useTranslate } from '@/hooks/useTranslate';
+import { useLanguage } from '@/context/LanguageContext';
 import { INDUSTRIES, COUNTRIES } from '@/lib/companyOptions';
 
 const API = import.meta.env.VITE_API_URL;
 
 const SignupPage = () => {
   const t = useTranslate();
+  const { lang } = useLanguage();
   const [params] = useSearchParams();
   const [form, setForm] = useState({ name: '', email: '', password: '', companyName: '', industry: '', country: '' });
   const [busy, setBusy] = useState(false);
@@ -33,7 +35,7 @@ const SignupPage = () => {
     if (form.password.length < 8) return setError(t('auth.password_rule'));
     setBusy(true);
     try {
-      const { data } = await axios.post(`${API}/api/auth/signup`, form);
+      const { data } = await axios.post(`${API}/api/auth/signup`, { ...form, lang });
       setDone(data);
     } catch (err) {
       const res = err.response;
@@ -45,7 +47,7 @@ const SignupPage = () => {
   };
 
   const resend = async () => {
-    try { await axios.post(`${API}/api/auth/resend-verification`, { email: done.email }); } catch { /* generic */ }
+    try { await axios.post(`${API}/api/auth/resend-verification`, { email: done.email, lang }); } catch { /* generic */ }
     setResent(true);
   };
 

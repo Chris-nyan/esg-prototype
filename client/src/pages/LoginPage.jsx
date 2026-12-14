@@ -5,12 +5,14 @@ import { ArrowRight } from 'lucide-react';
 import AuthLayout, { AuthTitle, Field, PrimaryButton, Notice } from '@/components/auth/AuthLayout';
 import { inputClass, authLink } from '@/components/auth/authStyles';
 import { useTranslate } from '@/hooks/useTranslate';
+import { useLanguage } from '@/context/LanguageContext';
 import { saveSession, landingPath } from '@/lib/session';
 
 const API = import.meta.env.VITE_API_URL;
 
 const LoginPage = () => {
   const t = useTranslate();
+  const { lang } = useLanguage();
   const navigate = useNavigate();
   const location = useLocation();
   const [email, setEmail] = useState(location.state?.email || '');
@@ -28,7 +30,7 @@ const LoginPage = () => {
     if (!email.trim() || !password) return setError(t('auth.need_credentials'));
     setBusy(true);
     try {
-      const { data } = await axios.post(`${API}/api/auth/login`, { email, password });
+      const { data } = await axios.post(`${API}/api/auth/login`, { email, password, lang });
       saveSession(data, email.trim().toLowerCase());
       navigate(landingPath(data));
     } catch (err) {
@@ -43,7 +45,7 @@ const LoginPage = () => {
   };
 
   const resend = async () => {
-    try { await axios.post(`${API}/api/auth/resend-verification`, { email: unverified }); } catch { /* always generic */ }
+    try { await axios.post(`${API}/api/auth/resend-verification`, { email: unverified, lang }); } catch { /* always generic */ }
     setResent(true);
   };
 

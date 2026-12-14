@@ -35,12 +35,14 @@ model Company {
 
   // --- SELF-SERVE SIGNUP / TRIAL ---
   trialEndsAt        DateTime? // app-managed free trial (no Stripe objects until they pay)
-  trialReminderStage Int          @default(0) // last trial reminder email sent (0 = none)
+  trialReminderStage Int               @default(0) // last trial reminder email sent (0 = none)
   industry           String?
   country            String?
   onboardedAt        DateTime?
-  signupSource       String       @default("admin") // "admin" (created by RecyGlo) or "self_serve"
+  signupSource       String            @default("admin") // "admin" (created by RecyGlo) or "self_serve"
   invitations        Invitation[]
+  carbonSites        CarbonSite[] // carbon module
+  carbonInventories  CarbonInventory[] // carbon module
 
   // Relationships
   users   User[]
@@ -67,6 +69,7 @@ model User {
   surveys         Survey[] // Relation: A user can create many surveys
   name            String?
   emailVerifiedAt DateTime? // null = must verify before logging in (self-serve signups)
+  language        String      @default("en") // preferred language for emails: en, th, vi, ko, my, ms
   authTokens      AuthToken[]
   createdAt       DateTime    @default(now())
 }
@@ -297,4 +300,101 @@ model CollaborationRequest {
   report         Report   @relation(fields: [reportId], references: [id], onDelete: Cascade)
   createdAt      DateTime @default(now())
   expiresAt      DateTime
+}
+
+// ===================== CARBON FOOTPRINT MODULE (self-contained) =====================
+// GHG Protocol Corporate Standard, Scope 1 + Scope 2 (location-based). See server/src/modules/carbon.
+
+// A facility whose emissions are counted (country selects the grid factor).
+model CarbonSite {
+  id               String           @id @default(cuid())
+  companyId        String
+  company          Company          @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  name             String
+  country          String           @default("TH") // ISO-2
+  address          String?
+  // Optional site-specific grid factor (kg CO2e per kWh) with its source, e.g. a national factor
+  gridFactor       Float?
+  gridFactorSource String?
+  isActive         Boolean          @default(true)
+  activities       CarbonActivity[]
+  createdAt        DateTime         @default(now())
+
+  @@index([companyId])
+}
+
+// One GHG inventory per reporting period.
+model CarbonInventory {
+  id             String           @id @default(cuid())
+  companyId      String
+  company        Company          @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  name           String
+  periodStart    DateTime
+  periodEnd      DateTime
+  baseYear       Int?
+  baseYearNote   String?          @db.Text
+  boundary       String           @default("operational_control") // operational_control | financial_control | equity_share
+  gwpSet         String           @default("AR5")
+  intensityLabel String? // e.g. "THB million revenue"
+  intensityValue Float?
+  status         String           @default("draft") // draft | locked
+  lockedAt       DateTime?
+  lockedById     String?
+  lockedTotals   Json? // snapshot of totals at lock time
+  activities     CarbonActivity[]
+  createdById    String?
+  createdAt      DateTime         @default(now())
+  updatedAt      DateTime         @updatedAt
+
+  @@index([companyId])
+}
+
+// One line of activity data (e.g. 1,200 L diesel at Site A in March) + its calculated emissions.
+model CarbonActivity {
+  id          String          @id @default(cuid())
+  inventoryId String
+  inventory   CarbonInventory @relation(fields: [inventoryId], references: [id], onDelete: Cascade)
+  companyId   String
+  siteId      String
+  site        CarbonSite      @relation(fields: [siteId], references: [id], onDelete: Cascade) // API refuses to delete sites that have data; cascade only matters when the whole company is deleted
+  month       Int // 1-12 within the inventory period's year
+  sourceType  String // stationary_fuel | mobile_fuel | refrigerant | electricity
+  itemKey     String // diesel | gasoline | lpg | natural_gas | fuel_oil | R-410A ... | grid
+  quantity    Float
+  unit        String
+  dataQuality String          @default("measured") // measured | estimated
+  origin      String          @default("manual") // manual | ai
+  evidenceUrl String?
+  note        String?         @db.Text
+  // --- calculated (kg) ---
+  scope       Int
+  co2Kg       Float           @default(0)
+  ch4Kg       Float           @default(0)
+  n2oKg       Float           @default(0)
+  hfcCo2eKg   Float           @default(0)
+  co2eKg      Float
+  calc        Json // audit trail: factor id/version/source, conversions, GWPs used
+  createdById String?
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+
+  @@index([inventoryId])
+  @@index([companyId])
+}
+
+// Versioned emission factor library (maintained by RecyGlo).
+model CarbonFactor {
+  id          String   @id @default(cuid())
+  key         String // diesel, gasoline, lpg, natural_gas, fuel_oil, R-410A, grid
+  kind        String // fuel | refrigerant | grid
+  region      String   @default("GLOBAL") // GLOBAL or ISO-2 country (grid)
+  version     String // e.g. "2026.1"
+  data        Json // fuel: {ncv, density..., stationary:{co2,ch4,n2o}, mobile:{...}} kg/TJ; refrigerant: {gwp}; grid: {co2e} kg/kWh
+  source      String   @db.Text
+  needsReview Boolean  @default(false)
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+
+  @@unique([key, region, version])
+  @@index([key, region, isActive])
 }

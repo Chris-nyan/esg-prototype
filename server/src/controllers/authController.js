@@ -5,6 +5,8 @@ const jwt = require('jsonwebtoken');
 const { TRIAL } = require('../config/plans');
 const { newToken, hashToken } = require('../utils/tokens');
 const { emails } = require('../utils/mailer');
+const { LANGS } = require('../utils/emailStrings');
+const langOf = (v) => (LANGS.includes(v) ? v : null);
 
 const prisma = new PrismaClient();
 
@@ -49,6 +51,7 @@ exports.signup = async(req, res) => {
     const email = normalizeEmail(req.body.email);
     const companyName = String(req.body.companyName || '').trim();
     const { password, industry, country } = req.body;
+    const language = langOf(req.body.lang) || 'en';
 
     if (!name || !companyName) return res.status(400).json({ error: 'Your name and company name are required.' });
     if (!isEmail(email)) return res.status(400).json({ error: 'Please enter a valid work email.' });
@@ -69,7 +72,7 @@ exports.signup = async(req, res) => {
                 signupSource: 'self_serve',
                 trialEndsAt: new Date(Date.now() + TRIAL.days * 86400000),
                 aiUsageLimit: TRIAL.aiUsageLimit,
-                users: { create: { email, name, passwordHash, role: 'COMPANY_ADMIN' } },
+                users: { create: { email, name, passwordHash, role: 'COMPANY_ADMIN', language } },
             },
             include: { users: true },
         });
@@ -77,7 +80,7 @@ exports.signup = async(req, res) => {
 
         let emailSent = true;
         try {
-            await emails.verifyEmail({ to: email, name, token: await issueToken(user.id, 'verify_email', VERIFY_TTL_MS) });
+            await emails.verifyEmail({ to: email, name, lang: language, token: await issueToken(user.id, 'verify_email', VERIFY_TTL_MS) });
         } catch (err) {
             emailSent = false;
             console.error('Signup: verification email failed:', err.message);
@@ -110,7 +113,7 @@ exports.resendVerification = async(req, res) => {
     try {
         const user = await findUserByEmail(normalizeEmail(req.body.email));
         if (user && !user.emailVerifiedAt) {
-            await emails.verifyEmail({ to: user.email, name: user.name, token: await issueToken(user.id, 'verify_email', VERIFY_TTL_MS) });
+            await emails.verifyEmail({ to: user.email, name: user.name, lang: langOf(req.body.lang) || user.language, token: await issueToken(user.id, 'verify_email', VERIFY_TTL_MS) });
         }
     } catch (error) {
         console.error('Resend verification error:', error.message);
@@ -122,7 +125,7 @@ exports.resendVerification = async(req, res) => {
 exports.forgotPassword = async(req, res) => {
     try {
         const user = await findUserByEmail(normalizeEmail(req.body.email));
-        if (user) await emails.resetPassword({ to: user.email, token: await issueToken(user.id, 'reset_password', RESET_TTL_MS) });
+        if (user) await emails.resetPassword({ to: user.email, lang: langOf(req.body.lang) || user.language, token: await issueToken(user.id, 'reset_password', RESET_TTL_MS) });
     } catch (error) {
         console.error('Forgot password error:', error.message);
     }
@@ -162,6 +165,10 @@ exports.login = async(req, res) => {
         if (!user.emailVerifiedAt) {
             return res.status(403).json({ code: 'EMAIL_NOT_VERIFIED', email: user.email, message: 'Please confirm your email first. Check your inbox for the link.' });
         }
+
+        // Remember the language they use, so later emails (e.g. trial reminders) match it.
+        const lang = langOf(req.body.lang);
+        if (lang && lang !== user.language) await prisma.user.update({ where: { id: user.id }, data: { language: lang } });
 
         // 🔥 CHRIS'S DATA RECOVERY 🔥
         if (user.companyId) {

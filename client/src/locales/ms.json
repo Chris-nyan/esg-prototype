@@ -53,13 +53,18 @@
     "layout": {
         "menu": "Menu Platform",
         "nav": {
-            "materiality": "Topik Materialiti",
-            "surveys": "Tinjauan",
-            "data_extraction": "Pengekstrakan Data",
-            "data_hub": "Hab Data",
+            "dashboard": "Papan pemuka",
+            "team": "Pasukan",
+            "materiality": "Materialiti",
+            "surveys": "Tinjauan pihak berkepentingan",
+            "data_extraction": "Muat naik & ekstrak (AI)",
+            "data_hub": "Data ESG",
             "reports": "Laporan",
             "billing": "Pengebilan"
         },
+        "sections": {"assess": "Nilai", "collect": "Kumpul", "report": "Lapor", "workspace": "Ruang kerja"},
+        "open_menu": "Buka menu",
+        "close_menu": "Tutup menu",
         "search": "Cari tinjauan, topik, atau data...",
         "invite": "Jemput Pasukan",
         "account_settings": "Tetapan Akaun",
@@ -243,6 +248,15 @@
         }
     },
     "reports": {
+        "new_title": "Mulakan laporan baharu",
+        "new_sub": "Laporan dibina daripada penilaian materialiti dan tinjauan pihak berkepentingan.",
+        "from_survey": "Guna penilaian sedia ada",
+        "from_survey_sub": "Pilih tinjauan yang menjadi asas laporan ini.",
+        "start_new": "Mulakan penilaian materialiti baharu",
+        "start_new_sub": "Pilih topik dan tinjau pihak berkepentingan dahulu.",
+        "no_surveys": "Belum ada penilaian. Mulakan yang baharu dahulu.",
+        "continue_btn": "Teruskan",
+        "responses": "respons",
         "title": "Perpustakaan Laporan",
         "subtitle": "Lihat, muat turun, và pantau status pengesahan semua laporan kelestarian yang dijana.",
         "create_button": "Cipta Laporan Baru",

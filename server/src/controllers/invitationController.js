@@ -5,6 +5,8 @@ const { seatLimitFor } = require('../config/plans');
 const { ASSIGNABLE_ROLES } = require('./teamController');
 const { newToken, hashToken } = require('../utils/tokens');
 const { emails } = require('../utils/mailer');
+const { LANGS } = require('../utils/emailStrings');
+const langOf = (v) => (LANGS.includes(v) ? v : null);
 
 const prisma = new PrismaClient();
 const INVITE_TTL_MS = 7 * 24 * 60 * 60 * 1000;
@@ -65,7 +67,10 @@ exports.createInvitation = async(req, res) => {
         });
 
         try {
-            await emails.invitation({ to: email, companyName: company.name, inviterEmail: req.user.email, role, token });
+            // The invitee's language is unknown: use the inviter's current one.
+            const inviter = await prisma.user.findUnique({ where: { id: req.user.userId }, select: { language: true } });
+            const lang = langOf(req.body.lang) || (inviter && inviter.language) || 'en';
+            await emails.invitation({ to: email, companyName: company.name, inviterEmail: req.user.email, role, token, lang });
         } catch (err) {
             console.error('Invitation email failed:', err.message);
             await prisma.invitation.delete({ where: { id: invitation.id } });
@@ -116,7 +121,7 @@ exports.acceptInvitation = async(req, res) => {
 
         const [user] = await prisma.$transaction([
             prisma.user.create({
-                data: { email: inv.email, name, passwordHash: await bcrypt.hash(password, 12), role: inv.role, companyId: inv.companyId, emailVerifiedAt: new Date() },
+                data: { email: inv.email, name, passwordHash: await bcrypt.hash(password, 12), role: inv.role, companyId: inv.companyId, emailVerifiedAt: new Date(), language: langOf(req.body.lang) || 'en' },
             }),
             prisma.invitation.update({ where: { id: inv.id }, data: { acceptedAt: new Date() } }),
         ]);

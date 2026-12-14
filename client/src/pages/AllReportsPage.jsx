@@ -27,6 +27,7 @@ import {
   Loader2
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import NewReportDialog from '@/components/common/NewReportDialog';
 
 const AllReportsPage = () => {
   const t = useTranslate();
@@ -35,6 +36,7 @@ const AllReportsPage = () => {
   const [isLoading, setIsLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState("");
   const [downloadingId, setDownloadingId] = useState(null);
+  const [newReportOpen, setNewReportOpen] = useState(false);
 
   useEffect(() => {
     const fetchReports = async () => {
@@ -146,12 +148,13 @@ const AllReportsPage = () => {
         </div>
         <Button 
           className="bg-blue-600 hover:bg-blue-700 dark:bg-blue-600 dark:hover:bg-blue-500 text-white shadow-md shadow-blue-600/20 font-semibold rounded-xl h-11 px-6 transition-all group"
-          onClick={() => navigate('/app/materiality-assessment')}
+          onClick={() => setNewReportOpen(true)}
         >
           <PlusCircle className="h-5 w-5 mr-2" />
           {t('reports.create_button')}
         </Button>
       </div>
+      <NewReportDialog open={newReportOpen} onOpenChange={setNewReportOpen} />
 
       {/* Main Table Card */}
       <Card className="border-slate-200 dark:border-slate-800 shadow-sm rounded-2xl overflow-hidden bg-white dark:bg-slate-900 transition-colors">
@@ -294,7 +297,7 @@ const AllReportsPage = () => {
                           {searchQuery ? t('reports.table.empty.search_desc') : t('reports.table.empty.initial_desc')}
                         </p>
                         {!searchQuery && (
-                          <Button className="bg-blue-600 hover:bg-blue-700 dark:bg-blue-600 dark:hover:bg-blue-500 text-white rounded-xl shadow-md transition-colors" onClick={() => navigate('/app/materiality-assessment')}>
+                          <Button className="bg-blue-600 hover:bg-blue-700 dark:bg-blue-600 dark:hover:bg-blue-500 text-white rounded-xl shadow-md transition-colors" onClick={() => setNewReportOpen(true)}>
                             <PlusCircle className="h-4 w-4 mr-2" /> {t('reports.table.empty.cta')}
                           </Button>
                         )}

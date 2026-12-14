@@ -5,6 +5,7 @@ const reportController = require("../controllers/reportController");
 
 //  1. IMPORT THE SECURITY GUARD
 const { verifyToken } = require('../middleware/authMiddleware');
+const { ownReportParam } = require('../middleware/ownership');
 const { requireActiveSubscription } = require('../middleware/subscriptionMiddleware');
 
 // ==========================================
@@ -12,6 +13,7 @@ const { requireActiveSubscription } = require('../middleware/subscriptionMiddlew
 // Stakeholders clicking email links don't have accounts!
 // ==========================================
 router.get("/validate/:token", reportController.getReportByValidationAccess);
+router.post("/validate/:token/submit", reportController.submitValidationByToken); // external reviewer (no login)
 router.get("/collab/:token", reportController.getCollaborationDetails);
 router.post("/collab/:token/respond", reportController.submitCollaborationResponse);
 
@@ -21,6 +23,8 @@ router.post("/collab/:token/respond", reportController.submitCollaborationRespon
 // ==========================================
 router.use(verifyToken);
 router.use(requireActiveSubscription); // read-only (GET only) without an active subscription
+// Tenant isolation: every '/:id...' route only works for reports of the caller's company.
+router.param('id', ownReportParam);
 
 // 1. STATIC & SPECIFIC ROUTES 
 router.get("/", reportController.getAllReports);

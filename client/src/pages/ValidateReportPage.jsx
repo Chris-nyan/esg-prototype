@@ -75,7 +75,7 @@ export default function ValidateReportPage() {
       setLoading(true);
 
       await axios.post(
-        `${import.meta.env.VITE_API_URL}/api/reports/${report.id}/submit-validation`,
+        `${import.meta.env.VITE_API_URL}/api/reports/validate/${token}/submit`,
         { status, comment }
       );
 

@@ -70,11 +70,21 @@ Root `package.json` is a stray dependency list (Prisma 6). The real apps are `cl
 - Auth/onboarding/pricing pages use `components/auth/AuthLayout` (brand landscape `AuthScene`, Plus Jakarta Sans via the `.auth-shell` class), with strings under `auth.*`, `onboarding.*`, `pricing.*`, `team.*` in all 6 locales.
 - **Test locally without touching prod**: start a throwaway Postgres (`initdb` + `pg_ctl` on a free port; 55432 is taken on this machine) and run a local SMTP sink, then start the server with `DATABASE_URL`, `EMAIL_HOST=127.0.0.1`, `EMAIL_PORT=<sink>` and `JWT_SECRET` overridden on the command line (dotenv doesn't override existing env vars).
 
+## Carbon footprint module (self-contained)
+
+- Lives in `server/src/modules/carbon/` (index.js router mounted at `/api/carbon` in server.js; controller, calc engine, factors, access, gri305) and `client/src/modules/carbon/` (CarbonModule routes under `/app/carbon/*`, inventory page, activity form, send-to-report, own i18n via `useCarbonT`). The only touch points outside the module are the server.js mount, one App.jsx route, the sidebar item, and `Company.carbonSites`/`carbonInventories` back-relations.
+- Tables: CarbonSite (country, optional site grid factor + source), CarbonInventory (year period, base year, boundary, AR5, intensity denominator, draft|locked + lockedTotals), CarbonActivity (site, month, sourceType stationary_fuel|mobile_fuel|refrigerant|electricity, quantity/unit, calculated co2/ch4/n2o/hfc/co2e + `calc` audit JSON), CarbonFactor (versioned library, seeded lazily by `ensureFactors()`, version 2026.1).
+- Math: fuels use IPCC 2006 NCV/EF (stationary Table 2.3, mobile Table 3.2.2) with typical densities; refrigerants use kg refilled × AR5 GWP (blends computed from components); electricity is kWh × grid factor (TH = TGO 0.4999, **needsReview=true**; other countries need a site grid factor). Scope 2 is location-based only. Reference: diesel ≈ 2.685 kg CO2e/L.
+- Send to report: GRI 305 is one wizard disclosure `"305 Emissions 2016"` whose answer is the questions' answers joined by `\n\n` in `new_topic.json` order (32 slots). The module builds the answers server-side (`/inventories/:id/gri305`, locked inventories only) and the client merges them into the report via the existing `POST /api/reports/:id/responses`, filling empty slots only unless "replace" is ticked. Generated text must never contain blank lines.
+- Gating: `CARBON_PLANS` env ("all" by default, or comma-separated plan names); trials always included. Company admins manage sites and lock/unlock; members add data. Writes respect `requireActiveSubscription`.
+
 ## Auth and multi-tenancy (RBAC)
 
 - Roles (enum): `SUPER_ADMIN` (RecyGlo staff, `companyId` null), `COMPANY_ADMIN`, `USER`.
 - Login `POST /api/auth/login` returns a JWT `{userId,email,role,companyId}` (1 day). The client stores `token`, `userRole`, `userEmail` in localStorage. LoginPage routes SUPER_ADMIN to `/admin/dashboard`, everyone else to `/app/dashboard`.
 - Client guard: `ProtectedRoute allowedRoles` in App.jsx (checks localStorage only).
+- Ownership: `server/src/middleware/ownership.js`. `router.param('id')` on reportRoutes and `surveyId`/`recipientId` on surveyRoutes return 404 for other companies' records (SUPER_ADMIN bypasses). `userOwnsReport`/`userOwnsSurvey` cover ids in query or body. External reviewers submit via `POST /api/reports/validate/:token/submit` (no login, single use; resend clears the verdict).
+- Emails are localized (`server/src/utils/emailStrings.js`, 6 languages). `User.language` is set at signup and on each login from the client's `lang`; invites use the inviter's language; trial reminders use each admin's.
 - Server: `verifyToken` sets `req.user`. Tenant isolation means filtering by `req.user.companyId`. Survey, Report and EsgMetric have a nullable `companyId`. Login runs a "data recovery" backfill that stamps the `companyId` on a user's legacy null-company rows.
 - `POST /api/admin/companies` creates a company plus its COMPANY_ADMIN user. Deleting a company cascades manually inside a `$transaction`.
 
@@ -167,5 +177,5 @@ Gemini everywhere, model `gemini-2.5-flash`. The integration styles are mixed: t
 
 - New API: add the handler in `controllers/xController.js`, the route in `api/xRoutes.js` (put specific paths before `/:id`), and mount it in `server.js` if new. Scope queries by `req.user.companyId`.
 - Schema change: edit `schema.prisma`, then run `npx prisma migrate dev --name <desc>` in `server/`.
-- New page: create `client/src/pages/XPage.jsx` and add a `<Route>` under `/app` (relative path) or `/admin` in `App.jsx`. Add the sidebar link in `AppLayout`/`AdminLayout`. Add UI strings to **all six** locale files and use `useTranslate()`.
+- New page: create `client/src/pages/XPage.jsx` and add a `<Route>` under `/app` (relative path) or `/admin` in `App.jsx`. Client sidebar items live in `components/layout/SidebarNav.jsx` (sections Assess/Collect/Report/Workspace; `match` prefixes keep wizard routes highlighted; `roles` hides admin items from USER). The same component renders the phone drawer opened from the AppLayout header. Admin sidebar: `AdminLayout`. Add UI strings to **all six** locale files and use `useTranslate()`.
 - Support dark mode with Tailwind `dark:` variants (ThemeContext toggles the `dark` class on `<html>`).

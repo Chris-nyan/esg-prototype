@@ -68,6 +68,7 @@ import DashboardPage from './pages/DashboardPage';
 import TeamManagementPage from './pages/TeamManagementPage';
 import AccountSettingsPage from './pages/AccountSettingsPage';
 import BillingPage from './pages/BillingPage';
+import CarbonModule from './modules/carbon/CarbonModule'; // carbon footprint module
 
 // (Create these files later) ---
 import AdminDashboardPage from './pages/admin/AdminDashboardPage';
@@ -150,6 +151,7 @@ function App() {
           <Route path="team" element={<TeamManagementPage />} />
           <Route path="settings" element={<AccountSettingsPage />} />
           <Route path="billing" element={<BillingPage />} />
+          <Route path="carbon/*" element={<CarbonModule />} />
           
           {/* Note: I cleaned up the absolute paths to relative paths here so routing doesn't break */}
           <Route path="report/:id" element={<ReportFrameworkPage />} />

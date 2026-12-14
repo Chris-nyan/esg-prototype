@@ -8,6 +8,7 @@ import { Field, PrimaryButton, Notice } from '@/components/auth/AuthLayout';
 import { inputClass, authLink } from '@/components/auth/authStyles';
 import { INDUSTRIES, COUNTRIES } from '@/lib/companyOptions';
 import { useTranslate } from '@/hooks/useTranslate';
+import { useLanguage } from '@/context/LanguageContext';
 import { cn } from '@/lib/utils';
 
 const API = import.meta.env.VITE_API_URL;
@@ -15,6 +16,7 @@ const API = import.meta.env.VITE_API_URL;
 // Three short, skippable steps for a new self-serve company admin.
 const OnboardingPage = () => {
   const t = useTranslate();
+  const { lang } = useLanguage();
   const navigate = useNavigate();
   const [step, setStep] = useState(0);
   const [profile, setProfile] = useState({ name: '', industry: '', country: '', logoUrl: null });
@@ -53,7 +55,7 @@ const OnboardingPage = () => {
     if (!invite.email.trim()) return;
     setBusy(true);
     try {
-      const { data } = await axios.post(`${API}/api/team/invitations`, invite);
+      const { data } = await axios.post(`${API}/api/team/invitations`, { ...invite, lang });
       setInvites([data, ...invites]);
       setInvite({ email: '', role: 'USER' });
     } catch (err) {

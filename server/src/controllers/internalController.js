@@ -27,7 +27,7 @@ exports.sendTrialReminders = async(req, res) => {
     const now = new Date();
     const companies = await prisma.company.findMany({
         where: { signupSource: 'self_serve', subscriptionStatus: 'none', trialEndsAt: { not: null }, trialReminderStage: { lt: 3 } },
-        include: { users: { where: { role: 'COMPANY_ADMIN', emailVerifiedAt: { not: null } }, select: { email: true } } },
+        include: { users: { where: { role: 'COMPANY_ADMIN', emailVerifiedAt: { not: null } }, select: { email: true, language: true } } },
     });
 
     const sent = [];
@@ -37,7 +37,7 @@ exports.sendTrialReminders = async(req, res) => {
         if (stage <= company.trialReminderStage) continue;
         try {
             for (const admin of company.users) {
-                await emails.trialReminder({ to: admin.email, companyName: company.name, daysLeft: info.onTrial ? info.daysLeft : 0 });
+                await emails.trialReminder({ to: admin.email, lang: admin.language, companyName: company.name, daysLeft: info.onTrial ? info.daysLeft : 0 });
             }
             await prisma.company.update({ where: { id: company.id }, data: { trialReminderStage: stage } });
             sent.push({ company: company.id, stage, recipients: company.users.length });

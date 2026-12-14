@@ -284,8 +284,10 @@ const DataEntryPage = () => {
             headers: authHeaders
         });
         
-        // This goes directly to Google Cloud Storage (no token needed here)
-        await axios.put(uploadUrl, evidenceFile, { headers: { "Content-Type": evidenceFile.type } });
+        // Straight to Google Cloud Storage: the signed URL is the credential. Use fetch, not axios,
+        // so the global interceptor doesn't attach (and leak) the user's login token to Google.
+        const put = await fetch(uploadUrl, { method: "PUT", headers: { "Content-Type": evidenceFile.type }, body: evidenceFile });
+        if (!put.ok) throw new Error(`Storage upload failed (${put.status})`);
         
         // ADDED AUTH HEADER HERE
         await axios.post(`${import.meta.env.VITE_API_URL}/api/reports/${id}/evidence`, {

@@ -4,11 +4,13 @@ import axios from 'axios';
 import AuthLayout, { AuthTitle, Field, PrimaryButton, Notice } from '@/components/auth/AuthLayout';
 import { inputClass, authLink } from '@/components/auth/authStyles';
 import { useTranslate } from '@/hooks/useTranslate';
+import { useLanguage } from '@/context/LanguageContext';
 
 const API = import.meta.env.VITE_API_URL;
 
 const ForgotPasswordPage = () => {
   const t = useTranslate();
+  const { lang } = useLanguage();
   const location = useLocation();
   const [email, setEmail] = useState(location.state?.email || '');
   const [busy, setBusy] = useState(false);
@@ -21,7 +23,7 @@ const ForgotPasswordPage = () => {
     if (!email.trim()) return setError(t('auth.need_email'));
     setBusy(true);
     try {
-      await axios.post(`${API}/api/auth/forgot-password`, { email });
+      await axios.post(`${API}/api/auth/forgot-password`, { email, lang });
       setSent(true);
     } catch (err) {
       setError(err.response?.status === 429 ? (err.response.data?.error || t('auth.too_many')) : t('auth.generic_error'));
