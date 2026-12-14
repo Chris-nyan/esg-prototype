@@ -4,6 +4,8 @@ const { calculate, SOURCE_TYPES, CalcError } = require('./calc');
 const { ensureFactors, GWP } = require('./factors');
 const { enabledFor } = require('./access');
 const { buildGri305, GRI305_DISCLOSURE_ID } = require('./gri305');
+const { SITE_TYPES, SCOPE3_CATEGORIES, normalizeScreening } = require('./meta');
+const { runChecks, estimateQuantity } = require('./quality');
 
 const prisma = new PrismaClient();
 const BOUNDARIES = ['operational_control', 'financial_control', 'equity_share'];
@@ -23,6 +25,52 @@ const bad = (msg) => Object.assign(new Error(msg), { status: 400 });
 const conflict = (msg) => Object.assign(new Error(msg), { status: 409 });
 
 const companyIdOf = (req) => req.user.companyId;
+
+// Append-only change log (never blocks the main action if logging fails).
+const logChange = async(req, inventoryId, action, summary, details) => {
+    try {
+        await prisma.carbonChangeLog.create({ data: { inventoryId, actorId: req.user.userId, actorEmail: req.user.email, action, summary: String(summary).slice(0, 500), details: details || undefined } });
+    } catch (err) {
+        console.error('Carbon change log failed:', err.message);
+    }
+};
+const describe = (a) => `${a.sourceType}${a.itemKey && a.itemKey !== 'grid' ? `/${a.itemKey}` : ''} ${a.quantity} ${a.unit}, month ${a.month}`;
+
+// ---------- meta (site types, Scope 3 categories) ----------
+exports.meta = (req, res) => res.json({ siteTypes: SITE_TYPES, scope3Categories: SCOPE3_CATEGORIES });
+
+// ---------- entities ----------
+exports.listEntities = handle(async(req, res) => {
+    const rows = await prisma.carbonEntity.findMany({ where: { companyId: companyIdOf(req) }, orderBy: { createdAt: 'asc' }, include: { _count: { select: { sites: true } } } });
+    res.json(rows.map(({ _count, ...e }) => ({ ...e, siteCount: _count.sites })));
+});
+const entityInput = (b) => {
+    const data = {};
+    if (b.name !== undefined) { if (!String(b.name).trim()) throw bad('Entity name is required.'); data.name = String(b.name).trim().slice(0, 160); }
+    if (b.ownershipPct !== undefined) {
+        const v = Number(b.ownershipPct);
+        if (!Number.isFinite(v) || v < 0 || v > 100) throw bad('Ownership must be between 0 and 100%.');
+        data.ownershipPct = v;
+    }
+    return data;
+};
+exports.createEntity = handle(async(req, res) => {
+    const data = entityInput({ ownershipPct: 100, ...req.body });
+    if (!data.name) throw bad('Entity name is required.');
+    res.status(201).json(await prisma.carbonEntity.create({ data: { ...data, companyId: companyIdOf(req) } }));
+});
+exports.updateEntity = handle(async(req, res) => {
+    res.json(await prisma.carbonEntity.update({ where: { id: req.params.entityId }, data: entityInput(req.body) }));
+});
+exports.deleteEntity = handle(async(req, res) => {
+    await prisma.carbonEntity.delete({ where: { id: req.params.entityId } }); // sites keep existing, entity cleared
+    res.json({ ok: true });
+});
+const assertOwnEntity = async(req, entityId) => {
+    if (!entityId) return;
+    const e = await prisma.carbonEntity.findUnique({ where: { id: entityId } });
+    if (!e || e.companyId !== companyIdOf(req)) throw bad('Choose one of your entities.');
+};
 
 // ---------- status ----------
 exports.status = handle(async(req, res) => {
@@ -60,22 +108,30 @@ const siteInput = (body) => {
     }
     if (body.gridFactorSource !== undefined) data.gridFactorSource = body.gridFactorSource ? String(body.gridFactorSource).slice(0, 300) : null;
     if (body.isActive !== undefined) data.isActive = Boolean(body.isActive);
+    if (body.siteType !== undefined) {
+        if (!SITE_TYPES[body.siteType]) throw bad('Unknown site type.');
+        data.siteType = body.siteType;
+    }
+    if (body.entityId !== undefined) data.entityId = body.entityId || null;
     return data;
 };
 
 exports.listSites = handle(async(req, res) => {
-    const sites = await prisma.carbonSite.findMany({ where: { companyId: companyIdOf(req) }, orderBy: { createdAt: 'asc' }, include: { _count: { select: { activities: true } } } });
+    const sites = await prisma.carbonSite.findMany({ where: { companyId: companyIdOf(req) }, orderBy: { createdAt: 'asc' }, include: { _count: { select: { activities: true } }, entity: { select: { name: true, ownershipPct: true } } } });
     res.json(sites.map(({ _count, ...s }) => ({ ...s, activityCount: _count.activities })));
 });
 
 exports.createSite = handle(async(req, res) => {
     const data = siteInput({ country: 'TH', ...req.body });
     if (!data.name) throw bad('Site name is required.');
+    await assertOwnEntity(req, data.entityId);
     res.status(201).json(await prisma.carbonSite.create({ data: { ...data, companyId: companyIdOf(req) } }));
 });
 
 exports.updateSite = handle(async(req, res) => {
-    res.json(await prisma.carbonSite.update({ where: { id: req.params.siteId }, data: siteInput(req.body) }));
+    const data = siteInput(req.body);
+    await assertOwnEntity(req, data.entityId);
+    res.json(await prisma.carbonSite.update({ where: { id: req.params.siteId }, data }));
 });
 
 exports.deleteSite = handle(async(req, res) => {
@@ -108,6 +164,7 @@ const inventoryInput = (body) => {
         if (!BOUNDARIES.includes(body.boundary)) throw bad('Unknown consolidation approach.');
         data.boundary = body.boundary;
     }
+    if (body.verification !== undefined) data.verification = body.verification ? String(body.verification).slice(0, 500) : null;
     if (body.intensityLabel !== undefined) data.intensityLabel = body.intensityLabel ? String(body.intensityLabel).slice(0, 120) : null;
     if (body.intensityValue !== undefined) {
         if (body.intensityValue === null || body.intensityValue === '') data.intensityValue = null;
@@ -125,10 +182,18 @@ const assertDraft = (inv) => { if (inv.status === 'locked') throw conflict('This
 
 // Totals, breakdowns, completeness grid and the factors used.
 const summarize = async(inv) => {
-    const [acts, sites] = await Promise.all([
+    const [rawActs, sites] = await Promise.all([
         prisma.carbonActivity.findMany({ where: { inventoryId: inv.id } }),
-        prisma.carbonSite.findMany({ where: { companyId: inv.companyId }, orderBy: { createdAt: 'asc' } }),
+        prisma.carbonSite.findMany({ where: { companyId: inv.companyId }, orderBy: { createdAt: 'asc' }, include: { entity: true } }),
     ]);
+    // Equity-share approach: count each site's emissions in proportion to the owning entity's share.
+    // Control approaches count 100% of controlled sites (records are always stored at 100%).
+    const equity = inv.boundary === 'equity_share';
+    const weight = Object.fromEntries(sites.map((s) => [s.id, equity && s.entity ? s.entity.ownershipPct / 100 : 1]));
+    const acts = rawActs.map((a) => {
+        const w = weight[a.siteId] ?? 1;
+        return w === 1 ? a : { ...a, co2eKg: a.co2eKg * w, co2Kg: a.co2Kg * w, ch4Kg: a.ch4Kg * w, n2oKg: a.n2oKg * w, hfcCo2eKg: a.hfcCo2eKg * w };
+    });
     const sum = (rows) => rows.reduce((a, r) => a + r.co2eKg, 0);
     const byScope = { 1: sum(acts.filter((a) => a.scope === 1)), 2: sum(acts.filter((a) => a.scope === 2)) };
     const group = (keyFn, labelFn) => {
@@ -182,6 +247,8 @@ const summarize = async(inv) => {
         hasFugitive: acts.some((a) => a.sourceType === 'refrigerant' && a.itemKey !== 'SF6'),
         hasSF6: acts.some((a) => a.itemKey === 'SF6'),
         factorsUsed: [...factorMap.values()],
+        consolidation: { approach: inv.boundary, equityAdjusted: equity && sites.some((s) => s.entity && s.entity.ownershipPct !== 100) },
+        estimatedCount: acts.filter((a) => a.dataQuality === 'estimated').length,
         needsReview: [...factorMap.values()].some((f) => f.needsReview),
     };
 };
@@ -216,7 +283,11 @@ exports.getInventory = handle(async(req, res) => {
 exports.updateInventory = handle(async(req, res) => {
     const inv = await loadInventory(req.params.invId);
     assertDraft(inv);
-    res.json(await prisma.carbonInventory.update({ where: { id: inv.id }, data: inventoryInput(req.body) }));
+    const data = inventoryInput(req.body);
+    const updated = await prisma.carbonInventory.update({ where: { id: inv.id }, data });
+    const changed = Object.keys(data).filter((k) => JSON.stringify(data[k]) !== JSON.stringify(inv[k]));
+    if (changed.length) await logChange(req, inv.id, 'settings', `Settings changed: ${changed.join(', ')}`, { before: Object.fromEntries(changed.map((k) => [k, inv[k]])), after: Object.fromEntries(changed.map((k) => [k, data[k]])) });
+    res.json(updated);
 });
 
 exports.deleteInventory = handle(async(req, res) => {
@@ -235,13 +306,18 @@ exports.lockInventory = handle(async(req, res) => {
         where: { id: inv.id },
         data: { status: 'locked', lockedAt: new Date(), lockedById: req.user.userId, lockedTotals: { totalKg: summary.totalKg, byScope: summary.byScope, factorsUsed: summary.factorsUsed } },
     });
+    await logChange(req, inv.id, 'lock', `Inventory locked at ${(summary.totalKg / 1000).toFixed(2)} tCO2e`, { totalKg: summary.totalKg, byScope: summary.byScope });
     res.json(locked);
 });
 
 exports.unlockInventory = handle(async(req, res) => {
     const inv = await loadInventory(req.params.invId);
     if (inv.status !== 'locked') throw conflict('Inventory is not locked.');
-    res.json(await prisma.carbonInventory.update({ where: { id: inv.id }, data: { status: 'draft', lockedAt: null, lockedById: null, lockedTotals: null } }));
+    const reason = String((req.body && req.body.reason) || '').trim();
+    if (reason.length < 3) throw bad('Please give a reason for unlocking.');
+    const updated = await prisma.carbonInventory.update({ where: { id: inv.id }, data: { status: 'draft', lockedAt: null, lockedById: null, lockedTotals: null } });
+    await logChange(req, inv.id, 'unlock', `Unlocked: ${reason.slice(0, 300)}`, { reason, previousTotals: inv.lockedTotals });
+    res.json(updated);
 });
 
 // ---------- activities ----------
@@ -288,7 +364,9 @@ exports.createActivity = handle(async(req, res) => {
     const inv = await loadInventory(req.params.invId);
     assertDraft(inv);
     const data = await activityInput(req.body, inv);
-    res.status(201).json(await prisma.carbonActivity.create({ data: { ...data, inventoryId: inv.id, companyId: inv.companyId, createdById: req.user.userId } }));
+    const created = await prisma.carbonActivity.create({ data: { ...data, inventoryId: inv.id, companyId: inv.companyId, createdById: req.user.userId } });
+    await logChange(req, inv.id, 'activity_create', `Added ${describe(created)}`, { activityId: created.id });
+    res.status(201).json(created);
 });
 
 exports.updateActivity = handle(async(req, res) => {
@@ -296,13 +374,16 @@ exports.updateActivity = handle(async(req, res) => {
     const inv = await loadInventory(act.inventoryId);
     assertDraft(inv);
     const data = await activityInput({ ...act, ...req.body }, inv);
-    res.json(await prisma.carbonActivity.update({ where: { id: act.id }, data }));
+    const updated = await prisma.carbonActivity.update({ where: { id: act.id }, data });
+    await logChange(req, inv.id, 'activity_update', `Changed ${describe(act)} → ${describe(updated)}`, { activityId: act.id, before: { quantity: act.quantity, unit: act.unit, month: act.month, itemKey: act.itemKey, siteId: act.siteId }, after: { quantity: updated.quantity, unit: updated.unit, month: updated.month, itemKey: updated.itemKey, siteId: updated.siteId } });
+    res.json(updated);
 });
 
 exports.deleteActivity = handle(async(req, res) => {
     const act = await prisma.carbonActivity.findUnique({ where: { id: req.params.actId } });
     assertDraft(await loadInventory(act.inventoryId));
     await prisma.carbonActivity.delete({ where: { id: act.id } });
+    await logChange(req, act.inventoryId, 'activity_delete', `Deleted ${describe(act)}`, { activity: { siteId: act.siteId, month: act.month, sourceType: act.sourceType, itemKey: act.itemKey, quantity: act.quantity, unit: act.unit } });
     res.json({ ok: true });
 });
 
@@ -321,6 +402,98 @@ exports.recalculate = handle(async(req, res) => {
         }
     }
     res.json({ recalculated: acts.length - failed.length, failed });
+});
+
+// ---------- screening ----------
+exports.saveScreening = handle(async(req, res) => {
+    const inv = await loadInventory(req.params.invId);
+    assertDraft(inv);
+    const sites = await prisma.carbonSite.findMany({ where: { companyId: inv.companyId }, select: { id: true } });
+    const screening = normalizeScreening(req.body, new Set(sites.map((s) => s.id)));
+    const updated = await prisma.carbonInventory.update({ where: { id: inv.id }, data: { screening } });
+    const relevant = Object.entries(screening.scope3).filter(([, v]) => v.relevant).map(([k]) => k);
+    await logChange(req, inv.id, 'screening', `Screening saved: ${Object.keys(screening.sites).length} site(s); Scope 3 relevant: ${relevant.join(', ') || 'none'}`, { screening });
+    res.json(updated);
+});
+
+// ---------- quality checks ----------
+const loadForChecks = async(inv) => Promise.all([
+    prisma.carbonActivity.findMany({ where: { inventoryId: inv.id } }),
+    prisma.carbonSite.findMany({ where: { companyId: inv.companyId }, orderBy: { createdAt: 'asc' } }),
+]);
+exports.checks = handle(async(req, res) => {
+    const inv = await loadInventory(req.params.invId);
+    const [acts, sites] = await loadForChecks(inv);
+    res.json(runChecks({ inv, acts, sites }));
+});
+
+// POST { siteId, sourceType, itemKey, unit, month } — add an estimated record for a missing month.
+exports.gapFill = handle(async(req, res) => {
+    const inv = await loadInventory(req.params.invId);
+    assertDraft(inv);
+    const { siteId, sourceType, itemKey, unit } = req.body;
+    const month = Number(req.body.month);
+    const [acts] = await loadForChecks(inv);
+    if (acts.some((a) => a.siteId === siteId && a.sourceType === sourceType && a.month === month)) throw conflict('That month already has data.');
+    const est = estimateQuantity(acts, { siteId, sourceType, itemKey, unit });
+    if (!est) throw bad('At least 3 months of data are needed to estimate.');
+    const data = await activityInput({ siteId, month, sourceType, itemKey, unit, quantity: est.quantity, dataQuality: 'estimated', note: `Estimated: median of ${est.basedOnMonths} month(s) of recorded data` }, inv);
+    const created = await prisma.carbonActivity.create({ data: { ...data, origin: 'gap_fill', inventoryId: inv.id, companyId: inv.companyId, createdById: req.user.userId } });
+    await logChange(req, inv.id, 'gap_fill', `Estimated ${describe(created)} (median of ${est.basedOnMonths} months)`, { activityId: created.id });
+    res.status(201).json(created);
+});
+
+// ---------- Excel / CSV import (all-or-nothing) ----------
+const MONTHS = {
+    jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12,
+    'ม.ค.': 1, 'ก.พ.': 2, 'มี.ค.': 3, 'เม.ย.': 4, 'พ.ค.': 5, 'มิ.ย.': 6, 'ก.ค.': 7, 'ส.ค.': 8, 'ก.ย.': 9, 'ต.ค.': 10, 'พ.ย.': 11, 'ธ.ค.': 12,
+};
+const parseMonth = (v) => {
+    if (v == null || v === '') return NaN;
+    if (typeof v === 'number') return v;
+    const t = String(v).trim().toLowerCase();
+    if (/^\d{1,2}$/.test(t)) return Number(t);
+    const iso = t.match(/^\d{4}-(\d{1,2})/);
+    if (iso) return Number(iso[1]);
+    return MONTHS[t.slice(0, 3)] || MONTHS[String(v).trim()] || NaN;
+};
+exports.importActivities = handle(async(req, res) => {
+    const inv = await loadInventory(req.params.invId);
+    assertDraft(inv);
+    const rows = Array.isArray(req.body.rows) ? req.body.rows : [];
+    if (!rows.length) throw bad('The file has no data rows.');
+    if (rows.length > 2000) throw bad('Import up to 2,000 rows at a time.');
+    const sites = await prisma.carbonSite.findMany({ where: { companyId: inv.companyId } });
+    const byName = new Map(sites.map((s) => [s.name.trim().toLowerCase(), s.id]));
+    const prepared = [];
+    const errors = [];
+    for (let i = 0; i < rows.length; i += 1) {
+        const r = rows[i] || {};
+        try {
+            const siteId = byName.get(String(r.site || '').trim().toLowerCase());
+            if (!siteId) throw bad(`Unknown site "${r.site || ''}". Use a site name exactly as in Sites.`);
+            const month = parseMonth(r.month);
+            const data = await activityInput({
+                siteId, month, sourceType: String(r.sourceType || '').trim(), itemKey: String(r.itemKey || '').trim(),
+                quantity: typeof r.quantity === 'string' ? Number(r.quantity.replace(/,/g, '')) : r.quantity,
+                unit: String(r.unit || '').trim(), dataQuality: String(r.dataQuality || '').toLowerCase().startsWith('est') ? 'estimated' : 'measured', note: r.note,
+            }, inv);
+            if (!Number.isFinite(data.quantity)) throw bad('Quantity must be a number.');
+            prepared.push(data);
+        } catch (err) {
+            if (!err.status) throw err;
+            errors.push({ row: i + 2, error: err.message }); // +2: header row + 1-based
+        }
+    }
+    if (errors.length) return res.status(400).json({ error: `${errors.length} row(s) need fixing. Nothing was imported.`, errors });
+    await prisma.$transaction(prepared.map((d) => prisma.carbonActivity.create({ data: { ...d, origin: 'import', inventoryId: inv.id, companyId: inv.companyId, createdById: req.user.userId } })));
+    await logChange(req, inv.id, 'import', `Imported ${prepared.length} record(s) from a file`, { count: prepared.length });
+    res.status(201).json({ imported: prepared.length });
+});
+
+// ---------- change log ----------
+exports.changes = handle(async(req, res) => {
+    res.json(await prisma.carbonChangeLog.findMany({ where: { inventoryId: req.params.invId }, orderBy: { createdAt: 'desc' }, take: 500 }));
 });
 
 // ---------- GRI 305 (for the report wizard; client merges into the report's existing answers) ----------

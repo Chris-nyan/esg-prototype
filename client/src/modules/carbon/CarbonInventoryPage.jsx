@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
-import { Loader2, Lock, Unlock, Plus, Pencil, Trash2, AlertTriangle, ArrowLeft, Paperclip } from 'lucide-react';
+import { Loader2, Lock, Unlock, Plus, Pencil, Trash2, AlertTriangle, ArrowLeft, Paperclip, Check } from 'lucide-react';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -11,8 +11,15 @@ import { field, labelCls, SCOPE_COLORS } from './styles';
 import { useCarbonT } from './i18n';
 import ActivityForm from './ActivityForm';
 import SendToReport from './SendToReport';
+import ScreeningPanel from './ScreeningPanel';
+import ImportPanel from './ImportPanel';
+import ChecksPanel from './ChecksPanel';
+import HistoryPanel from './HistoryPanel';
+import ExportsPanel from './ExportsPanel';
 
-const TABS = ['overview', 'data', 'complete', 'settings', 'report'];
+// Guided steps (URL ?tab=...). Old tab names map onto the new steps so existing links keep working.
+const TABS = ['setup', 'screening', 'collect', 'check', 'results', 'disclose', 'history'];
+const LEGACY = { overview: 'results', data: 'collect', complete: 'check', settings: 'setup', report: 'disclose' };
 
 const Tile = ({ label, value, sub }) => (
   <Card className="rounded-2xl border-slate-200 dark:border-slate-800 dark:bg-[#0B1120]"><CardContent className="p-5">
@@ -48,8 +55,11 @@ const CarbonInventoryPage = () => {
   const [factors, setFactors] = useState([]);
   const [canManage, setCanManage] = useState(false);
   const [searchParams, setSearchParams] = useSearchParams();
-  const tab = TABS.includes(searchParams.get('tab')) ? searchParams.get('tab') : 'overview';
-  const setTab = (k) => setSearchParams(k === 'overview' ? {} : { tab: k }, { replace: true });
+  const rawTab = LEGACY[searchParams.get('tab')] || searchParams.get('tab');
+  const tab = TABS.includes(rawTab) ? rawTab : 'results';
+  const setTab = (k) => setSearchParams(k === 'results' ? {} : { tab: k }, { replace: true });
+  const [screening, setScreening] = useState(null);
+  const [refreshKey, setRefreshKey] = useState(0);
   const [adding, setAdding] = useState(false);
   const [editing, setEditing] = useState(null);
   const [settings, setSettings] = useState(null);
@@ -62,7 +72,9 @@ const CarbonInventoryPage = () => {
   const load = async () => {
     const [i, a, s, f, st] = await Promise.all([carbonApi.inventory(invId), carbonApi.activities(invId), carbonApi.sites(), carbonApi.factors(), carbonApi.status()]);
     setInv(i); setActivities(a); setSites(s); setFactors(f); setCanManage(st.canManage);
-    setSettings({ name: i.name, baseYear: i.baseYear ?? '', baseYearNote: i.baseYearNote || '', boundary: i.boundary, intensityLabel: i.intensityLabel || '', intensityValue: i.intensityValue ?? '' });
+    setSettings({ name: i.name, baseYear: i.baseYear ?? '', baseYearNote: i.baseYearNote || '', boundary: i.boundary, intensityLabel: i.intensityLabel || '', intensityValue: i.intensityValue ?? '', verification: i.verification || '' });
+    setScreening(i.screening || { sites: {}, scope3: {} });
+    setRefreshKey((k) => k + 1);
   };
   useEffect(() => { load().catch((err) => setError(errMsg(err, t('error')))); }, [invId]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -75,9 +87,18 @@ const CarbonInventoryPage = () => {
   const itemLabel = (a) => (a.sourceType === 'electricity' ? t('src_electricity') : factors.find((f) => f.key === a.itemKey)?.label || a.itemKey);
 
   const toggleLock = async () => {
-    if (!window.confirm(locked ? t('unlock_confirm') : t('lock_confirm'))) return;
+    let reason = '';
+    if (locked) {
+      reason = window.prompt(t('unlock_reason')) || '';
+      if (!reason.trim()) return;
+    } else if (!window.confirm(t('lock_confirm'))) return;
     setBusy(true); setError('');
-    try { if (locked) await carbonApi.unlock(inv.id); else await carbonApi.lock(inv.id); await load(); } catch (err) { setError(errMsg(err, t('error'))); } finally { setBusy(false); }
+    try { if (locked) await carbonApi.unlock(inv.id, reason); else await carbonApi.lock(inv.id); await load(); } catch (err) { setError(errMsg(err, t('error'))); } finally { setBusy(false); }
+  };
+
+  const saveScreening = async () => {
+    setBusy(true); setError(''); setNotice('');
+    try { await carbonApi.saveScreening(inv.id, screening); await load(); setNotice(t('screening_saved')); } catch (err) { setError(errMsg(err, t('error'))); } finally { setBusy(false); }
   };
 
   const removeActivity = async (a) => {
@@ -96,7 +117,9 @@ const CarbonInventoryPage = () => {
 
   const monthData = s.months.map((m) => ({ name: months[m.month - 1], scope1: m.scope1Kg / 1000, scope2: m.scope2Kg / 1000 }));
   const sourceRows = s.bySource.map((r) => ({ ...r, label: t(`src_${r.key}`) }));
-  const tabLabel = { overview: t('tab_overview'), data: t('tab_data'), complete: t('tab_complete'), settings: t('tab_settings'), report: t('tab_report') };
+  const tabLabel = { setup: t('step_setup'), screening: t('step_screening'), collect: t('step_collect'), check: t('step_check'), results: t('step_results'), disclose: t('step_disclose'), history: t('step_history') };
+  const hasScreening = Boolean(inv.screening && Object.keys(inv.screening.sites || {}).length);
+  const done = { setup: true, screening: hasScreening, collect: s.activityCount > 0, check: locked };
 
   return (
     <div className="max-w-6xl space-y-6">
@@ -120,20 +143,29 @@ const CarbonInventoryPage = () => {
       </div>
 
       {s.needsReview && <div className="flex items-start gap-2 p-3 rounded-xl border border-amber-200 bg-amber-50 text-amber-900 dark:bg-amber-900/20 dark:border-amber-800/50 dark:text-amber-200 text-sm"><AlertTriangle className="h-4 w-4 mt-0.5 shrink-0" />{t('review_warning')}</div>}
-      {locked && tab === 'data' && <p className="text-sm text-slate-600 dark:text-slate-300 flex items-center gap-2"><Lock className="h-4 w-4" />{t('locked_notice')}</p>}
+      {locked && tab === 'collect' && <p className="text-sm text-slate-600 dark:text-slate-300 flex items-center gap-2"><Lock className="h-4 w-4" />{t('locked_notice')}</p>}
       {error && <p className="text-sm text-red-600 dark:text-red-400">{error}</p>}
 
-      {/* Tabs */}
-      <div className="flex gap-1 overflow-x-auto border-b border-slate-200 dark:border-slate-800" role="tablist">
-        {TABS.map((k) => (
-          <button key={k} role="tab" aria-selected={tab === k} onClick={() => setTab(k)}
-            className={cn('px-4 py-2.5 text-sm font-semibold whitespace-nowrap border-b-2 -mb-px transition-colors', tab === k ? 'border-emerald-600 text-slate-900 dark:text-slate-100' : 'border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-slate-200')}>
-            {tabLabel[k]}
-          </button>
-        ))}
-      </div>
+      {/* Steps */}
+      <nav aria-label={t('title')} className="overflow-x-auto">
+        <ol className="flex min-w-max gap-1 border-b border-slate-200 dark:border-slate-800" role="tablist">
+          {TABS.map((k, i) => (
+            <li key={k}>
+              <button role="tab" aria-selected={tab === k} onClick={() => setTab(k)}
+                className={cn('flex items-center gap-2 px-3 py-2.5 text-sm font-semibold whitespace-nowrap border-b-2 -mb-px transition-colors', tab === k ? 'border-emerald-600 text-slate-900 dark:text-slate-100' : 'border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-slate-200')}>
+                {k !== 'history' && (
+                  <span className={cn('h-5 w-5 rounded-full text-[11px] flex items-center justify-center', done[k] ? 'bg-emerald-600 text-white' : tab === k ? 'bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900' : 'bg-slate-100 text-slate-500 dark:bg-slate-800')}>
+                    {done[k] ? <Check className="h-3 w-3" /> : i + 1}
+                  </span>
+                )}
+                {tabLabel[k]}
+              </button>
+            </li>
+          ))}
+        </ol>
+      </nav>
 
-      {tab === 'overview' && (
+      {tab === 'results' && (
         <div className="space-y-6">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
             <Tile label={t('total')} value={`${fmtT(s.totalKg)}`} sub={t('tco2e')} />
@@ -185,8 +217,9 @@ const CarbonInventoryPage = () => {
         </div>
       )}
 
-      {tab === 'data' && (
+      {tab === 'collect' && (
         <div className="space-y-4">
+          {!locked && <ImportPanel inventory={inv} sites={sites} factors={factors} onImported={load} />}
           {!locked && !adding && !editing && <Button className="rounded-xl bg-blue-600 hover:bg-blue-700 text-white" onClick={() => setAdding(true)} disabled={!sites.some((x) => x.isActive)}><Plus className="h-4 w-4 mr-2" />{t('add_activity')}</Button>}
           {!sites.some((x) => x.isActive) && <p className="text-sm text-slate-500">{t('need_site')}</p>}
           {(adding || editing) && (
@@ -227,7 +260,20 @@ const CarbonInventoryPage = () => {
         </div>
       )}
 
-      {tab === 'complete' && (
+      {tab === 'check' && (
+        <Card className="rounded-2xl dark:bg-[#0B1120] dark:border-slate-800"><CardContent className="p-5">
+          <ChecksPanel inventory={inv} locked={locked} onChanged={load} onOpenScreening={() => setTab('screening')} refreshKey={refreshKey} />
+          {canManage && (
+            <div className="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800 flex justify-end">
+              <Button variant={locked ? 'outline' : 'default'} onClick={toggleLock} disabled={busy} className={cn('rounded-xl', !locked && 'bg-emerald-700 hover:bg-emerald-800 text-white')}>
+                {locked ? <Unlock className="h-4 w-4 mr-2" /> : <Lock className="h-4 w-4 mr-2" />}{locked ? t('unlock') : t('lock')}
+              </Button>
+            </div>
+          )}
+        </CardContent></Card>
+      )}
+
+      {tab === 'check' && (
         <Card className="rounded-2xl dark:bg-[#0B1120] dark:border-slate-800"><CardContent className="p-5 space-y-3">
           <p className="text-sm text-slate-600 dark:text-slate-300">{t('complete_hint')}</p>
           <div className="overflow-x-auto"><table className="text-sm">
@@ -250,7 +296,17 @@ const CarbonInventoryPage = () => {
         </CardContent></Card>
       )}
 
-      {tab === 'settings' && settings && (
+      {tab === 'screening' && screening && (
+        <Card className="rounded-2xl dark:bg-[#0B1120] dark:border-slate-800"><CardContent className="p-5 space-y-4">
+          <ScreeningPanel sites={sites} value={screening} onChange={setScreening} readOnly={locked || !canManage} />
+          {canManage && !locked && <div className="flex items-center gap-3 justify-end">
+            {notice && <span className="text-sm text-emerald-700 dark:text-emerald-400">{notice}</span>}
+            <Button onClick={saveScreening} disabled={busy} className="rounded-xl bg-blue-600 hover:bg-blue-700 text-white">{busy && <Loader2 className="h-4 w-4 animate-spin mr-2" />}{t('save_screening')}</Button>
+          </div>}
+        </CardContent></Card>
+      )}
+
+      {tab === 'setup' && settings && (
         <Card className="rounded-2xl dark:bg-[#0B1120] dark:border-slate-800"><CardContent className="p-5">
           <form onSubmit={saveSettings} className="grid gap-4 md:grid-cols-2">
             <div><label className={labelCls} htmlFor="st-name">{t('name')}</label><input id="st-name" className={field} disabled={locked || !canManage} value={settings.name} onChange={(e) => setSettings({ ...settings, name: e.target.value })} /></div>
@@ -263,6 +319,8 @@ const CarbonInventoryPage = () => {
             <div className="md:col-span-2"><label className={labelCls} htmlFor="st-byn">{t('base_year_note')}</label><input id="st-byn" className={field} disabled={locked || !canManage} value={settings.baseYearNote} onChange={(e) => setSettings({ ...settings, baseYearNote: e.target.value })} /></div>
             <div><label className={labelCls} htmlFor="st-il">{t('intensity_label')}</label><input id="st-il" className={field} placeholder={t('intensity_hint')} disabled={locked || !canManage} value={settings.intensityLabel} onChange={(e) => setSettings({ ...settings, intensityLabel: e.target.value })} /></div>
             <div><label className={labelCls} htmlFor="st-iv">{t('intensity_value')}</label><input id="st-iv" type="number" step="any" className={field} disabled={locked || !canManage} value={settings.intensityValue} onChange={(e) => setSettings({ ...settings, intensityValue: e.target.value })} /></div>
+            <div className="md:col-span-2"><label className={labelCls} htmlFor="st-ver">{t('verification')}</label><input id="st-ver" className={field} placeholder={t('verification_ph')} disabled={locked || !canManage} value={settings.verification} onChange={(e) => setSettings({ ...settings, verification: e.target.value })} /></div>
+            <div className="md:col-span-2"><Button type="button" variant="outline" className="rounded-xl" onClick={() => navigate('/app/carbon/sites')}>{t('open_setup')}</Button></div>
             {canManage && !locked && <div className="md:col-span-2 flex items-center gap-3 justify-end">
               {notice && <span className="text-sm text-emerald-700 dark:text-emerald-400">{notice}</span>}
               <Button type="submit" disabled={busy} className="rounded-xl bg-blue-600 hover:bg-blue-700 text-white">{busy && <Loader2 className="h-4 w-4 animate-spin mr-2" />}{t('save')}</Button>
@@ -271,7 +329,14 @@ const CarbonInventoryPage = () => {
         </CardContent></Card>
       )}
 
-      {tab === 'report' && <Card className="rounded-2xl dark:bg-[#0B1120] dark:border-slate-800"><CardContent className="p-5"><SendToReport inventory={inv} /></CardContent></Card>}
+      {tab === 'disclose' && (
+        <div className="space-y-6">
+          <Card className="rounded-2xl dark:bg-[#0B1120] dark:border-slate-800"><CardContent className="p-5"><ExportsPanel inventory={inv} /></CardContent></Card>
+          <Card className="rounded-2xl dark:bg-[#0B1120] dark:border-slate-800"><CardContent className="p-5"><SendToReport inventory={inv} /></CardContent></Card>
+        </div>
+      )}
+
+      {tab === 'history' && <Card className="rounded-2xl dark:bg-[#0B1120] dark:border-slate-800"><CardContent className="p-5"><HistoryPanel inventory={inv} refreshKey={refreshKey} /></CardContent></Card>}
     </div>
   );
 };

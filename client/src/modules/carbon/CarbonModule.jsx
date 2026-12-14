@@ -7,12 +7,14 @@ import { carbonApi, errMsg, fmtT, COUNTRIES } from './api';
 import { field, labelCls } from './styles';
 import { useCarbonT } from './i18n';
 import CarbonInventoryPage from './CarbonInventoryPage';
+import SetupWizard from './SetupWizard';
 
 // Carbon footprint module. Mounted at /app/carbon/* by App.jsx — the module owns everything below.
 const CarbonModule = () => (
   <Routes>
     <Route index element={<CarbonHome />} />
     <Route path="sites" element={<CarbonSites />} />
+    <Route path="setup" element={<SetupWizard />} />
     <Route path=":invId" element={<CarbonInventoryPage />} />
   </Routes>
 );
@@ -92,7 +94,7 @@ const CarbonHome = () => {
     <div className="max-w-6xl">
       <PageHeader title={t('title')} subtitle={t('subtitle')}>
         {!isEmpty && <Button variant="outline" className="rounded-xl" onClick={() => navigate('/app/carbon/sites')}><Building2 className="h-4 w-4 mr-2" />{t('manage_sites')}</Button>}
-        {!isEmpty && canManage && <Button className="rounded-xl bg-blue-600 hover:bg-blue-700 text-white" onClick={() => setShowNew(true)} disabled={!sites.length}><Plus className="h-4 w-4 mr-2" />{t('new_inventory')}</Button>}
+        {!isEmpty && canManage && <Button className="rounded-xl bg-blue-600 hover:bg-blue-700 text-white" onClick={() => navigate('/app/carbon/setup')}><Plus className="h-4 w-4 mr-2" />{t('new_inventory')}</Button>}
       </PageHeader>
 
       {isEmpty && (
@@ -106,7 +108,7 @@ const CarbonHome = () => {
               </li>
             ))}
           </ol>
-          {canManage && <Button className="mt-6 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white" onClick={() => navigate('/app/carbon/sites')}>{t('start')}</Button>}
+          {canManage && <Button className="mt-6 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white" onClick={() => navigate('/app/carbon/setup')}>{t('start')}</Button>}
         </CardContent></Card>
       )}
 
@@ -224,7 +226,7 @@ const CarbonSites = () => {
             <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
               {sites.map((s) => (
                 <tr key={s.id}>
-                  <td className="px-4 py-3 font-semibold text-slate-900 dark:text-slate-100">{s.name}{!s.isActive && <span className="ml-2 text-xs text-slate-400">({t('inactive')})</span>}</td>
+                  <td className="px-4 py-3 font-semibold text-slate-900 dark:text-slate-100">{s.name}{!s.isActive && <span className="ml-2 text-xs text-slate-400">({t('inactive')})</span>}<span className="block text-xs font-normal text-slate-500">{t(`type_${s.siteType || 'other'}`)}{s.entity ? ` · ${s.entity.name} (${s.entity.ownershipPct}%)` : ''}</span></td>
                   <td className="px-4 py-3 text-slate-700 dark:text-slate-300">{COUNTRIES.find(([c]) => c === s.country)?.[1] || s.country}</td>
                   <td className="px-4 py-3 text-slate-700 dark:text-slate-300 tabular-nums">{s.gridFactor ?? '—'}{s.gridFactorSource && <p className="text-xs text-slate-500">{s.gridFactorSource}</p>}</td>
                   <td className="px-4 py-3 tabular-nums text-slate-700 dark:text-slate-300">{s.activityCount}</td>

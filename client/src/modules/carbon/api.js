@@ -14,7 +14,17 @@ export const carbonApi = {
   inventory: (id) => axios.get(`${BASE}/inventories/${id}`).then((r) => r.data),
   updateInventory: (id, body) => axios.patch(`${BASE}/inventories/${id}`, body).then((r) => r.data),
   lock: (id) => axios.post(`${BASE}/inventories/${id}/lock`).then((r) => r.data),
-  unlock: (id) => axios.post(`${BASE}/inventories/${id}/unlock`).then((r) => r.data),
+  unlock: (id, reason) => axios.post(`${BASE}/inventories/${id}/unlock`, { reason }).then((r) => r.data),
+  meta: () => axios.get(`${BASE}/meta`).then((r) => r.data),
+  entities: () => axios.get(`${BASE}/entities`).then((r) => r.data),
+  createEntity: (body) => axios.post(`${BASE}/entities`, body).then((r) => r.data),
+  updateEntity: (id, body) => axios.patch(`${BASE}/entities/${id}`, body).then((r) => r.data),
+  deleteEntity: (id) => axios.delete(`${BASE}/entities/${id}`).then((r) => r.data),
+  saveScreening: (id, body) => axios.put(`${BASE}/inventories/${id}/screening`, body).then((r) => r.data),
+  checks: (id) => axios.get(`${BASE}/inventories/${id}/checks`).then((r) => r.data),
+  gapFill: (id, body) => axios.post(`${BASE}/inventories/${id}/gap-fill`, body).then((r) => r.data),
+  importRows: (id, rows) => axios.post(`${BASE}/inventories/${id}/activities/import`, { rows }).then((r) => r.data),
+  changes: (id) => axios.get(`${BASE}/inventories/${id}/changes`).then((r) => r.data),
   gri305: (id) => axios.get(`${BASE}/inventories/${id}/gri305`).then((r) => r.data),
   activities: (id) => axios.get(`${BASE}/inventories/${id}/activities`).then((r) => r.data),
   createActivity: (id, body) => axios.post(`${BASE}/inventories/${id}/activities`, body).then((r) => r.data),
@@ -33,6 +43,8 @@ export const fmtT = (kg, dp) => {
 };
 
 export const SOURCE_TYPES = ['stationary_fuel', 'mobile_fuel', 'refrigerant', 'electricity'];
+export const SITE_TYPES = ['office', 'factory', 'warehouse', 'retail', 'fleet_depot', 'other'];
+export const BOUNDARIES = ['operational_control', 'financial_control', 'equity_share'];
 export const COUNTRIES = [['TH', 'Thailand'], ['MM', 'Myanmar'], ['VN', 'Vietnam'], ['MY', 'Malaysia'], ['SG', 'Singapore'], ['ID', 'Indonesia'], ['PH', 'Philippines'], ['KH', 'Cambodia'], ['LA', 'Laos'], ['KR', 'South Korea']];
 
 // Upload straight to Cloud Storage with fetch (not axios: no login token sent to Google).

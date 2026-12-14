@@ -1,5 +1,6 @@
 // Carbon module strings (kept inside the module; follows the platform's selected language).
 import { useLanguage } from '@/context/LanguageContext';
+import { PHASE_A } from './i18n-phase-a';
 
 const S = {
   en: {
@@ -180,6 +181,10 @@ const S = {
 
 export const useCarbonT = () => {
   const { lang } = useLanguage();
-  const dict = S[lang] || S.en;
-  return (key) => dict[key] ?? S.en[key] ?? key;
+  const dict = { ...(S[lang] || S.en), ...(PHASE_A[lang] || {}) };
+  const en = { ...S.en, ...PHASE_A.en };
+  return (key) => dict[key] ?? en[key] ?? key;
 };
+
+// Fill {placeholders}
+export const fill = (text, vars = {}) => String(text).replace(/\{(\w+)\}/g, (m, k) => (vars[k] !== undefined ? String(vars[k]) : m));

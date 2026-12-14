@@ -3,7 +3,7 @@ const express = require('express');
 const { verifyToken } = require('../../middleware/authMiddleware');
 const { requireActiveSubscription } = require('../../middleware/subscriptionMiddleware');
 const c = require('./controller');
-const { requireCarbon, requireCompanyAdmin, ownSite, ownInventory, ownActivity } = require('./access');
+const { requireCarbon, requireCompanyAdmin, ownSite, ownInventory, ownActivity, ownEntity } = require('./access');
 
 const router = express.Router();
 
@@ -15,8 +15,15 @@ router.use(requireActiveSubscription); // read-only when the subscription/trial 
 router.param('siteId', ownSite);
 router.param('invId', ownInventory);
 router.param('actId', ownActivity);
+router.param('entityId', ownEntity);
 
+router.get('/meta', c.meta);
 router.get('/factors', c.listFactors);
+
+router.get('/entities', c.listEntities);
+router.post('/entities', requireCompanyAdmin, c.createEntity);
+router.patch('/entities/:entityId', requireCompanyAdmin, c.updateEntity);
+router.delete('/entities/:entityId', requireCompanyAdmin, c.deleteEntity);
 router.get('/evidence-upload-url', c.evidenceUploadUrl);
 
 router.get('/sites', c.listSites);
@@ -33,6 +40,11 @@ router.post('/inventories/:invId/lock', requireCompanyAdmin, c.lockInventory);
 router.post('/inventories/:invId/unlock', requireCompanyAdmin, c.unlockInventory);
 router.post('/inventories/:invId/recalculate', requireCompanyAdmin, c.recalculate);
 router.get('/inventories/:invId/gri305', c.gri305);
+router.put('/inventories/:invId/screening', requireCompanyAdmin, c.saveScreening);
+router.get('/inventories/:invId/checks', c.checks);
+router.post('/inventories/:invId/gap-fill', c.gapFill);
+router.get('/inventories/:invId/changes', c.changes);
+router.post('/inventories/:invId/activities/import', c.importActivities); // before '/activities/:actId' patterns
 
 router.get('/inventories/:invId/activities', c.listActivities);
 router.post('/inventories/:invId/activities', c.createActivity);

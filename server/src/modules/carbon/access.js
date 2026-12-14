@@ -54,4 +54,5 @@ module.exports = {
     ownSite: ownParam('carbonSite', 'Site'),
     ownInventory: ownParam('carbonInventory', 'Inventory'),
     ownActivity: ownParam('carbonActivity', 'Activity'),
+    ownEntity: ownParam('carbonEntity', 'Entity'),
 };

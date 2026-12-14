@@ -43,6 +43,7 @@ model Company {
   invitations        Invitation[]
   carbonSites        CarbonSite[] // carbon module
   carbonInventories  CarbonInventory[] // carbon module
+  carbonEntities     CarbonEntity[] // carbon module
 
   // Relationships
   users   User[]
@@ -313,6 +314,9 @@ model CarbonSite {
   name             String
   country          String           @default("TH") // ISO-2
   address          String?
+  entityId         String?
+  entity           CarbonEntity?    @relation(fields: [entityId], references: [id], onDelete: SetNull)
+  siteType         String           @default("office") // office | factory | warehouse | retail | fleet_depot | other
   // Optional site-specific grid factor (kg CO2e per kWh) with its source, e.g. a national factor
   gridFactor       Float?
   gridFactorSource String?
@@ -325,26 +329,30 @@ model CarbonSite {
 
 // One GHG inventory per reporting period.
 model CarbonInventory {
-  id             String           @id @default(cuid())
+  id             String            @id @default(cuid())
   companyId      String
-  company        Company          @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  company        Company           @relation(fields: [companyId], references: [id], onDelete: Cascade)
   name           String
   periodStart    DateTime
   periodEnd      DateTime
   baseYear       Int?
-  baseYearNote   String?          @db.Text
-  boundary       String           @default("operational_control") // operational_control | financial_control | equity_share
-  gwpSet         String           @default("AR5")
+  baseYearNote   String?           @db.Text
+  boundary       String            @default("operational_control") // operational_control | financial_control | equity_share
+  gwpSet         String            @default("AR5")
   intensityLabel String? // e.g. "THB million revenue"
   intensityValue Float?
-  status         String           @default("draft") // draft | locked
+  status         String            @default("draft") // draft | locked
   lockedAt       DateTime?
   lockedById     String?
   lockedTotals   Json? // snapshot of totals at lock time
+  // Source screening: { sites: { [siteId]: [sourceType...] }, scope3: { ["1".."15"]: { relevant: bool, reason: string } } }
+  screening      Json?
+  verification   String? // free text, e.g. "Not verified" or "Verified by X (ISO 14064-3), date"
+  changes        CarbonChangeLog[]
   activities     CarbonActivity[]
   createdById    String?
-  createdAt      DateTime         @default(now())
-  updatedAt      DateTime         @updatedAt
+  createdAt      DateTime          @default(now())
+  updatedAt      DateTime          @updatedAt
 
   @@index([companyId])
 }
@@ -397,4 +405,32 @@ model CarbonFactor {
 
   @@unique([key, region, version])
   @@index([key, region, isActive])
+}
+
+// Legal entity within the company (for equity-share consolidation and group structure).
+model CarbonEntity {
+  id           String       @id @default(cuid())
+  companyId    String
+  company      Company      @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  name         String
+  ownershipPct Float        @default(100) // equity share %, used when inventory boundary = equity_share
+  sites        CarbonSite[]
+  createdAt    DateTime     @default(now())
+
+  @@index([companyId])
+}
+
+// Append-only change log per inventory (who changed what, when, and why).
+model CarbonChangeLog {
+  id          String          @id @default(cuid())
+  inventoryId String
+  inventory   CarbonInventory @relation(fields: [inventoryId], references: [id], onDelete: Cascade)
+  actorId     String?
+  actorEmail  String?
+  action      String // activity_create | activity_update | activity_delete | import | gap_fill | lock | unlock | settings | screening
+  summary     String          @db.Text
+  details     Json?
+  createdAt   DateTime        @default(now())
+
+  @@index([inventoryId, createdAt])
 }
