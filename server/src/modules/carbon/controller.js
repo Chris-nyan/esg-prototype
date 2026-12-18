@@ -1,5 +1,5 @@
 const { PrismaClient } = require('@prisma/client');
-const { Storage } = require('@google-cloud/storage');
+const { BUCKET, getBucket } = require('../../utils/gcs');
 const { calculate, SOURCE_TYPES, CalcError } = require('./calc');
 const { ensureFactors, GWP } = require('./factors');
 const { enabledFor } = require('./access');
@@ -526,14 +526,11 @@ exports.gri305 = handle(async(req, res) => {
 });
 
 // ---------- evidence upload (signed URL into this company's carbon folder) ----------
-const BUCKET = 'esg-report-uploads-2026';
-let bucket;
 exports.evidenceUploadUrl = handle(async(req, res) => {
     const types = { 'application/pdf': 'pdf', 'image/png': 'png', 'image/jpeg': 'jpg', 'image/webp': 'webp' };
     const ext = types[req.query.fileType];
     if (!ext) throw bad('Evidence must be a PDF or an image.');
-    if (!bucket) bucket = new Storage({ keyFilename: 'gcp-key.json' }).bucket(BUCKET);
-    const file = bucket.file(`carbon/${companyIdOf(req)}/${Date.now()}.${ext}`);
+    const file = getBucket().file(`carbon/${companyIdOf(req)}/${Date.now()}.${ext}`);
     const [uploadUrl] = await file.getSignedUrl({ version: 'v4', action: 'write', expires: Date.now() + 10 * 60 * 1000, contentType: req.query.fileType });
     res.json({ uploadUrl, publicUrl: `https://storage.googleapis.com/${BUCKET}/${file.name}` });
 });

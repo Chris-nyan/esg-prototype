@@ -5,3 +5,5 @@
 .gcloudignore
 .git
 .gitignore
+gcp-key.json
+*-key.json
