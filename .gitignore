@@ -13,3 +13,6 @@ node_modules
 # IDE and OS files
 .vscode
 .DS_Store
+# Never commit or upload credentials
+gcp-key.json
+*-key.json

@@ -201,13 +201,7 @@ exports.getUploadUrl = async(req, res) => {
             return res.status(404).json({ error: "Report not found" });
         }
 
-        const { Storage } = require("@google-cloud/storage");
-
-        const storage = new Storage({
-            keyFilename: "gcp-key.json",
-        });
-
-        const bucket = storage.bucket("esg-report-uploads-2026");
+        const bucket = require('../utils/gcs').getBucket();
 
         // Keep the object name inside this report's folder (no "../" or odd characters).
         const safeName = String(fileName || 'file').replace(/[^A-Za-z0-9._-]+/g, '_').replace(/^\.+/, '').slice(0, 120) || 'file';

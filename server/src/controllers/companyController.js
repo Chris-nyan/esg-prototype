@@ -1,18 +1,11 @@
 const { PrismaClient } = require('@prisma/client');
-const { Storage } = require('@google-cloud/storage');
+const { BUCKET, getBucket } = require('../utils/gcs');
 const { getMyCompanyUsage } = require('./authController');
 
 const prisma = new PrismaClient();
 
-// Same bucket + key as report evidence uploads (bucket is public-read; CORS allows the Firebase site).
-const BUCKET = 'esg-report-uploads-2026';
+// Same bucket as report evidence uploads (bucket is public-read; CORS allows the Firebase site).
 const LOGO_TYPES = { 'image/png': 'png', 'image/jpeg': 'jpg', 'image/svg+xml': 'svg', 'image/webp': 'webp' };
-
-let bucket;
-const getBucket = () => {
-    if (!bucket) bucket = new Storage({ keyFilename: 'gcp-key.json' }).bucket(BUCKET);
-    return bucket;
-};
 
 const publicPrefix = () => `https://storage.googleapis.com/${BUCKET}/companies/`;
 
