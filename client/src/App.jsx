@@ -23,6 +23,9 @@ axios.interceptors.response.use(
     if (error.response?.status === 402 && error.response?.data?.code === 'SUBSCRIPTION_REQUIRED') {
       window.dispatchEvent(new CustomEvent('subscription-required', { detail: error.response.data }));
     }
+    if (error.response?.status === 402 && error.response?.data?.code === 'INSUFFICIENT_CREDITS') {
+      window.dispatchEvent(new CustomEvent('credits-insufficient', { detail: error.response.data }));
+    }
     return Promise.reject(error);
   }
 );

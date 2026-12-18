@@ -1,4 +1,3 @@
-const { ACTIVE_STATUSES } = require('../config/plans');
 
 // One rule for "may this company use the product (write access)?":
 // a paid-up Stripe subscription, OR an unexpired app trial for a company that has never subscribed.
@@ -10,8 +9,10 @@ const trialInfo = (company, now = new Date()) => {
     return { onTrial, daysLeft, trialExpired };
 };
 
-const hasAccess = (company, now = new Date()) =>
-    Boolean(company) && (ACTIVE_STATUSES.includes(company.subscriptionStatus) || trialInfo(company, now).onTrial);
+// Credits era: every company can always use the product (the Free plan is the floor);
+// what they can do is limited by plan limits and credits instead of read-only mode.
+// (trialInfo is kept for legacy trial companies and reporting.)
+const hasAccess = (company) => Boolean(company);
 
 // Self-serve signups are always enforced (their trial must end); companies RecyGlo created
 // are only enforced once BILLING_ENFORCED=true.

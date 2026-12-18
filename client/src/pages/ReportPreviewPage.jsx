@@ -8,7 +8,8 @@ import ReportPDFDocument from "@/components/layout/ReportPDFDocument";
 import universalRaw from "@/data/universal.json";
 import topicRaw from "@/data/new_topic.json";
 import sasbRaw from "@/data/newsasbTopics.json";
-import { PDFViewer, PDFDownloadLink } from "@react-pdf/renderer";
+import { PDFViewer, pdf } from "@react-pdf/renderer";
+import { chargeForOutput } from '@/lib/credits';
 import { formatData } from "@/pages/DataEntryPage"; 
 
 import pptxgen from "pptxgenjs";
@@ -104,8 +105,26 @@ export default function ReportPreviewPage() {
   }, [report, responsesToDisplay]);
 
   // PROFESSIONAL PPTX GENERATOR (Strict 1-Question-per-Slide Table Design)
-  const handleDownloadPPTX = () => {
+  // Credits: charge (or free re-download) before building the file.
+  const [pdfBusy, setPdfBusy] = useState(false);
+  const handleDownloadPDF = async () => {
+    if (!report || !MyPDFDocument) return;
+    if (!(await chargeForOutput({ refType: 'report', refId: id, format: 'pdf', t }))) return;
+    setPdfBusy(true);
+    try {
+      const blob = await pdf(MyPDFDocument).toBlob();
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = `${report?.name || 'Report'}.pdf`; a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    } finally {
+      setPdfBusy(false);
+    }
+  };
+
+  const handleDownloadPPTX = async () => {
     if (!report) return;
+    if (!(await chargeForOutput({ refType: 'report', refId: id, format: 'pptx', t }))) return;
     let pres = new pptxgen();
     pres.layout = "LAYOUT_16x9";
 
@@ -254,9 +273,9 @@ export default function ReportPreviewPage() {
           </div>
 
           <div className="space-y-4 mt-auto">
-            <PDFDownloadLink document={MyPDFDocument} fileName={`${report?.name || 'Report'}.pdf`} className="flex items-center justify-center w-full bg-slate-900 hover:bg-slate-800 dark:bg-blue-600 dark:hover:bg-blue-500 text-white h-12 rounded-xl text-sm font-bold shadow-lg shadow-slate-900/20 dark:shadow-blue-900/20 transition-all">
-              {({ loading }) => loading ? <Loader2 className="animate-spin h-5 w-5" /> : <><Download className="h-4 w-4 mr-2" /> Download PDF</>}
-            </PDFDownloadLink>
+            <button type="button" onClick={handleDownloadPDF} disabled={pdfBusy || !MyPDFDocument} className="flex items-center justify-center w-full bg-slate-900 hover:bg-slate-800 dark:bg-blue-600 dark:hover:bg-blue-500 text-white h-12 rounded-xl text-sm font-bold shadow-lg shadow-slate-900/20 dark:shadow-blue-900/20 transition-all">
+              {pdfBusy ? <Loader2 className="animate-spin h-5 w-5" /> : <><Download className="h-4 w-4 mr-2" /> Download PDF</>}
+            </button>
 
             <Button onClick={handleDownloadPPTX} variant="outline" className="w-full bg-white dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-700 hover:border-blue-400 dark:hover:border-blue-500 text-slate-700 dark:text-slate-300 h-12 rounded-xl text-sm font-bold transition-all shadow-sm group">
               <Presentation className="h-4 w-4 mr-2 text-slate-400 group-hover:text-blue-600 transition-colors" /> Download PPTX

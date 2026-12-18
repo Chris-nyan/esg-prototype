@@ -18,11 +18,9 @@ const SignupPage = () => {
   const [error, setError] = useState('');
   const [done, setDone] = useState(null); // { email, emailSent }
   const [resent, setResent] = useState(false);
-  const [trialDays, setTrialDays] = useState(14);
   const plan = params.get('plan'); // from /pricing: remembered so Billing can preselect later
 
   useEffect(() => {
-    axios.get(`${API}/api/billing/plans`).then((r) => setTrialDays(r.data.trialDays || 14)).catch(() => {});
     if (plan) { try { localStorage.setItem('signupPlan', plan); } catch { /* ignore */ } }
   }, [plan]);
 
@@ -68,7 +66,7 @@ const SignupPage = () => {
 
   return (
     <AuthLayout>
-      <AuthTitle title={t('auth.signup_title')} sub={t('auth.signup_sub').replace('{days}', trialDays)} />
+      <AuthTitle title={t('auth.signup_title')} sub={t('auth.signup_sub')} />
       <form onSubmit={handleSubmit} noValidate>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-3">
           <Field id="name" label={t('auth.your_name')}>

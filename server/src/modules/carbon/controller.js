@@ -6,6 +6,17 @@ const { enabledFor } = require('./access');
 const { buildGri305, GRI305_DISCLOSURE_ID } = require('./gri305');
 const { SITE_TYPES, SCOPE3_CATEGORIES, normalizeScreening } = require('./meta');
 const { runChecks, estimateQuantity } = require('./quality');
+const { limitsFor } = require('../../config/plans');
+const assertLimit = async(companyId, model, limitKey, extra = 0) => {
+    const company = await prisma.company.findUnique({ where: { id: companyId } });
+    const max = limitsFor(company)[limitKey] - extra;
+    const count = await prisma[model].count({ where: { companyId } });
+    if (count >= max) {
+        const err = new Error(limitKey === 'sites' ? `Your plan includes ${max} site(s). Upgrade to add more.` : `Your plan includes ${max + extra} entity/entities (including the company). Upgrade to add more.`);
+        err.status = 403;
+        throw err;
+    }
+};
 
 const prisma = new PrismaClient();
 const BOUNDARIES = ['operational_control', 'financial_control', 'equity_share'];
@@ -57,6 +68,7 @@ const entityInput = (b) => {
 exports.createEntity = handle(async(req, res) => {
     const data = entityInput({ ownershipPct: 100, ...req.body });
     if (!data.name) throw bad('Entity name is required.');
+    await assertLimit(companyIdOf(req), 'carbonEntity', 'entities', 1); // the company itself counts as one entity
     res.status(201).json(await prisma.carbonEntity.create({ data: { ...data, companyId: companyIdOf(req) } }));
 });
 exports.updateEntity = handle(async(req, res) => {
@@ -75,7 +87,7 @@ const assertOwnEntity = async(req, entityId) => {
 // ---------- status ----------
 exports.status = handle(async(req, res) => {
     if (req.user.role === 'SUPER_ADMIN') return res.json({ enabled: true });
-    const company = await prisma.company.findUnique({ where: { id: companyIdOf(req) }, select: { plan: true, subscriptionStatus: true, trialEndsAt: true } });
+    const company = await prisma.company.findUnique({ where: { id: companyIdOf(req) }, select: { plan: true, subscriptionStatus: true, trialEndsAt: true, compPlanKey: true, compPlanUntil: true } });
     const [sites, inventories] = await Promise.all([
         prisma.carbonSite.count({ where: { companyId: companyIdOf(req) } }),
         prisma.carbonInventory.count({ where: { companyId: companyIdOf(req) } }),
@@ -125,6 +137,7 @@ exports.createSite = handle(async(req, res) => {
     const data = siteInput({ country: 'TH', ...req.body });
     if (!data.name) throw bad('Site name is required.');
     await assertOwnEntity(req, data.entityId);
+    await assertLimit(companyIdOf(req), 'carbonSite', 'sites');
     res.status(201).json(await prisma.carbonSite.create({ data: { ...data, companyId: companyIdOf(req) } }));
 });
 

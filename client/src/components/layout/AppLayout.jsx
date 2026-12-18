@@ -79,10 +79,16 @@ const AppLayout = () => {
       window.alert(t("billing.read_only_alert"));
     };
 
+    const handleCreditsInsufficient = () => {
+      fetchAiUsage();
+      if (window.confirm(t("credits.insufficient_alert"))) navigate('/app/billing');
+    };
+    window.addEventListener('credits-insufficient', handleCreditsInsufficient);
     window.addEventListener('ai-usage-updated', handleUsageUpdate);
     window.addEventListener('billing-updated', fetchAiUsage);
     window.addEventListener('subscription-required', handleSubscriptionRequired);
     return () => {
+      window.removeEventListener('credits-insufficient', handleCreditsInsufficient);
       window.removeEventListener('ai-usage-updated', handleUsageUpdate);
       window.removeEventListener('billing-updated', fetchAiUsage);
       window.removeEventListener('subscription-required', handleSubscriptionRequired);
@@ -215,6 +221,15 @@ const AppLayout = () => {
                 AI: {aiQuota.aiUsageCount} / {aiQuota.aiUsageLimit}
               </span>
             </div> */}
+
+            {/* CREDIT BALANCE */}
+            {billing?.credits && (
+              <button type="button" onClick={() => navigate('/app/billing')} title={billing.credits.planName}
+                className="hidden sm:inline-flex items-center gap-1.5 h-10 px-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 text-sm font-semibold text-slate-700 dark:text-slate-200 hover:border-emerald-400 tabular-nums">
+                <Sparkles className="h-4 w-4 text-emerald-600" />
+                {t("credits.badge").replace('{n}', Number(billing.credits.balance).toLocaleString('en-US'))}
+              </button>
+            )}
 
             {/* LANGUAGE SELECTOR */}
             <LanguageSelect className="w-[118px] sm:w-[160px]" />

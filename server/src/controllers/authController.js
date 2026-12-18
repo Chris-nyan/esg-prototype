@@ -2,7 +2,6 @@ const { PrismaClient } = require('@prisma/client');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 
-const { TRIAL } = require('../config/plans');
 const { newToken, hashToken } = require('../utils/tokens');
 const { emails } = require('../utils/mailer');
 const { LANGS } = require('../utils/emailStrings');
@@ -70,8 +69,7 @@ exports.signup = async(req, res) => {
                 industry: industry ? String(industry).slice(0, 120) : null,
                 country: country ? String(country).slice(0, 80) : null,
                 signupSource: 'self_serve',
-                trialEndsAt: new Date(Date.now() + TRIAL.days * 86400000),
-                aiUsageLimit: TRIAL.aiUsageLimit,
+                // Free plan (1,000 credits once, granted on first use) replaces the old 14-day trial.
                 users: { create: { email, name, passwordHash, role: 'COMPANY_ADMIN', language } },
             },
             include: { users: true },

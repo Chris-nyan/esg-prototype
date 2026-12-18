@@ -34,16 +34,24 @@ model Company {
   cancelAtPeriodEnd    Boolean   @default(false)
 
   // --- SELF-SERVE SIGNUP / TRIAL ---
-  trialEndsAt        DateTime? // app-managed free trial (no Stripe objects until they pay)
-  trialReminderStage Int               @default(0) // last trial reminder email sent (0 = none)
-  industry           String?
-  country            String?
-  onboardedAt        DateTime?
-  signupSource       String            @default("admin") // "admin" (created by RecyGlo) or "self_serve"
-  invitations        Invitation[]
-  carbonSites        CarbonSite[] // carbon module
-  carbonInventories  CarbonInventory[] // carbon module
-  carbonEntities     CarbonEntity[] // carbon module
+  trialEndsAt          DateTime? // app-managed free trial (no Stripe objects until they pay)
+  trialReminderStage   Int                 @default(0) // last trial reminder email sent (0 = none)
+  industry             String?
+  country              String?
+  onboardedAt          DateTime?
+  signupSource         String              @default("admin") // "admin" (created by RecyGlo) or "self_serve"
+  // --- CREDITS (see server/src/config/pricing.js) ---
+  compPlanKey          String? // complimentary plan (e.g. launch offer for existing companies)
+  compPlanUntil        DateTime?
+  creditBalance        Int                 @default(0)
+  creditPeriodEnd      DateTime? // when the current monthly allowance expires (no rollover)
+  freeCreditsGrantedAt DateTime? // Free plan credits are granted once per organization
+  creditTransactions   CreditTransaction[]
+  creditOutputs        CreditOutput[]
+  invitations          Invitation[]
+  carbonSites          CarbonSite[] // carbon module
+  carbonInventories    CarbonInventory[] // carbon module
+  carbonEntities       CarbonEntity[] // carbon module
 
   // Relationships
   users   User[]
@@ -433,4 +441,40 @@ model CarbonChangeLog {
   createdAt   DateTime        @default(now())
 
   @@index([inventoryId, createdAt])
+}
+
+// Every credit movement (grant, debit, expiry, adjustment) with the balance after it.
+model CreditTransaction {
+  id           String   @id @default(cuid())
+  companyId    String
+  company      Company  @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  delta        Int // + grant, - debit/expiry
+  balanceAfter Int
+  kind         String // grant | debit | expire | adjust
+  reason       String // e.g. "Standard monthly allowance", "Report PDF: Sustainability Report 2026", "AI revision"
+  refType      String?
+  refId        String?
+  actorId      String?
+  meta         Json?
+  createdAt    DateTime @default(now())
+
+  @@index([companyId, createdAt])
+}
+
+// Paid outputs. Re-downloading the same version (same signature) is free.
+model CreditOutput {
+  id        String   @id @default(cuid())
+  companyId String
+  company   Company  @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  kind      String // snapshot | report | advanced_pack
+  refType   String // report | carbon_inventory | data_hub | survey
+  refId     String
+  format    String // pdf | pptx | xlsx | csv
+  rows      Int
+  credits   Int
+  signature String // content version at charge time
+  actorId   String?
+  createdAt DateTime @default(now())
+
+  @@index([companyId, refType, refId, format, signature])
 }

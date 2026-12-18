@@ -2,6 +2,8 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import axios from 'axios';
 import { useTranslate } from "@/hooks/useTranslate"; 
+import * as XLSX from 'xlsx';
+import { chargeForOutput } from '@/lib/credits';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -144,6 +146,15 @@ const MetricFormDialog = ({ open, onOpenChange, metric, onSave }) => {
 const DataHubPage = () => {
   const t = useTranslate(); 
   const [metrics, setMetrics] = useState([]);
+
+  // Export all ESG data to Excel (a "snapshot" output: priced in credits, free to re-download).
+  const handleExport = async () => {
+    if (!(await chargeForOutput({ refType: 'data_hub', format: 'xlsx', t }))) return;
+    const rows = metrics.map((m) => ({ Metric: m.metricKey, Value: m.value, Unit: m.unit || '', Year: m.year || '', Source: m.source || '', Added: m.createdAt }));
+    const book = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(book, XLSX.utils.json_to_sheet(rows), 'ESG data');
+    XLSX.writeFile(book, `esg-data-${new Date().toISOString().slice(0, 10)}.xlsx`);
+  };
   const [isLoading, setIsLoading] = useState(true);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [editingMetric, setEditingMetric] = useState(null);
@@ -212,7 +223,7 @@ const DataHubPage = () => {
           </p>
         </div>
         <div className="flex gap-3">
-            <Button variant="outline" className="hidden sm:flex bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-blue-600 dark:hover:text-blue-400 rounded-xl font-semibold shadow-sm transition-colors">
+            <Button variant="outline" onClick={handleExport} disabled={!metrics.length} className="hidden sm:flex bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-blue-600 dark:hover:text-blue-400 rounded-xl font-semibold shadow-sm transition-colors">
                 <Download className="h-4 w-4 mr-2" /> {t('data_hub.buttons.export') || "Export CSV"}
             </Button>
             <Button className="bg-blue-600 hover:bg-blue-700 dark:bg-blue-600 dark:hover:bg-blue-500 text-white shadow-md shadow-blue-600/20 font-semibold rounded-xl h-11 px-5 transition-all" onClick={openAddDialog}>

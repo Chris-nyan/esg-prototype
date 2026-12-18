@@ -5,6 +5,7 @@ const surveyController = require('../controllers/surveyController');
 //  1. IMPORT THE SECURITY GUARD
 const { verifyToken } = require('../middleware/authMiddleware');
 const { ownSurveyParam, ownRecipientParam } = require('../middleware/ownership');
+const { chargeOnSuccess } = require('../services/credits');
 const { requireActiveSubscription } = require('../middleware/subscriptionMiddleware');
 
 // ==========================================
@@ -28,7 +29,7 @@ router.param('recipientId', ownRecipientParam);
 
 // --- Admin Routes ---
 router.post('/', surveyController.createSurveyFromTopics);
-router.post('/get-ai-suggestions', surveyController.getAiSuggestions);
+router.post('/get-ai-suggestions', chargeOnSuccess('aiRevision', 'AI revision: topic suggestions'), surveyController.getAiSuggestions);
 router.get('/results/latest', surveyController.getLatestSurveyResults);
 router.get('/', surveyController.getAllSurveys);
 

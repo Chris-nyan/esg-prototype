@@ -28,6 +28,7 @@ import {
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import NewReportDialog from '@/components/common/NewReportDialog';
+import { chargeForOutput } from '@/lib/credits';
 
 const AllReportsPage = () => {
   const t = useTranslate();
@@ -64,6 +65,7 @@ const AllReportsPage = () => {
   };
 
   const handleDownloadPDF = async (reportId, reportName) => {
+    if (!(await chargeForOutput({ refType: 'report', refId: reportId, format: 'pdf', t }))) return;
     try {
       setDownloadingId(reportId);
       const { data: fullReport } = await axios.get(`${import.meta.env.VITE_API_URL}/api/reports/${reportId}/full`);

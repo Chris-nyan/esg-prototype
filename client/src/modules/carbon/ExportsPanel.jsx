@@ -8,6 +8,8 @@ import { carbonApi, errMsg } from './api';
 import { field, labelCls } from './styles';
 import { useCarbonT } from './i18n';
 import InventoryReportPDF from './InventoryReportPDF';
+import { chargeForOutput } from '@/lib/credits';
+import { useTranslate } from '@/hooks/useTranslate';
 
 const save = (blob, name) => {
   const url = URL.createObjectURL(blob);
@@ -27,6 +29,7 @@ const loadAll = async (inv) => {
 // ISO 14064-1 style inventory report (PDF, EN/TH) and an auditor workbook (Excel).
 const ExportsPanel = ({ inventory }) => {
   const t = useCarbonT();
+  const tp = useTranslate(); // platform strings (credits prompts)
   const [lang, setLang] = useState('th');
   const [busy, setBusy] = useState(null);
   const [error, setError] = useState('');
@@ -38,12 +41,14 @@ const ExportsPanel = ({ inventory }) => {
   };
 
   const downloadPdf = () => run('pdf', async () => {
+    if (!(await chargeForOutput({ refType: 'carbon_inventory', refId: inventory.id, format: 'pdf', t: tp }))) return;
     const d = await loadAll(inventory);
     const blob = await pdf(<InventoryReportPDF lang={lang} companyName={d.companyName} inventory={inventory} summary={s} sites={d.sites} entities={d.entities} checks={d.checks} />).toBlob();
     save(blob, `GHG-inventory-${inventory.year}-${lang}.pdf`);
   });
 
   const downloadExcel = () => run('xlsx', async () => {
+    if (!(await chargeForOutput({ refType: 'carbon_inventory', refId: inventory.id, format: 'xlsx', t: tp }))) return;
     const d = await loadAll(inventory);
     const siteById = Object.fromEntries(d.sites.map((x) => [x.id, x]));
     const book = XLSX.utils.book_new();

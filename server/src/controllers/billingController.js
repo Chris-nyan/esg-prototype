@@ -1,6 +1,10 @@
 const { PrismaClient } = require('@prisma/client');
 const stripe = require('../config/stripe');
-const { PLANS, ACTIVE_STATUSES, TRIAL, getPlanByPriceId } = require('../config/plans');
+const { PLANS, ALL_PLANS, ACTIVE_STATUSES, getPlanByPriceId, planKeyFor } = require('../config/plans');
+const { COSTS } = require('../config/pricing');
+const credits = require('../services/credits');
+const CURRENCIES = ['thb', 'usd'];
+const pickCurrency = (c) => (CURRENCIES.includes(String(c || '').toLowerCase()) ? String(c).toLowerCase() : 'thb');
 const { hasAccess, trialInfo, isEnforced } = require('../utils/access');
 
 const prisma = new PrismaClient();
@@ -37,36 +41,12 @@ const getOrCreateCustomer = async(company, email) => {
 
 // GET /api/billing/plans  (public; for the pricing page) — amounts from Stripe, cached 10 min
 let plansCache = { at: 0, data: null };
-exports.getPublicPlans = async(req, res) => {
-    try {
-        if (!plansCache.data || Date.now() - plansCache.at > 10 * 60 * 1000) {
-            const plans = await Promise.all(Object.values(PLANS).map(async(p) => {
-                let price = null;
-                if (stripe && p.priceId) {
-                    try {
-                        price = await stripe.prices.retrieve(p.priceId);
-                    } catch (err) {
-                        console.warn('Plans: price lookup failed:', err.message);
-                    }
-                }
-                return {
-                    key: p.key,
-                    name: p.name,
-                    features: p.features,
-                    aiUsageLimit: p.aiUsageLimit,
-                    seats: p.seats,
-                    amount: price && price.unit_amount != null ? price.unit_amount / 100 : null,
-                    currency: price ? price.currency.toUpperCase() : null,
-                    interval: price && price.recurring ? price.recurring.interval : null,
-                };
-            }));
-            plansCache = { at: Date.now(), data: { plans, trialDays: TRIAL.days } };
-        }
-        res.json(plansCache.data);
-    } catch (error) {
-        console.error('Public plans error:', error);
-        res.status(500).json({ error: 'Failed to load plans.' });
-    }
+exports.getPublicPlans = (req, res) => {
+    res.json({
+        plans: Object.values(ALL_PLANS).map((p) => ({ key: p.key, name: p.name, monthly: p.monthly, credits: p.credits, creditsRecurring: p.creditsRecurring, limits: p.limits, features: p.features, purchasable: Boolean(p.priceId) })),
+        costs: COSTS,
+        currencies: CURRENCIES,
+    });
 };
 
 // GET /api/billing/status
@@ -87,6 +67,8 @@ exports.getBillingStatus = async(req, res) => {
                 logoUrl: true,
                 trialEndsAt: true,
                 signupSource: true,
+                compPlanKey: true,
+                compPlanUntil: true,
                 aiUsageCount: true,
                 aiUsageLimit: true,
             },
@@ -116,6 +98,10 @@ exports.getBillingStatus = async(req, res) => {
             enforced: isEnforced(company),
             billingConfigured: Boolean(stripe),
             canManage: req.user.role === 'COMPANY_ADMIN',
+            credits: await (async() => {
+                const st = await credits.ensureCredits(req.user.companyId);
+                return { planKey: st.planKey, planName: st.plan.name, balance: st.balance, allowance: st.plan.credits, recurring: st.plan.creditsRecurring, periodEnd: st.periodEnd, limits: st.plan.limits, complimentaryUntil: st.planKey === company.compPlanKey && !ACTIVE_STATUSES.includes(company.subscriptionStatus) ? company.compPlanUntil : null };
+            })(),
             plans: Object.values(PLANS).map(({ key, name, features, aiUsageLimit, priceId }) => ({
                 key,
                 name,
@@ -155,6 +141,7 @@ exports.createCheckoutSession = async(req, res) => {
             mode: 'subscription',
             customer: customerId,
             line_items: [{ price: plan.priceId, quantity: 1 }],
+            currency: pickCurrency(req.body.currency), // THB (PromptPay-friendly) or USD via the price's currency options
             client_reference_id: company.id,
             metadata: { companyId: company.id, planKey: plan.key },
             subscription_data: { metadata: { companyId: company.id, planKey: plan.key } },
@@ -205,13 +192,14 @@ const invoiceSubscriptionId = (invoice) => {
 // Create an invoice-billed subscription and finalize + email its first invoice right away
 // (Stripe otherwise leaves it as a draft for ~1 hour). The hosted invoice page offers card and
 // PromptPay. selfServe=true keeps the company "incomplete" until that first invoice is paid.
-const createSendInvoiceSubscription = async({ company, plan, email, daysUntilDue, selfServe }) => {
+const createSendInvoiceSubscription = async({ company, plan, email, daysUntilDue, selfServe, currency }) => {
     const customerId = await getOrCreateCustomer(company, email);
     await stripe.customers.update(customerId, { email });
 
     const subscription = await stripe.subscriptions.create({
         customer: customerId,
         items: [{ price: plan.priceId }],
+        currency: pickCurrency(currency),
         collection_method: 'send_invoice',
         days_until_due: daysUntilDue,
         metadata: { companyId: company.id, planKey: plan.key, selfServe: selfServe ? 'true' : 'false' },
@@ -256,7 +244,7 @@ exports.createInvoiceCheckout = async(req, res) => {
             }
         }
 
-        const { invoice } = await createSendInvoiceSubscription({ company, plan, email: req.user.email, daysUntilDue: 7, selfServe: true });
+        const { invoice } = await createSendInvoiceSubscription({ company, plan, email: req.user.email, daysUntilDue: 7, selfServe: true, currency: req.body.currency });
         if (!invoice.hosted_invoice_url) return res.status(500).json({ error: 'Invoice was created but has no payment page yet.' });
 
         res.json({ url: invoice.hosted_invoice_url });
@@ -308,7 +296,7 @@ exports.createInvoicedSubscription = async(req, res) => {
             return res.status(409).json({ error: 'This company already has an active subscription.' });
         }
 
-        const { subscription } = await createSendInvoiceSubscription({ company, plan, email: billingEmail, daysUntilDue, selfServe: false });
+        const { subscription } = await createSendInvoiceSubscription({ company, plan, email: billingEmail, daysUntilDue, selfServe: false, currency: req.body.currency });
 
         res.status(201).json({ subscriptionId: subscription.id, status: subscription.status });
     } catch (error) {
@@ -355,12 +343,16 @@ const syncSubscription = async(subscription) => {
         currentPeriodEnd: periodEnd ? new Date(periodEnd * 1000) : null,
         cancelAtPeriodEnd: Boolean(subscription.cancel_at_period_end),
     };
-    if (plan) {
-        data.plan = plan.name;
-        data.aiUsageLimit = plan.aiUsageLimit;
-    }
+    if (plan) data.plan = plan.name;
 
-    await prisma.company.update({ where: { id: company.id }, data });
+    const beforeKey = planKeyFor(company);
+    const updated = await prisma.company.update({ where: { id: company.id }, data });
+    const afterKey = planKeyFor(updated);
+    // Mid-period upgrade (e.g. Standard -> Pro): top up by the allowance difference now.
+    if (beforeKey !== afterKey && ACTIVE_STATUSES.includes(status) && ALL_PLANS[beforeKey].creditsRecurring && company.creditPeriodEnd && new Date(company.creditPeriodEnd) > new Date()) {
+        await credits.topUpForUpgrade(company.id, beforeKey, afterKey);
+    }
+    return updated;
 };
 
 // POST /api/billing/webhook  (raw body — mounted before express.json() in server.js)
@@ -408,7 +400,15 @@ exports.handleWebhook = async(req, res) => {
                 const invoice = event.data.object;
                 // Paid invoice can activate a self-serve invoice subscription.
                 const paidSubId = invoiceSubscriptionId(invoice);
-                if (paidSubId) await syncSubscription(await stripe.subscriptions.retrieve(paidSubId));
+                if (paidSubId) {
+                    const sub = await stripe.subscriptions.retrieve(paidSubId);
+                    const company = await syncSubscription(sub);
+                    // Each paid period starts a fresh credit allowance (unused credits expire).
+                    if (company && ['subscription_create', 'subscription_cycle'].includes(invoice.billing_reason)) {
+                        const key = planKeyFor(company);
+                        if (ALL_PLANS[key].creditsRecurring) await credits.grantAllowance(company.id, key, company.currentPeriodEnd || null);
+                    }
+                }
                 // New billing period: reset the AI counter.
                 if (invoice.billing_reason === 'subscription_cycle') {
                     const customerId = typeof invoice.customer === 'string' ? invoice.customer : invoice.customer.id;

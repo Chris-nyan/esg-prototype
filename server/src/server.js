@@ -1,5 +1,4 @@
 require('dotenv').config();
-console.log("Gemini key:", process.env.GEMINI_API_KEY);
 const express = require('express');
 const cors = require('cors');
 const materialityRoutes = require('./api/materialityRoutes');
@@ -49,6 +48,7 @@ app.use('/api/admin', adminRoutes);
 app.use('/api/billing', billingRoutes);
 app.use('/api/company', companyRoutes);
 app.use('/api/invitations', invitationRoutes);
+app.use('/api/credits', require('./api/creditRoutes'));
 app.use('/api/internal', internalRoutes);
 app.use('/api/carbon', require('./modules/carbon')); // carbon footprint module (self-contained)
 

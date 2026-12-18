@@ -14,6 +14,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "
 import { Download, PlusCircle, Eye, Search, MessageSquare, Trash2, Info, Pencil, BarChart3, Users, CheckCircle2, FileText, ArrowRight } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useTranslate } from "@/hooks/useTranslate";
+import { chargeForOutput } from '@/lib/credits';
 
 // --- Premium Chart Customizations (Light & Dark Mode Support) ---
 const CustomYAxisTick = ({ x, y, payload }) => {
@@ -156,7 +157,8 @@ const SurveyDashboardPage = () => {
     setFilters(prev => ({ ...prev, [filterName]: !prev[filterName] }));
   };
   
-  const handleDownloadExcel = () => {
+  const handleDownloadExcel = async () => {
+    if (surveyDetails?.id && !(await chargeForOutput({ refType: 'survey', refId: surveyDetails.id, format: 'xlsx', t }))) return;
     const dataToExport = stakeholders.map(s => ({
         Name: s.name || 'N/A',
         Email: s.email,

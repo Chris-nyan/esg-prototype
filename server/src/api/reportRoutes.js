@@ -6,6 +6,7 @@ const reportController = require("../controllers/reportController");
 //  1. IMPORT THE SECURITY GUARD
 const { verifyToken } = require('../middleware/authMiddleware');
 const { ownReportParam } = require('../middleware/ownership');
+const { chargeOnSuccess } = require('../services/credits');
 const { requireActiveSubscription } = require('../middleware/subscriptionMiddleware');
 
 // ==========================================
@@ -46,6 +47,6 @@ router.post("/:id/submit-validation", reportController.submitReportValidation);
 router.post("/:id/request-data", reportController.requestDataFromStakeholder);
 router.post("/:id/evidence", reportController.addEvidence);
 router.post("/:id/omissions", reportController.saveOmission);
-router.post("/:id/generate-ai", reportController.generateAiAnswers);
+router.post("/:id/generate-ai", chargeOnSuccess("aiRevision", "AI revision: report drafting"), reportController.generateAiAnswers);
 
 module.exports = router;
