@@ -42,7 +42,7 @@ const COSTS = {
 };
 
 // Companies that existed before credits launched: complimentary plan for N days.
-const LAUNCH_COMPLIMENTARY = { plan: 'standard', days: 90 };
+const LAUNCH_COMPLIMENTARY = { plan: 'pro', days: 90 }; // applied by migrations 20261218090000_credits + 20261218120000_launch_pro
 
 // Old Stripe prices still on existing subscriptions -> plan key ("price_x:standard,price_y:pro").
 const legacyPriceMap = () => Object.fromEntries((process.env.STRIPE_LEGACY_PRICE_MAP || '')

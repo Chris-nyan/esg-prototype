@@ -7,7 +7,7 @@
 //  - Free: 1,000 credits once per organization.
 const { PrismaClient } = require('@prisma/client');
 const { PLANS, COSTS, outputCost } = require('../config/pricing');
-const { planKeyFor } = require('../config/plans');
+const { planKeyFor, onComplimentary } = require('../config/plans');
 const { userOwnsReport, userOwnsSurvey } = require('../middleware/ownership');
 
 const prisma = new PrismaClient();
@@ -37,8 +37,9 @@ const ensureCredits = async(companyId) => {
     if (plan.creditsRecurring && expired) {
         // Paid: use the subscription period end if known; complimentary: one month (capped at the offer end).
         let end = company.currentPeriodEnd && new Date(company.currentPeriodEnd) > now ? new Date(company.currentPeriodEnd) : addMonths(now, 1);
-        if (planKey === company.compPlanKey && company.compPlanUntil && end > new Date(company.compPlanUntil)) end = new Date(company.compPlanUntil);
-        await grantAllowance(companyId, planKey, end, planKey === company.compPlanKey && company.subscriptionStatus !== 'active' ? `${plan.name} allowance (complimentary)` : undefined);
+        const comp = onComplimentary(company, now);
+        if (comp && end > new Date(company.compPlanUntil)) end = new Date(company.compPlanUntil);
+        await grantAllowance(companyId, planKey, end, comp ? `${plan.name} allowance (complimentary)` : undefined);
     } else if (!plan.creditsRecurring) {
         if (company.creditPeriodEnd && expired && company.creditBalance > 0) {
             // Left a paid/complimentary plan: those credits end with their period.

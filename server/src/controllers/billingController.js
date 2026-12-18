@@ -1,6 +1,6 @@
 const { PrismaClient } = require('@prisma/client');
 const stripe = require('../config/stripe');
-const { PLANS, ALL_PLANS, ACTIVE_STATUSES, getPlanByPriceId, planKeyFor } = require('../config/plans');
+const { PLANS, ALL_PLANS, ACTIVE_STATUSES, getPlanByPriceId, planKeyFor, onComplimentary } = require('../config/plans');
 const { COSTS } = require('../config/pricing');
 const credits = require('../services/credits');
 const CURRENCIES = ['thb', 'usd'];
@@ -100,7 +100,7 @@ exports.getBillingStatus = async(req, res) => {
             canManage: req.user.role === 'COMPANY_ADMIN',
             credits: await (async() => {
                 const st = await credits.ensureCredits(req.user.companyId);
-                return { planKey: st.planKey, planName: st.plan.name, balance: st.balance, allowance: st.plan.credits, recurring: st.plan.creditsRecurring, periodEnd: st.periodEnd, limits: st.plan.limits, complimentaryUntil: st.planKey === company.compPlanKey && !ACTIVE_STATUSES.includes(company.subscriptionStatus) ? company.compPlanUntil : null };
+                return { planKey: st.planKey, planName: st.plan.name, balance: st.balance, allowance: st.plan.credits, recurring: st.plan.creditsRecurring, periodEnd: st.periodEnd, limits: st.plan.limits, complimentaryUntil: onComplimentary(company) ? company.compPlanUntil : null };
             })(),
             plans: Object.values(PLANS).map(({ key, name, features, aiUsageLimit, priceId }) => ({
                 key,
