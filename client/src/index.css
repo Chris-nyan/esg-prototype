@@ -9,3 +9,29 @@
   .auth-blades.b3 { animation-duration: 11s; }
 }
 @keyframes auth-spin { to { transform: rotate(360deg); } }
+
+/* Colour tokens for the UI primitives (see tailwind.config.js). Space-separated RGB channels. */
+:root {
+  --background: 255 255 255;
+  --foreground: 15 23 42;
+  --popover: 255 255 255;
+  --popover-foreground: 15 23 42;
+  --accent: 241 245 249;
+  --accent-foreground: 15 23 42;
+  --muted: 241 245 249;
+  --muted-foreground: 100 116 139;
+  --input: 226 232 240;
+  --ring: 47 122 69;
+}
+.dark {
+  --background: 2 6 23;
+  --foreground: 226 232 240;
+  --popover: 15 23 42;
+  --popover-foreground: 226 232 240;
+  --accent: 30 41 59;
+  --accent-foreground: 241 245 249;
+  --muted: 30 41 59;
+  --muted-foreground: 148 163 184;
+  --input: 51 65 85;
+  --ring: 124 196 137;
+}

@@ -48,7 +48,7 @@ const AuthLayout = ({ children }) => {
           </div>
           {children}
           <p className="mt-8 pt-5 border-t border-[#d5e0da] dark:border-[#26392f] text-sm text-[#55665e] dark:text-[#9db3a8]">
-            {t('auth.help')} <a className="font-semibold text-[#2f7a45] dark:text-[#7cc489] hover:underline" href="mailto:esg@recyglo.com">esg@recyglo.com</a>
+            {t('auth.help')} <a className="font-semibold text-[#2f7a45] dark:text-[#7cc489] hover:underline" href="mailto:contact@recyglo.com">contact@recyglo.com</a>
           </p>
         </div>
       </main>

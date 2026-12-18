@@ -7,6 +7,18 @@ export default {
   ],
   theme: {
   	extend: {
+  		// Colour tokens used by the shadcn/Radix primitives in src/components/ui (select, dropdown,
+  		// popover, command, dialog). Values live in src/index.css (light + .dark). Primary/secondary/
+  		// destructive/card are intentionally not defined: pages style those explicitly.
+  		colors: {
+  			background: 'rgb(var(--background) / <alpha-value>)',
+  			foreground: 'rgb(var(--foreground) / <alpha-value>)',
+  			popover: { DEFAULT: 'rgb(var(--popover) / <alpha-value>)', foreground: 'rgb(var(--popover-foreground) / <alpha-value>)' },
+  			accent: { DEFAULT: 'rgb(var(--accent) / <alpha-value>)', foreground: 'rgb(var(--accent-foreground) / <alpha-value>)' },
+  			muted: { DEFAULT: 'rgb(var(--muted) / <alpha-value>)', foreground: 'rgb(var(--muted-foreground) / <alpha-value>)' },
+  			input: 'rgb(var(--input) / <alpha-value>)',
+  			ring: 'rgb(var(--ring) / <alpha-value>)',
+  		},
   		keyframes: {
   			'accordion-down': {
   				from: {
