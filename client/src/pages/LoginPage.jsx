@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import axios from 'axios';
-import { ArrowRight } from 'lucide-react';
 import AuthLayout, { AuthTitle, Field, PrimaryButton, Notice } from '@/components/auth/AuthLayout';
 import { inputClass, authLink } from '@/components/auth/authStyles';
 import { useTranslate } from '@/hooks/useTranslate';
@@ -56,17 +55,16 @@ const LoginPage = () => {
         <Field id="email" label={t('auth.email')}>
           <input id="email" type="email" autoComplete="email" placeholder="you@company.com" className={inputClass} value={email} onChange={(e) => setEmail(e.target.value)} />
         </Field>
-        <Field id="password" label={t('auth.password')}>
+        <Field id="password" label={t('auth.password')}
+          aside={<Link to="/forgot-password" state={{ email }} className="text-sm font-medium text-[#2f7a45] dark:text-[#7cc489] hover:underline">{t('auth.forgot')}</Link>}>
           <div className="relative">
             <input id="password" type={showPw ? 'text' : 'password'} autoComplete="current-password" className={`${inputClass} pr-16`} value={password} onChange={(e) => setPassword(e.target.value)} />
-            <button type="button" onClick={() => setShowPw((v) => !v)} className="absolute right-1.5 bottom-1.5 h-[38px] px-3 rounded-[9px] text-sm font-semibold text-[#55665e] dark:text-[#9db3a8] hover:bg-black/5 dark:hover:bg-white/5">
+            <button type="button" onClick={() => setShowPw((v) => !v)} className="absolute right-1 top-1 h-9 px-3 rounded-md text-sm font-medium text-[#55665e] dark:text-[#9db3a8] hover:bg-black/5 dark:hover:bg-white/5">
               {showPw ? t('auth.hide') : t('auth.show')}
             </button>
           </div>
         </Field>
-        <div className="flex justify-end -mt-1 mb-6 text-sm">
-          <Link to="/forgot-password" state={{ email }} className={authLink}>{t('auth.forgot')}</Link>
-        </div>
+        <div className="h-2" />
         <PrimaryButton type="submit" disabled={busy}>{busy ? t('auth.signing_in') : t('auth.signin')}</PrimaryButton>
         {error && <Notice tone="err">{error}</Notice>}
         {unverified && (
@@ -77,19 +75,10 @@ const LoginPage = () => {
           </Notice>
         )}
       </form>
-      <p className="mt-6 text-sm text-[#55665e] dark:text-[#9db3a8]">
-        {t('auth.no_account')} <Link to="/signup" className={authLink}>{t('auth.start_trial')}</Link>
-      </p>
-      <Link
-        to="/pricing"
-        className="mt-4 flex items-center justify-between gap-3 rounded-xl border border-[#d5e0da] dark:border-[#26392f] px-4 py-3.5 hover:border-[#5EA36A] hover:bg-[#5EA36A]/5 transition-colors"
-      >
-        <span>
-          <span className="block text-sm font-bold">{t('auth.view_plans')}</span>
-          <span className="block text-xs text-[#55665e] dark:text-[#9db3a8]">{t('auth.view_plans_sub')}</span>
-        </span>
-        <ArrowRight className="h-5 w-5 flex-none text-[#2f7a45] dark:text-[#7cc489]" />
-      </Link>
+      <div className="mt-8 pt-6 border-t border-[#e3ebe6] dark:border-[#26392f] space-y-2 text-sm text-[#55665e] dark:text-[#9db3a8]">
+        <p>{t('auth.no_account')} <Link to="/signup" className={authLink}>{t('auth.start_trial')}</Link></p>
+        <p><Link to="/pricing" className={authLink}>{t('auth.view_plans')}</Link></p>
+      </div>
     </AuthLayout>
   );
 };

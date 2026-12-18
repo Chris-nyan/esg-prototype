@@ -864,6 +864,14 @@
     },
 
     "auth": {
+        "panel_kicker": "RecyGlo ESG Intel Platform",
+        "panel_title": "ESG reporting, from raw data to published disclosure.",
+        "std_title": "Frameworks and methods",
+        "std_gri_d": "Universal and topic disclosures",
+        "std_sasb_d": "Industry-specific disclosures",
+        "std_iso_d": "Organisational greenhouse gas inventory",
+        "std_ipcc_d": "Emission factors, including the Thai grid",
+        "rights": "© {year} RecyGlo. All rights reserved.",
         "hero": "Sustainability reporting, made simple.",
         "lead": "Collect ESG data, engage stakeholders and publish credible reports in one place.",
         "p1": "GRI and SASB reports, from disclosure selection to PDF",

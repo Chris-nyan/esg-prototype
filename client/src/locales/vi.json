@@ -842,6 +842,14 @@
     },
 
     "auth": {
+        "panel_kicker": "RecyGlo ESG Intel Platform",
+        "panel_title": "Báo cáo ESG, từ dữ liệu thô đến công bố thông tin.",
+        "std_title": "Khung báo cáo và phương pháp",
+        "std_gri_d": "Công bố chung và theo chủ đề",
+        "std_sasb_d": "Công bố theo ngành",
+        "std_iso_d": "Kiểm kê khí nhà kính cấp tổ chức",
+        "std_ipcc_d": "Hệ số phát thải, gồm lưới điện Thái Lan",
+        "rights": "© {year} RecyGlo. Bảo lưu mọi quyền.",
         "hero": "Báo cáo bền vững, thật đơn giản.",
         "lead": "Thu thập dữ liệu ESG, kết nối các bên liên quan và xuất bản báo cáo đáng tin cậy tại một nơi.",
         "p1": "Báo cáo GRI và SASB, từ chọn chỉ tiêu đến PDF",

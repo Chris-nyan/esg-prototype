@@ -1,72 +1,82 @@
-import React, { useRef } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
-import AuthScene from './AuthScene';
 import BrandLogo from '@/components/common/BrandLogo';
 import LanguageSelect from '@/components/common/LanguageSelect';
 import { useTranslate } from '@/hooks/useTranslate';
 
-const Check = () => (
-  <svg viewBox="0 0 24 24" className="h-[22px] w-[22px] flex-none mt-px" fill="none" stroke="#9fd7a8" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <circle cx="12" cy="12" r="9" /><path d="m8 12.5 2.6 2.5L16 9.5" />
-  </svg>
-);
+const STANDARDS = [
+  ['GRI Standards', 'auth.std_gri_d'],
+  ['SASB Standards', 'auth.std_sasb_d'],
+  ['ISO 14064-1', 'auth.std_iso_d'],
+  ['IPCC 2006 · TGO', 'auth.std_ipcc_d'],
+];
 
-// Shared shell for login, signup, password reset, email verification and invitations:
-// brand landscape panel on the left (a slim band on phones) and the form on the right.
+// Shared shell for login, signup, password reset, email verification and invitations.
+// Form on the left; on large screens a quiet brand panel on the right listing the
+// frameworks the platform reports against.
 const AuthLayout = ({ children }) => {
   const t = useTranslate();
-  const heroRef = useRef(null);
+  const year = new Date().getFullYear();
 
   return (
-    <div className="auth-shell min-h-screen grid lg:grid-cols-[55fr_45fr] bg-white dark:bg-[#0e1a15] text-[#13261e] dark:text-[#e8f1ec]">
-      <section className="relative overflow-hidden bg-[#1F4335] text-white flex flex-col justify-between px-[max(4vw,20px)] py-5 lg:py-10 min-h-[200px] lg:min-h-screen" aria-label="RecyGlo ESG Platform">
-        <AuthScene avoidRef={heroRef} />
-        <div className="relative z-10">
-          <Link to="/login"><BrandLogo variant="horizontal" onDark className="h-9 lg:h-10 w-auto" /></Link>
-          <div ref={heroRef} className="hidden lg:block mt-[clamp(64px,14vh,160px)]">
-            <h1 className="mb-3.5 max-w-[13em] text-[clamp(32px,3.6vw,48px)] font-extrabold leading-[1.08] tracking-[-0.02em]">{t('auth.hero')}</h1>
-            <p className="max-w-[30em] text-[17px] text-[#d9eadf]">{t('auth.lead')}</p>
-            <ul className="mt-7 grid max-w-[30em] gap-3">
-              {['p1', 'p2', 'p3'].map((k) => (
-                <li key={k} className="flex gap-3 text-[15px] text-[#eef6f0]"><Check />{t(`auth.${k}`)}</li>
-              ))}
-            </ul>
-          </div>
+    <div className="auth-shell min-h-screen grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] bg-white dark:bg-[#0e1a15] text-[#13261e] dark:text-[#e8f1ec]">
+      <main className="flex min-h-screen flex-col px-[max(4vw,16px)] py-6">
+        <div className="flex items-center justify-between gap-3">
+          <Link to="/login" aria-label="RecyGlo"><BrandLogo variant="horizontal" className="h-8 w-auto" /></Link>
+          <LanguageSelect className="w-[150px] h-9" />
         </div>
-        <div className="relative z-10 hidden lg:flex flex-wrap gap-2">
-          {['b1', 'b2', 'b3'].map((k) => (
-            <span key={k} className="rounded-full bg-[#DCEFD9] px-3 py-1 text-[13px] font-semibold text-[#1F4335]">{t(`auth.${k}`)}</span>
-          ))}
-        </div>
-      </section>
 
-      <main className="flex flex-col px-[max(5vw,16px)] py-7 lg:py-10 lg:justify-center">
-        <div className="w-full max-w-[400px] mx-auto">
-          <div className="flex items-center justify-between gap-3 mb-7 lg:mb-12">
-            <span className="hidden lg:block"><BrandLogo variant="horizontal" className="h-[34px] w-auto" /></span>
-            <LanguageSelect className="ml-auto" />
-          </div>
-          {children}
-          <p className="mt-8 pt-5 border-t border-[#d5e0da] dark:border-[#26392f] text-sm text-[#55665e] dark:text-[#9db3a8]">
-            {t('auth.help')} <a className="font-semibold text-[#2f7a45] dark:text-[#7cc489] hover:underline" href="mailto:contact@recyglo.com">contact@recyglo.com</a>
-          </p>
+        <div className="flex flex-1 items-center py-10">
+          <div className="w-full max-w-[380px] mx-auto">{children}</div>
         </div>
+
+        <footer className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 text-[13px] text-[#55665e] dark:text-[#9db3a8]">
+          <span>{t('auth.rights').replace('{year}', year)}</span>
+          <span>{t('auth.help')} <a className="font-medium text-[#13261e] dark:text-[#e8f1ec] hover:underline" href="mailto:contact@recyglo.com">contact@recyglo.com</a></span>
+        </footer>
       </main>
+
+      <aside className="hidden lg:flex flex-col justify-between bg-[#173528] text-[#e8f1ec] px-[max(4vw,40px)] py-12" aria-label={t('auth.panel_kicker')}>
+        <p className="text-[13px] font-medium uppercase tracking-[0.12em] text-[#9db8a9]">{t('auth.panel_kicker')}</p>
+
+        <div className="max-w-[520px]">
+          <h1 className="text-[34px] xl:text-[38px] font-semibold leading-[1.18] tracking-[-0.01em] text-white">{t('auth.panel_title')}</h1>
+          <p className="mt-4 text-[16px] leading-relaxed text-[#b9cfc2]">{t('auth.lead')}</p>
+
+          <div className="mt-12">
+            <p className="text-[13px] font-medium text-[#9db8a9]">{t('auth.std_title')}</p>
+            <dl className="mt-3 border-t border-white/15">
+              {STANDARDS.map(([name, desc]) => (
+                <div key={name} className="grid grid-cols-[minmax(0,10rem)_minmax(0,1fr)] gap-4 border-b border-white/15 py-3.5 text-[15px]">
+                  <dt className="font-semibold text-white">{name}</dt>
+                  <dd className="text-[#b9cfc2]">{t(desc)}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </div>
+
+        <p className="text-[13px] text-[#9db8a9]">English · ไทย · Tiếng Việt · 한국어 · မြန်မာ · Bahasa Melayu</p>
+      </aside>
     </div>
   );
 };
 
 // Small shared pieces so every auth form looks the same.
 export const AuthTitle = ({ title, sub }) => (
-  <div className="mb-7">
-    <h2 className="text-[32px] font-extrabold leading-[1.1] tracking-[-0.02em] mb-2">{title}</h2>
-    {sub && <p className="text-[#55665e] dark:text-[#9db3a8]">{sub}</p>}
+  <div className="mb-8">
+    <h2 className="text-[28px] font-semibold leading-tight tracking-[-0.01em] mb-2">{title}</h2>
+    {sub && <p className="text-[15px] text-[#55665e] dark:text-[#9db3a8]">{sub}</p>}
   </div>
 );
 
-export const Field = ({ id, label, children, hint }) => (
-  <div className="mb-[18px]">
-    <label htmlFor={id} className="block text-sm font-semibold mb-1.5">{label}</label>
+// `aside` sits at the right of the label row (e.g. "Forgot password?").
+export const Field = ({ id, label, children, hint, aside }) => (
+  <div className="mb-5">
+    <div className="flex items-baseline justify-between gap-3 mb-1.5">
+      <label htmlFor={id} className="block text-sm font-medium">{label}</label>
+      {aside}
+    </div>
     {children}
     {hint && <p className="mt-1.5 text-xs text-[#55665e] dark:text-[#9db3a8]">{hint}</p>}
   </div>
@@ -75,7 +85,7 @@ export const Field = ({ id, label, children, hint }) => (
 export const PrimaryButton = ({ children, ...props }) => (
   <button
     {...props}
-    className="w-full min-h-[52px] rounded-xl bg-[#1F4335] dark:bg-[#5EA36A] text-white dark:text-[#08130e] text-base font-bold transition hover:brightness-110 active:translate-y-px disabled:opacity-70 disabled:cursor-progress focus:outline-none focus-visible:ring-[3px] focus-visible:ring-[#2f7a45]/40"
+    className="w-full h-11 rounded-lg bg-[#1F4335] dark:bg-[#5EA36A] text-white dark:text-[#08130e] text-[15px] font-semibold transition-colors hover:bg-[#2a5845] dark:hover:bg-[#6fb57b] disabled:opacity-70 disabled:cursor-progress focus:outline-none focus-visible:ring-[3px] focus-visible:ring-[#2f7a45]/40"
   >
     {children}
   </button>
@@ -83,8 +93,8 @@ export const PrimaryButton = ({ children, ...props }) => (
 
 export const Notice = ({ tone = 'ok', children }) => (
   <div role={tone === 'err' ? 'alert' : 'status'} className={tone === 'err'
-    ? 'mt-4 rounded-[10px] px-3 py-2.5 text-sm text-[#b42318] dark:text-[#ff8a80] bg-[#b42318]/10'
-    : 'mt-4 rounded-[10px] px-3 py-2.5 text-sm bg-[#5EA36A]/15'}
+    ? 'mt-4 rounded-lg border border-[#b42318]/25 px-3 py-2.5 text-sm text-[#b42318] dark:text-[#ff8a80] bg-[#b42318]/5'
+    : 'mt-4 rounded-lg border border-[#5EA36A]/30 px-3 py-2.5 text-sm bg-[#5EA36A]/10'}
   >
     {children}
   </div>
