@@ -95,7 +95,9 @@ RecyGlo staff manage customer companies in an admin portal.
 **Before taking real payments**
 - [ ] Switch Stripe to live mode: live keys, live products and prices, a live webhook endpoint and signing secret, and turn on PromptPay in live mode.
 - [ ] Rotate secrets that were exposed in the past (the Gemini API key was printed in server logs, and an old `.env` upload is still in the Cloud Run source bucket). Delete old source uploads.
-- [ ] Remove `server/gcp-key.json` from the deployed source and use the Cloud Run service account instead.
+- [x] Storage key leaked on GitHub (18 Dec 2026): Google disabled it, it was then deleted, and uploads now run without key files (Cloud Run identity).
+- [ ] Decide on the older key `34bb9788…` of `vision-api@esg-p1` (created Aug 2025, still active, not in this repo). Disable or delete it if nothing else uses it.
+- [ ] Optional: make this GitHub repository private (the deleted key is still visible in old commits, but it no longer works).
 
 **Hardening**
 - [ ] **Build paid outputs on the server.** Today the server charges for the output and then the browser builds the file, so a technical user could get around the charge.

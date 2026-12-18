@@ -35,7 +35,7 @@ Root `package.json` is a stray dependency list (Prisma 6). The real apps are `cl
 
 ## Running and deploying
 
-- Server: `cd server && npm install && npx prisma generate && npm start`. Needs `server/.env` with `DATABASE_URL`, `JWT_SECRET`, `GEMINI_API_KEY`, `EMAIL_HOST/PORT/USER/PASS/FROM`, `CLIENT_URL` (used to build emailed links). It also needs `gcp-key.json` in the cwd for signed upload URLs.
+- Server: `cd server && npm install && npx prisma generate && npm start`. Needs `server/.env` with `DATABASE_URL`, `JWT_SECRET`, `GEMINI_API_KEY`, `EMAIL_HOST/PORT/USER/PASS/FROM`, `CLIENT_URL` (used to build emailed links). Uploads use Application Default Credentials (no key file). Locally, uploads need `gcloud auth application-default login --impersonate-service-account=216170276797-compute@developer.gserviceaccount.com` (requires Token Creator on that account).
 - DB: `npx prisma migrate dev` / `migrate deploy`; `node prisma/seed.js` creates `admin@recyglo.com` (SUPER_ADMIN), company "EcoCorp LLC", a client user, password `password123`.
 - Client: `cd client && npm install && npm run dev` (Vite, ngrok hosts allowed). `.env.development` points at `http://localhost:8080`.
 - Prod: see **Deployment** below.
@@ -48,7 +48,7 @@ Root `package.json` is a stray dependency list (Prisma 6). The real apps are `cl
 | Frontend | Firebase Hosting, project **`recyglo-esg-platform`** -> https://recyglo-esg-platform.web.app |
 | Backend | Cloud Run service **`recyglo-backend`**, project **`recyglo-website`** (project number 216170276797), region **asia-southeast1** -> https://recyglo-backend-216170276797.asia-southeast1.run.app. A second, unconfigured `recyglo-backend` in us-central1 is probably unused. |
 | Database | **Neon** Postgres (not GCP): db `neondb`, host `ep-raspy-wildflower-a18ahuvl-pooler.ap-southeast-1.aws.neon.tech` (pooled, used at runtime). |
-| File uploads | GCS bucket `esg-report-uploads-2026`, using `server/gcp-key.json`, which is still uploaded with the source (`cors.json` only allows localhost:5173). |
+| File uploads | GCS bucket `esg-report-uploads-2026` (project esg-p1). **No key files**: the backend uses its Cloud Run identity (`216170276797-compute@developer.gserviceaccount.com`: Storage Object Admin on this bucket + Token Creator on itself) via `server/src/utils/gcs.js`; signed upload URLs are signed through the IAM Credentials API. The old `server/gcp-key.json` key (vision-api@esg-p1, f8fcaa92…) leaked on GitHub and was deleted on 2026-12-18; a local copy is kept but gitignored/gcloudignored and no longer works. `cors.json` only allows localhost. |
 | Payments | Stripe account in Thailand, **test mode**; webhook endpoint `we_1UkagwCF8sNPS4wDjAumUrP8` -> `/api/billing/webhook` |
 
 - **Secrets live in the Cloud Run service's environment variables**: `JWT_SECRET, DATABASE_URL, EMAIL_*, CLIENT_URL (= Firebase URL), GEMINI_API_KEY, STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, STRIPE_PRICE_*, BILLING_ENFORCED`. `server/.gcloudignore` keeps `.env` out of uploads. Before 2026-12 the secrets were baked into the image via an uploaded `.env`; the old upload is still in `gs://run-sources-recyglo-website-asia-southeast1`.
