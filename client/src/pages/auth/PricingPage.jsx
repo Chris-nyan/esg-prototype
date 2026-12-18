@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import axios from 'axios';
-import { Check, Loader2, QrCode, CreditCard, Sprout, TrendingUp, Building2, Users, MapPin, FileText, FileSpreadsheet, Sparkles, ArrowRight } from 'lucide-react';
+import { Check, Loader2, QrCode, CreditCard, Building2, Users, MapPin, FileText, FileSpreadsheet, Sparkles, ArrowRight } from 'lucide-react';
 import BrandLogo from '@/components/common/BrandLogo';
 import LanguageSelect from '@/components/common/LanguageSelect';
 import { authLink } from '@/components/auth/authStyles';
@@ -13,9 +13,9 @@ const n = (x) => Number(x || 0).toLocaleString('en-US');
 const fill = (s, v) => String(s).replace(/\{(\w+)\}/g, (m, k) => (v[k] !== undefined ? String(v[k]) : m));
 
 const LOOK = {
-  free: { icon: Sprout, dark: false },
-  standard: { icon: TrendingUp, dark: false, badge: 'pricing.popular' },
-  pro: { icon: Building2, dark: true, badge: 'pricing.best_value' },
+  free: { dark: false },
+  standard: { dark: false, badge: 'pricing.popular' },
+  pro: { dark: true, badge: 'pricing.best_value' },
 };
 
 // Public pricing page: plans, prices and credit costs come from /api/billing/plans.
@@ -50,9 +50,7 @@ const PricingPage = () => {
         <div aria-hidden className="pointer-events-none absolute -bottom-48 -right-24 h-[30rem] w-[30rem] rounded-full bg-[#9fd8a8]/20 blur-3xl" />
         <div aria-hidden className="pointer-events-none absolute inset-0 opacity-[0.07] bg-[radial-gradient(circle_at_1px_1px,white_1px,transparent_0)] [background-size:22px_22px]" />
         <div className="relative max-w-4xl mx-auto text-center">
-          <span className="inline-flex items-center gap-2 rounded-full bg-white/10 ring-1 ring-white/20 px-3.5 py-1.5 text-sm font-semibold text-[#cfe9d5]">
-            <Sparkles className="h-4 w-4" />{t('pricing.eyebrow')}
-          </span>
+          <span className="inline-block rounded-full bg-white/10 ring-1 ring-white/20 px-3.5 py-1.5 text-sm font-semibold text-[#cfe9d5]">{t('pricing.eyebrow')}</span>
           <h1 className="mt-5 text-[clamp(34px,5vw,58px)] font-extrabold leading-[1.12] tracking-[-0.025em]">{t('pricing.title')}</h1>
           <p className="mt-4 text-lg text-[#d9eadf] max-w-[34em] mx-auto">{t('pricing.sub')}</p>
           <ul className="mt-6 flex flex-wrap justify-center gap-2">
@@ -80,7 +78,6 @@ const PricingPage = () => {
             <div className="grid gap-6 md:grid-cols-3 md:items-stretch">
               {data.plans.map((p) => {
                 const look = LOOK[p.key] || LOOK.free;
-                const Icon = look.icon;
                 const dark = look.dark;
                 const price = p.monthly[currency];
                 const sub = dark ? 'text-[#b9d3c3]' : 'text-[#55665e] dark:text-[#9db3a8]';
@@ -92,10 +89,7 @@ const PricingPage = () => {
                     {look.badge && (
                       <span className={`absolute -top-3.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full px-4 py-1.5 text-xs font-extrabold uppercase tracking-wide shadow ${dark ? 'bg-[#d7f36b] text-[#13261e]' : 'bg-[#5EA36A] text-white'}`}>{t(look.badge)}</span>
                     )}
-                    <div className="flex items-center gap-3">
-                      <span className={`grid h-11 w-11 place-items-center rounded-2xl ${dark ? 'bg-white/10 text-[#d7f36b]' : 'bg-[#e8f4ea] text-[#2f7a45] dark:bg-[#1c3328] dark:text-[#7cc489]'}`}><Icon className="h-5 w-5" /></span>
-                      <h2 className="text-2xl font-extrabold tracking-[-0.01em]">{p.name}</h2>
-                    </div>
+                    <h2 className="text-2xl font-extrabold tracking-[-0.01em]">{p.name}</h2>
                     <p className={`mt-3 text-[15px] min-h-[3.3em] leading-snug ${sub}`}>{t(`pricing.tag_${p.key}`)}</p>
 
                     <p className="mt-5 flex items-baseline gap-1.5">
@@ -185,7 +179,7 @@ const PricingPage = () => {
             <p className="flex gap-2.5"><QrCode className="h-5 w-5 flex-none text-[#5EA36A]" />{t('pricing.pay_invoice')}</p>
           </div>
           <p className="mt-6 text-center text-sm text-[#55665e] dark:text-[#9db3a8]">
-            {t('pricing.enterprise')} <a href="mailto:esg@recyglo.com" className={authLink}>esg@recyglo.com</a>
+            {t('pricing.enterprise')} <a href="mailto:contact@recyglo.com" className={authLink}>contact@recyglo.com</a>
           </p>
         </div>
       </section>
