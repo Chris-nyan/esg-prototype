@@ -3,7 +3,6 @@ import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import { toPng } from 'html-to-image';
-import * as XLSX from 'xlsx';
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid } from 'recharts';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -14,7 +13,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "
 import { Download, PlusCircle, Eye, Search, MessageSquare, Trash2, Info, Pencil, BarChart3, Users, CheckCircle2, FileText, ArrowRight } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useTranslate } from "@/hooks/useTranslate";
-import { chargeForOutput } from '@/lib/credits';
+import { downloadOutput } from '@/lib/credits';
 
 // --- Premium Chart Customizations (Light & Dark Mode Support) ---
 const CustomYAxisTick = ({ x, y, payload }) => {
@@ -157,22 +156,12 @@ const SurveyDashboardPage = () => {
     setFilters(prev => ({ ...prev, [filterName]: !prev[filterName] }));
   };
   
+  // The server builds the Excel file and charges credits (free for an unchanged re-download).
   const handleDownloadExcel = async () => {
-    if (surveyDetails?.id && !(await chargeForOutput({ refType: 'survey', refId: surveyDetails.id, format: 'xlsx', t }))) return;
-    const dataToExport = stakeholders.map(s => ({
-        Name: s.name || 'N/A',
-        Email: s.email,
-        Category: s.category || 'N/A',
-        Type: s.external || 'N/A',
-        Status: s.isSubmitted ? 'Responded' : 'Awaiting',
-        'Submission Date': s.isSubmitted ? new Date(s.submittedAt).toLocaleDateString() : 'N/A',
-        Comment: s.comment || ''
-    }));
-    const worksheet = XLSX.utils.json_to_sheet(dataToExport);
-    const workbook = XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(workbook, worksheet, "Stakeholder Responses");
-    XLSX.writeFile(workbook, "survey_responses.xlsx");
+    if (!surveyDetails?.id) return;
+    await downloadOutput({ refType: 'survey', refId: surveyDetails.id, format: 'xlsx', fallbackName: 'survey_responses.xlsx', t });
   };
+
 
   if (isLoading) return (
     <div className="flex h-[400px] items-center justify-center text-slate-500 dark:text-slate-400 font-medium">

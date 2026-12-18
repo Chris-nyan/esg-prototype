@@ -2,12 +2,8 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
-import { pdf } from '@react-pdf/renderer';
 import { useTranslate } from "@/hooks/useTranslate";
 
-import ReportPDFDocument from "@/components/layout/ReportPDFDocument";
-import universalRaw from "@/data/universal.json";
-import topicRaw from "@/data/new_topic.json";
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -28,7 +24,7 @@ import {
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import NewReportDialog from '@/components/common/NewReportDialog';
-import { chargeForOutput } from '@/lib/credits';
+import { downloadOutput } from '@/lib/credits';
 
 const AllReportsPage = () => {
   const t = useTranslate();
@@ -64,34 +60,16 @@ const AllReportsPage = () => {
     }
   };
 
+  // The server builds the PDF and charges credits (free for an unchanged re-download).
   const handleDownloadPDF = async (reportId, reportName) => {
-    if (!(await chargeForOutput({ refType: 'report', refId: reportId, format: 'pdf', t }))) return;
+    setDownloadingId(reportId);
     try {
-      setDownloadingId(reportId);
-      const { data: fullReport } = await axios.get(`${import.meta.env.VITE_API_URL}/api/reports/${reportId}/full`);
-
-      const blob = await pdf(
-        <ReportPDFDocument 
-          report={fullReport} 
-          universalRaw={universalRaw} 
-          topicRaw={topicRaw} 
-        />
-      ).toBlob();
-
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement('a');
-      link.href = url;
-      link.download = `${reportName ? reportName.replace(/\s+/g, '_') : 'Sustainability_Report'}.pdf`;
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      URL.revokeObjectURL(url);
-    } catch (error) {
-      alert(t('reports.alerts.download_fail'));
+      await downloadOutput({ refType: 'report', refId: reportId, format: 'pdf', fallbackName: `${reportName ? reportName.replace(/\s+/g, '_') : 'Sustainability_Report'}.pdf`, t });
     } finally {
       setDownloadingId(null);
     }
   };
+
 
   const formatDate = (dateString) => {
     if (!dateString) return "N/A";

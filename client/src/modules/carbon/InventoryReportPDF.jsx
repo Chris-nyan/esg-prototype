@@ -2,11 +2,13 @@ import React from 'react';
 import { Document, Page, Text, View, StyleSheet, Font } from '@react-pdf/renderer';
 
 // Sarabun (OFL) covers Thai and Latin; bundled in /public/fonts so the report never depends on a CDN.
+// The server build points globalThis.__RECYGLO_FONT_DIR__ at its own copy of the fonts.
+const FONT_DIR = globalThis.__RECYGLO_FONT_DIR__ || '/fonts';
 Font.register({
   family: 'SarabunCarbon',
   fonts: [
-    { src: '/fonts/Sarabun-Regular.ttf', fontWeight: 400 },
-    { src: '/fonts/Sarabun-Bold.ttf', fontWeight: 700 },
+    { src: `${FONT_DIR}/Sarabun-Regular.ttf`, fontWeight: 400 },
+    { src: `${FONT_DIR}/Sarabun-Bold.ttf`, fontWeight: 700 },
   ],
 });
 // Line breaking for Thai/Korean/Myanmar comes from the platform's global hyphenation callback
