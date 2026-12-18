@@ -24,7 +24,8 @@ RecyGlo staff manage customer companies in an admin portal.
 - **Production is live** on Firebase Hosting (frontend), Cloud Run (backend) and a Neon Postgres database.
 - **Stripe is in TEST mode** with a Thailand account. Customers can pay by card through Stripe Checkout, or by an emailed invoice they pay with PromptPay QR or card. No real money is charged yet.
 - **Pricing uses mock numbers.** The credits model follows management's "Sana Terra ESG Reporting" proposal (14 Dec 2026). Prices, credit allowances and credit costs are placeholders until management confirms them. All the numbers are in one file: `server/src/config/pricing.js`.
-- **Existing companies get the Pro plan free for 90 days** (until 18 Mar 2027), with 60,000 credits a month. Companies that pay for a lower plan also get Pro during this period.
+- **Existing companies are on Pro for free.** Each one has a Stripe Pro subscription with the coupon `RECYGLO_FREE_100` (100% off, forever, valid on every plan, applied by staff only: there is no promotion code customers can type). They also have the app's 90-day complimentary Pro (until 18 Mar 2027) as a fallback.
+- **To give another company a free plan:** in Stripe, open its subscription and add the `RECYGLO_FREE_100` coupon. Remove the coupon to start normal billing.
 - **New sign-ups start on the Free plan** with 1,000 one-time credits. There is no free trial any more.
 
 ### What this version can do
@@ -88,7 +89,7 @@ RecyGlo staff manage customer companies in an admin portal.
 
 **Waiting on management**
 - [ ] Final prices, credit allowances, credit costs and plan limits. Update `server/src/config/pricing.js` **and** the matching Stripe prices, then set `STRIPE_PRICE_STANDARD` / `STRIPE_PRICE_PRO` on Cloud Run.
-- [ ] Decide what happens when the 90-day free Pro period ends for existing customers (reminder emails? a discount?).
+- [ ] Decide how long existing customers keep free Pro. The Stripe coupon is "forever" until someone removes it from their subscription.
 - [ ] Whether to sell credit top-up packs (not built).
 
 **Before taking real payments**
