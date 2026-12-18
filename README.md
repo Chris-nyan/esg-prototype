@@ -100,8 +100,8 @@ RecyGlo staff manage customer companies in an admin portal.
 - [ ] Optional: make this GitHub repository private (the deleted key is still visible in old commits, but it no longer works).
 
 **Hardening**
-- [ ] **Build paid outputs on the server.** Today the server charges for the output and then the browser builds the file, so a technical user could get around the charge.
-- [ ] Add automated tests and CI. The end-to-end scripts that were used locally are not in the repo yet.
+- [x] Paid outputs are built on the server (`POST /api/credits/output`): price check, build, charge, send. The in-app PDF preview is watermarked "PREVIEW".
+- [x] Automated tests and CI: see **Testing** below.
 - [ ] Clean up the legacy trial code (trial reminders cron job, trial banner fields) now that the Free plan replaces trials.
 
 **Carbon module**
@@ -157,6 +157,27 @@ cd client && npm install && npm run dev                               # http://l
 > For testing, run a throwaway Postgres and override `DATABASE_URL` on the command line, then run
 > `npx prisma migrate deploy && node prisma/seed.js`.
 > The seed creates `admin@recyglo.com` (super admin) and demo users, all with the password `password123`.
+
+## Testing
+
+End-to-end suites live in `server/test/` (credits, carbon, carbon Phase A, server-built outputs). The
+runner resets a **local** Postgres database per suite, starts the API and an email catcher, and blanks
+every value from `server/.env` so tests can't reach production, Stripe or Gemini. It refuses to run
+against a non-local database.
+
+```bash
+createdb esg_test   # any throwaway local Postgres database
+cd server && TEST_DATABASE_URL=postgresql://localhost:5432/esg_test npm test    # or: npm test -- outputs
+```
+
+GitHub Actions (`.github/workflows/ci.yml`) runs on every push and pull request:
+- client: lint, build, and a check that `server/src/renderers` matches the client sources;
+- server: the end-to-end suites against a Postgres service container.
+
+**Server-side file builders.** The PDF, PowerPoint and Excel builders are written once in
+`client/src/outputs/` (plus the report and carbon PDF components) and bundled for the server into
+`server/src/renderers/` by `npm run build:renderers` in `client/`. Run it and commit the result after
+changing any of those files; CI fails otherwise.
 
 ## Deploying
 
