@@ -823,6 +823,14 @@
     },
 
     "auth": {
+        "panel_kicker": "RecyGlo ESG Intel Platform",
+        "panel_title": "원시 데이터부터 공시까지, ESG 보고를 한곳에서.",
+        "std_title": "지원 프레임워크 및 방법론",
+        "std_gri_d": "공통 및 주제별 공시",
+        "std_sasb_d": "산업별 공시",
+        "std_iso_d": "조직 온실가스 인벤토리",
+        "std_ipcc_d": "배출계수 (태국 전력망 포함)",
+        "rights": "© {year} RecyGlo. All rights reserved.",
         "hero": "지속가능성 보고, 간단하게.",
         "lead": "ESG 데이터를 수집하고 이해관계자와 소통하며 신뢰할 수 있는 보고서를 한곳에서 발행하세요.",
         "p1": "공시 항목 선택부터 PDF까지, GRI·SASB 보고서",

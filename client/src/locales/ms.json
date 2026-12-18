@@ -801,6 +801,14 @@
     },
 
     "auth": {
+        "panel_kicker": "RecyGlo ESG Intel Platform",
+        "panel_title": "Pelaporan ESG, daripada data mentah hingga pendedahan.",
+        "std_title": "Rangka kerja dan kaedah",
+        "std_gri_d": "Pendedahan universal dan topik",
+        "std_sasb_d": "Pendedahan khusus industri",
+        "std_iso_d": "Inventori gas rumah hijau organisasi",
+        "std_ipcc_d": "Faktor pelepasan, termasuk grid Thailand",
+        "rights": "© {year} RecyGlo. Hak cipta terpelihara.",
         "hero": "Pelaporan kelestarian, dipermudahkan.",
         "lead": "Kumpul data ESG, libatkan pihak berkepentingan dan terbitkan laporan yang boleh dipercayai di satu tempat.",
         "p1": "Laporan GRI dan SASB, dari pemilihan pendedahan hingga PDF",

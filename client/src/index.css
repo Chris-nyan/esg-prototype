@@ -3,12 +3,6 @@
 @tailwind utilities;
 /* --- Auth / onboarding / pricing pages (brand look) --- */
 .auth-shell { font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif; }
-@media (prefers-reduced-motion: no-preference) {
-  .auth-blades { animation: auth-spin 7s linear infinite; transform-box: fill-box; transform-origin: 50% 50%; }
-  .auth-blades.b2 { animation-duration: 9s; }
-  .auth-blades.b3 { animation-duration: 11s; }
-}
-@keyframes auth-spin { to { transform: rotate(360deg); } }
 
 /* Colour tokens for the UI primitives (see tailwind.config.js). Space-separated RGB channels. */
 :root {
