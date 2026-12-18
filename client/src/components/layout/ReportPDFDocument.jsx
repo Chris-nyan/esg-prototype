@@ -184,14 +184,19 @@ export default function ReportPDFDocument({
   expectedDisclosures = [], 
   universalRaw = [],
   topicRaw = [],
-  sasbRaw = []
+  sasbRaw = [],
+  disclosureMap: precomputedMap = null, // server passes a prebuilt lookup instead of the raw rows
+  watermark = null, // e.g. "PREVIEW": stamped on every page of the in-app preview
 }) {
   
-  const disclosureMap = {
+  const disclosureMap = precomputedMap || {
     ...formatData(universalRaw, 'gri'),
     ...formatData(topicRaw, 'gri'),
     ...formatData(sasbRaw, 'sasb')
   };
+  const mark = watermark ? (
+    <Text fixed style={{ position: 'absolute', top: 360, left: 40, right: 40, textAlign: 'center', fontSize: 96, color: '#94a3b8', opacity: 0.25, transform: 'rotate(-35deg)', fontFamily: 'Roboto', fontWeight: 700 }}>{watermark}</Text>
+  ) : null;
 
   const periodText = `${report?.periodFrom ? new Date(report.periodFrom).toLocaleDateString() : ""} - ${report?.periodTo ? new Date(report.periodTo).toLocaleDateString() : ""}`;
 
@@ -262,6 +267,7 @@ export default function ReportPDFDocument({
     <Document>
       {/* 1. COVER PAGE */}
       <Page size="A4" style={{ ...styles.coverPage, fontFamily: docFont }}>
+        {mark}
         <View style={{ position: "relative", height: "100%" }}>
           {report?.coverImage && <Image src={report.coverImage} style={{ position: "absolute", width: "100%", height: "100%", objectFit: "cover" }} />}
           <View style={{ position: "absolute", top: 0, left: 0, right: 0, bottom: 0, backgroundColor: "rgba(15, 23, 42, 0.4)" }} />
@@ -272,6 +278,7 @@ export default function ReportPDFDocument({
       {/* 2. 🔥 IMPROVED TABLE OF CONTENTS (GRID TABLE LAYOUT) */}
       {expectedDisclosures.length > 0 && (
         <Page size="A4" style={{ ...styles.page, fontFamily: docFont }}>
+        {mark}
           <Text style={{ ...styles.headerTitle, fontFamily: docFont }}>{wrapAsianText(tocTitle)}</Text>
           
           <View style={styles.tocTable}>
@@ -333,6 +340,7 @@ export default function ReportPDFDocument({
       {/* 3. EXECUTIVE INTRODUCTION */}
       {report?.introduction && (
         <Page size="A4" style={{ ...styles.page, fontFamily: docFont }}>
+        {mark}
           <View id="intro-section">
             <Text style={{ ...styles.headerTitleLeft, fontFamily: docFont }}>{wrapAsianText(t('intro'))}</Text>
           </View>
@@ -344,6 +352,7 @@ export default function ReportPDFDocument({
       {/* 4. ESG REPORTING INDEX (5 Columns) */}
       {expectedDisclosures.length > 0 && (
         <Page size="A4" style={{ ...styles.page, fontFamily: docFont }}>
+        {mark}
           <Text style={{ ...styles.headerTitleLeft, fontFamily: docFont }}>{wrapAsianText(t('indexTitle'))}</Text>
           <Text style={{ ...styles.text, fontFamily: docFont, color: "#64748b" }}>
             {wrapAsianText("This index outlines the disclosures reported by the organization and their current reporting status.")}
@@ -395,6 +404,7 @@ export default function ReportPDFDocument({
 
         return (
           <Page key={i} size="A4" style={{ ...styles.page, fontFamily: docFont }} wrap>
+        {mark}
             <View id={`desc-${disclosureId}`}>
                <Text style={{ ...styles.headerTitleLeft, fontFamily: docFont }}>{disclosureId}: {wrapAsianText(disclosure.title)}</Text>
             </View>
@@ -445,6 +455,7 @@ export default function ReportPDFDocument({
       {/* 6. APPENDIX PAGE FOR EVIDENCE DOCUMENTS */}
       {hasEvidence && (
         <Page size="A4" style={{ ...styles.page, fontFamily: docFont }} wrap>
+        {mark}
           <View id="appendix-section">
             <Text style={{ ...styles.headerTitleLeft, fontFamily: docFont }}>
               {wrapAsianText(`Appendix: ${t('evidence')}`)}

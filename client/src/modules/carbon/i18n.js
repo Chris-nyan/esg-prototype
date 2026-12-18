@@ -179,11 +179,16 @@ const S = {
   },
 };
 
-export const useCarbonT = () => {
-  const { lang } = useLanguage();
+// Strings for a language without React (also used by the server-side file builders).
+export const carbonT = (lang) => {
   const dict = { ...(S[lang] || S.en), ...(PHASE_A[lang] || {}) };
   const en = { ...S.en, ...PHASE_A.en };
   return (key) => dict[key] ?? en[key] ?? key;
+};
+
+export const useCarbonT = () => {
+  const { lang } = useLanguage();
+  return carbonT(lang);
 };
 
 // Fill {placeholders}

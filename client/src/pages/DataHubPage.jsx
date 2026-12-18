@@ -2,8 +2,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import axios from 'axios';
 import { useTranslate } from "@/hooks/useTranslate"; 
-import * as XLSX from 'xlsx';
-import { chargeForOutput } from '@/lib/credits';
+import { downloadOutput } from '@/lib/credits';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -147,14 +146,11 @@ const DataHubPage = () => {
   const t = useTranslate(); 
   const [metrics, setMetrics] = useState([]);
 
-  // Export all ESG data to Excel (a "snapshot" output: priced in credits, free to re-download).
+  // Export all ESG data to Excel: a "snapshot" output, built and charged on the server.
   const handleExport = async () => {
-    if (!(await chargeForOutput({ refType: 'data_hub', format: 'xlsx', t }))) return;
-    const rows = metrics.map((m) => ({ Metric: m.metricKey, Value: m.value, Unit: m.unit || '', Year: m.year || '', Source: m.source || '', Added: m.createdAt }));
-    const book = XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(book, XLSX.utils.json_to_sheet(rows), 'ESG data');
-    XLSX.writeFile(book, `esg-data-${new Date().toISOString().slice(0, 10)}.xlsx`);
+    await downloadOutput({ refType: 'data_hub', format: 'xlsx', fallbackName: 'esg-data.xlsx', t });
   };
+
   const [isLoading, setIsLoading] = useState(true);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [editingMetric, setEditingMetric] = useState(null);

@@ -8,11 +8,10 @@ import ReportPDFDocument from "@/components/layout/ReportPDFDocument";
 import universalRaw from "@/data/universal.json";
 import topicRaw from "@/data/new_topic.json";
 import sasbRaw from "@/data/newsasbTopics.json";
-import { PDFViewer, pdf } from "@react-pdf/renderer";
-import { chargeForOutput } from '@/lib/credits';
-import { formatData } from "@/pages/DataEntryPage"; 
-
-import pptxgen from "pptxgenjs";
+import { PDFViewer } from "@react-pdf/renderer";
+import { downloadOutput } from '@/lib/credits';
+import { formatData } from "@/outputs/disclosures";
+import { themeFor, audienceLabel, sortedResponses, flattenSlides } from "@/outputs/reportPptx";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -45,23 +44,8 @@ export default function ReportPreviewPage() {
       .catch(err => console.error("Failed to load report:", err));
   }, [id]);
 
-  const theme = useMemo(() => {
-    const themes = {
-      corporate: { bg: "F8FAFC", title: "0F172A", text: "1E293B", accent: "2563EB", subtext: "64748B", boxBg: "F1F5F9" },
-      modern: { bg: "FFFFFF", title: "064E3B", text: "1F2937", accent: "10B981", subtext: "059669", boxBg: "ECFDF5" },
-      minimalist: { bg: "FFFFFF", title: "111827", text: "3F3F46", accent: "52525B", subtext: "9CA3AF", boxBg: "F4F4F5" }
-    };
-    return themes[pptxLayout] || themes.corporate;
-  }, [pptxLayout]);
-
-  const reportTypeLabel = useMemo(() => {
-    const labels = {
-      internal: "Internal Stakeholder Report",
-      compliance: "Compliance Report",
-      external: "External ESG Disclosure"
-    };
-    return labels[audience] || "Sustainability Report";
-  }, [audience]);
+  const theme = useMemo(() => themeFor(pptxLayout), [pptxLayout]);
+  const reportTypeLabel = useMemo(() => audienceLabel(audience), [audience]);
 
   const disclosureMap = useMemo(() => {
     return {
@@ -71,130 +55,27 @@ export default function ReportPreviewPage() {
     };
   }, []);
 
-  const responsesToDisplay = useMemo(() => {
-    if (!report?.responses) return [];
-    return [...report.responses].sort((a, b) => a.disclosureId.localeCompare(b.disclosureId));
-  }, [report]);
+  const responsesToDisplay = useMemo(() => sortedResponses(report), [report]);
 
-  // FLATTEN DATA: Create a list where each entry is ONE slide (One Question)
-  const flattenedSlides = useMemo(() => {
-    const slides = [];
-    responsesToDisplay.forEach((resp) => {
-      const disclosure = disclosureMap[resp.disclosureId] || { title: "Requirement", questions: [] };
-      const answers = resp.answer?.split("\n\n") || [];
-      disclosure.questions.forEach((q, idx) => {
-        slides.push({
-          disclosureId: resp.disclosureId,
-          disclosureTitle: disclosure.title,
-          questionLabel: q.label,
-          questionTitle: q.title,
-          subQuestion: q.subQuestion,
-          answer: resp.isOmitted 
-            ? `[OMITTED] Reason: ${resp.omissionReason}` 
-            : (answers[idx]?.trim() || "No response provided."),
-          isOmitted: resp.isOmitted
-        });
-      });
-    });
-    return slides;
-  }, [responsesToDisplay, disclosureMap]);
+  // One entry per question (= one slide), for the slide preview.
+  const flattenedSlides = useMemo(() => flattenSlides(responsesToDisplay, disclosureMap), [responsesToDisplay, disclosureMap]);
 
   const MyPDFDocument = useMemo(() => {
     if (!report) return null;
-    return <ReportPDFDocument report={report} expectedDisclosures={responsesToDisplay} universalRaw={universalRaw} topicRaw={topicRaw} sasbRaw={sasbRaw} />;
+    // In-app preview only: watermarked. The downloadable file is built and charged on the server.
+    return <ReportPDFDocument report={report} expectedDisclosures={responsesToDisplay} universalRaw={universalRaw} topicRaw={topicRaw} sasbRaw={sasbRaw} watermark="PREVIEW" />;
   }, [report, responsesToDisplay]);
 
-  // PROFESSIONAL PPTX GENERATOR (Strict 1-Question-per-Slide Table Design)
-  // Credits: charge (or free re-download) before building the file.
-  const [pdfBusy, setPdfBusy] = useState(false);
-  const handleDownloadPDF = async () => {
-    if (!report || !MyPDFDocument) return;
-    if (!(await chargeForOutput({ refType: 'report', refId: id, format: 'pdf', t }))) return;
-    setPdfBusy(true);
-    try {
-      const blob = await pdf(MyPDFDocument).toBlob();
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url; a.download = `${report?.name || 'Report'}.pdf`; a.click();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
-    } finally {
-      setPdfBusy(false);
-    }
-  };
-
-  const handleDownloadPPTX = async () => {
+  // Downloads: the server builds the file and charges credits (free for an unchanged re-download).
+  const [busy, setBusy] = useState(null);
+  const download = async (format) => {
     if (!report) return;
-    if (!(await chargeForOutput({ refType: 'report', refId: id, format: 'pptx', t }))) return;
-    let pres = new pptxgen();
-    pres.layout = "LAYOUT_16x9";
-
-    pres.defineSlideMaster({
-      title: "RECYGLO_MASTER",
-      background: { color: theme.bg },
-      objects: [
-        { rect: { x: 0, y: 0, w: "100%", h: 0.1, fill: { color: theme.accent } } },
-        { text: { text: "© RecyGlo ESG Intel Platform", options: { x: 0.5, y: "94%", fontSize: 9, color: theme.subtext } } },
-        { text: { text: report.name, options: { x: 3.5, y: "94%", w: 3, align: "center", fontSize: 9, color: theme.subtext } } },
-        { text: { text: "Slide ", options: { x: "92%", y: "94%", fontSize: 9, color: theme.subtext } } }
-      ]
-    });
-
-    // 1. Title Slide
-    let titleSlide = pres.addSlide({ masterName: "RECYGLO_MASTER" });
-    titleSlide.addShape(pres.ShapeType.rect, { x: 0.5, y: 2.2, w: 0.1, h: 1.5, fill: { color: theme.accent } });
-    titleSlide.addText(reportTypeLabel.toUpperCase(), { x: 0.8, y: 2.4, fontSize: 14, color: theme.accent, bold: true, charSpacing: 3 });
-    titleSlide.addText(report.name, { x: 0.8, y: 2.8, w: 8, fontSize: 44, bold: true, color: theme.title });
-    titleSlide.addText(`Framework: ${report.framework?.toUpperCase() || "Standard"}`, { x: 0.8, y: 3.9, fontSize: 14, color: theme.subtext });
-
-    // 2. Introduction (If exists)
-    if (report.introduction) {
-      let introSlide = pres.addSlide({ masterName: "RECYGLO_MASTER" });
-      introSlide.addText("Executive Introduction", { x: 0.5, y: 0.6, fontSize: 32, bold: true, color: theme.title });
-      introSlide.addText(report.introduction, { x: 0.5, y: 1.4, w: 9, h: 5.2, fontSize: 14, color: theme.text, valign: "top", autoPaged: true, lineSpacing: 22 });
+    setBusy(format);
+    try {
+      await downloadOutput({ refType: 'report', refId: id, format, options: { audience, pptxLayout }, fallbackName: `${report.name || 'Report'}.${format}`, t });
+    } finally {
+      setBusy(null);
     }
-
-    // 3. Data Slides (The Core fix: 1 Slide per Question)
-    flattenedSlides.forEach((item) => {
-      let s = pres.addSlide({ masterName: "RECYGLO_MASTER" });
-      
-      // Professional Top Headline
-      s.addText(`${item.disclosureId}: ${item.disclosureTitle}`, {
-        x: 0.5, y: 0.4, w: 9, fontSize: 20, bold: true, color: theme.accent
-      });
-
-      // Professional Table
-      const rows = [
-        // Header Row
-        [
-          { text: "Reporting Requirement", options: { fill: theme.accent, color: "FFFFFF", bold: true, fontSize: 12, margin: 8 } },
-          { text: "Provided Response", options: { fill: theme.accent, color: "FFFFFF", bold: true, fontSize: 12, margin: 8 } }
-        ],
-        // Content Row
-        [
-          { 
-            text: [
-              { text: `Requirement ${item.questionLabel}\n\n`, options: { bold: true, fontSize: 11, color: theme.title } },
-              { text: item.questionTitle, options: { fontSize: 10, color: theme.text } },
-              { text: item.subQuestion ? `\n\n(Breakdown: ${item.subQuestion.replace(/\\n/g, ', ')})` : "", options: { fontSize: 9, italic: true, color: theme.subtext } }
-            ],
-            options: { fill: theme.boxBg, valign: "top", margin: 12 }
-          },
-          { 
-            text: item.answer, 
-            options: { fontSize: 11, color: theme.text, valign: "top", margin: 12, lineSpacing: 18 } 
-          }
-        ]
-      ];
-
-      s.addTable(rows, {
-        x: 0.5, y: 1.1, w: 9,
-        border: { pt: 0.5, color: "CBD5E1" },
-        colW: [3.2, 5.8],
-        autoPage: true // If the AI answer is very long, it will auto-create a Slide Part 2
-      });
-    });
-
-    pres.writeFile({ fileName: `${report.name || 'ESG_Report'}.pptx` });
   };
 
   const handleSendForValidation = async () => {
@@ -273,12 +154,12 @@ export default function ReportPreviewPage() {
           </div>
 
           <div className="space-y-4 mt-auto">
-            <button type="button" onClick={handleDownloadPDF} disabled={pdfBusy || !MyPDFDocument} className="flex items-center justify-center w-full bg-slate-900 hover:bg-slate-800 dark:bg-blue-600 dark:hover:bg-blue-500 text-white h-12 rounded-xl text-sm font-bold shadow-lg shadow-slate-900/20 dark:shadow-blue-900/20 transition-all">
-              {pdfBusy ? <Loader2 className="animate-spin h-5 w-5" /> : <><Download className="h-4 w-4 mr-2" /> Download PDF</>}
+            <button type="button" onClick={() => download('pdf')} disabled={busy !== null} className="flex items-center justify-center w-full bg-slate-900 hover:bg-slate-800 dark:bg-blue-600 dark:hover:bg-blue-500 text-white h-12 rounded-xl text-sm font-bold shadow-lg shadow-slate-900/20 dark:shadow-blue-900/20 transition-all">
+              {busy === 'pdf' ? <Loader2 className="animate-spin h-5 w-5" /> : <><Download className="h-4 w-4 mr-2" /> Download PDF</>}
             </button>
 
-            <Button onClick={handleDownloadPPTX} variant="outline" className="w-full bg-white dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-700 hover:border-blue-400 dark:hover:border-blue-500 text-slate-700 dark:text-slate-300 h-12 rounded-xl text-sm font-bold transition-all shadow-sm group">
-              <Presentation className="h-4 w-4 mr-2 text-slate-400 group-hover:text-blue-600 transition-colors" /> Download PPTX
+            <Button onClick={() => download('pptx')} disabled={busy !== null} variant="outline" className="w-full bg-white dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-700 hover:border-blue-400 dark:hover:border-blue-500 text-slate-700 dark:text-slate-300 h-12 rounded-xl text-sm font-bold transition-all shadow-sm group">
+              {busy === 'pptx' ? <Loader2 className="animate-spin h-4 w-4 mr-2" /> : <Presentation className="h-4 w-4 mr-2 text-slate-400 group-hover:text-blue-600 transition-colors" />} Download PPTX
             </Button>
 
             <Button onClick={() => setShowModal(true)} className="w-full bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 hover:bg-blue-100 dark:hover:bg-blue-900/50 h-12 rounded-xl text-sm font-bold mt-4 border border-blue-200 dark:border-blue-800/50 transition-all">
