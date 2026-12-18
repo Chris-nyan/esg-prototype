@@ -92,7 +92,7 @@ const PublicSurveyPage = () => {
         if (res.data?.topics) setUserTopics(res.data.topics.map(t => t.topic));
         const ind = await axios.get(`${apiUrl}/api/surveys/public/${accessToken}/industry-topics`);
         setIndustryTopics(ind.data);
-      } catch (err) { setError('Access Denied. Link may be expired.'); } finally { setIsLoading(false); }
+      } catch { setError('Access Denied. Link may be expired.'); } finally { setIsLoading(false); }
     };
     fetchInitialData();
   }, [accessToken]);
@@ -125,7 +125,7 @@ const PublicSurveyPage = () => {
       const apiUrl = (import.meta.env.VITE_API_URL || "").replace(/\/$/, "");
       await axios.post(`${apiUrl}/api/surveys/public/${accessToken}/submit`, { rankedTopics: userTopics, comment });
       setIsSuccess(true); // 🔥 Triggers the Thank You UI
-    } catch (error) { setError('Submission failed.'); } finally { setIsSubmitting(false); }
+    } catch { setError('Submission failed.'); } finally { setIsSubmitting(false); }
   };
 
   if (isLoading) return <div className="min-h-screen flex items-center justify-center bg-white dark:bg-slate-950"><Loader2 className="h-10 w-10 animate-spin text-blue-600" /></div>;
